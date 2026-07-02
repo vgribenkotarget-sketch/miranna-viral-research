@@ -1,0 +1,12 @@
+# Сид-рилсы для калибровки (по одному URL на строку). Строки с # игнорируются.
+# Тема-зонтик теста: женское здоровье.
+https://www.instagram.com/reel/DTOG3AeDCmH/
+https://www.instagram.com/reel/DZpwRo_MDCB/
+https://www.instagram.com/reel/DO8j1JHkucv/
+https://www.instagram.com/reel/DW6-kapElAm/
+https://www.instagram.com/reel/DXOZHsVjbp2/
+https://www.instagram.com/p/DYziKitjvkO/
+https://www.instagram.com/reel/DXrw6cjsvi2/
+https://www.instagram.com/reel/DYPH4A8BB8Z/
+https://www.instagram.com/reel/DZSe4P8tAhh/
+https://www.instagram.com/reel/DZs25ChAFPk/
