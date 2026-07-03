@@ -10,7 +10,11 @@
 - `collect_research.py` — Стадия 1: сбор → `research.csv`.
 - `analyze_videos.py` — Стадия 2: анализ видео → `research_analyzed.csv`.
 - `synthesize.py` — Стадия 3: паттерны + product-fit + продакшн-брифы (Claude API) → `content_plan.json`.
-- `generate_media.py` — Стадия 4: первый кадр (Nano Banana) → видео (Kling) → `output/<id>/`.
+- `generate_media.py` — Стадия 4: первый кадр (Nano Banana, с лицом персонажа) → видео (Kling) → сборка финала → `output/<id>/final.mp4`.
+- `catalog.py` — загрузка каста персонажей и ассетов Miranna.
+- `assemble.py` — сборка финала через ffmpeg (клип + вставка экрана приложения + CTA/лого).
+- `characters/` — каст (2–4), референс-фото на каждого (`roster.json`, см. `characters/README.md`).
+- `assets/miranna/` — лого + скрины/скринкаст приложения (`manifest.json`, см. `assets/README.md`).
 - `guardrails.py` — жёсткий бренд-фильтр (запрещённые фразы + медицинские заявления).
 - `run_pipeline.py` — оркестратор Стадий 1–4.
 - `.github/workflows/weekly.yml` — еженедельный запуск в GitHub Actions.

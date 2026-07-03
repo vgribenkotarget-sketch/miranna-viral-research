@@ -26,6 +26,7 @@ import json
 import requests
 
 import guardrails
+import catalog
 
 IN = "research_analyzed.csv"
 OUT = "content_plan.json"
@@ -83,18 +84,47 @@ Then return ONLY a JSON object (no markdown fences, no preamble) with these keys
     {
       "id": "p1",
       "hypothesis_id": "h1",
+      "character_id": "one id from the CAST below — pick who best fits this topic",
       "caption": "the Instagram caption in Miranna voice (English), with a soft app CTA",
-      "shot_script": "second-by-second script: on-screen text + what happens, 5-10s vertical reel",
-      "first_frame_prompt": "a vivid prompt for an image model to generate the FIRST FRAME: a photoreal 9:16 vertical still, describe subject, setting, lighting, mood, on-screen hook text if any",
-      "kling_prompt": "a prompt describing the MOTION for image-to-video from that first frame: camera move, subject motion, pacing, 5s",
+      "shot_script": "second-by-second script: on-screen text + what happens, 5-10s vertical reel. The LAST beat hands off to the app.",
+      "first_frame_prompt": "a vivid prompt for the FIRST FRAME: photoreal 9:16 vertical still. Describe the chosen character (they appear here), setting, lighting, mood, and the on-screen hook text",
+      "kling_prompt": "the MOTION for image-to-video from that first frame: camera move, subject motion, pacing, ~5s",
+      "product_integration": {
+        "asset": "the app asset to splice in at the end — a screen id from APP ASSETS below, or \"screencast\"",
+        "cta_text": "short on-screen CTA over the app moment, Miranna voice, no medical claims",
+        "seconds": 3
+      },
       "duration_s": 5
     }
   ]
 }
 
+Product tie-in mechanic (use it for EVERY production): the reel delivers ONE concrete
+lifestyle idea drawn from `saved_summary`; the app is positioned as where the full
+summary lives. The video ends by cutting to the real Miranna app screen (product_integration)
+with the CTA. Never make the app a cure/fix — it's "the smart friend's full notes."
+
+Only use character_id values and asset ids that exist in the CAST / APP ASSETS below.
 Keep every field concrete and production-ready. Return %(n)d productions.
 
+%(catalog)s
 === ANALYZED VIRAL DATA (priority reels) ==="""
+
+
+def catalog_block():
+    roster = catalog.load_roster()
+    assets = catalog.load_app_assets()
+    cast = [{"id": c["id"], "name": c.get("name"), "role": c.get("role"),
+             "description": c.get("description")} for c in roster]
+    screens = [{"id": s.get("id"), "shows": s.get("shows")} for s in assets.get("screens", [])]
+    lines = ["=== CAST (assign one per production) ==="]
+    lines.append(json.dumps(cast, ensure_ascii=False) if cast
+                 else "(no characters defined yet — write first_frame_prompt with a described woman)")
+    lines.append("=== APP ASSETS (pick one to splice in as the product moment) ===")
+    lines.append(json.dumps({"screens": screens,
+                             "screencast_available": bool(assets.get("screencast")),
+                             "cta_default": assets.get("cta_default")}, ensure_ascii=False))
+    return "\n".join(lines) + "\n"
 
 
 def load_targets():
@@ -159,9 +189,10 @@ def scrub(plan):
 
     safe_prod = []
     for p in plan.get("productions", []):
+        cta = (p.get("product_integration") or {}).get("cta_text")
         ok, why = guardrails.is_brand_safe(
             p.get("caption"), p.get("shot_script"),
-            p.get("first_frame_prompt"), p.get("kling_prompt"))
+            p.get("first_frame_prompt"), p.get("kling_prompt"), cta)
         if ok:
             safe_prod.append(p)
         else:
@@ -176,7 +207,8 @@ def main():
     if not targets:
         raise SystemExit("no priority reels with analysis in " + IN)
 
-    prompt = (TASK % {"n": N_PRODUCTIONS}) + "\n" + json.dumps(compact(targets), ensure_ascii=False, indent=1)
+    prompt = (TASK % {"n": N_PRODUCTIONS, "catalog": catalog_block()}) + "\n" + \
+        json.dumps(compact(targets), ensure_ascii=False, indent=1)
     raw = call_claude(prompt)
     plan = parse_json(raw)
     plan = scrub(plan)

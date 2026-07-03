@@ -1,0 +1,19 @@
+{
+  "_comment": "The small cast (2-4). Drop 1-3 reference photos per character into characters/<id>/ and list them in refs. Nano Banana uses them to keep the same face in every video. Edit names/roles freely.",
+  "characters": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "role": "the smart friend who read everything for you",
+      "description": "warm, US woman early-30s, approachable, natural makeup; home / kitchen / morning-light settings; talks like a friend, never a lecturer",
+      "refs": ["characters/maya/ref1.jpg", "characters/maya/ref2.jpg"]
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia",
+      "role": "the calm, practical one",
+      "description": "US woman late-30s, grounded and reassuring, cozy neutral wardrobe; living-room / desk settings; good for reflective, wind-down topics",
+      "refs": ["characters/nadia/ref1.jpg"]
+    }
+  ]
+}

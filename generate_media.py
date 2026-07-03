@@ -24,6 +24,9 @@ import mimetypes
 
 import requests
 
+import catalog
+import assemble
+
 IN = "content_plan.json"
 OUTDIR = "output"
 
@@ -40,16 +43,26 @@ POLL_MAX = 60  # * POLL_EVERY = up to 10 min per clip
 
 
 # ---------- Nano Banana ------------------------------------------------------
-def gen_first_frame(prompt, out_path):
+def gen_first_frame(prompt, out_path, ref_images=None):
+    """Render the first frame. If ref_images (a character's photos) are given, pass
+    them to Nano Banana so the SAME face is kept across every video."""
     from google import genai
     from google.genai import types
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     full = (prompt or "").strip() + \
         "\n\nRender as a photorealistic 9:16 vertical still, social-media quality, natural lighting."
+    contents = []
+    for rp in (ref_images or []):
+        mime = mimetypes.guess_type(rp)[0] or "image/jpeg"
+        with open(rp, "rb") as fh:
+            contents.append(types.Part.from_bytes(data=fh.read(), mime_type=mime))
+    if ref_images:
+        full = "Keep the SAME person shown in the reference image(s) — same face, hair, and look.\n" + full
+    contents.append(full)
     resp = client.models.generate_content(
         model=IMAGE_MODEL,
-        contents=[full],
+        contents=contents,
         config=types.GenerateContentConfig(response_modalities=["IMAGE"]),
     )
     for cand in (resp.candidates or []):
@@ -146,26 +159,39 @@ def main():
     if not prods:
         raise SystemExit("no productions in " + IN)
     os.makedirs(OUTDIR, exist_ok=True)
-    print(f"Generating media for {len(prods)} productions...")
+    roster = catalog.load_roster()
+    assets = catalog.load_app_assets()
+    print(f"Generating media for {len(prods)} productions "
+          f"(cast: {[c['id'] for c in roster] or 'none'})...")
 
     for p in prods:
         pid = p.get("id", "p")
         d = os.path.join(OUTDIR, pid)
         os.makedirs(d, exist_ok=True)
         frame = os.path.join(d, "frame.png")
-        video = os.path.join(d, "video.mp4")
+        clip = os.path.join(d, "clip.mp4")
+        final = os.path.join(d, "final.mp4")
         try:
-            print(f"[{pid}] first frame (Nano Banana)...")
-            gen_first_frame(p.get("first_frame_prompt"), frame)
+            char = catalog.character_by_id(p.get("character_id"), roster)
+            refs = char.get("refs") if char else None
+            print(f"[{pid}] first frame (Nano Banana){' + char ' + p.get('character_id') if refs else ''}...")
+            gen_first_frame(p.get("first_frame_prompt"), frame, ref_images=refs)
             p["first_frame_path"] = frame
 
             print(f"[{pid}] image->video (Kling)...")
             task = kling_create(frame, p.get("kling_prompt"), p.get("duration_s"))
             url = kling_poll(task)
-            download(url, video)
-            p["video_path"] = video
-            p["video_url"] = url
-            print(f"[{pid}] done -> {video}")
+            download(url, clip)
+            p["clip_path"] = clip
+            p["clip_url"] = url
+
+            print(f"[{pid}] assemble product end-card (ffmpeg)...")
+            integ = dict(p.get("product_integration") or {})
+            integ["_asset_path"] = catalog.asset_path(integ.get("asset"), assets)
+            path, note = assemble.build_final(clip, integ, assets, final)
+            p["video_path"] = path
+            p["assembly_note"] = note
+            print(f"[{pid}] done -> {path} ({note})")
         except Exception as e:  # one failure must not sink the batch
             p["error"] = f"{type(e).__name__}: {e}"
             print(f"[{pid}] ERROR: {p['error']}")

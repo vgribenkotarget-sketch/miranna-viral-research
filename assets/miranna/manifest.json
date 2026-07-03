@@ -1,0 +1,10 @@
+{
+  "_comment": "Real Miranna brand assets spliced INTO the video as the product moment. Drop files into assets/miranna/ and list them here. Stage 4 picks a screen (or the screencast) per video and builds an end insert with the CTA + logo.",
+  "logo": "assets/miranna/logo.png",
+  "cta_default": "Full summary on Miranna",
+  "screencast": "assets/miranna/screencast.mp4",
+  "screens": [
+    { "id": "player", "file": "assets/miranna/screens/player.png", "shows": "a summary playing in the app" },
+    { "id": "library", "file": "assets/miranna/screens/library.png", "shows": "the library of book/podcast summaries" }
+  ]
+}
