@@ -9,7 +9,27 @@
 - `seeds.txt` — 10 сид-рилсов для калибровки.
 - `collect_research.py` — Стадия 1: сбор → `research.csv`.
 - `analyze_videos.py` — Стадия 2: анализ видео → `research_analyzed.csv`.
+- `synthesize.py` — Стадия 3: паттерны + product-fit + продакшн-брифы (Claude API) → `content_plan.json`.
+- `generate_media.py` — Стадия 4: первый кадр (Nano Banana) → видео (Kling) → `output/<id>/`.
+- `guardrails.py` — жёсткий бренд-фильтр (запрещённые фразы + медицинские заявления).
+- `run_pipeline.py` — оркестратор Стадий 1–4.
+- `.github/workflows/weekly.yml` — еженедельный запуск в GitHub Actions.
 - `requirements.txt` — зависимости.
+
+## Автоматизация (еженедельно, GitHub Actions)
+Полный автомат `трендвотчинг → анализ → синтез → генерация видео` крутится раз в
+неделю (пн 07:00 UTC) на раннере GitHub с открытым интернетом и коммитит свежие
+`research.csv`, `research_analyzed.csv`, `content_plan.json` и `output/` обратно в ветку.
+Ручной запуск — вкладка **Actions → Weekly viral pipeline → Run workflow** (там же
+переключатели `stages` и `dry_run`, чтобы пропустить платный Kling).
+
+**Секреты репозитория** (Settings → Secrets and variables → Actions):
+`SCRAPECREATORS_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`,
+`KLING_ACCESS_KEY`, `KLING_SECRET_KEY`.
+
+Локальный прогон: `python run_pipeline.py` (переменные `STAGES=1,2,3`, `DRY_RUN=1` —
+опциональны). Гейт на аппрув заменён кодом: `guardrails.py` блокирует любой хук/
+скрипт с запрещённой фразой или медицинским заявлением ещё до генерации видео.
 
 ## Настройка (один раз)
 1. Регистрация на **app.scrapecreators.com** → API-ключ (1000 бесплатных кредитов,

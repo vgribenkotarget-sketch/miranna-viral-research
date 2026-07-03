@@ -1,0 +1,64 @@
+name: Weekly viral pipeline
+
+# Runs the full trend-watch -> analyze -> synthesize -> generate pipeline once a
+# week on GitHub-hosted runners (full outbound internet, unlike the sandbox), then
+# commits the fresh research CSVs, content_plan.json and generated media back to
+# this branch. Can also be triggered by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "0 7 * * 1"      # every Monday 07:00 UTC
+  workflow_dispatch:
+    inputs:
+      stages:
+        description: "Stages to run (comma-separated)"
+        default: "1,2,3,4"
+      dry_run:
+        description: "Skip paid Kling step (Stage 4)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-pipeline
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/scrapecreators-research-collect-s3z6tl
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Run pipeline
+        env:
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          GEMINI_API_KEY:         ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY:      ${{ secrets.ANTHROPIC_API_KEY }}
+          KLING_ACCESS_KEY:       ${{ secrets.KLING_ACCESS_KEY }}
+          KLING_SECRET_KEY:       ${{ secrets.KLING_SECRET_KEY }}
+          STAGES:   ${{ github.event.inputs.stages || '1,2,3,4' }}
+          DRY_RUN:  ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+        run: python run_pipeline.py
+
+      - name: Commit results
+        run: |
+          git config user.name  "miranna-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add research.csv research_analyzed.csv content_plan.json output || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Weekly pipeline run $(date -u +%Y-%m-%d)"
+            git push origin HEAD:claude/scrapecreators-research-collect-s3z6tl
+          fi
