@@ -34,7 +34,11 @@ OUTDIR = "output"
 IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-2.5-flash-image")
 
 # --- Kling ------------------------------------------------------------------
-KLING_BASE = os.environ.get("KLING_BASE", "https://api.klingai.com")
+# Auth mode:
+#   "bearer" — a single API key (KLING_API_KEY) sent as Authorization: Bearer <key>.
+#   "jwt"    — official klingai.com: KLING_ACCESS_KEY + KLING_SECRET_KEY -> signed JWT.
+KLING_AUTH = os.environ.get("KLING_AUTH", "bearer")
+KLING_BASE = os.environ.get("KLING_BASE", "https://api.klingai.com")   # confirm for your provider
 KLING_MODEL = os.environ.get("KLING_MODEL", "kling-v2")       # verify current model name
 KLING_MODE = os.environ.get("KLING_MODE", "std")              # std | pro
 KLING_ASPECT = os.environ.get("KLING_ASPECT", "9:16")
@@ -95,7 +99,8 @@ def kling_jwt():
 
 
 def kling_headers():
-    return {"Authorization": f"Bearer {kling_jwt()}", "Content-Type": "application/json"}
+    token = kling_jwt() if KLING_AUTH == "jwt" else os.environ["KLING_API_KEY"]
+    return {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
 
 
 def _b64_image(path):

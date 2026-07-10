@@ -29,7 +29,8 @@ REQUIRED_ENV = {
     # Stage 3 needs the Claude subscription token (claude_cli backend) or an API key.
     "3": ["CLAUDE_CODE_OAUTH_TOKEN"] if os.environ.get("SYNTH_BACKEND", "claude_cli") == "claude_cli"
          else ["ANTHROPIC_API_KEY"],
-    "4": ["GEMINI_API_KEY", "KLING_ACCESS_KEY", "KLING_SECRET_KEY"],
+    "4": ["GEMINI_API_KEY"] + (["KLING_API_KEY"] if os.environ.get("KLING_AUTH", "bearer") == "bearer"
+                               else ["KLING_ACCESS_KEY", "KLING_SECRET_KEY"]),
 }
 
 
