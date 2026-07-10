@@ -1,39 +1,646 @@
 {
-  "_comment": "Real Miranna summaries (read from app screenshots). Stage 3 attaches videos to a REAL summary from this list — never an invented one (CLAUDE.md rule 5). Keep adding as the app grows. sensitive=true means the source is clinical; the VIDEO must still stay lifestyle/awareness only (guardrails enforce it).",
-  "categories": ["Intimacy", "Relationship", "Aging", "Career", "Fitness & Yoga",
-    "Personal Growth", "Mental Wellbeing", "General Health", "Weight Management", "Fertility"],
-  "summaries": [
-    { "title": "Women's Fitness Expert", "author": "Dr. Stephanie Estima", "type": "podcast",
-      "category": "Fitness & Yoga", "minutes": 15,
-      "blurb": "Why the standard training playbook doesn't fit women's bodies and what to do differently.",
-      "sensitive": false },
-    { "title": "Good for a Girl", "author": "Lauren Fleshman", "type": "book",
-      "category": "Fitness & Yoga", "minutes": 7,
-      "blurb": "A pro runner on sport, confidence and body image — how girls are set up and how it plays out.",
-      "sensitive": false },
-    { "title": "Tiny Experiments", "author": "Anne-Laure Le Cunff", "type": "book",
-      "category": "Personal Growth", "minutes": 7,
-      "blurb": "Living freely in a goal-obsessed world — small experiments instead of rigid plans.",
-      "sensitive": false },
-    { "title": "Tools to Bolster Your Mental Health & Confidence", "author": "Dr. Paul Conti (with Andrew Huberman)", "type": "podcast",
-      "category": "Mental Wellbeing", "minutes": 19,
-      "blurb": "Practical everyday tools for steadier mood and confidence.",
-      "sensitive": false },
-    { "title": "What Women Actually Need To Enjoy Sex", "author": "Dr. Reena Malik", "type": "podcast",
-      "category": "Intimacy", "minutes": 16,
-      "blurb": "How intimacy connects to overall wellbeing — stress, sleep, and everyday life.",
-      "sensitive": true },
-    { "title": "Weights Then Sprints, or Sprints Then Weights?", "author": "Dr. Stacy Sims & Dr. Orlena Kerek", "type": "podcast",
-      "category": "Fitness & Yoga", "minutes": 18,
-      "blurb": "What women over 40 actually want to know about ordering their workouts.",
-      "sensitive": false },
-    { "title": "Peptides: The Science, Uses & Safety", "author": "Andrew Huberman & Dr. Abud Bakri", "type": "podcast",
-      "category": "Aging", "minutes": 20,
-      "blurb": "A plain-language look at what peptides are and the questions around them.",
-      "sensitive": true },
-    { "title": "The Fertility Formula", "author": "Dr. Natalie Crawford", "type": "book",
-      "category": "Fertility", "minutes": 7,
-      "blurb": "Understanding your cycle and reproductive future — knowledge to make informed choices.",
-      "sensitive": true }
-  ]
+ "_comment": "Real Miranna summary library (exported from the app 'ed_videos'). Stage 3 attaches videos to an EXACT title here (tie_in_level=summary) or ties to the product (tie_in_level=product). sensitive=true -> clinical source, video framing stays lifestyle/awareness only.",
+ "categories": [],
+ "summaries": [
+  {
+   "title": "Male vs. Female Brain - What Biology Really Reveals?",
+   "blurb": "What is the difference between male and female brains? How hormones like testosterone and estrogen shape brain circuits, and why men and women process emotion, motivation, and behavior differently? Here we explore how culture and experience interact with biology, and explain why, while sex-based patterns exist, every brain is truly unique. This is a short summary of a podcast conversation hosted by Dr. Andrew Huberman with Dr. Nirao Shah, a professor of psychiatry, behavioral sciences, and neurobiology at Stanford University.",
+   "minutes": 3,
+   "url": "https://www.youtube.com/watch?v=fLQ_7Yt7-ZA",
+   "id": "1c99e01eecb148ee865d0487de3931b4",
+   "sensitive": true
+  },
+  {
+   "title": "James Clear: Habits That Change Your Life",
+   "blurb": "In this episode, we break down the core ideas from Mel Robbins’ conversation with James Clear, author of Atomic Habits. Let’s explore why systems matter more than goals, how small daily improvements compound over time, and why identity, but not motivation, is the foundation of lasting habits. You’ll learn practical tools for building better habits, breaking bad ones, and designing an environment that supports who you want to become.",
+   "minutes": 12,
+   "url": "https://www.youtube.com/watch?v=7Hk8WsXDNCY",
+   "id": "db147bb03ac94d41b7c50d50fe8c05b8",
+   "sensitive": false
+  },
+  {
+   "title": "Benefits & Risks of Peptides for Physical & Mental Health",
+   "blurb": "Welcome to this summary of a podcast on peptide therapeutics made by Andrew Huberman, professor of neurobiology and ophthalmology at Stanford School of Medicine. In this episode, we break down what peptides actually are and how they’re being used for tissue repair, fat loss and muscle growth, longevity, mood, and libido.  We also dive into the serious risks, including contamination from unregulated sources, chronic inflammation, and the potential for accelerated tumor growth. This episode is a balanced look at the promise and the real dangers of peptide therapy.",
+   "minutes": 12,
+   "url": "https://www.youtube.com/watch?v=jB1L8KHKPsw",
+   "id": "25e765b33b754228b54a7202022c18ad",
+   "sensitive": true
+  },
+  {
+   "title": "“Estrogen Matters” by Dr. Avrum Bluming",
+   "blurb": "Find out about the evidence that estrogen can safely and effectively relieve menopausal symptoms and improve long-term health when used appropriately. So you can make informed decisions about HRT based on a balanced understanding of the science rather than outdated or misleading information.",
+   "minutes": 8,
+   "url": "https://www.youtube.com/watch?v=MjUzmXmJvbU",
+   "id": "f36c520bd0c042c9a94645c118494a15",
+   "sensitive": true
+  },
+  {
+   "title": "Tiny Experiments",
+   "blurb": "You don't need a five-year plan — you need a tiny experiment. Tiny Experiments by neuroscientist Anne-Laure Le Cunff is a science-backed playbook for trading rigid SMART goals and \"find your purpose\" pressure for systematic curiosity — running small, repeatable trials that turn uncertainty into data instead of anxiety.",
+   "minutes": 7,
+   "url": "https://www.youtube.com/watch?v=NQQWUjqL1-4",
+   "id": "165ee50ce0d146158105e2c1eac5bae0",
+   "sensitive": false
+  },
+  {
+   "title": "The Beauty Myth: how images of beauty are used against women",
+   "blurb": "In this episode, we talk about “The Beauty Myth”, a book by American feminist author Naomi Wolf, and how beauty standards shape the way women see themselves. From media pressure to body image and confidence, we break down why these ideals exist, how they affect everyday life, and how to start letting them go.",
+   "minutes": 16,
+   "url": "https://www.youtube.com/watch?v=yR-osvhAIT4",
+   "id": "cae9b5cf066047ac800713ef9e8f79fa",
+   "sensitive": false
+  },
+  {
+   "title": "The TALK Framework or The Science of Conversation",
+   "blurb": "This episode features the core ideas from the book called TALK: The New Science of Conversation and the Art of Being Ourselves. It was written by Harvard behavioral scientist Dr. Alison Wood Brooks. She introduces the idea of conversation as a coordination game guided by a conversational compass. And also explains her TALK framework, which consists of Topics, Asking, Levity, and Kindness, offering practical, research-backed strategies for better conversations.",
+   "minutes": 11,
+   "url": "https://www.youtube.com/watch?v=P4sYAVUTjwM",
+   "id": "0a0028c9ce3c4cdd81cdfeb01b2c22df",
+   "sensitive": false
+  },
+  {
+   "title": "The Ultimate Skincare Routine for Amazing Skin",
+   "blurb": "This is a summary of Mel Robbins’ podcast on skincare, featuring insights from a world-renowned board-certified dermatologist Dr. Shereen Idriss. In this episode, we break down the science behind your body's largest organ. From the three-step routine that actually works to how hormones, lifestyle, and aging reshape your skin over time. This episode is a practical, no-nonsense guide to building a healthier relationship with your skin at every age.",
+   "minutes": 12,
+   "url": "https://www.youtube.com/watch?v=WgMjj43jZ0A",
+   "id": "864246023f594b91a708883c299e8e4c",
+   "sensitive": true
+  },
+  {
+   "title": "Control Sugar Cravings & Metabolism",
+   "blurb": "In this episode, we explore the science behind sugar cravings through Andrew Huberman’s podcast “Control Sugar Cravings & Metabolism with Science-Based Tools.” We break down how hormones like ghrelin and insulin regulate hunger, why fructose can disrupt satiety signals, and how both conscious and subconscious reward pathways drive cravings through dopamine.",
+   "minutes": 13,
+   "url": "https://www.youtube.com/watch?v=QSXxpKVtQTA",
+   "id": "82de944de246478bb2f9a332ed17ef28",
+   "sensitive": true
+  },
+  {
+   "title": "Good for a Girl",
+   "blurb": "You were told that sport would build her up — her confidence, her body, her future. And in many ways it has. But somewhere between the first medal and the teenage years, something quiet starts to break. The periods stop. The injuries pile up. The joy leaks out. The girl who used to fly is now told she just needs to get a little leaner, a little tougher, a little less of herself. Lauren Fleshman — Stanford All-American, professional runner, coach — has lived this from every side.",
+   "minutes": 6,
+   "url": "https://www.youtube.com/watch?v=7Fnwdd3DMl8",
+   "id": "abdbc34b7a87456caf664a9b51b136f9",
+   "sensitive": false
+  },
+  {
+   "title": "The 2026 Body Reset: How to Get Stronger, Lose Fat, & Take Control of Your Health",
+   "blurb": "Let’s break down \"The 2026 Body Reset\" podcast, led by Mel Robbins, featuring the world-renowned neurosurgeon Dr. Betsy Grunch. We move beyond “new year, new me” thinking to explore a sustainable, step-by-step approach to rebuilding strength, protecting your spine, and taking control of your health.",
+   "minutes": 6,
+   "url": "https://www.youtube.com/watch?v=OnkUVZ3EmjM",
+   "id": "a1433761a91b44ab84a4f95f645b9a21",
+   "sensitive": false
+  },
+  {
+   "title": "How We Learn and Why We Do It Better Than AI",
+   "blurb": "In this episode, we explore “How We Learn” by neuroscientist Stanislas Dehaene, a fascinating book that explains why the human brain is superior to any AI. You’ll discover why learning is our species’ greatest strength, how babies are born with hidden knowledge, and how the brain reshapes itself through experience. We also break down the four pillars of learning: attention, active engagement, feedback, and sleep.",
+   "minutes": 12,
+   "url": "https://www.youtube.com/watch?v=hIHtniJupV4",
+   "id": "dad737817ada46b7858d1890d837bfff",
+   "sensitive": false
+  },
+  {
+   "title": "Longevity Protocol for Women Based on Dr. Gabrielle Lyon’s Book ‘Forever Strong’",
+   "blurb": "In this episode, we explore Dr. Gabrielle Lyon’s Forever Strong: A New, Science-Based Strategy for Aging, breaking down her revolutionary Muscle-Centric approach to women’s health. Dr. Gabrielle Lyon is a board-certified family physician and trained in geriatric nutritional sciences, focusing on skeletal muscle to support longevity. Learn why skeletal muscle is the true organ of longevity, how protein and resistance training can protect metabolism and hormone balance, and why mindset is the first muscle to train. From fertility and pregnancy to menopause and beyond, discover practical strategies to build strength and reclaim energy.",
+   "minutes": 4,
+   "url": "https://www.youtube.com/watch?v=_aI10PrpgT0",
+   "id": "bf7787d87aef45ff9c135cb26718151a",
+   "sensitive": true
+  },
+  {
+   "title": "Match your food and fitness to your female physiology",
+   "blurb": "Let’s explore “ROAR: How to Match Your Food and Fitness to Your Unique Female Physiology”, the groundbreaking book by Dr. Stacy T. Sims. In this episode, we explain why female physiology demands a completely different approach to training and nutrition. We also break down Dr. Sims' practical strategies for fueling, building strength, and timing workouts to work with your biology, not against it.",
+   "minutes": 12,
+   "url": "https://www.youtube.com/watch?v=8LhvS-ZuGsY",
+   "id": "fea8c5d40bae4372b15e9dfdebee1484",
+   "sensitive": false
+  },
+  {
+   "title": "Weights Then Sprints, or Sprints Then Weights? What Women Over 40 Actually Need to Know",
+   "blurb": "This episode explores how women over 40 can train smarter during perimenopause and beyond. With exercise physiologist Dr. Stacy Sims and physician wellness coach Dr. Orlena Kerek we are breaking down the science behind strength training, HIIT, recovery, and metabolic health. They explain why traditional moderate-intensity workouts often stop delivering results in midlife. And how workout sequencing, true intensity, and proper recovery can help women build lean muscle, reduce visceral fat, and improve long-term health.",
+   "minutes": 12,
+   "url": "https://www.youtube.com/watch?v=SA05qwoIqiA",
+   "id": "b4087592092d43af88c33143c0232460",
+   "sensitive": true
+  },
+  {
+   "title": "The Galveston Diet",
+   "blurb": "The Galveston Diet is what happens when a board-certified OB-GYN gets tired of telling her midlife patients to \"just eat less and move more\" — and builds them a real plan instead. In about 7 minutes, you will learn the three-action protocol designed specifically for women in perimenopause, menopause, and beyond — and exactly what to do this week to feel the shift.",
+   "minutes": 7,
+   "url": "https://www.youtube.com/watch?v=i8J5BWkXTiE",
+   "id": "3a53c0e3ab0748e5a79384004bab654f",
+   "sensitive": true
+  },
+  {
+   "title": "Come as you are. Emily Nagoski, PhD",
+   "blurb": "Come As You Are explains that women’s sexuality is diverse, context-dependent, and that there is no single “normal” way to experience desire. It presents the dual control model of “accelerators” and “brakes” to describe how arousal works. The book debunks cultural myths that create shame around women’s sexual response. It argues that pleasure, not performance, should define a healthy sex life. Overall, it invites readers to accept their own bodies and patterns of desire as completely normal.",
+   "minutes": 14,
+   "url": "https://www.youtube.com/watch?v=nPacxMe8kxY",
+   "id": "17cd41546356479f8fe78893a82917a7",
+   "sensitive": false
+  },
+  {
+   "title": "How to Prepare for Your First Coaching Session",
+   "blurb": "Coaching is a powerful tool for personal and professional growth, but preparation is key to unlocking its full potential. This video will guide you through a simple yet effective process to get ready for your session—because the more you put in, the more you’ll get out\\!",
+   "minutes": 4,
+   "url": "https://www.youtube.com/watch?v=5nZnLLe0Mr0",
+   "id": "06723166b9514fe394fa059a20d8ebc3",
+   "sensitive": false
+  },
+  {
+   "title": "Hope for Cynics: The Surprising Science of Human Goodness",
+   "blurb": "Cynicism is making us sick, but Stanford Psychologist Dr. Jamil Zaki has the cure. The book explains why cynicism often feels like maturity or realism—but actually becomes a defense mechanism that drains energy, trust, and joy. Drawing on psychology and neuroscience, Jamil Zaki shows that hope is not naïve positivity. It’s a practical skill you can train, even after disappointment.",
+   "minutes": 12,
+   "url": "https://www.youtube.com/watch?v=I4JeL7oLruQ",
+   "id": "972866f09982446fb47d798e704172ab",
+   "sensitive": false
+  },
+  {
+   "title": "What is Miranna app?",
+   "blurb": "Miranna is a coaching and mentorship app designed specifically for women, focusing on professional growth and overall well-being.",
+   "minutes": 1,
+   "url": "https://www.youtube.com/watch?v=vfdkt9uMQRs",
+   "id": "aef200bea8a64813b4586390e51d3cb3",
+   "sensitive": false
+  },
+  {
+   "title": "Why Coaching Works — Especially for Women\\!",
+   "blurb": "You might be wondering, why is coaching for women different from regular coaching? Here’s the key: women often face unique challenges that require a specialized coaching approach. Biological changes, gender bias in the workplace, balancing multiple roles.",
+   "minutes": 4,
+   "url": "https://www.youtube.com/watch?v=E-hYYmd5TWo",
+   "id": "729cb5a623334e2ca78266d53cd3dc6e",
+   "sensitive": false
+  },
+  {
+   "title": "Your Guide to Kicking Ass",
+   "blurb": "In this episode, we explore the key insights from the book “Next Level: Your Guide to Kicking Ass, Feeling Great, and Crushing Goals Through Menopause and Beyond” by Dr. Stacy T. Sims and Selene Yeager. We break down the science behind the hormonal changes that occur during perimenopause and postmenopause — and, more importantly, what you can actually do about them.",
+   "minutes": 12,
+   "url": "https://www.youtube.com/watch?v=Hd1W9_Ds4Hw",
+   "id": "28ef1d52ed4c45fe94e728b19854d249",
+   "sensitive": true
+  },
+  {
+   "title": "What Women Actually Need To Enjoy Sex",
+   "blurb": "In this episode, Dr. Reena Malik explores how sexual health is deeply connected to overall wellbeing — from cardiovascular health and hormones to stress, sleep, nutrition, and emotional connection. Rather than treating sex as a separate issue, this episode reframes it as a reflection of how we live, offering realistic, evidence-based insights into building healthier relationships with our bodies, our partners, and ourselves.",
+   "minutes": 16,
+   "url": "https://www.youtube.com/watch?v=5T3h-fsZosA",
+   "id": "e04aa0bb25ec456eaa3e88d82b8eba99",
+   "sensitive": true
+  },
+  {
+   "title": "Six Signs You Need Career Coaching",
+   "blurb": "In this video, we explore six key indicators that it might be time to invest in career coaching. From feeling stuck in your current role to struggling with work-life balance or navigating a career change, we help you identify when professional guidance could make all the difference.",
+   "minutes": 3,
+   "url": "https://www.youtube.com/watch?v=1lVBQTXkgUs",
+   "id": "2de2a906cca34e4db9a72d20d60a7c55",
+   "sensitive": false
+  },
+  {
+   "title": "What Does a Career Coach Do? Understanding Their Core Responsibilities",
+   "blurb": "Let’s explore how a career coach can guide you toward professional growth and personal fulfillment.",
+   "minutes": 3,
+   "url": "https://www.youtube.com/watch?v=cCq9sXXowGY",
+   "id": "2e5b37f3d8c1446991b1406d22ee5beb",
+   "sensitive": false
+  },
+  {
+   "title": "Strong Is the New Healthy: Redefining Women’s Fitness, Wellbeing and Longevity",
+   "blurb": "In this episode, four leading women’s health experts reveal the science behind strength, metabolism, and longevity. Listen to the insights from menopause specialist Dr. Mary Claire Haver, longevity orthopedic surgeon Dr. Vonda Wright, fertility doctor Dr. Natalie Crawford, and female physiology researcher Dr. Stacy Sims.   They discuss why muscle is the foundation of female health, how to train and eat through every life stage, and the critical role of sleep, stress, and recovery in aging powerfully. This is an empowering guide to help women build strength, protect their hormones, and take charge of their long-term health.",
+   "minutes": 9,
+   "url": "https://www.youtube.com/watch?v=-6UBnHYeeek",
+   "id": "57b3e2b5c5d54f2b9d314d2444e5276e",
+   "sensitive": true
+  },
+  {
+   "title": "Ranking 17 superfoods: from hidden dangers to best choises",
+   "blurb": "Think your favorite “healthy” foods are boosting your metabolism? Think again. In this episode, we break down Dr. Annette Bosworth’s (Dr. Boz) eye-opening rankings of 17 popular superfoods. From hidden metabolic dangers to the very best foods for insulin control, satiety, and long-term health. Discover which of them secretly spike insulin, and which nutrient-dense choices truly support a thriving metabolism.",
+   "minutes": 8,
+   "url": "https://www.youtube.com/watch?v=m0OzPk0Ll78",
+   "id": "d3904d50ae684e10997743808690065c",
+   "sensitive": true
+  },
+  {
+   "title": "Women, Food, and Hormones",
+   "blurb": "The diet that worked for you at 25 does nothing at 42. The diet that works for your husband makes you gain weight. And every time you cut harder, fast longer, or \"just do keto,\" you feel worse. In about six minutes, Harvard-trained physician Sara Gottfried shows you why classic keto backfires in women, what a hormone-friendly four-week reset actually looks like, and how to find your own personal carb limit for the next twenty years.",
+   "minutes": 7,
+   "url": "https://www.youtube.com/watch?v=UtDLOnC_plU",
+   "id": "65e0e47272b94555b266f8629b833279",
+   "sensitive": true
+  },
+  {
+   "title": "She-ology: The Definitive Guide to Women’s Intimate Health",
+   "blurb": "In this episode, we break down a book \"She-ology: The Definitive Guide to Women’s Intimate Health. Period.\" by Dr. Sherry A. Ross, a board-certified physician who specializes in obstetrics and gynecology. Let’s explore how women’s health evolves across life stages and talk about vaginal health, hormones, fertility, motherhood, menopause, and sexuality. This episode is an empowering roadmap to understanding your body.",
+   "minutes": 11,
+   "url": "https://www.youtube.com/watch?v=xDvTPvrol8A",
+   "id": "747e95c43ffd4dfba3f4a64450d3d1ea",
+   "sensitive": true
+  },
+  {
+   "title": "The Joy of Solitude: How to Reconnect with Yourself",
+   "blurb": "In this episode, we explore The Joy of Solitude: How to Reconnect with Yourself in an Overconnected World by psychologist Robert J. Coplan. We talk about the difference between solitude and loneliness, why humans are wired to fear being alone, the science-backed benefits of intentional alone time, and practical ways to build a healthy solitude practice.",
+   "minutes": 11,
+   "url": "https://www.youtube.com/watch?v=_l-2aw5YYnU",
+   "id": "b773935f27c646979481c1ee8c11839b",
+   "sensitive": false
+  },
+  {
+   "title": "“The Menopause Brain” by Lisa Mosconi, PhD",
+   "blurb": "In this episode, we explore the key insights from the book “The Menopause Brain” by Lisa Mosconi. We break down the science behind menopause as a neurological transition — not just a reproductive one — and explain how shifting hormones impact the brain, driving symptoms like brain fog, mood changes, and hot flashes.",
+   "minutes": 10,
+   "url": "https://www.youtube.com/watch?v=rp2DfGCmEgo",
+   "id": "de993ef5bf964f66869f998635eb632a",
+   "sensitive": true
+  },
+  {
+   "title": "Body Composition, Muscle & Hormones: The Gap Between Research and What Actually Works",
+   "blurb": "Summary of the podcast where Dr. Stacy Sims, Dr. Gabrielle Lyon, Dr. Abbie Smith-Ryan, Gabby Reece, and Amber Taylor dive into one of the most urgent conversations in women's health: how to make sense of body composition data, build muscle that actually matters, and navigate the exploding landscape of hormone replacement therapy.",
+   "minutes": 6,
+   "url": "https://www.youtube.com/watch?v=quVCvw1qPGA",
+   "id": "54044e42beef4a4e91002e923b1feab8",
+   "sensitive": true
+  },
+  {
+   "title": "How Much Protein Women Actually Need",
+   "blurb": "The official protein guidelines were written for men — and most women are quietly under-eating the one nutrient that protects their muscle, bones, and metabolism for life. In this 7-minute audio and 14-page guide, five of the world's leading voices in women's health — Dr. Gabrielle Lyon, Dr. Stacy Sims, Dr. Abbie Smith-Ryan, Gabby Reece, and Amber Taylor — reset the numbers. You'll learn your real daily target, why 100 grams is your minimum floor, why 30-40 grams at breakfast changes everything, why you should never train fasted. A framework built for the woman you want to be at 60, 70, and 80.",
+   "minutes": 7,
+   "url": "https://www.youtube.com/watch?v=9UlgCMGLy3c",
+   "id": "abe3d3b495be4aacad472fed97ee443d",
+   "sensitive": false
+  },
+  {
+   "title": "Breaking Down SMART Goals",
+   "blurb": "SMART stands for Specific, Measurable, Achievable, Relevant, and Time-bound. These five steps help ensure your goals are clear, actionable, and aligned with your vision for success. This video provides an introduction to SMART Goals with practical examples, helping you understand how to set and achieve clear, actionable objectives.",
+   "minutes": 5,
+   "url": "https://www.youtube.com/watch?v=kkb-OBTHzZg",
+   "id": "34424367f8b4401c83e7681001bad0cd",
+   "sensitive": false
+  },
+  {
+   "title": "Orgasm, explained — for women",
+   "blurb": "What is orgasm?",
+   "minutes": 2,
+   "url": "https://www.youtube.com/watch?v=WBS9xmrDPzw",
+   "id": "f62852b43abd4129b2bf5faca561f5d3",
+   "sensitive": false
+  },
+  {
+   "title": "Atomic Habits",
+   "blurb": "Atomic Habits by James became a global phenomenon. Readers praise it for being practical, clear, and immediately applicable. It’s widely regarded as one of the most useful modern self-development books because it replaces motivation hype with simple, realistic systems. Many call it “the habit book that actually works.” The book explains how habits are formed, how to break bad ones, and how to build good ones using simple, science-based frameworks. Its core message: success isn’t about big transformations — it’s about small habits repeated every day.",
+   "minutes": 19,
+   "url": "https://www.youtube.com/watch?v=i3B1TCRVY_Y",
+   "id": "3144f4cb8f714cd8b458d64c185888c3",
+   "sensitive": false
+  },
+  {
+   "title": "How to Speak Your Mind, Unleash Talent, and Live More Fully",
+   "blurb": "In this episode, we are talking about the book “Unlearning Silence: How to Speak Your Mind, Unleash Talent, and Live More Fully”, written by Elaine Lin Hering. She is a facilitator, speaker, and writer who has spent her career helping organizations build skills in communication and conflict management across six continents. Let’s discover how silence is learned, how it fuels self-doubt, and how it enables harm in workplaces and relationships. You’ll learn the difference between harmful silence and intentional silence, how we silence ourselves and others, and practical ways to speak up with clarity and confidence. If you’ve ever held back your voice and later regretted it, this episode is for you.",
+   "minutes": 14,
+   "url": "https://www.youtube.com/watch?v=xnBPt3X1UEw",
+   "id": "6dd6da14063e4638acb1834b9dec0e3d",
+   "sensitive": false
+  },
+  {
+   "title": "The Women’s Brain Book: The Neuroscience of Health, Hormones and Happiness",
+   "blurb": "Let’s explore “The Women's Brain” by Sarah McKay, revealing that our brain is a unique, ever-changing mosaic shaped by biology, environment, and mindset. We will follow a woman’s brain across the lifespan: from the womb through childhood, puberty, motherhood, menopause, and aging. This episode reframes common assumptions about emotions, hormones, and gender differences, ultimately showing that brain health and happiness are dynamic processes we can actively influence throughout life.",
+   "minutes": 14,
+   "url": "https://www.youtube.com/watch?v=argmNlPUewg",
+   "id": "f1ce29e01b054bcfbdc7294a5fc35e8d",
+   "sensitive": true
+  },
+  {
+   "title": "\"The Fertility Formula\" by Dr. Natalie Crawford",
+   "blurb": "The book walks women through decoding their menstrual cycle, identifying root causes of irregular cycles (PCOS, endometriosis, thyroid issues), tracking ovulation correctly, optimising preconception health 90 days before trying, and reducing endocrine-disrupting toxins. Whether you want children now, later, or never, it gives you the knowledge and tools to understand your body and make informed decisions about your reproductive future.",
+   "minutes": 7,
+   "url": "https://www.youtube.com/watch?v=IfQyF7IdRYE",
+   "id": "ba44f9da52fe4d1881fd1f575f9639f1",
+   "sensitive": true
+  },
+  {
+   "title": "The XX Brain",
+   "blurb": "Lisa Mosconi — the neuroscientist who first put a menopausal brain inside a PET scanner — is done with that. In about six minutes, she shows you why estrogen is not a reproductive hormone but a brain hormone, why the ten years around menopause are the highest-leverage window your brain will ever have, and exactly what to do this decade to protect the one you are living in for the next forty years.",
+   "minutes": 7,
+   "url": "https://www.youtube.com/watch?v=4rcn4Cqllow",
+   "id": "9b7f83bec7ca40c6a9727444336e24ba",
+   "sensitive": true
+  },
+  {
+   "title": "How long does it take to orgasm? (for women)",
+   "blurb": "Wondering if it’s taking too long — or if you’re “normal”? In this quick guide, we break down what research says about how long it really takes women to orgasm (solo and with a partner), why there’s no universal timeline, and how factors like stress, arousal, and technique play a role.",
+   "minutes": 2,
+   "url": "https://www.youtube.com/watch?v=8zQFPGx28RQ",
+   "id": "28d16ab0dec441dc8c8194d1be32eac4",
+   "sensitive": false
+  },
+  {
+   "title": "Hormone Intelligence: The Complete Guide to Calming Hormone Chaos",
+   "blurb": "In this episode, we dive into women’s hormonal health through a book “Hormone Intelligence” by Dr. Aviva Romm. We discuss why the menstrual cycle is a vital sign, how stress, nutrition, and lifestyle affect hormones. And explore common conditions like PMS, PCOS, endometriosis, fertility challenges, fibroids, and perimenopause.",
+   "minutes": 16,
+   "url": "https://www.youtube.com/watch?v=IqTHjtWZ-Fs",
+   "id": "3d4133fb5d6840019752bf7b226f8a3d",
+   "sensitive": true
+  },
+  {
+   "title": "How to Get Rid of Sleep Disorders and Transform Your Life",
+   "blurb": "In this episode, we explore why transforming your sleep can truly transform your life, drawing on insights from sleep expert Dr. Michael Breus. We share practical tools to optimize your sleep: from the wind-down routine and the 3-hour rule, to managing 3 AM wake-ups, rethinking alcohol and melatonin, and understanding dreams as emotional processing. This episode is your practical guide to fixing disordered sleep and unlocking better health, clarity, and performance.",
+   "minutes": 8,
+   "url": "https://www.youtube.com/watch?v=bbThcDmJyUI",
+   "id": "13a96a0093be4e389a87ad84cd9be083",
+   "sensitive": false
+  },
+  {
+   "title": "The Body Keeps the Score by Bessel van der Kolk",
+   "blurb": "In this episode we will explore a book called The Body Keeps the Score by Bessel van der Kolk. It is breaking down how trauma reshapes the brain, body, and everyday experience. And explains that trauma isn’t just a memory but a physiological imprint that alters perception, emotions, and behavior, often leading to hypervigilance, numbness, and a loss of self.",
+   "minutes": 20,
+   "url": "https://www.youtube.com/watch?v=fWeo1SfBA8c",
+   "id": "bb53730a00fb48de8a1710504b54e773",
+   "sensitive": false
+  },
+  {
+   "title": "Peptides: The Science, Uses & Safety \\",
+   "blurb": "Dr. Abud Bakri",
+   "minutes": null,
+   "url": "https://www.youtube.com/watch?v=0FaFzSoLzLE",
+   "id": "d1d21b6568b84fa0b7ede33625aa858e",
+   "sensitive": true
+  },
+  {
+   "title": "The Two Main Parenting Jobs: Boundaries and Empathy",
+   "blurb": "We’re exploring two essential parenting tools as described by Dr. Becky Kennedy: setting boundaries and providing empathy and validation. These two roles work together to create strong, connected relationships with our children while also helping them grow into resilient, emotionally healthy individuals.",
+   "minutes": 6,
+   "url": "https://www.youtube.com/watch?v=Izrv7VqC4OA",
+   "id": "1d6312455b624d10a7f463c6025087b5",
+   "sensitive": false
+  },
+  {
+   "title": "Understanding Sex Differences in Exercise and Nutrition",
+   "blurb": "In this video we’ll explore how sex differences in physiology, hormones, and metabolism shape exercise and nutrition advice for women. This information can help you optimize your fitness and health goals.",
+   "minutes": 5,
+   "url": "https://www.youtube.com/watch?v=dufFqXO01UM",
+   "id": "beb97879ad93423fa1cf7024ed01acb9",
+   "sensitive": true
+  },
+  {
+   "title": "Let’s redefine sex: pleasure beyond penetration",
+   "blurb": "Penetration isn’t the only way — or even the most satisfying way — many women experience pleasure. In this video, we explore other forms of sexual activity that center female arousal: from clitoral touch to sensual play and full-body connection. A new definition of sex, based on what actually feels good.",
+   "minutes": 4,
+   "url": "https://www.youtube.com/watch?v=20JrrSTQwZc",
+   "id": "3415ba9607594ac59e75cdeb6fc00918",
+   "sensitive": false
+  },
+  {
+   "title": "How to exercise during perimenopause",
+   "blurb": "Short protocol of exercise for women",
+   "minutes": 2,
+   "url": "https://www.youtube.com/watch?v=15slbw3P3C4",
+   "id": "07457c96b8454c9b8fe832b1b8496646",
+   "sensitive": true
+  },
+  {
+   "title": "How to eat during perimenopause",
+   "blurb": "Short protocol of nutrition for women",
+   "minutes": 2,
+   "url": "https://www.youtube.com/watch?v=InKPp-fNTqU",
+   "id": "cea31925ebe64e608af7638545ed476b",
+   "sensitive": true
+  },
+  {
+   "title": "Sleep hygiene during perimenopause",
+   "blurb": "Sleep protocol for women",
+   "minutes": 1,
+   "url": "https://www.youtube.com/watch?v=Oty3rNiWHNM",
+   "id": "890f275bece64ce1a599d8ac8c3fff14",
+   "sensitive": true
+  },
+  {
+   "title": "How to navigate perimenopause",
+   "blurb": "How to stay strong, energized, and empowered during perimenopause?",
+   "minutes": 3,
+   "url": "https://www.youtube.com/watch?v=exN8U0ebxlw",
+   "id": "6e6ae1db4b894bdda11c7d3cbc5783e0",
+   "sensitive": true
+  },
+  {
+   "title": "Exploring the types of female orgasms",
+   "blurb": "Did you know there’s more than one type of orgasm? In this short, science-backed video, we’ll explore clitoral, G-spot, blended, and other forms of orgasm.",
+   "minutes": 3,
+   "url": "https://www.youtube.com/watch?v=hRygcOhKgGg",
+   "id": "f2f3ef33399d46658c25b5afe446ab14",
+   "sensitive": false
+  },
+  {
+   "title": "How to masturbate: a gentle, guided exploration for women",
+   "blurb": "Maybe no one ever really taught you how to explore your own body. Maybe you’ve been told it’s “dirty,” or “weird,” or just not something women talk about. Let’s change that — right now.",
+   "minutes": 5,
+   "url": "https://www.youtube.com/watch?v=Li_d7bKOgfw",
+   "id": "9725bd6959124b3e8501d5b7bdbb381e",
+   "sensitive": false
+  },
+  {
+   "title": "How mental focus influences orgasm",
+   "blurb": "If you’ve ever had a moment where your body was technically stimulated, but your mind was racing — about work, your to-do list, how you look, or whether you’re “taking too long” — you’re not alone. In fact, research shows that over 90% of people experience non-sexual thoughts during sex. And for women, this mental noise can completely block pleasure.",
+   "minutes": 4,
+   "url": "https://www.youtube.com/watch?v=9d3xIyy7AlQ",
+   "id": "8a949880b292453dad2d822b1006e45f",
+   "sensitive": false
+  },
+  {
+   "title": "Women's libido in midlife: how to raise and maintain it",
+   "blurb": "What drives women’s libido on the physical and on the emotional levels. And what’s even more important – how to maintain healthy libido and intimacy throughout your life.",
+   "minutes": 3,
+   "url": "https://www.youtube.com/watch?v=lKCQ3qG6xSU",
+   "id": "01c63aba715d4d5dbd3dd675b20316ff",
+   "sensitive": false
+  },
+  {
+   "title": "Job hunt essentials in 2025",
+   "blurb": "In this video, we’ll show you how to write a cover letter that feels personal, powerful, and makes hiring managers stop scrolling. With real templates and clear do’s and don’ts — plus tips for switching industries or re-entering after a break.",
+   "minutes": 6,
+   "url": "https://www.youtube.com/watch?v=29jydTjrHIU",
+   "id": "4a35d55364b040e691004d1d0cee1ec9",
+   "sensitive": false
+  },
+  {
+   "title": "Breast Implant Illness: what every woman should know",
+   "blurb": "Here we’re breaking down a topic more women are asking about: Breast Implant Illness, or BII. We’re pulling facts from a conversation between Dr. Gabrielle Lyon and Dr. Kristy Hamilton, a board-certified plastic surgeon, from the episode “The Science of Plastic Surgery.”",
+   "minutes": 3,
+   "url": "https://www.youtube.com/watch?v=gv8cR385pyI",
+   "id": "7e981ad6149f4448828e9cb5346aaa99",
+   "sensitive": false
+  },
+  {
+   "title": "Why do most diets fail?",
+   "blurb": "What we eat changes everything. If your energy’s low, your brain feels foggy, or your cycle is all over the place — the cause might be your diet… and we don’t mean carbs or calories. This episode is a short summary of a powerful podcast conversation between Dr. Gabrielle Lyon and Dr. Ty Beal, a leading global nutrition expert from the Global Alliance for Improved Nutrition.   In the next 6 minutes, I’ll break down: \\- Why so many women feel depleted even though they’re “eating fine”. \\- What Dr. Ty Beal, one of the world’s top global nutrition experts, says is quietly ruining our energy and metabolism. \\- What real foods matter most — and which ones quietly sabotage your health. \\- How to tell if you need supplements (and which ones actually matter). \\- And what small shifts you can make right now, without overhauling your entire life.",
+   "minutes": 5,
+   "url": "https://www.youtube.com/watch?v=cgZoKVd2SAU",
+   "id": "9b0fe2ce735e4722b9f8f6026d163ac1",
+   "sensitive": true
+  },
+  {
+   "title": "Is plastic surgery right for you?",
+   "blurb": "Whether it's a breast augmentation, a Mommy Makeover, or a facial refresh, surgery is a big decision. And while it can bring real confidence, it’s not for everyone, every time. That’s why we’re breaking down red flags — or “stop signs” — from plastic surgeon Dr. Kristy Hamilton, featured in a conversation with Dr. Gabrielle Lyon.",
+   "minutes": 4,
+   "url": "https://www.youtube.com/watch?v=_KuT60dwCXk",
+   "id": "c7fe9bd58a8343e0bfde47f8ac8136de",
+   "sensitive": false
+  },
+  {
+   "title": "Burnout: how to recognize, prevent and overcome in 5 simple steps",
+   "blurb": "Let’s dive into the root of the burnout problem and find the solution: how to recognize, prevent and overcome burnout related to work, relationships or parenting.",
+   "minutes": 6,
+   "url": "https://www.youtube.com/watch?v=g85v-XxKLE8",
+   "id": "594e020fd4374e45949c131059f75b88",
+   "sensitive": false
+  },
+  {
+   "title": "Symptoms of ADHD in Adult Woman",
+   "blurb": "In this video, we’ll explore what ADHD really looks like in adult women — including the common symptoms, why so many women go undiagnosed for years, and how ADHD shows up differently in women. We’ll also dive into the distinctive positive traits that often come because of ADHD, like creative thinking, intuitive problem-solving, and the ability to thrive under pressure — all backed by recent research into the ADHD brain.",
+   "minutes": 7,
+   "url": "https://www.youtube.com/watch?v=GkRHbY4lmCg",
+   "id": "3cf378bea8dd44f5b879049ed8aa8ab8",
+   "sensitive": false
+  },
+  {
+   "title": "ADHD: Practical Tools to Master Your Focus",
+   "blurb": "We explore how ADHD brains process focus differently, the role of medication and supplements, and powerful behavioral tools — from stillness practices to vision techniques and even fidgeting. Whether you’ve been diagnosed with ADHD or just struggle with distractions, you’ll discover practical strategies from Dr. Andrew Huberman to sharpen focus and thrive with your unique brain wiring.",
+   "minutes": 4,
+   "url": "https://www.youtube.com/watch?v=ms2lTSrF0aw",
+   "id": "f8353b87bbb5408bb4e744ad33375a03",
+   "sensitive": true
+  },
+  {
+   "title": "Why Saving Fails and What to Do Instead",
+   "blurb": "Is your cash silently losing value in the bank? In this summary of \"The Diary of a CEO,\" experts Raoul Pal, Humphrey Yang, and Alex Hormozi break down why traditional saving is a path to poverty and how the wealthy really build fortune. Learn why your house might be a bad investment, how to turn your skills into income streams, and why technologies like AI and crypto are critical for future wealth. We also cover tackling crippling debt, the power of automated investing, and the \"CoastFIRE\" strategy for early financial freedom.",
+   "minutes": 4,
+   "url": "https://www.youtube.com/watch?v=dbt0CTIMaJ4",
+   "id": "6c7b879e35a14ceba054fbc176c932e2",
+   "sensitive": false
+  },
+  {
+   "title": "Modern Parenting: The 4-Block Framework",
+   "blurb": "How to raise a resilient and adaptable child? Harvard MBA and education expert Polina Maltseva breaks down the modern model of education into four key blocks and shares three actionable areas for parents to focus on.",
+   "minutes": 4,
+   "url": "https://www.youtube.com/watch?v=A2_1x33FpLE",
+   "id": "ab6dffab7c9c4051b816f9440623063b",
+   "sensitive": false
+  },
+  {
+   "title": "Alcohol Unfiltered: The New Science of Drinking and Addiction",
+   "blurb": "Is there really a “safe” level of drinking? Harvard professor and leading addiction specialist Dr. Sarah Wakeman cuts through the myths to share the latest science. She breaks down the serious health risks of alcohol, redefines what addiction actually is, and reveals the key drivers—from genetics to loneliness. Learn about breakthrough treatments, from FDA-approved medications to powerful therapy models, and discover how the words we use can change lives. This is a evidence-based guide to making informed choices and understanding substance use as a health condition, not a moral failing.",
+   "minutes": 3,
+   "url": "https://www.youtube.com/watch?v=UpL5YlModUE",
+   "id": "2f2a7614e44c42e29e087008a37cfa77",
+   "sensitive": false
+  },
+  {
+   "title": "Debunking Popular Weight Loss Myths",
+   "blurb": "Are there any shortcuts to lose weight that really work? The generation of women aged 30+ have encountered a huge amount of nutritional advice, most of which were disproved after some time. Here we debunk the latest myths about weight loss and give science-based recommendations on how to lose weight without harming your health. This episode is a summary of a podcast \"Ultimate Fat Loss Guide\", led by Dr. Gabrielle Lyon, a board-certified family physician and trained in geriatric nutritional sciences.",
+   "minutes": 3,
+   "url": "https://www.youtube.com/watch?v=hbfQNkmZeZY",
+   "id": "d0063d67efe544d28873d7330603c9b7",
+   "sensitive": false
+  },
+  {
+   "title": "The Psychology of Money: Independence Is the Real Flex",
+   "blurb": "In this episode, we explore key insights from Morgan Housel’s book “The Psychology of Money”. Morgan Housel is the New York Times bestselling author. His books have sold over 10 million copies and have been translated into more than 60 languages.  Learn why financial success depends more on behavior, patience, and discipline than on intelligence, how to distinguish wealth from simply being rich, and why true happiness comes from contentment, not constant comparison. Here is practical advice on saving, investing, and managing debt that will help you see money as a tool for freedom, not a scoreboard.",
+   "minutes": 7,
+   "url": "https://www.youtube.com/watch?v=dNXBBAcX9_c",
+   "id": "36a9804a32c64ae78d306d0ce031a461",
+   "sensitive": false
+  },
+  {
+   "title": "“Same as Ever: A Guide to What Never Changes” by Morgan Housel",
+   "blurb": "In this episode, we dive into Morgan Housel’s latest book, “Same as Ever: A Guide to What Never Changes.” Discover why the biggest risks are the ones we don’t see, how happiness depends more on expectations than circumstances, and why stories often shape history more than statistics.  Morgan Housel is the New York Times Bestselling author of “The Psychology of Money” and other books about finance, greed and happiness. His books have sold over 10 million copies and have been translated into more than 60 languages. This episode offers his practical wisdom on decision-making, money, and life by focusing not on what will change, but on what never does.",
+   "minutes": 6,
+   "url": "https://www.youtube.com/watch?v=xOsbJ-jla6s",
+   "id": "4bf98a69ddd94d22a72972c3bbbd4b24",
+   "sensitive": false
+  },
+  {
+   "title": "Excellence Over Excuses: Emma Grede’s Blueprint to Success",
+   "blurb": "In today’s episode, we dive into the inspiring journey of entrepreneur Emma Grede — co-founder of Good American, SKIMS, and multiple billion-dollar companies. This short summary of the Mel Robbins Podcast explores how Emma went from a tough childhood in East London to becoming one of the most influential women in fashion and business.  Emma’s story is not about instant success. It’s about responsibility, discipline, and the power of doing every small task with excellence. She shares how growing up as the oldest of four, struggling with dyslexia, and working low-paying jobs shaped her belief that success comes from two things: taking ownership of your life and managing your thoughts.",
+   "minutes": 5,
+   "url": "https://www.youtube.com/watch?v=zq-fzGpIN9c",
+   "id": "63df9c894c5b4d61b8289c3eb53b2b4c",
+   "sensitive": false
+  },
+  {
+   "title": "Learning Faster with AI: Insights from Stanford Neuroscientist Dr. Poppy Crum",
+   "blurb": "In today’s episode, we explore the Huberman Lab conversation with Dr. Poppy Crum, Stanford neuroscientist and expert in human performance technology. We dive into how our brains are constantly reshaping themselves, and how AI, wearables, and smart environments can enhance learning, skill acquisition, and health.   Learn about non-contact sensing and real-time feedback tools, and discover why technology can either expand your thinking or replace it. Tune in to understand how to use AI and technology intentionally to boost your brain and body without outsourcing your humanity.",
+   "minutes": 5,
+   "url": "https://www.youtube.com/watch?v=lYCEVzc1pQA",
+   "id": "49f59f89cf684163958aa416c4f3f4e0",
+   "sensitive": false
+  },
+  {
+   "title": "Kris Jenner: сareer, family, relationships with exes",
+   "blurb": "In this episode, we dive into Jay Shetty’s conversation with Kris Jenner, who reflects on the foundations of her success, the values that shaped her as both a businesswoman and a mother, and her evolving concerns about social media’s impact on mental health.   Kris shares lessons from her early career, her approach to family, relationships, and raising six uniquely different children with compassion, unity, and intuition. She also speaks candidly about maintaining healthy dynamics with ex-partners, protecting children emotionally, and practicing forgiveness for inner peace.",
+   "minutes": 7,
+   "url": "https://www.youtube.com/watch?v=xMcP_Wxy04A",
+   "id": "3a2f78d361e044c7ab456fefb5f535d3",
+   "sensitive": false
+  },
+  {
+   "title": "The truth about sex and your health",
+   "blurb": "In this episode, we break down key insights from the Bryan Johnson Podcast featuring Dr. Mike Mallin, a medical clinician, and Kate Tolo, a passionate advocate, tackling the often-avoided topic of sexual health. We explore the science-backed benefits of sex, the real risks posed by sexual practices, essential hygiene protocols, and why erectile function is a vital health metric. We also highlight fascinating new research connecting sexual behavior to changes in the gut microbiome. This short, informative summary will leave you better equipped to understand your body, protect your health, and approach sex with confidence and clarity.",
+   "minutes": 8,
+   "url": "https://www.youtube.com/watch?v=rVuOen1UJLc",
+   "id": "1fab3ac91ae0462c88570f6726ab2845",
+   "sensitive": false
+  },
+  {
+   "title": "The advanced guide for better sleep by Bryan Johnson",
+   "blurb": "This episode is a short summary of Bryan Johnson’s Podcast, featuring entrepreneur Kate Tolo and Dr. Mike Mallin, a board-certified emergency medicine physician. Today we’ll be talking about the number one best performance-enhancing drug in the world that you can take every single day — sleep.   Learn how to adopt the mindset of a professional sleeper, why resting heart rate is so important for your nervous system, how to measure and lower it`. This is your go-for protocol on better sleep routine and better daily performance.",
+   "minutes": 8,
+   "url": "https://www.youtube.com/watch?v=kASGrUu6r6w",
+   "id": "f623c6da8d3e4e809af86087fc65d45e",
+   "sensitive": false
+  },
+  {
+   "title": "The Truth about Menstrual Cycle, PCOS and Endometriosis",
+   "blurb": "In this episode, four leading women’s health experts — Dr. Mary Claire Haver, Dr. Vonda Wright, Dr. Natalie Crawford, and Dr. Stacy Sims — expose the systemic failures that have long silenced and sidelined women’s health. They discuss the menstrual cycle as a vital sign, the truth about PCOS and endometriosis, and practical ways to improve hormonal balance through sleep, nutrition, exercise, and stress management.  This is a powerful call for women to understand their bodies, advocate for themselves, and take control of their health at every stage of life.",
+   "minutes": 14,
+   "url": "https://www.youtube.com/watch?v=CFZEEP0GDac",
+   "id": "8697950b9f8844be9730c238de95d529",
+   "sensitive": true
+  },
+  {
+   "title": "The Mindset of the 1%: Natalie Dawson’s Blueprint for Wealth",
+   "blurb": "What does it truly take to join the top 1%? Today we break down Natalie Dawson’s actionable systems for earning respect, setting aligned goals, mastering your time, and developing the skills that lead to financial freedom.  Natalie Dawson is a co-founder of two nine-figure businesses. In this episode we’ll find out the choices you can make today to become financially free, successful and wealthy tomorrow.",
+   "minutes": 9,
+   "url": "https://www.youtube.com/watch?v=UXm8B0Mo7ZI",
+   "id": "b00cdcc104784ce9aa48e1db6da0c02e",
+   "sensitive": false
+  },
+  {
+   "title": "Outlive: The Science and Art of Longevity",
+   "blurb": "Outlive argues that real longevity means extending high-quality, disease-free years, not just living longer. It promotes a proactive “Medicine 3.0” approach that tackles chronic diseases decades before they appear. The book focuses on preventing heart disease, cancer, neurodegeneration, and metabolic disease as the main threats to long life. Attia translates this into practical strategies around exercise, nutrition, sleep, and emotional health. He emphasizes individualized, data-driven decisions so each person can build a personal longevity plan.",
+   "minutes": 22,
+   "url": "https://www.youtube.com/watch?v=xXVQ9oBpD-U",
+   "id": "42e64be672b44674bc77727024cb458c",
+   "sensitive": true
+  },
+  {
+   "title": "The Best Relationship Advice You Will Ever Receive",
+   "blurb": "The informative summary of Mel Robbins’ podcast with Terry Real, a couples therapist, whose clients pay $7,000 for a session. With over 40 years of experience as a family therapist, Real is the author of the New York Times bestseller “Us\" and a pioneer in teaching the specific skills needed to sustain long-term passion and intimacy.",
+   "minutes": 11,
+   "url": "https://www.youtube.com/watch?v=RwGY-WOUF_c",
+   "id": "7833b42116eb4564837acabacb69702a",
+   "sensitive": false
+  },
+  {
+   "title": "The Let Them Theory Book \\",
+   "blurb": "\\#1 Bestseller - Mel Robbins",
+   "minutes": null,
+   "url": "https://www.youtube.com/watch?v=NN_JX_-mB3Y",
+   "id": "a7d6a7fd8869467890e8757f29aef98e",
+   "sensitive": false
+  },
+  {
+   "title": "Tools to Bolster Your Mental Health & Confidence",
+   "blurb": "This episode explores the ideas in Tools to Bolster Your Mental Health & Confidence, a conversation between neuroscientist Andrew Huberman and psychiatrist Paul Conti. Together, they unpack how many of us have been conditioned to focus on what is “wrong” with us, and why genuine growth begins instead from a place of grounded hopefulness — recognizing what is already working in our lives.",
+   "minutes": 19,
+   "url": "https://www.youtube.com/watch?v=oYsyRjH4tYY",
+   "id": "c2a3845480da4d62a2f77c47f6927ca3",
+   "sensitive": false
+  }
+ ]
 }
