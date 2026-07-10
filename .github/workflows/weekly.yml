@@ -52,10 +52,11 @@ jobs:
           SCRAPECREATORS_API_KEY:  ${{ secrets.SCRAPECREATORS_API_KEY }}
           GEMINI_API_KEY:          ${{ secrets.GEMINI_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          KLING_API_KEY:           ${{ secrets.KLING_API_KEY }}
+          KLING_ACCESS_KEY:        ${{ secrets.KLING_ACCESS_KEY }}
+          KLING_SECRET_KEY:        ${{ secrets.KLING_SECRET_KEY }}
           SYNTH_BACKEND: claude_cli
-          KLING_AUTH: bearer
-          # KLING_BASE: override if your Kling provider isn't api.klingai.com
+          KLING_AUTH: jwt
+          # KLING_BASE: override if you use the Singapore endpoint (api-singapore.klingai.com)
           STAGES:   ${{ github.event.inputs.stages || '1,2,3,4' }}
           DRY_RUN:  ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
         run: python run_pipeline.py

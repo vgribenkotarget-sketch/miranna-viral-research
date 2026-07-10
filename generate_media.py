@@ -35,9 +35,9 @@ IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-2.5-flash-image")
 
 # --- Kling ------------------------------------------------------------------
 # Auth mode:
-#   "bearer" — a single API key (KLING_API_KEY) sent as Authorization: Bearer <key>.
-#   "jwt"    — official klingai.com: KLING_ACCESS_KEY + KLING_SECRET_KEY -> signed JWT.
-KLING_AUTH = os.environ.get("KLING_AUTH", "bearer")
+#   "jwt"    — official klingai.com: KLING_ACCESS_KEY + KLING_SECRET_KEY -> signed JWT (default).
+#   "bearer" — a single API key (KLING_API_KEY) sent as Authorization: Bearer <key> (resellers).
+KLING_AUTH = os.environ.get("KLING_AUTH", "jwt")
 KLING_BASE = os.environ.get("KLING_BASE", "https://api.klingai.com")   # confirm for your provider
 KLING_MODEL = os.environ.get("KLING_MODEL", "kling-v2")       # verify current model name
 KLING_MODE = os.environ.get("KLING_MODE", "std")              # std | pro
