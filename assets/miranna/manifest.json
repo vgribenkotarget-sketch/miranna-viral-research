@@ -1,10 +1,14 @@
 {
-  "_comment": "Real Miranna brand assets spliced INTO the video as the product moment. Drop files into assets/miranna/ and list them here. Stage 4 picks a screen (or the screencast) per video and builds an end insert with the CTA + logo.",
+  "_comment": "Real Miranna brand assets spliced INTO the video as the product moment. Stage 3 picks a screen (or the screencast) per video; Stage 4 (assemble.py) builds an end insert with the CTA. Default to the screencast (topic-agnostic); use a specific screen when it matches the video's summary.",
   "logo": "assets/miranna/logo.png",
   "cta_default": "Full summary on Miranna",
   "screencast": "assets/miranna/screencast.mp4",
   "screens": [
-    { "id": "player", "file": "assets/miranna/screens/player.png", "shows": "a summary playing in the app" },
-    { "id": "library", "file": "assets/miranna/screens/library.png", "shows": "the library of book/podcast summaries" }
+    { "id": "home", "file": "assets/miranna/screens/home.jpg", "shows": "app home screen with the Miranna logo and the summary feed" },
+    { "id": "summary_open", "file": "assets/miranna/screens/summary_open.jpg", "shows": "a summary opened and ready to play (The Fertility Formula)" },
+    { "id": "feed_fitness", "file": "assets/miranna/screens/feed_fitness.jpg", "shows": "feed: Good for a Girl, Tiny Experiments (fitness / personal growth)" },
+    { "id": "feed_mind", "file": "assets/miranna/screens/feed_mind.jpg", "shows": "feed: Tools to Bolster Mental Health, Peptides (mental wellbeing / aging)" },
+    { "id": "feed_intimacy", "file": "assets/miranna/screens/feed_intimacy.jpg", "shows": "feed: What Women Actually Need To Enjoy Sex, Weights Then Sprints (intimacy / fitness)" },
+    { "id": "mentors", "file": "assets/miranna/screens/mentors.jpg", "shows": "the Mentors screen (real coaches, e.g. a midlife & menopause coach)" }
   ]
 }
