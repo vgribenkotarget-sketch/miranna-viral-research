@@ -28,8 +28,14 @@
 переключатели `stages` и `dry_run`, чтобы пропустить платный Kling).
 
 **Секреты репозитория** (Settings → Secrets and variables → Actions):
-`SCRAPECREATORS_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`,
+`SCRAPECREATORS_API_KEY`, `GEMINI_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`,
 `KLING_ACCESS_KEY`, `KLING_SECRET_KEY`.
+
+Стадия 3 (синтез) по умолчанию работает через `claude` CLI на подписке (без
+API-биллинга): выполни локально `claude setup-token`, полученный токен положи в
+секрет `CLAUDE_CODE_OAUTH_TOKEN`. Токен нужно периодически обновлять. Альтернатива —
+Anthropic API-ключ: задай секрет `ANTHROPIC_API_KEY` и переменную окружения
+`SYNTH_BACKEND=api`.
 
 Локальный прогон: `python run_pipeline.py` (переменные `STAGES=1,2,3`, `DRY_RUN=1` —
 опциональны). Гейт на аппрув заменён кодом: `guardrails.py` блокирует любой хук/

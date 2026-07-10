@@ -31,8 +31,11 @@ import catalog
 IN = "research_analyzed.csv"
 OUT = "content_plan.json"
 
-# Claude API (Anthropic). Model is overridable; default balances quality/cost for
-# a weekly batch. Set ANTHROPIC_MODEL to a stronger model for higher-stakes runs.
+# Synthesis backend:
+#   "claude_cli" — run the `claude` CLI headless, authed by a Claude subscription
+#                  (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`). No API billing.
+#   "api"        — call the Anthropic Messages API with ANTHROPIC_API_KEY (pay-as-you-go).
+SYNTH_BACKEND = os.environ.get("SYNTH_BACKEND", "claude_cli")
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5")
 MAX_TOKENS = 8000
@@ -177,6 +180,33 @@ def compact(rows):
 
 
 def call_claude(payload_text):
+    if SYNTH_BACKEND == "claude_cli":
+        return call_claude_cli(payload_text)
+    return call_claude_api(payload_text)
+
+
+def call_claude_cli(payload_text):
+    """Run the `claude` CLI headless (single-shot text gen), authed by the Claude
+    subscription via CLAUDE_CODE_OAUTH_TOKEN. Uses the account's default model."""
+    import subprocess
+    cmd = ["claude", "-p", payload_text,
+           "--append-system-prompt", BRAND,
+           "--output-format", "json",
+           "--max-turns", "1"]
+    if os.environ.get("ANTHROPIC_MODEL_CLI"):
+        cmd += ["--model", os.environ["ANTHROPIC_MODEL_CLI"]]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    if r.returncode != 0:
+        raise RuntimeError(f"claude CLI failed ({r.returncode}): {r.stderr[-400:]}")
+    out = r.stdout.strip()
+    try:                                  # --output-format json wraps text in {"result": ...}
+        env = json.loads(out)
+        return env.get("result", out) if isinstance(env, dict) else out
+    except json.JSONDecodeError:
+        return out
+
+
+def call_claude_api(payload_text):
     body = {
         "model": MODEL,
         "max_tokens": MAX_TOKENS,
@@ -232,7 +262,8 @@ def scrub(plan):
 
 def main():
     targets = load_targets()
-    print(f"Synthesizing from {len(targets)} priority reels (model={MODEL})...")
+    print(f"Synthesizing from {len(targets)} priority reels "
+          f"(backend={SYNTH_BACKEND}{'' if SYNTH_BACKEND=='claude_cli' else ', model='+MODEL})...")
     if not targets:
         raise SystemExit("no priority reels with analysis in " + IN)
 

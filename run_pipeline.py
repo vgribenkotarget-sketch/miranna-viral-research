@@ -26,7 +26,9 @@ STAGES = {
 REQUIRED_ENV = {
     "1": ["SCRAPECREATORS_API_KEY"],
     "2": ["GEMINI_API_KEY"],
-    "3": ["ANTHROPIC_API_KEY"],
+    # Stage 3 needs the Claude subscription token (claude_cli backend) or an API key.
+    "3": ["CLAUDE_CODE_OAUTH_TOKEN"] if os.environ.get("SYNTH_BACKEND", "claude_cli") == "claude_cli"
+         else ["ANTHROPIC_API_KEY"],
     "4": ["GEMINI_API_KEY", "KLING_ACCESS_KEY", "KLING_SECRET_KEY"],
 }
 
