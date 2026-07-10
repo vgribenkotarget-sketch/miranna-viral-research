@@ -1,0 +1,130 @@
+{
+  "_demo_note": "Live Stage-3 synthesis run by Claude (Miranna MAX session) on 17 priority reels + the real 80-summary library + the 5-character cast. Guardrail-checked.",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "title": "Not-all-X-happens-on-the-mat reframe",
+      "formula": "Take a narrow habit and expand it to a life truth: 'Not all [X] looks like [obvious version]' + a quieter real version.",
+      "miranna_angle": "Not all rest looks like doing nothing — sometimes it's saying no. Reframes self-care as boundaries, not bubble baths.",
+      "tie_in_level": "summary",
+      "saved_summary": "Tiny Experiments",
+      "why": "The top reel (@anshukayoga, 22.9M, 353x) is exactly this reframe; it travels because it reads as wisdom, not advice."
+    },
+    {
+      "id": "h2",
+      "title": "First-person 'this low-key shocked me' storytime",
+      "formula": "Open mid-story with a small emotional jolt ('OK this low-key shocked me, today...'), then a human realization. No teaching, just witnessing.",
+      "miranna_angle": "The smart-friend version: 'I didn't expect a 12-minute summary to change how I plan my week.' A realization, never a diagnosis.",
+      "tie_in_level": "summary",
+      "saved_summary": "James Clear: Habits That Change Your Life",
+      "why": "@calibmd (9.6M, 1271x) and @brendalaumd (2.4M, 61x) both win on first-person story energy; we keep the format, drop the medical authority."
+    },
+    {
+      "id": "h3",
+      "title": "Cycle-relatable, self-deprecating humor",
+      "formula": "Name a hyper-specific premenstrual moment everyone recognizes ('the sock is the last straw'), played for warmth, not complaint.",
+      "miranna_angle": "'Three days before my period, my patience leaves the group chat' — then: understanding what's going on, minus the pseudoscience.",
+      "tie_in_level": "product",
+      "saved_summary": null,
+      "why": "@vanessaolywellness (6.6M, 61x) and @oliviakittyyy (1.75M, 354x) prove relatable cycle humor massively over-indexes."
+    },
+    {
+      "id": "h4",
+      "title": "Aesthetic quote card",
+      "formula": "One profound line over a calm, beautiful frame; let the sentence do the work.",
+      "miranna_angle": "'I read the whole book so you can skip to the part that matters.' A line about relief and time, in the brand's voice.",
+      "tie_in_level": "summary",
+      "saved_summary": "The Beauty Myth: how images of beauty are used against women",
+      "why": "@steven scales to 8-10M on quote cards even at low breakout — proof the format alone carries reach."
+    },
+    {
+      "id": "h5",
+      "title": "Comment-to-DM lead magnet",
+      "formula": "'Comment [WORD] and I'll send you [the thing]' — turns curiosity into a comment and a DM funnel.",
+      "miranna_angle": "'Comment RESET and I'll send you the 6-minute version' — the DM delivers the app link to a specific summary.",
+      "tie_in_level": "summary",
+      "saved_summary": "The 2026 Body Reset: How to Get Stronger, Lose Fat, & Take Control of Your Health",
+      "why": "@figuringout.co (1.4M, 432x) and @steven both use comment-to-DM; highest engagement-to-install path we have."
+    },
+    {
+      "id": "h6",
+      "title": "Contrarian 'most people think' hook",
+      "formula": "'Most people [common belief]. Almost no one [the real lever].' Sets up a small knowledge gap the viewer wants closed.",
+      "miranna_angle": "'Most women track their steps. Almost no one tracks the thing that actually moves their afternoon energy.'",
+      "tie_in_level": "summary",
+      "saved_summary": "Control Sugar Cravings & Metabolism",
+      "why": "@brendalaumd's 'most people think about what they eat, very few...' (1.2M, 31x) shows the gap-hook converts attention to watch-time."
+    }
+  ],
+  "hooks": [
+    "Not all rest looks like doing nothing.",
+    "I read the whole book so you can skip to the part that matters.",
+    "Three days before my period, my patience leaves the group chat.",
+    "Most women track their steps. Almost no one tracks this.",
+    "I used to think self-care meant a bath. Turns out it's a boundary.",
+    "The 3pm slump isn't a willpower problem.",
+    "The book I finished in 12 minutes changed how I plan my week.",
+    "What I wish someone had told me about my energy in my 30s.",
+    "Comment RESET and I'll send you the 6-minute version.",
+    "I stopped chasing a five-year plan and started running tiny experiments.",
+    "The beauty rules I finally stopped following.",
+    "One conversation trick that makes people actually open up.",
+    "She ran competitively for years — and no one warned her about this part.",
+    "Everything I learned about my cycle, minus the pseudoscience.",
+    "The habit that stuck when motivation didn't.",
+    "The smart-friend-who-read-the-whole-book energy I needed at 7am."
+  ],
+  "glossary": [
+    { "term": "the 3pm slump", "meaning": "afternoon energy crash — a shared, non-clinical pain point" },
+    { "term": "three days before my period", "meaning": "the premenstrual window, named relationally not medically" },
+    { "term": "read it for me", "meaning": "desire for trustworthy, condensed knowledge over full books" },
+    { "term": "not another five-year plan", "meaning": "planning fatigue; appetite for small, low-stakes change" },
+    { "term": "minus the pseudoscience", "meaning": "distrust of wellness hype; wants credible sources" },
+    { "term": "in my 30s / 40s", "meaning": "age-stage identity marker the audience self-selects on" },
+    { "term": "smart friend", "meaning": "the trusted-peer tone that beats expert/lecturer" },
+    { "term": "boundaries", "meaning": "the reframe of self-care from indulgence to protecting your time" },
+    { "term": "the ick / the last straw", "meaning": "self-deprecating shorthand for small overwhelm moments" },
+    { "term": "willpower problem", "meaning": "self-blame framing the audience wants relieved, not reinforced" }
+  ],
+  "productions": [
+    {
+      "id": "p1",
+      "hypothesis_id": "h1",
+      "character_id": "maya",
+      "tie_in_level": "summary",
+      "saved_summary": "Tiny Experiments",
+      "caption": "Not all rest looks like doing nothing. Sometimes it's saying no to the fifth thing on your list. The 7-minute version of Tiny Experiments on Miranna finally made that click for me. 🤍",
+      "shot_script": "0-2s: Maya at a sunlit kitchen table, warm morning light, on-screen text 'not all rest looks like doing nothing'. 2-5s: she gently closes a laptop and wraps both hands around a mug, text 'sometimes it's saying no to the 5th thing'. 5-7s: she looks up at camera with an easy half-smile, text 'the 7-minute version taught me that'. 7-9s: hard cut to the Miranna app screen, CTA on screen.",
+      "first_frame_prompt": "Photorealistic 9:16 vertical still. A warm, approachable US woman in her early 30s with dark-blonde wavy shoulder-length hair, natural makeup, wearing a beige ribbed knit top with a thin gold necklace, sitting at a sunlit wooden kitchen table with a bookshelf softly blurred behind her and a mug in front of her. Soft morning light, cozy and calm. Bold clean on-screen caption near the top reads: 'not all rest looks like doing nothing'.",
+      "kling_prompt": "Slow, gentle push-in. She lifts her eyes from the closed laptop to the camera and gives a soft half-smile, wrapping her hands around the warm mug. Subtle steam rising, warm morning light, calm and intimate pacing. ~5s.",
+      "product_integration": { "asset": "summary_open", "cta_text": "The 7-min version on Miranna", "seconds": 3 },
+      "duration_s": 5
+    },
+    {
+      "id": "p2",
+      "hypothesis_id": "h3",
+      "character_id": "chloe",
+      "tie_in_level": "product",
+      "saved_summary": null,
+      "caption": "Three days before my period, my patience quietly leaves the group chat. 🙃 Understanding what's actually going on — minus the pseudoscience — made it feel less like a mystery. That's basically the whole app.",
+      "shot_script": "0-2s: Chloe outdoors on a sunny street, half-laughing, on-screen text 'me, 3 days before my period:'. 2-5s: playful eye-roll as she pulls her jacket tighter, text 'patience has left the group chat'. 5-7s: she softens, direct to camera, text 'turns out there's a reason — minus the pseudoscience'. 7-9s: cut to the Miranna home screen, CTA on screen.",
+      "first_frame_prompt": "Photorealistic 9:16 vertical still. A cheerful US woman in her early 30s with blonde wavy hair and a small pearl hair clip, rosy cheeks, wearing a rust-colored corduroy jacket over a white top with layered gold-and-pearl necklaces, on a sunny European-style city street with warm daylight and soft bokeh behind her. Candid, warm, friendly. Bold clean on-screen caption near the top reads: 'me, 3 days before my period:'.",
+      "kling_prompt": "Handheld, candid feel. She does a light, playful eye-roll then breaks into a warm laugh and pulls her jacket a little tighter, glancing back to camera. Sunny natural light, lively but gentle. ~5s.",
+      "product_integration": { "asset": "home", "cta_text": "Miranna reads the science for you", "seconds": 3 },
+      "duration_s": 5
+    },
+    {
+      "id": "p3",
+      "hypothesis_id": "h5",
+      "character_id": "sofia",
+      "tie_in_level": "summary",
+      "saved_summary": "The 2026 Body Reset: How to Get Stronger, Lose Fat, & Take Control of Your Health",
+      "caption": "Comment RESET and I'll send you the 6-minute version. 💪 The Body Reset summary on Miranna is the least-overwhelming 'get stronger' plan I've come across — no crash, no all-or-nothing.",
+      "shot_script": "0-2s: Sofia standing in a clean, bright studio in a fitted grey tee and black leggings, calm and steady, on-screen text 'comment RESET'. 2-5s: she rolls her shoulders and stands a little taller, text 'and I'll send you the 6-min version'. 5-7s: direct to camera, small confident nod, text 'stronger, without the all-or-nothing'. 7-9s: cut to the Miranna fitness feed screen, CTA on screen.",
+      "first_frame_prompt": "Photorealistic 9:16 vertical still. A US woman in her late 20s with long dark curly hair, olive skin, lean athletic build, wearing a fitted grey t-shirt and black leggings, standing in a clean, bright minimal studio with a plain white backdrop, natural even lighting, calm and grounded posture. Bold clean on-screen caption near the top reads: 'comment RESET'.",
+      "kling_prompt": "Steady, minimal camera. She rolls her shoulders back, stands a little taller, and gives a small confident nod to the camera. Clean even studio light, composed and grounded pacing. ~5s.",
+      "product_integration": { "asset": "feed_fitness", "cta_text": "Comment RESET for the 6-min summary", "seconds": 3 },
+      "duration_s": 5
+    }
+  ]
+}
