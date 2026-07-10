@@ -38,6 +38,11 @@ MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5")
 MAX_TOKENS = 8000
 
 N_PRODUCTIONS = int(os.environ.get("N_PRODUCTIONS", "3"))  # how many videos to brief (Kling cost control)
+MAX_SUMMARIES_IN_PROMPT = int(os.environ.get("MAX_SUMMARIES_IN_PROMPT", "200"))  # keep the prompt lean
+
+PRODUCT_ONE_LINER = ("Miranna is an app of audio summaries of books and podcasts on women's health, "
+                     "wellness and well-being — the smart friend who read everything and hands you the "
+                     "10-15 minute version. Content goal: organic reach -> app installs.")
 
 # The brand contract handed to Claude. Mirrors CLAUDE.md so the model writes in
 # Miranna's voice and never crosses the medical line.
@@ -54,8 +59,13 @@ curiosity and relief, never through anxiety.
 HARD RULES (never break):
 - NO MEDICINE. No diagnosis, treatment, dosage, or clinical claims. Only a lifestyle /
   awareness / support angle. Not "how to cure anxiety" but "tools that help with everyday anxiety."
-- Every pattern MUST be re-fitted to Miranna: a women's-health angle (US 30+) + a specific
-  REAL Miranna summary chosen from the provided catalog (never invent a title).
+- Every pattern MUST be re-fitted to Miranna with a women's-health angle (US 30+) and a
+  product tie-in on ONE of two levels:
+  (a) SUMMARY-level — attach a specific REAL summary from the catalog when one genuinely
+      fits the topic (stronger, concrete). Never invent a title.
+  (b) PRODUCT-level — when no summary fits, tie to the app itself: "a whole app that reads
+      the best books & podcasts on this and hands you the 12-minute version."
+  Prefer (a) when a real summary fits; otherwise use (b). Never force a mismatched summary.
 - All output in American English.
 - BANNED phrases: "delve into", "it's worth noting", "in conclusion", "as an AI", "tapestry",
   "multifaceted", "comprehensive guide" — and any similar AI cliche.
@@ -74,7 +84,8 @@ Then return ONLY a JSON object (no markdown fences, no preamble) with these keys
       "title": "short name of the content hypothesis",
       "formula": "the transferable viral formula this is built on",
       "miranna_angle": "the women's-health angle, lifestyle framing (no medicine)",
-      "saved_summary": "the EXACT title of a real Miranna summary from the list below — do not invent one",
+      "tie_in_level": "\"summary\" if a real summary fits, else \"product\"",
+      "saved_summary": "the EXACT title of a real Miranna summary from the list below when tie_in_level=summary; null when tie_in_level=product (never invent a title)",
       "why": "one sentence on why this should travel"
     }
   ],
@@ -100,8 +111,10 @@ Then return ONLY a JSON object (no markdown fences, no preamble) with these keys
 }
 
 Product tie-in mechanic (use it for EVERY production): the reel delivers ONE concrete
-lifestyle idea drawn from `saved_summary`; the app is positioned as where the full
-summary lives. The video ends by cutting to the real Miranna app screen (product_integration)
+lifestyle idea, then the app is the payoff. If tie_in_level=summary, position the app as
+where that specific full summary lives; if tie_in_level=product, position Miranna as the
+app that reads the best books & podcasts on women's health and hands you the short version.
+Either way the video ends by cutting to the real Miranna app screen (product_integration)
 with the CTA. Never make the app a cure/fix — it's "the smart friend's full notes."
 
 Only use character_id values and asset ids that exist in the CAST / APP ASSETS below.
@@ -118,15 +131,22 @@ def catalog_block():
     cast = [{"id": c["id"], "name": c.get("name"), "role": c.get("role"),
              "description": c.get("description")} for c in roster]
     screens = [{"id": s.get("id"), "shows": s.get("shows")} for s in assets.get("screens", [])]
+    all_sums = summaries.get("summaries", [])
     sums = [{"title": s.get("title"), "author": s.get("author"), "type": s.get("type"),
-             "category": s.get("category"), "blurb": s.get("blurb"), "sensitive": s.get("sensitive", False)}
-            for s in summaries.get("summaries", [])]
-    lines = ["=== CAST (assign one per production) ==="]
+             "category": s.get("category"), "blurb": (s.get("blurb") or "")[:140],
+             "sensitive": s.get("sensitive", False)}
+            for s in all_sums[:MAX_SUMMARIES_IN_PROMPT]]
+    trimmed = len(all_sums) - len(sums)
+    lines = ["=== PRODUCT ===", PRODUCT_ONE_LINER]
+    lines.append("=== CAST (assign one per production) ===")
     lines.append(json.dumps(cast, ensure_ascii=False) if cast
                  else "(no characters defined yet — write first_frame_prompt with a described woman)")
-    lines.append("=== REAL MIRANNA SUMMARIES (saved_summary MUST be an exact title from this list — never invent one) ===")
+    lines.append("=== REAL MIRANNA SUMMARIES (for tie_in_level=summary, saved_summary MUST be an exact title "
+                 "from this list — never invent one; use tie_in_level=product when none fits) ===")
     lines.append(json.dumps(sums, ensure_ascii=False) if sums
-                 else "(no summaries catalog — you may describe a plausible summary topic)")
+                 else "(no summaries catalog yet — tie every production to the PRODUCT level)")
+    if trimmed > 0:
+        lines.append(f"(+{trimmed} more summaries in the library not shown here)")
     lines.append("For a summary marked sensitive:true, the source is clinical but your VIDEO must stay lifestyle/"
                  "awareness only — no medical claims.")
     lines.append("=== APP ASSETS (pick one to splice in as the product moment) ===")
