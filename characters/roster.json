@@ -1,19 +1,40 @@
 {
-  "_comment": "The small cast (2-4). Drop 1-3 reference photos per character into characters/<id>/ and list them in refs. Nano Banana uses them to keep the same face in every video. Edit names/roles freely.",
+  "_comment": "Cast of 5. Descriptions match the reference photos you sent. Drop each photo as characters/<id>/ref1.jpg (see characters/README.md) to turn on face-locking; until then Stage 4 falls back to these text descriptions. Claude (Stage 3) picks the best-fit character per video.",
   "characters": [
     {
       "id": "maya",
       "name": "Maya",
       "role": "the smart friend who read everything for you",
-      "description": "warm, US woman early-30s, approachable, natural makeup; home / kitchen / morning-light settings; talks like a friend, never a lecturer",
-      "refs": ["characters/maya/ref1.jpg", "characters/maya/ref2.jpg"]
+      "description": "US woman early-30s, dark-blonde wavy/curly shoulder-length hair, natural makeup, warm easy smile, beige ribbed knit top with a thin gold necklace; cozy living room with a bookshelf and warm lamplight. The core brand voice — reading, reflection, 'here's what I learned' talking-head.",
+      "refs": ["characters/maya/ref1.jpg"]
     },
     {
       "id": "nadia",
       "name": "Nadia",
-      "role": "the calm, practical one",
-      "description": "US woman late-30s, grounded and reassuring, cozy neutral wardrobe; living-room / desk settings; good for reflective, wind-down topics",
+      "role": "the calm, grounded one",
+      "description": "US woman late-20s/early-30s, long straight dark-brown hair, mixed features, grey-green eyes, light freckles, white tank top, neutral beige studio background, calm even expression. Best for reflective, wind-down, clean minimal talking-head topics.",
       "refs": ["characters/nadia/ref1.jpg"]
+    },
+    {
+      "id": "chloe",
+      "name": "Chloe",
+      "role": "the cheerful out-and-about friend",
+      "description": "US woman early-30s, blonde wavy hair with a pearl hair clip, rosy cheeks, rust corduroy jacket over a white top, layered gold-and-pearl necklaces; sunny European city street, warm daylight. Best for upbeat, on-the-go, everyday-moment content.",
+      "refs": ["characters/chloe/ref1.jpg"]
+    },
+    {
+      "id": "sofia",
+      "name": "Sofia",
+      "role": "the movement / body-awareness one",
+      "description": "US woman late-20s, long dark curly hair, olive skin, lean athletic build, fitted grey tee and black leggings, barefoot, clean white studio backdrop; full-body friendly. Best for movement, energy, everyday-habit and body-awareness lifestyle content (no medical framing).",
+      "refs": ["characters/sofia/ref1.jpg"]
+    },
+    {
+      "id": "amara",
+      "name": "Amara",
+      "role": "the bold, confident one",
+      "description": "US woman late-20s, voluminous dark curly hair with bangs, tan skin with freckles, hazel eyes, editorial warm lighting, white top, striking close-up. Best for confident, attention-grabbing hooks and stronger-POV topics.",
+      "refs": ["characters/amara/ref1.jpg"]
     }
   ]
 }
