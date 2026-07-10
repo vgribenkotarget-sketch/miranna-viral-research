@@ -14,6 +14,7 @@ import json
 
 ROSTER_FILE = os.environ.get("ROSTER_FILE", "characters/roster.json")
 ASSETS_FILE = os.environ.get("ASSETS_FILE", "assets/miranna/manifest.json")
+SUMMARIES_FILE = os.environ.get("SUMMARIES_FILE", "assets/miranna/summaries.json")
 
 
 def _exists(p):
@@ -51,6 +52,14 @@ def load_app_assets():
     m["screens"] = [s for s in m.get("screens", []) if _exists(s.get("file"))]
     m.setdefault("cta_default", "Full summary on Miranna")
     return m
+
+
+def load_summaries():
+    """Return the real Miranna summary catalog (title/author/type/category/blurb)."""
+    if not _exists(SUMMARIES_FILE):
+        return {"categories": [], "summaries": []}
+    with open(SUMMARIES_FILE, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def asset_path(name, assets=None):

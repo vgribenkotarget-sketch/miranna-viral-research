@@ -54,8 +54,8 @@ curiosity and relief, never through anxiety.
 HARD RULES (never break):
 - NO MEDICINE. No diagnosis, treatment, dosage, or clinical claims. Only a lifestyle /
   awareness / support angle. Not "how to cure anxiety" but "tools that help with everyday anxiety."
-- Every pattern MUST be re-fitted to Miranna: a women's-health angle (US 30+) + a specific,
-  plausible Miranna summary (name a real-sounding book/podcast summary topic).
+- Every pattern MUST be re-fitted to Miranna: a women's-health angle (US 30+) + a specific
+  REAL Miranna summary chosen from the provided catalog (never invent a title).
 - All output in American English.
 - BANNED phrases: "delve into", "it's worth noting", "in conclusion", "as an AI", "tapestry",
   "multifaceted", "comprehensive guide" — and any similar AI cliche.
@@ -74,7 +74,7 @@ Then return ONLY a JSON object (no markdown fences, no preamble) with these keys
       "title": "short name of the content hypothesis",
       "formula": "the transferable viral formula this is built on",
       "miranna_angle": "the women's-health angle, lifestyle framing (no medicine)",
-      "saved_summary": "a specific Miranna summary to attach (book/podcast topic)",
+      "saved_summary": "the EXACT title of a real Miranna summary from the list below — do not invent one",
       "why": "one sentence on why this should travel"
     }
   ],
@@ -114,12 +114,21 @@ Keep every field concrete and production-ready. Return %(n)d productions.
 def catalog_block():
     roster = catalog.load_roster()
     assets = catalog.load_app_assets()
+    summaries = catalog.load_summaries()
     cast = [{"id": c["id"], "name": c.get("name"), "role": c.get("role"),
              "description": c.get("description")} for c in roster]
     screens = [{"id": s.get("id"), "shows": s.get("shows")} for s in assets.get("screens", [])]
+    sums = [{"title": s.get("title"), "author": s.get("author"), "type": s.get("type"),
+             "category": s.get("category"), "blurb": s.get("blurb"), "sensitive": s.get("sensitive", False)}
+            for s in summaries.get("summaries", [])]
     lines = ["=== CAST (assign one per production) ==="]
     lines.append(json.dumps(cast, ensure_ascii=False) if cast
                  else "(no characters defined yet — write first_frame_prompt with a described woman)")
+    lines.append("=== REAL MIRANNA SUMMARIES (saved_summary MUST be an exact title from this list — never invent one) ===")
+    lines.append(json.dumps(sums, ensure_ascii=False) if sums
+                 else "(no summaries catalog — you may describe a plausible summary topic)")
+    lines.append("For a summary marked sensitive:true, the source is clinical but your VIDEO must stay lifestyle/"
+                 "awareness only — no medical claims.")
     lines.append("=== APP ASSETS (pick one to splice in as the product moment) ===")
     lines.append(json.dumps({"screens": screens,
                              "screencast_available": bool(assets.get("screencast")),
