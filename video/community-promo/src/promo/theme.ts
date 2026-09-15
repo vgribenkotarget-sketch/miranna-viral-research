@@ -18,14 +18,14 @@ export const F = {
 export const SAFE = { side: 90, top: 120, bottom: 130 };
 
 export const SCENES = [
-  { id: "noise", duration: 100 },
-  { id: "gap", duration: 80 },
-  { id: "reveal", duration: 90 },
-  { id: "research", duration: 100 },
-  { id: "gadgets", duration: 115 },
-  { id: "guides", duration: 115 },
-  { id: "voices", duration: 180 },
-  { id: "cta", duration: 125 },
+  { id: "noise", duration: 135 },
+  { id: "gap", duration: 105 },
+  { id: "reveal", duration: 115 },
+  { id: "research", duration: 145 },
+  { id: "gadgets", duration: 170 },
+  { id: "guides", duration: 170 },
+  { id: "voices", duration: 255 },
+  { id: "cta", duration: 145 },
 ] as const;
 
 export const TRANSITION = 12;

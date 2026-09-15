@@ -7,7 +7,7 @@ import { Headline, Kicker, Stage, Support } from "../ui";
 export const Research: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const card = bounce(frame, fps, 24);
+  const card = bounce(frame, fps, 30);
 
   return (
     <Stage>

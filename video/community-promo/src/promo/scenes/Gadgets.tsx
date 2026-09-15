@@ -42,7 +42,7 @@ export const Gadgets: React.FC = () => {
         }}
       >
         {ROWS.map((row, i) => {
-          const p = enter(frame, 34 + i * 11, 18);
+          const p = enter(frame, 40 + i * 20, 20);
           return (
             <div
               key={row.name}

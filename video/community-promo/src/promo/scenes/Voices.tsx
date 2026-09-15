@@ -18,28 +18,28 @@ const MSGS: Msg[] = [
     who: "K",
     side: "left",
     color: "#F0B429",
-    at: 22,
+    at: 26,
   },
   {
     text: "Month 9. Happy to tell you how it actually went.",
     who: "S",
     side: "right",
     color: C.blue,
-    at: 52,
+    at: 72,
   },
   {
     text: "Oura or Whoop if you lift heavy?",
     who: "D",
     side: "left",
     color: C.coral,
-    at: 84,
+    at: 122,
   },
   {
     text: "Wore both for a year. Ask me anything.",
     who: "M",
     side: "right",
     color: C.blue,
-    at: 112,
+    at: 168,
   },
 ];
 
@@ -98,7 +98,7 @@ const Bubble: React.FC<{ msg: Msg; progress: number }> = ({ msg, progress }) => 
 export const Voices: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const lift = interpolate(frame, [130, 155], [0, -40], {
+  const lift = interpolate(frame, [186, 212], [0, -40], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -129,7 +129,7 @@ export const Voices: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 142, 20), 40),
+          ...riseStyle(enter(frame, 196, 22), 40),
           marginTop: 54,
           fontSize: 46,
           fontWeight: 800,

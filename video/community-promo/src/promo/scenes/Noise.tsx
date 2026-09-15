@@ -6,13 +6,13 @@ import { Headline, Kicker, Stage } from "../ui";
 
 const LINES = [
   { text: "Google gives you 40 tabs.", delay: 10 },
-  { text: "The podcast gives you a protocol.", delay: 28 },
-  { text: "The ad gives you a discount code.", delay: 46 },
+  { text: "The podcast gives you a protocol.", delay: 36 },
+  { text: "The ad gives you a discount code.", delay: 62 },
 ];
 
 export const Noise: React.FC = () => {
   const frame = useCurrentFrame();
-  const strike = interpolate(frame, [70, 88], [0, 1], {
+  const strike = interpolate(frame, [88, 108], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

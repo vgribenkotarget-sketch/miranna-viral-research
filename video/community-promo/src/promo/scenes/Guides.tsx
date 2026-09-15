@@ -63,7 +63,7 @@ export const Guides: React.FC = () => {
         }}
       >
         {GUIDES.map((g, i) => {
-          const p = bounce(frame, fps, 26 + i * 8);
+          const p = bounce(frame, fps, 30 + i * 18);
           return (
             <div
               key={g.title}
