@@ -130,84 +130,183 @@ const SlideBody: React.FC<{ slide: Slide; index: number }> = ({ slide, index }) 
         </Frame>
       );
 
-    case "pain":
+    case "myths":
       return (
         <Frame bg={C.paper} fg={C.ink} index={index}>
+          <Kicker color={C.blue}>{slide.kicker}</Kicker>
+          <div style={{ fontSize: 74, lineHeight: 1.05, fontWeight: 800, letterSpacing: -2.6 }}>
+            {slide.title}
+          </div>
+          <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 26 }}>
+            {slide.items.map((m) => (
+              <div key={m.term}>
+                <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
+                  <div
+                    style={{
+                      fontSize: 44,
+                      fontWeight: 800,
+                      letterSpacing: -1.2,
+                      color: C.ink,
+                      textDecoration: "line-through",
+                      textDecorationColor: C.coral,
+                      textDecorationThickness: 5,
+                    }}
+                  >
+                    {m.term}
+                  </div>
+                  <div
+                    style={{
+                      backgroundColor: C.coral,
+                      color: "#fff",
+                      borderRadius: 999,
+                      padding: "8px 20px",
+                      fontSize: 26,
+                      fontWeight: 800,
+                      letterSpacing: 1.4,
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {m.stamp}
+                  </div>
+                </div>
+                <div style={{ fontSize: 30, lineHeight: 1.3, color: C.inkSoft, marginTop: 10 }}>
+                  {m.source}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Frame>
+      );
+
+    case "stat":
+      return (
+        <Frame bg={C.ink} fg="#fff" index={index}>
+          <Kicker color={C.coral}>{slide.kicker}</Kicker>
           <div
             style={{
               fontFamily: F.serif,
               fontStyle: "italic",
-              fontSize: 54,
-              color: C.blue,
-              marginBottom: 26,
+              fontSize: 150,
+              lineHeight: 1,
+              color: C.mint,
+              letterSpacing: -4,
             }}
           >
-            {slide.kicker}
+            {slide.big}
+          </div>
+          <div style={{ fontSize: 42, lineHeight: 1.3, marginTop: 16, opacity: 0.8 }}>
+            {slide.bigNote}
           </div>
           <div
             style={{
-              fontSize: 106,
-              lineHeight: 1.02,
+              marginTop: 50,
+              paddingTop: 40,
+              borderTop: "2px solid rgba(255,255,255,0.18)",
+              display: "flex",
+              gap: 28,
+              alignItems: "flex-start",
+            }}
+          >
+            <div
+              style={{
+                fontSize: 96,
+                fontWeight: 800,
+                color: "#fff",
+                letterSpacing: -3,
+                lineHeight: 1,
+                flexShrink: 0,
+              }}
+            >
+              {slide.second}
+            </div>
+            <div style={{ fontSize: 38, lineHeight: 1.3, opacity: 0.8 }}>{slide.secondNote}</div>
+          </div>
+          <div
+            style={{
+              marginTop: 40,
+              fontSize: 26,
+              letterSpacing: 1.6,
+              textTransform: "uppercase",
+              fontWeight: 700,
+              color: C.mint,
+              opacity: 0.85,
+            }}
+          >
+            {slide.source}
+          </div>
+        </Frame>
+      );
+
+    case "bridge":
+      return (
+        <Frame bg={C.blue} fg="#fff" index={index}>
+          <div
+            style={{
+              fontSize: 96,
+              lineHeight: 1.04,
               fontWeight: 800,
-              letterSpacing: -3.5,
+              letterSpacing: -3.2,
               whiteSpace: "pre-line",
             }}
           >
             {slide.title}
           </div>
-          <div style={{ fontSize: 46, lineHeight: 1.32, marginTop: 44, color: C.inkSoft }}>
-            {slide.body}
+          <div style={{ fontSize: 46, lineHeight: 1.32, marginTop: 40, opacity: 0.82 }}>
+            {slide.sub}
           </div>
         </Frame>
       );
 
-    case "cause": {
-      const dark = Boolean(slide.locked);
+    case "complex":
       return (
-        <Frame bg={dark ? C.ink : C.paper} fg={dark ? "#fff" : C.ink} index={index}>
-          <Kicker color={dark ? C.coral : C.blue}>
-            {slide.locked ? "🔒 " : ""}
-            {slide.kicker}
-          </Kicker>
-          <div
-            style={{
-              fontSize: dark ? 82 : 100,
-              lineHeight: 1.04,
-              fontWeight: 800,
-              letterSpacing: -3,
-            }}
-          >
+        <Frame bg={C.paper} fg={C.ink} index={index}>
+          <Kicker color={C.blue}>{slide.kicker}</Kicker>
+          <div style={{ fontSize: 80, lineHeight: 1.05, fontWeight: 800, letterSpacing: -2.8 }}>
             {slide.title}
           </div>
+          <div style={{ marginTop: 38, display: "flex", flexDirection: "column", gap: 20 }}>
+            {slide.items.map((item) => (
+              <div key={item} style={{ display: "flex", gap: 18, alignItems: "flex-start" }}>
+                <div
+                  style={{
+                    width: 14,
+                    height: 14,
+                    borderRadius: 7,
+                    backgroundColor: C.blue,
+                    marginTop: 18,
+                    flexShrink: 0,
+                  }}
+                />
+                <div style={{ fontSize: 38, lineHeight: 1.28, fontWeight: 600 }}>{item}</div>
+              </div>
+            ))}
+          </div>
           <div
             style={{
-              fontSize: 46,
-              lineHeight: 1.34,
-              marginTop: 38,
-              color: dark ? "rgba(255,255,255,0.76)" : C.inkSoft,
+              marginTop: 30,
+              backgroundColor: C.ink,
+              color: "#fff",
+              borderRadius: 26,
+              padding: "26px 30px",
+              fontSize: 36,
+              fontWeight: 700,
+              lineHeight: 1.25,
             }}
           >
-            {slide.body}
+            🔒 {slide.locked}
           </div>
-          {slide.note ? (
-            <div
-              style={{
-                marginTop: 50,
-                backgroundColor: dark ? C.mint : C.soft,
-                color: dark ? C.ink : C.blue,
-                borderRadius: 26,
-                padding: "26px 32px",
-                fontSize: 36,
-                fontWeight: 700,
-                lineHeight: 1.25,
-              }}
-            >
-              {slide.note}
-            </div>
-          ) : null}
+          <div
+            style={{
+              marginTop: 22,
+              fontSize: 34,
+              fontWeight: 800,
+              color: C.blue,
+            }}
+          >
+            {slide.note}
+          </div>
         </Frame>
       );
-    }
 
     case "speaker":
       return (
@@ -281,10 +380,10 @@ const SlideBody: React.FC<{ slide: Slide; index: number }> = ({ slide, index }) 
     case "list":
       return (
         <Frame bg={C.paper} fg={C.ink} index={index}>
-          <Kicker color={C.mint}>{slide.kicker}</Kicker>
+          <Kicker color={slide.accent === "mint" ? C.mint : C.blue}>{slide.kicker}</Kicker>
           <div
             style={{
-              fontSize: 92,
+              fontSize: 84,
               lineHeight: 1.03,
               fontWeight: 800,
               letterSpacing: -3,
