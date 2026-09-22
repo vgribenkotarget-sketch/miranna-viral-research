@@ -3,6 +3,29 @@ import { interpolate, Easing } from "remotion";
 import { COLORS, SEARCH_QUERY, T } from "./theme";
 import { UI_FONT } from "./fonts";
 
+export const Ruble: React.FC<{
+  readonly size: number;
+  readonly color: string;
+}> = ({ size, color }) => (
+  <svg
+    width={size * 0.62}
+    height={size}
+    viewBox="0 0 60 96"
+    style={{ display: "block", marginLeft: size * 0.26 }}
+  >
+    <g
+      stroke={color}
+      strokeWidth="13"
+      fill="none"
+      strokeLinecap="square"
+    >
+      <path d="M17 10V86" />
+      <path d="M17 10h17a20 20 0 0 1 0 40H17" />
+      <path d="M3 64h40" />
+    </g>
+  </svg>
+);
+
 export const PageChrome: React.FC = () => (
   <div
     style={{
@@ -48,7 +71,7 @@ export const PageChrome: React.FC = () => (
         <circle cx="12" cy="12" r="9" stroke={COLORS.inkSoft} strokeWidth="2" />
         <path d="M3 12h18M12 3c4 4.5 4 13.5 0 18C8 16.5 8 7.5 12 3z" stroke={COLORS.inkSoft} strokeWidth="2" />
       </svg>
-      search
+      поиск
     </div>
   </div>
 );
@@ -203,8 +226,17 @@ export const PriceBadge: React.FC<{
     >
       {label}
     </span>
-    <span style={{ fontSize: 36, fontWeight: 700, color: COLORS.roseDeep }}>
+    <span
+      style={{
+        display: "flex",
+        alignItems: "center",
+        fontSize: 36,
+        fontWeight: 700,
+        color: COLORS.roseDeep,
+      }}
+    >
       {price}
+      <Ruble size={30} color={COLORS.roseDeep} />
     </span>
   </div>
 );
@@ -249,7 +281,7 @@ export const AddedChip: React.FC<{
           <path d="M4 7h16l-1.8 10.4a2 2 0 0 1-2 1.6H7.8a2 2 0 0 1-2-1.6z" stroke="#FFFFFF" strokeWidth="2" />
           <path d="M8.6 7a3.4 3.4 0 0 1 6.8 0" stroke="#FFFFFF" strokeWidth="2" />
         </svg>
-        Added to cart · {count}/6
+        В корзину · {count}/6
       </div>
     </div>
   );

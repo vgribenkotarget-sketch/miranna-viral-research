@@ -7,7 +7,7 @@ Programmatic Instagram Reels for Miranna. One composition per Reel, rendered to
 
 | id | length | what it is |
 |---|---|---|
-| `CartMyths` | 23.4s | Search bar types a weight-loss query, myth products pop in as stickers, get clicked into a wire basket, the cart errors out, payoff card. Copy in [COPY.md](./COPY.md). |
+| `CartMyths` | 21.3s | Строка поиска печатает запрос про похудение, мифы-товары выскакивают стикерами, курсор закидывает их в корзину, корзина падает с ошибкой, финал продаёт вебинар. Тексты — в [COPY.md](./COPY.md). |
 
 ## Run
 
@@ -54,3 +54,16 @@ too. Regenerate with `node scripts/make-sfx.mjs`.
 
 There is **no music bed on purpose**: add trending audio in the Instagram
 editor, which is where Reels get their reach.
+
+## Fonts
+
+Inter and Playfair Display are vendored into `src/assets/fonts/` (latin,
+latin-ext, cyrillic, cyrillic-ext subsets) and declared in `src/fonts.css`.
+The render browser does not trust this environment's proxy CA, so pulling them
+from the Google Fonts CDN at render time fails. Neither subset carries U+20BD,
+so the rouble sign is drawn as SVG (`Ruble` in `src/UI.tsx`).
+
+## The webinar
+
+`WEBINAR` in `src/theme.ts` holds the title, date, format, speaker and URL
+shown on the closing card. Change the offer there, not in the component.

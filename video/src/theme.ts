@@ -1,5 +1,6 @@
 // Palette and timing shared across the Reel.
-// Warm off-white "browser page" base, rose accents, one hard red reserved for the error beat.
+// Warm off-white "browser page" base, rose accents, one hard red reserved for
+// the error beat.
 export const COLORS = {
   page: "#FBF8F5",
   pageEdge: "#F1EBE5",
@@ -20,19 +21,35 @@ export const FPS = 30;
 export const T = {
   typeStart: 8,
   typeCharEvery: 2.6,
-  popFirst: 76,
-  popEvery: 20,
-  clickFirst: 205,
-  clickEvery: 35,
-  // a click resolves as: cursor travel -> press -> flight into the cart
-  cursorTravel: 14,
-  pressAt: 14,
-  flightStart: 18,
-  flightDur: 17,
-  fullBeat: 418,
-  errorStart: 452,
-  payoffStart: 542,
-  total: 700,
+  popFirst: 66,
+  popEvery: 16,
+  // the add-to-cart run is deliberately fast: click, snatch, next
+  clickFirst: 176,
+  clickEvery: 22,
+  cursorTravel: 9,
+  pressAt: 9,
+  flightStart: 11,
+  flightDur: 12,
+  fullBeat: 312,
+  errorStart: 336,
+  payoffStart: 426,
+  // second payoff card (the webinar), as an offset inside the payoff scene
+  payoffSecond: 78,
+  total: 640,
 } as const;
 
-export const SEARCH_QUERY = "how to lose weight fast";
+export const SEARCH_QUERY = "как быстро похудеть";
+
+// The webinar the Reel sells at the end. Taken verbatim from the landing page —
+// the clinical framing belongs to the speaker, not to Miranna's own voice.
+export const WEBINAR = {
+  url: "club.miranna.io",
+  headline: ["Почему вес встал", "после 30"],
+  when: "8 октября · 18:00 МСК",
+  format: "онлайн · 30 мин + Q&A",
+  speaker: "Евгения Соколова",
+  speakerRole: [
+    "врач-эндокринолог, главный врач",
+    "«Клиники Фомина» в Санкт-Петербурге",
+  ],
+} as const;

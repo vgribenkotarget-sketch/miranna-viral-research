@@ -1,78 +1,93 @@
-# Reel #1 — "Cart of myths"
+# Reel #1 — «Корзина мифов» → вебинар 8 октября
 
-Format borrowed from the reference Reel (Google search → wire basket → sticker
-products fly in), retooled for the women's-health umbrella.
+Формат снят с референса (строка поиска → проволочная корзина → фото-стикеры
+товаров улетают внутрь) и пересобран под зонтик женского здоровья. Финал
+продаёт бесплатный вебинар на `club.miranna.io`.
 
-## On-screen text
+## Текст на экране
 
-| Beat | Text |
+| Бит | Текст |
 |---|---|
-| Search field (typed) | `how to lose weight fast` |
-| Product tags | FAT BURNER $49 · METABOLISM BOOST $38 · JUMP ROPE $19 · INFRARED LAMP $249 · PROTEIN BARS $34 · DETOX TEA $27 |
-| Cart chip | Added to cart · n/6 |
-| Error dialog | **CART ERROR** — "None of this is the thing." · 6 items · $416 · 0 habits |
-| Payoff | HERE'S THE ANNOYING PART / **Nothing in that cart has the answer.** / Sleep. Stress. How you eat. None of it has an Add to Cart button. / We turn the books on all of it into 12-minute listens. / MIRANNA |
-| CTA | read the caption ↓ |
+| Строка поиска (печатается) | `как быстро похудеть` |
+| Ценники | ЖИРОСЖИГАТЕЛЬ 4 490 ₽ · МЕТАБОЛИЗМ 3 290 ₽ · СКАКАЛКА 1 590 ₽ · ИК-ЛАМПА 21 900 ₽ · ПП-БАТОНЧИКИ 2 890 ₽ · ДЕТОКС-ЧАЙ 2 390 ₽ |
+| Чип корзины | В корзину · n/6 |
+| Ошибка | **ОШИБКА КОРЗИНЫ** — «Дело вообще не в этом.» · 6 товаров · 36 550 ₽ · 0 привычек |
+| Карточка 1 | САМОЕ ОБИДНОЕ / **Главное в корзину не кладётся.** / Сон. Стресс. Силовые. Как вы едите. Ни у чего из этого нет кнопки «В корзину». |
+| Карточка 2 | БЕСПЛАТНЫЙ ВЕБИНАР / **Почему вес встал после 30** / 8 октября · 18:00 МСК · онлайн · 30 мин + Q&A / Евгения Соколова — врач-эндокринолог, главный врач «Клиники Фомина» в Санкт-Петербурге / club.miranna.io |
+| CTA | читай кэпшн ↓ |
 
-## Instagram caption
+## Кэпшн для Instagram
 
-> $416 in the cart and it's still just Tuesday.
+> 36 550 ₽ в корзине — и всё та же среда.
 >
-> Search "how to lose weight fast" and the internet hands you a checkout page.
-> Fat burner. Metabolism booster. An infrared panel the size of a person.
-> Detox tea. A jump rope you will use twice.
+> Гуглишь «как быстро похудеть» — и интернет выдаёт чек. Жиросжигатель.
+> Разгонитель метаболизма. ИК-лампа в полный рост. Скакалка, которой
+> воспользуешься дважды. Детокс-чай.
 >
-> The books keep landing somewhere far less purchasable:
+> А то, что действительно держит вес, в корзину не кладётся.
 >
-> → Sleep — the one almost every author puts first
-> → Stress, because "busy" is not a neutral setting
-> → Eating enough earlier in the day, so 4pm isn't a negotiation
-> → Walking. Free, boring, and the one that actually sticks
-> → Your relationship with food, which no supplement is going to renegotiate for you
+> 8 октября в 18:00 МСК — бесплатный вебинар «Почему вес встал: что реально
+> держит килограммы после 30 — и как их сдвинуть».
 >
-> None of it has an Add to Cart button. That's the annoying part, and also the
-> cheap part.
+> Ведёт Евгения Соколова: врач-эндокринолог, главный врач «Клиники Фомина» в
+> Санкт-Петербурге, международный эксперт EASD, руководитель магистратуры ИТМО.
 >
-> We read the books on all of this and turned them into 12-minute listens —
-> Miranna, link in bio.
+> Что разберём:
 >
-> Not medical advice, just what the books say. Save this for the next 1am
-> search spiral.
+> → почему вес может не снижаться, даже если кажется, что вы едите немного — и
+> как отличить отёки, стресс, нарушения насыщения и «сахарные качели»
+> → что делает врач, когда вес встал: пошаговый алгоритм — что проверять и
+> корректировать сначала, а что часто вообще не имеет смысла
+> → силовые после 30: почему без них вес не держится и почему просто добавить
+> кардио недостаточно
+> → почему «дисциплина» часто не работает — и как выстроить систему питания и
+> привычек, которая держится на навыках, а не на силе воли
+> → два реальных клинических кейса: женщины 28 и 35+
+> → ваш вопрос эндокринологу прямо во время эфира
+>
+> Онлайн, 30 минут контента + 15 минут Q&A. Бесплатно.
+>
+> Регистрация → club.miranna.io (ссылка в шапке профиля)
+>
+> Сохрани, чтобы не потерять.
 
-### Hashtags
+### Хэштеги
 
-`#womenshealth #womenswellness #wellnessover30 #healthyhabits #nutritiontips
-#selfcarethatworks #bookrecommendations #audiosummary #womensupportingwomen
-#dietculture #intuitiveeating #habitbuilding`
+`#женскоездоровье #вебинар #эндокринолог #весвстал #похудениепосле30
+#здоровыепривычки #женщинампосле30 #осознанноепитание #силовые #миранна`
 
-## Alternate search-bar hooks (A/B)
+## Альтернативные запросы в строке поиска (A/B)
 
-Swap `SEARCH_QUERY` in `src/theme.ts`; everything else retimes automatically.
+Меняется `SEARCH_QUERY` в `src/theme.ts`, остальное перетаймливается само.
 
-1. `how to lose weight fast`
-2. `how to fix my hormones`
-3. `why am i so tired all the time`
-4. `how to stop the 3pm crash`
-5. `best supplements for bloating`
-6. `how to speed up my metabolism`
+1. `как быстро похудеть`
+2. `почему вес встал`
+3. `как разогнать метаболизм`
+4. `почему я не худею если мало ем`
+5. `как убрать отёки`
 
-Queries 2 and 5 sit closest to medical territory — if either is used, keep the
-payoff strictly on the "can't be bought" framing and do not add symptoms or
-outcomes to the caption.
+Вариант 2 ближе всего к заголовку вебинара — сильнее связка ролика с оффером.
 
-## Guardrails applied
+## Ограничения и как они соблюдены
 
-- No diagnosis, treatment, dosage or clinical claim anywhere in the video or
-  caption. The products are shown as *purchases*, never assessed as treatments.
-- The payoff makes no promise about weight. Its claim is narrower and safe:
-  these things cannot be bought.
-- The listed habits are attributed to the books, not asserted as Miranna's
-  findings, and the caption says outright it is not medical advice.
-- No banned AI phrasing.
+- Ролик и кэпшн не ставят диагнозов, не назначают лечение и не обещают
+  результат. Товары показаны как **покупки**, а не оценены как средства —
+  ни одно из них не названо неработающим.
+- Финал ролика утверждает узкое и безопасное: это **не кладётся в корзину**.
+- Клиническая часть — программа вебинара — идёт **с атрибуцией спикеру**:
+  Евгения Соколова, врач-эндокринолог. Miranna от своего лица медицинских
+  заявлений не делает. Это снимает конфликт с правилом CLAUDE.md «у Miranna
+  нет врачей»: врач здесь есть, и он назван.
+- Все формулировки программы и регалии спикера взяты со страницы вебинара
+  дословно, ничего не додумано.
+- Запрещённых AI-штампов нет.
 
-## Production notes
+## Заметки по продакшену
 
-- Rendered silent-ish: only UI sound design (keystrokes, pops, clicks, cart
-  ding, error buzz). **Add a trending audio track in the Instagram editor** and
-  duck the built-in SFX to taste — Reels reach depends on library audio.
-- 1080×1920, 30fps, 23.4s.
+- **Язык — русский** по прямому указанию: это отменяет правило CLAUDE.md об
+  американском английском для этого ролика.
+- Звук — только UI-саунд-дизайн (клавиши, попы, клики, динь корзины,
+  error-зуммер, два чайма на финале). **Трендовый трек накладывается в
+  редакторе Instagram** — без него охватов у Reels не будет.
+- Знак ₽ нарисован SVG-глифом: в субсетах Inter/Playfair нет U+20BD.
+- 1080×1920, 30 fps, 21.3 с.

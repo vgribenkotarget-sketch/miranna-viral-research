@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, random, spring, Easing } from "remotion";
 import { COLORS } from "./theme";
 import { UI_FONT } from "./fonts";
+import { Ruble } from "./UI";
 import { CART } from "./products/catalog";
 
 // The moment the cart is full: three red flashes, a torn-tape glitch, a strike
@@ -152,7 +153,7 @@ export const ErrorLayer: React.FC<{
               color: COLORS.white,
             }}
           >
-            CART ERROR
+            ОШИБКА КОРЗИНЫ
           </span>
         </div>
         <div style={{ padding: "40px 40px 34px" }}>
@@ -164,7 +165,7 @@ export const ErrorLayer: React.FC<{
               lineHeight: 1.18,
             }}
           >
-            None of this is the thing.
+            Дело вообще не в этом.
           </div>
           <div
             style={{
@@ -172,9 +173,13 @@ export const ErrorLayer: React.FC<{
               fontSize: 34,
               fontWeight: 500,
               color: COLORS.inkSoft,
+              display: "flex",
+              alignItems: "center",
             }}
           >
-            6 items · $416 · 0 habits
+            6 товаров · 36 550
+            <Ruble size={28} color={COLORS.inkSoft} />
+            <span style={{ marginLeft: 10 }}>· 0 привычек</span>
           </div>
           <div
             style={{
@@ -194,7 +199,7 @@ export const ErrorLayer: React.FC<{
                 color: COLORS.inkSoft,
               }}
             >
-              OK
+              ОК
             </div>
           </div>
         </div>

@@ -53,5 +53,6 @@ export const Soundtrack: React.FC = () => (
 
     <Hit from={T.errorStart} name="error" volume={0.9} />
     <Hit from={T.payoffStart} name="chime" volume={0.6} />
+    <Hit from={T.payoffStart + T.payoffSecond} name="chime" volume={0.45} />
   </>
 );

@@ -97,7 +97,7 @@ export const Reel: React.FC = () => {
   const activeChip = BEATS.reduce<{ progress: number; count: number } | null>(
     (acc, b, i) => {
       const start = b.pressAt;
-      const end = b.flightTo + 14;
+      const end = b.flightTo + 8;
       if (frame >= start && frame < end) {
         return { progress: (frame - start) / (end - start), count: i + 1 };
       }

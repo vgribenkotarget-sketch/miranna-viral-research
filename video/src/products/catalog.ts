@@ -1,5 +1,7 @@
 // One entry per product: where the sticker sits on the page, where it lands
 // inside the cart, and the price badge shown while it is still "for sale".
+// Prices are roubles; the ₽ sign is drawn as SVG because the vendored font
+// subsets do not carry U+20BD.
 //
 // PHOTO SLOT: drop a cut-out PNG into public/products/ and set `photo` to its
 // filename. The sticker renders the photo instead of the vector art, with no
@@ -28,8 +30,8 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "fatBurner",
     art: "fatBurner",
-    label: "FAT BURNER",
-    price: "$49",
+    label: "ЖИРОСЖИГАТЕЛЬ",
+    price: "4 490",
     x: 190,
     y: 500,
     w: 230,
@@ -43,8 +45,8 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "metabolism",
     art: "metabolism",
-    label: "METABOLISM",
-    price: "$38",
+    label: "МЕТАБОЛИЗМ",
+    price: "3 290",
     x: 890,
     y: 490,
     w: 190,
@@ -58,8 +60,8 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "rope",
     art: "rope",
-    label: "JUMP ROPE",
-    price: "$19",
+    label: "СКАКАЛКА",
+    price: "1 590",
     x: 205,
     y: 900,
     w: 250,
@@ -73,8 +75,8 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "lamp",
     art: "lamp",
-    label: "INFRARED LAMP",
-    price: "$249",
+    label: "ИК-ЛАМПА",
+    price: "21 900",
     x: 905,
     y: 1000,
     w: 180,
@@ -88,8 +90,8 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "bars",
     art: "bars",
-    label: "PROTEIN BARS",
-    price: "$34",
+    label: "ПП-БАТОНЧИКИ",
+    price: "2 890",
     x: 270,
     y: 1490,
     w: 300,
@@ -103,8 +105,8 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "tea",
     art: "tea",
-    label: "DETOX TEA",
-    price: "$27",
+    label: "ДЕТОКС-ЧАЙ",
+    price: "2 390",
     x: 850,
     y: 1470,
     w: 220,
