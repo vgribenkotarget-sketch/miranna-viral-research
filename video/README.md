@@ -65,5 +65,15 @@ so the rouble sign is drawn as SVG (`Ruble` in `src/UI.tsx`).
 
 ## The webinar
 
-`WEBINAR` in `src/theme.ts` holds the title, date, format, speaker and URL
-shown on the closing card. Change the offer there, not in the component.
+`WEBINAR` in `src/theme.ts` holds everything the closing card prints: club
+name, the lead line, the webinar title, date, speaker and CTA. Change the offer
+there, not in the component. The speaker portrait lives in
+`public/speakers/`; `SpeakerPhoto` in `src/Payoff.tsx` crops it to the face,
+and that crop offset is the one thing to retune if the photo is replaced.
+
+## Instagram safe area
+
+Instagram covers roughly the bottom 320px of a Reel with the caption, handle
+and audio row, and the right edge with the action rail. The closing CTA and
+the "В корзину" chip are both placed above that band — keep new bottom-edge
+elements out of it.

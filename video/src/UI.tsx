@@ -254,7 +254,7 @@ export const AddedChip: React.FC<{
     <div
       style={{
         position: "absolute",
-        top: 1620,
+        top: 726,
         left: 0,
         width: "100%",
         display: "flex",

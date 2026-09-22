@@ -1,5 +1,12 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, Easing } from "remotion";
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  interpolate,
+  spring,
+  staticFile,
+} from "remotion";
 import { COLORS, T, WEBINAR } from "./theme";
 import { DISPLAY_FONT, UI_FONT } from "./fonts";
 
@@ -111,6 +118,33 @@ const PointCard: React.FC<{ readonly local: number; readonly fps: number }> = ({
   );
 };
 
+// The portrait is a square studio shot; this box crops in on the face.
+const SpeakerPhoto: React.FC = () => (
+  <div
+    style={{
+      position: "relative",
+      width: 190,
+      height: 190,
+      flexShrink: 0,
+      borderRadius: 34,
+      overflow: "hidden",
+      boxShadow: "0 16px 30px rgba(80,52,42,0.22)",
+    }}
+  >
+    <Img
+      src={staticFile(WEBINAR.photo)}
+      style={{
+        position: "absolute",
+        width: 300,
+        height: 300,
+        maxWidth: "none",
+        left: -49,
+        top: 2,
+      }}
+    />
+  </div>
+);
+
 const WebinarCard: React.FC<{
   readonly local: number;
   readonly fps: number;
@@ -120,7 +154,7 @@ const WebinarCard: React.FC<{
     fps,
     config: { damping: 200, mass: 0.5, stiffness: 95 },
   });
-  const zoom = interpolate(local, [0, 110], [1.05, 1], {
+  const zoom = interpolate(local, [0, 120], [1.05, 1], {
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.quad),
   });
@@ -135,62 +169,39 @@ const WebinarCard: React.FC<{
     >
       <Card zoom={zoom}>
         <Line local={local} fps={fps} delay={6}>
-          <Eyebrow>БЕСПЛАТНЫЙ ВЕБИНАР</Eyebrow>
+          <Eyebrow>{WEBINAR.club}</Eyebrow>
         </Line>
 
         <Line local={local} fps={fps} delay={12}>
           <div
             style={{
               fontFamily: DISPLAY_FONT,
-              fontSize: 82,
+              fontSize: 64,
               fontWeight: 700,
-              lineHeight: 1.1,
-              letterSpacing: -1,
+              lineHeight: 1.16,
+              letterSpacing: -0.5,
               fontVariantNumeric: "lining-nums",
               fontFeatureSettings: '"lnum" 1, "onum" 0',
               color: COLORS.ink,
             }}
           >
-            {WEBINAR.headline[0]}
+            {WEBINAR.lead[0]}
             <br />
-            {WEBINAR.headline[1]}
+            {WEBINAR.lead[1]}
           </div>
         </Line>
 
-        <Line local={local} fps={fps} delay={24}>
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            {[WEBINAR.when, WEBINAR.format].map((chip) => (
-              <span
-                key={chip}
-                style={{
-                  padding: "12px 24px",
-                  borderRadius: 22,
-                  background: COLORS.roseWash,
-                  fontFamily: UI_FONT,
-                  fontSize: 30,
-                  fontWeight: 600,
-                  color: COLORS.roseDeep,
-                }}
-              >
-                {chip}
-              </span>
-            ))}
-          </div>
-        </Line>
-
-        {/* the clinical half of the promise is the speaker's, so she is named */}
-        <Line local={local} fps={fps} delay={34}>
+        {/* the clinical half of the promise is the speaker's, so she is shown */}
+        <Line local={local} fps={fps} delay={26}>
           <div
             style={{
               display: "flex",
-              gap: 24,
-              alignItems: "stretch",
-              marginTop: 4,
+              gap: 28,
+              alignItems: "center",
+              marginTop: 6,
             }}
           >
-            <div
-              style={{ width: 6, borderRadius: 3, background: COLORS.rose }}
-            />
+            <SpeakerPhoto />
             <div>
               <div
                 style={{
@@ -204,11 +215,11 @@ const WebinarCard: React.FC<{
               </div>
               <div
                 style={{
-                  marginTop: 6,
+                  marginTop: 8,
                   fontFamily: UI_FONT,
-                  fontSize: 31,
+                  fontSize: 30,
                   fontWeight: 500,
-                  lineHeight: 1.34,
+                  lineHeight: 1.36,
                   color: COLORS.inkSoft,
                 }}
               >
@@ -220,41 +231,40 @@ const WebinarCard: React.FC<{
           </div>
         </Line>
 
-        {/* the URL bar rhymes with the search field the Reel opened on */}
-        <Line local={local} fps={fps} delay={46}>
+        <Line local={local} fps={fps} delay={38}>
           <div
             style={{
-              marginTop: 10,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 20,
-              alignSelf: "flex-start",
-              padding: "20px 38px",
-              borderRadius: 48,
-              background: COLORS.white,
-              border: `3px solid ${COLORS.rose}`,
-              boxShadow: "0 14px 30px rgba(80,52,42,0.14)",
+              display: "flex",
+              gap: 24,
+              alignItems: "stretch",
+              marginTop: 8,
             }}
           >
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="9" stroke={COLORS.roseDeep} strokeWidth="2.2" />
-              <path
-                d="M3 12h18M12 3c4 4.5 4 13.5 0 18C8 16.5 8 7.5 12 3z"
-                stroke={COLORS.roseDeep}
-                strokeWidth="2.2"
-              />
-            </svg>
-            <span
-              style={{
-                fontFamily: UI_FONT,
-                fontSize: 44,
-                fontWeight: 700,
-                color: COLORS.ink,
-                letterSpacing: -0.5,
-              }}
-            >
-              {WEBINAR.url}
-            </span>
+            <div style={{ width: 6, borderRadius: 3, background: COLORS.rose }} />
+            <div>
+              <div
+                style={{
+                  fontFamily: UI_FONT,
+                  fontSize: 40,
+                  fontWeight: 600,
+                  lineHeight: 1.28,
+                  color: COLORS.ink,
+                }}
+              >
+                {WEBINAR.title}
+              </div>
+              <div
+                style={{
+                  marginTop: 10,
+                  fontFamily: UI_FONT,
+                  fontSize: 34,
+                  fontWeight: 700,
+                  color: COLORS.roseDeep,
+                }}
+              >
+                {WEBINAR.when}
+              </div>
+            </div>
           </div>
         </Line>
       </Card>
@@ -262,14 +272,14 @@ const WebinarCard: React.FC<{
       <div
         style={{
           position: "absolute",
-          bottom: 140,
+          bottom: 340,
           left: 0,
           width: "100%",
           display: "flex",
           justifyContent: "center",
         }}
       >
-        <Line local={local} fps={fps} delay={58}>
+        <Line local={local} fps={fps} delay={48}>
           <div
             style={{
               display: "flex",
@@ -285,16 +295,16 @@ const WebinarCard: React.FC<{
               transform: `scale(${ctaPulse})`,
             }}
           >
-            читай кэпшн
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
               <path
-                d="M12 4v15M5.5 12.5L12 19l6.5-6.5"
+                d="M12 20V5M5.5 11.5L12 5l6.5 6.5"
                 stroke="#FFFFFF"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
+            {WEBINAR.cta}
           </div>
         </Line>
       </div>

@@ -35,21 +35,27 @@ export const T = {
   payoffStart: 426,
   // second payoff card (the webinar), as an offset inside the payoff scene
   payoffSecond: 78,
-  total: 640,
+  total: 660,
 } as const;
 
 export const SEARCH_QUERY = "как быстро похудеть";
 
-// The webinar the Reel sells at the end. Taken verbatim from the landing page —
-// the clinical framing belongs to the speaker, not to Miranna's own voice.
+// The webinar the Reel sells at the end. Taken from the landing page — the
+// clinical framing belongs to the speaker, not to Miranna's own voice.
+// It is a paid Biohacking Club webinar; the Reel names no price and sends
+// people to the bio link.
 export const WEBINAR = {
-  url: "club.miranna.io",
-  headline: ["Почему вес встал", "после 30"],
+  club: "БИОХАКИНГ КЛУБ MIRANNA",
+  lead: ["Разберём наконец с врачом,", "что действительно работает."],
+  title: "«Почему вес встал после 30»",
   when: "8 октября · 18:00 МСК",
-  format: "онлайн · 30 мин + Q&A",
   speaker: "Евгения Соколова",
   speakerRole: [
     "врач-эндокринолог, главный врач",
-    "«Клиники Фомина» в Санкт-Петербурге",
+    "«Клиники Фомина», Санкт-Петербург",
   ],
+  photo: "speakers/sokolova.png",
+  cta: "регистрация — ссылка в био",
+  // kept for the caption and the docs; the card itself no longer prints it
+  url: "club.miranna.io",
 } as const;
