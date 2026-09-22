@@ -75,10 +75,6 @@ const PointCard: React.FC<{ readonly local: number; readonly fps: number }> = ({
   return (
     <Card zoom={zoom}>
       <Line local={local} fps={fps} delay={6}>
-        <Eyebrow>САМОЕ ОБИДНОЕ</Eyebrow>
-      </Line>
-
-      <Line local={local} fps={fps} delay={12}>
         <div
           style={{
             fontFamily: DISPLAY_FONT,
@@ -95,7 +91,7 @@ const PointCard: React.FC<{ readonly local: number; readonly fps: number }> = ({
         </div>
       </Line>
 
-      <Line local={local} fps={fps} delay={26}>
+      <Line local={local} fps={fps} delay={20}>
         <div
           style={{
             fontFamily: UI_FONT,
