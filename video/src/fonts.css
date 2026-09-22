@@ -1,0 +1,19 @@
+/* Fonts are vendored into the repo: the render machine has no trusted route to
+   the Google Fonts CDN, and a self-contained project renders identically
+   anywhere. Both files are variable, so one face per family covers the range. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("./assets/fonts/Inter-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("./assets/fonts/Fraunces-variable.woff2") format("woff2");
+}
