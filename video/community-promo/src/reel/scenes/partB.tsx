@@ -30,9 +30,9 @@ const window = (frame: number, inAt: number, outAt: number, len = 10) =>
   });
 
 const STATS = [
-  { value: "100+", label: "врачей в команде", at: 198 },
-  { value: "35 000+", label: "пациентов в год", at: 262 },
-  { value: "20", label: "стран, где она обучает эндокринологов", at: 344 },
+  { value: "100+", label: "врачей в команде", at: 150 },
+  { value: "35 000+", label: "пациентов в год", at: 215 },
+  { value: "20", label: "стран, где она обучает эндокринологов", at: 280 },
 ];
 
 export const Speaker: React.FC = () => {
@@ -45,14 +45,14 @@ export const Speaker: React.FC = () => {
       <Clip
         src="clips/doctor-desk.mp4"
         darken={0.46}
-        opacity={window(frame, 0, 150, 12)}
+        opacity={window(frame, 0, 160, 12)}
         position="center 25%"
       />
       <Clip
         src="clips/doctor-desk.mp4"
         darken={0.5}
         startFrom={260}
-        opacity={window(frame, 430, 560, 12)}
+        opacity={window(frame, 300, 440, 12)}
         position="center 40%"
       />
       <Stage bg="transparent" grid={false}>
@@ -95,7 +95,7 @@ export const Speaker: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 108, 16), 30),
+          ...riseStyle(enter(frame, 60, 16), 30),
           marginTop: 30,
           fontSize: 42,
           fontWeight: 600,
@@ -109,13 +109,13 @@ export const Speaker: React.FC = () => {
 
       <Annotate
         kind="circle"
-        at={280}
+        at={232}
         duration={16}
         color={C.mint}
-        width={420}
-        height={150}
+        width={430}
+        height={128}
         stroke={9}
-        style={{ left: 50, top: 900 }}
+        style={{ left: 46, top: 710 }}
       />
       <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 20 }}>
         {STATS.map((s) => {
@@ -153,7 +153,7 @@ export const Speaker: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 462, 18), 34),
+          ...riseStyle(enter(frame, 380, 18), 34),
           marginTop: 34,
           fontSize: 40,
           fontWeight: 700,
@@ -171,7 +171,7 @@ export const Speaker: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 578, 20), 36),
+          ...riseStyle(enter(frame, 480, 20), 36),
           marginTop: 34,
           fontFamily: F.serif,
           fontStyle: "italic",
@@ -197,12 +197,12 @@ export const Agenda: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
-      <Clip src="clips/meal.mp4" darken={0.48} opacity={window(frame, 0, 100, 10)} position="center 30%" />
-      <Clip src="clips/apple.mp4" darken={0.46} opacity={window(frame, 100, 205, 10)} position="center 30%" />
-      <Clip src="clips/wraps.mp4" darken={0.46} opacity={window(frame, 378, 424, 8)} position="center 30%" />
-      <Clip src="clips/trx.mp4" darken={0.46} opacity={window(frame, 424, 462, 8)} position="center 35%" />
-      <Clip src="clips/boxjump.mp4" darken={0.46} opacity={window(frame, 462, 496, 8)} position="center 40%" />
-      <Clip src="clips/tape.mp4" darken={0.44} opacity={window(frame, 496, 640, 10)} position="center 35%" />
+      <Clip src="clips/meal.mp4" darken={0.48} opacity={window(frame, 0, 90, 10)} position="center 30%" />
+      <Clip src="clips/apple.mp4" darken={0.46} opacity={window(frame, 85, 175, 10)} position="center 30%" />
+      <Clip src="clips/wraps.mp4" darken={0.46} opacity={window(frame, 358, 408, 8)} position="center 30%" />
+      <Clip src="clips/trx.mp4" darken={0.46} opacity={window(frame, 408, 448, 8)} position="center 35%" />
+      <Clip src="clips/boxjump.mp4" darken={0.46} opacity={window(frame, 448, 480, 8)} position="center 40%" />
+      <Clip src="clips/tape.mp4" darken={0.44} opacity={window(frame, 480, 620, 10)} position="center 35%" />
       <Stage bg="transparent" grid={false}>
       <div style={riseStyle(enter(frame, 0, 12), 20)}>
         <Kicker>Разберём</Kicker>
@@ -224,7 +224,7 @@ export const Agenda: React.FC = () => {
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 30 }}>
         {CHIPS.map((chip, i) => {
-          const p = bounce(frame, fps, 62 + i * 30);
+          const p = bounce(frame, fps, 60 + i * 25);
           return (
             <div
               key={chip}
@@ -248,7 +248,7 @@ export const Agenda: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 208, 16), 26),
+          ...riseStyle(enter(frame, 178, 16), 26),
           marginTop: 30,
           fontSize: 40,
           fontWeight: 600,
@@ -260,8 +260,8 @@ export const Agenda: React.FC = () => {
 
       <div style={{ marginTop: 34, display: "flex", flexDirection: "column", gap: 16 }}>
         {[
-          { text: "С чего начинает врач, а что проверять бессмысленно", at: 270 },
-          { text: "Силовые: сколько нужно и как начать после 30", at: 400 },
+          { text: "С чего начинает врач, а что проверять бессмысленно", at: 245 },
+          { text: "Силовые: сколько нужно и как начать после 30", at: 370 },
         ].map((row) => {
           const p = enter(frame, row.at, 16);
           return (
@@ -286,21 +286,22 @@ export const Agenda: React.FC = () => {
 
       <Annotate
         kind="circle"
-        at={512}
+        at={495}
         duration={16}
         color={C.mint}
-        width={520}
-        height={190}
+        width={480}
+        height={168}
         stroke={10}
-        style={{ left: 50, top: 1090 }}
+        style={{ left: 46, top: 1146 }}
       />
       <div
         style={{
-          marginTop: 38,
+          marginTop: 30,
           display: "flex",
-          alignItems: "baseline",
-          gap: 24,
-          opacity: Math.min(1, bounce(frame, fps, 492) * 1.4),
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: 6,
+          opacity: Math.min(1, bounce(frame, fps, 480) * 1.4),
           transform: `translateY(${(1 - bounce(frame, fps, 492)) * 40}px)`,
         }}
       >
@@ -315,25 +316,25 @@ export const Agenda: React.FC = () => {
         >
           28 и 35
         </div>
-        <div style={{ fontSize: 36, fontWeight: 600, color: "#fff", maxWidth: 380, lineHeight: 1.2 }}>
+        <div style={{ fontSize: 38, fontWeight: 600, color: "#fff", maxWidth: 520, lineHeight: 1.2 }}>
           два клинических кейса, с цифрами и сроками
         </div>
       </div>
       </Stage>
-      <Flash at={100} len={4} />
-      <Flash at={378} len={4} />
-      <Flash at={424} len={4} />
-      <Flash at={462} len={4} />
-      <Flash at={496} color={C.mint} len={5} />
+      <Flash at={90} len={4} />
+      <Flash at={358} len={4} />
+      <Flash at={408} len={4} />
+      <Flash at={448} len={4} />
+      <Flash at={480} color={C.mint} len={5} />
     </AbsoluteFill>
   );
 };
 
 const TAKEAWAYS = [
-  { text: "Схема застоя веса по симптомам", at: 8, mark: "поймёте, какой сценарий про вас" },
-  { text: "Алгоритм: что корректировать первым, а на что не тратить силы и деньги", at: 118 },
-  { text: "Приёмы, как закрепить новое действие без силы воли", at: 308 },
-  { text: "Чек-лист: когда идти к врачу и что делать не нужно", at: 404 },
+  { text: "Схема застоя веса по симптомам", at: 0, mark: "поймёте, какой сценарий про вас" },
+  { text: "Алгоритм: что корректировать первым, а на что не тратить силы и деньги", at: 103 },
+  { text: "Приёмы, как закрепить новое действие без силы воли", at: 226 },
+  { text: "Чек-лист: когда идти к врачу и что делать не нужно", at: 328 },
 ];
 
 export const Takeaways: React.FC = () => {
@@ -468,7 +469,7 @@ export const Question: React.FC = () => {
         width={640}
         height={170}
         stroke={10}
-        style={{ left: 50, top: 760 }}
+        style={{ left: 50, top: 678 }}
       />
       <div
         style={{
@@ -518,9 +519,9 @@ export const Final: React.FC = () => {
         duration={16}
         color={C.mint}
         width={600}
-        height={150}
+        height={140}
         stroke={11}
-        style={{ left: 46, top: 752 }}
+        style={{ left: 46, top: 648 }}
       />
       <div
         style={{

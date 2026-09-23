@@ -1,5 +1,5 @@
 export const FPS = 30;
-export const DURATION = 3850; // 128.3 s — both voiceover parts, joined
+export const DURATION = 3700; // 123.3 s — the avatar's own track, trimmed after "Ждём вас"
 
 export type SceneId =
   | "market"
@@ -15,23 +15,23 @@ export type SceneId =
   | "final";
 
 /**
- * Boundaries come from aligning every sentence of the script to the joined
- * voiceover: ffmpeg silence detection gives the real pauses, the sentences are
- * fitted between them by length. Each scene starts on the sentence it shows.
+ * Boundaries are aligned to the audio that comes with the avatar clip, so the
+ * lip sync stays intact: ffmpeg silence detection finds the pauses, the script
+ * sentences are fitted between them, and each scene starts on its sentence.
  */
 export const SCENES: { id: SceneId; from: number; to: number }[] = [
-  { id: "market", from: 0, to: 309 },
-  { id: "trials", from: 309, to: 620 },
-  { id: "terms", from: 620, to: 963 },
-  { id: "doctor", from: 963, to: 1241 },
-  { id: "event", from: 1241, to: 1492 },
-  { id: "speaker", from: 1492, to: 2316 },
-  { id: "agenda", from: 2316, to: 2974 },
-  { id: "takeaways", from: 2974, to: 3475 },
-  { id: "nodiscipline", from: 3475, to: 3570 },
-  { id: "question", from: 3570, to: 3708 },
-  { id: "final", from: 3708, to: DURATION },
+  { id: "market", from: 0, to: 326 },
+  { id: "trials", from: 326, to: 621 },
+  { id: "terms", from: 621, to: 979 },
+  { id: "doctor", from: 979, to: 1229 },
+  { id: "event", from: 1229, to: 1535 },
+  { id: "speaker", from: 1535, to: 2245 },
+  { id: "agenda", from: 2245, to: 2873 },
+  { id: "takeaways", from: 2873, to: 3282 },
+  { id: "nodiscipline", from: 3282, to: 3345 },
+  { id: "question", from: 3345, to: 3521 },
+  { id: "final", from: 3521, to: DURATION },
 ];
 
-// Bottom-right block stays empty: the avatar is composited there later.
-export const AVATAR_ZONE = { width: 520, height: 560 };
+/** The presenter bubble sits bottom-right; type keeps clear of this block. */
+export const AVATAR = { size: 470, right: 40, bottom: 240 };

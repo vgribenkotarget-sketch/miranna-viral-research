@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { Grain, INK, Progress } from "./fx";
+import { Avatar, Grain, INK, Progress } from "./fx";
 import { Agenda, Final, NoDiscipline, Question, Speaker, Takeaways } from "./scenes/partB";
 import { Doctor, Event, Market, Terms, Trials } from "./scenes/partA";
 import { SCENES, SceneId } from "./timeline";
@@ -47,9 +47,10 @@ export const Reel: React.FC = () => {
           </Sequence>
         );
       })}
+      <Avatar />
       <Grain opacity={0.13} />
       <Progress />
-      <Audio src={staticFile("vo.mp3")} />
+      <Audio src={staticFile("vo-avatar.mp3")} />
     </AbsoluteFill>
   );
 };

@@ -9,7 +9,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { C, F } from "../promo/theme";
-import { DURATION } from "./timeline";
+import { AVATAR, DURATION } from "./timeline";
 
 export const INK = "#080A10";
 
@@ -208,8 +208,8 @@ export const Stage: React.FC<{
       style={{
         paddingLeft: 84,
         paddingRight: 84,
-        paddingTop: 380,
-        paddingBottom: 560,
+        paddingTop: 360,
+        paddingBottom: 720,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -355,4 +355,42 @@ export const Punch: React.FC<{ at: number; amount?: number; children: React.Reac
   const frame = useCurrentFrame();
   const s = 1 + Math.max(0, 1 - Math.abs(frame - at) / 8) * amount;
   return <AbsoluteFill style={{ transform: `scale(${s})` }}>{children}</AbsoluteFill>;
+};
+
+/** Presenter bubble: the avatar clip, circle-masked into the bottom-right corner. */
+export const Avatar: React.FC = () => {
+  // The face sits in the upper third of the source frame, so the crop is taken
+  // from a 900x900 square around it and scaled into the bubble.
+  const CROP = 900;
+  const OFFSET_X = 90;
+  const OFFSET_Y = 250;
+  const k = AVATAR.size / CROP;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        right: AVATAR.right,
+        bottom: AVATAR.bottom,
+        width: AVATAR.size,
+        height: AVATAR.size,
+        borderRadius: AVATAR.size,
+        overflow: "hidden",
+        border: "6px solid rgba(255,255,255,0.9)",
+        boxShadow: "0 30px 80px rgba(0,0,0,0.55)",
+      }}
+    >
+      <OffthreadVideo
+        src={staticFile("avatar.mp4")}
+        muted
+        style={{
+          position: "absolute",
+          width: 1080 * k,
+          height: 1920 * k,
+          left: -OFFSET_X * k,
+          top: -OFFSET_Y * k,
+          maxWidth: "none",
+        }}
+      />
+    </div>
+  );
 };

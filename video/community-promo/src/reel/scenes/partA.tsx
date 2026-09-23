@@ -51,19 +51,19 @@ const window = (frame: number, inAt: number, outAt: number, len = 10) =>
 export const Market: React.FC = () => {
   const frame = useCurrentFrame();
   const value = Math.round(
-    interpolate(frame, [26, 95], [0, 388], {
+    interpolate(frame, [8, 68], [0, 388], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: EASE_OUT,
     }),
   );
-  const pulse = 1 + Math.max(0, 1 - Math.abs(frame - 95) / 12) * 0.04;
+  const pulse = 1 + Math.max(0, 1 - Math.abs(frame - 68) / 12) * 0.04;
 
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
       <Clip src="clips/pills-bowl.mp4" darken={0.46} position="center 40%" />
       <Stage bg="transparent" grid={false}>
-        <Glow color="rgba(61,229,168,0.14)" x={430} y={760} size={1000} />
+        <Glow color="rgba(61,229,168,0.05)" x={430} y={700} size={900} />
         <div style={riseStyle(enter(frame, 0, 12), 24)}>
           <Kicker>Индустрия похудения · 2026</Kicker>
         </div>
@@ -81,7 +81,7 @@ export const Market: React.FC = () => {
               color: "#fff",
               letterSpacing: -2,
               paddingBottom: 18,
-              opacity: enter(frame, 80, 16),
+              opacity: enter(frame, 60, 16),
             }}
           >
             млрд
@@ -90,7 +90,7 @@ export const Market: React.FC = () => {
 
         <div
           style={{
-            ...riseStyle(enter(frame, 108, 16), 26),
+            ...riseStyle(enter(frame, 95, 16), 26),
             marginTop: 24,
             fontSize: 46,
             fontWeight: 600,
@@ -102,17 +102,17 @@ export const Market: React.FC = () => {
 
         <Annotate
           kind="circle"
-          at={96}
+          at={70}
           duration={16}
           color={C.mint}
           width={690}
           height={250}
           stroke={10}
-          style={{ left: 34, top: 636 }}
+          style={{ left: 34, top: 540 }}
         />
         <div
           style={{
-            ...riseStyle(enter(frame, 196, 18), 40),
+            ...riseStyle(enter(frame, 187, 18), 40),
             marginTop: 46,
             paddingTop: 34,
             borderTop: "3px solid rgba(255,255,255,0.2)",
@@ -125,12 +125,12 @@ export const Market: React.FC = () => {
         >
           Значительная часть — за слова,
           <br />
-          <Mark at={214} color={C.coral} textColor="#fff">
+          <Mark at={205} color={C.coral} textColor="#fff">
             которых нет в медицине
           </Mark>
         </div>
       </Stage>
-      <Flash at={95} color={C.mint} />
+      <Flash at={68} color={C.mint} />
     </AbsoluteFill>
   );
 };
@@ -144,28 +144,28 @@ export const Trials: React.FC = () => {
       extrapolateRight: "clamp",
     }),
   );
-  const collapse = interpolate(frame, [158, 170], [1, 0], {
+  const collapse = interpolate(frame, [166, 178], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const zero = bounce(frame, fps, 168);
+  const zero = bounce(frame, fps, 176);
 
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
       <Clip
         src="clips/pour.mp4"
         darken={0.48}
-        opacity={window(frame, 0, 84, 8)}
+        opacity={window(frame, 0, 80, 8)}
         position="center 45%"
       />
       <Clip
         src="clips/handful.mp4"
         darken={0.48}
-        opacity={window(frame, 84, 150, 10)}
+        opacity={window(frame, 80, 160, 10)}
         position="center 35%"
       />
       <Stage bg="transparent" grid={false}>
-        <Glow color="rgba(61,229,168,0.12)" x={430} y={820} size={980} />
+        <Glow color="rgba(61,229,168,0.05)" x={430} y={760} size={900} />
         <div style={riseStyle(enter(frame, 0, 10), 20)}>
           <Kicker>Университет Сиднея</Kicker>
         </div>
@@ -235,7 +235,7 @@ export const Trials: React.FC = () => {
             </div>
             <Annotate
               kind="circle"
-              at={182}
+              at={190}
               duration={16}
               color={C.mint}
               width={360}
@@ -251,7 +251,7 @@ export const Trials: React.FC = () => {
                 marginTop: 18,
                 maxWidth: 820,
                 lineHeight: 1.22,
-                opacity: enter(frame, 196, 14),
+                opacity: enter(frame, 190, 14),
               }}
             >
               дали клинически значимое снижение веса
@@ -267,7 +267,7 @@ export const Trials: React.FC = () => {
                 fontSize: 44,
                 fontWeight: 800,
                 letterSpacing: 1,
-                transform: `rotate(-3deg) scale(${bounce(frame, fps, 292)})`,
+                transform: `rotate(-3deg) scale(${bounce(frame, fps, 272)})`,
               }}
             >
               НИ ОДНА
@@ -275,8 +275,8 @@ export const Trials: React.FC = () => {
           </div>
         </div>
       </Stage>
-      <Flash at={160} />
-      <Flash at={292} color={C.coral} len={5} />
+      <Flash at={168} />
+      <Flash at={272} color={C.coral} len={5} />
     </AbsoluteFill>
   );
 };
@@ -294,8 +294,8 @@ export const Terms: React.FC = () => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const smoothie = window(frame, 128, 206, 10);
-  const drink = window(frame, 206, 292, 10);
+  const smoothie = window(frame, 135, 215, 10);
+  const drink = window(frame, 215, 300, 10);
 
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
@@ -349,7 +349,7 @@ export const Terms: React.FC = () => {
 
         {/* Sticker pass: the word gets slapped onto the footage. */}
         <div style={{ position: "absolute", left: 84, top: 620, opacity: smoothie }}>
-          <Sticker scale={bounce(frame, fps, 140)} rotate={-6} size={104}>
+          <Sticker scale={bounce(frame, fps, 145)} rotate={-6} size={104}>
             Детокс
           </Sticker>
           <Annotate
@@ -364,7 +364,7 @@ export const Terms: React.FC = () => {
           />
           <div
             style={{
-              ...riseStyle(enter(frame, 158, 14), 24),
+              ...riseStyle(enter(frame, 165, 14), 24),
               marginTop: 28,
               fontSize: 44,
               fontWeight: 700,
@@ -376,13 +376,13 @@ export const Terms: React.FC = () => {
         </div>
 
         <div style={{ position: "absolute", left: 84, top: 620, opacity: drink }}>
-          <Sticker scale={bounce(frame, fps, 218)} rotate={4} size={104}>
+          <Sticker scale={bounce(frame, fps, 225)} rotate={4} size={104}>
             Детокс
           </Sticker>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 30 }}>
             {[
-              { t: "жиросжигатели", at: 236 },
-              { t: "протоколы «от кортизола»", at: 256 },
+              { t: "жиросжигатели", at: 250 },
+              { t: "протоколы «от кортизола»", at: 270 },
             ].map((chip) => (
               <div
                 key={chip.t}
@@ -420,15 +420,15 @@ export const Terms: React.FC = () => {
           </Mark>
         </div>
       </Stage>
-      <Flash at={128} len={5} />
-      <Flash at={206} len={5} />
+      <Flash at={135} len={5} />
+      <Flash at={215} len={5} />
     </AbsoluteFill>
   );
 };
 
 export const Doctor: React.FC = () => {
   const frame = useCurrentFrame();
-  const sweep = interpolate(frame, [206, 244], [0, 100], {
+  const sweep = interpolate(frame, [168, 200], [0, 100], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_OUT,
@@ -460,7 +460,7 @@ export const Doctor: React.FC = () => {
               lineHeight: 1.25,
               fontWeight: 600,
               color: "rgba(255,255,255,0.86)",
-              opacity: enter(frame, 198, 16),
+              opacity: enter(frame, 161, 16),
             }}
           >
             о том, что действительно{" "}
@@ -509,17 +509,17 @@ export const Event: React.FC = () => {
       </div>
       <Annotate
         kind="circle"
-        at={30}
+        at={40}
         duration={16}
         color={C.mint}
         width={430}
         height={190}
         stroke={10}
-        style={{ left: 50, top: 560 }}
+        style={{ left: 50, top: 476 }}
       />
       <div
         style={{
-          ...riseStyle(enter(frame, 150, 18), 36),
+          ...riseStyle(enter(frame, 174, 18), 36),
           marginTop: 44,
           fontSize: 50,
           lineHeight: 1.24,
