@@ -23,9 +23,9 @@ const Kicker: React.FC<{ children: React.ReactNode; color?: string }> = ({
 );
 
 const STATS = [
-  { value: "100+", label: "врачей в команде", at: 96 },
-  { value: "35 000+", label: "пациентов в год", at: 150 },
-  { value: "20", label: "стран, где она обучает эндокринологов", at: 214 },
+  { value: "100+", label: "врачей в команде", at: 198 },
+  { value: "35 000+", label: "пациентов в год", at: 262 },
+  { value: "20", label: "стран, где она обучает эндокринологов", at: 344 },
 ];
 
 export const Speaker: React.FC = () => {
@@ -74,7 +74,7 @@ export const Speaker: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 46, 16), 30),
+          ...riseStyle(enter(frame, 108, 16), 30),
           marginTop: 30,
           fontSize: 42,
           fontWeight: 600,
@@ -122,7 +122,7 @@ export const Speaker: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 280, 18), 34),
+          ...riseStyle(enter(frame, 462, 18), 34),
           marginTop: 34,
           fontSize: 40,
           fontWeight: 700,
@@ -140,7 +140,7 @@ export const Speaker: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 370, 20), 36),
+          ...riseStyle(enter(frame, 578, 20), 36),
           marginTop: 34,
           fontFamily: F.serif,
           fontStyle: "italic",
@@ -184,7 +184,7 @@ export const Agenda: React.FC = () => {
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 30 }}>
         {CHIPS.map((chip, i) => {
-          const p = bounce(frame, fps, 30 + i * 16);
+          const p = bounce(frame, fps, 62 + i * 30);
           return (
             <div
               key={chip}
@@ -208,7 +208,7 @@ export const Agenda: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 110, 16), 26),
+          ...riseStyle(enter(frame, 208, 16), 26),
           marginTop: 30,
           fontSize: 40,
           fontWeight: 600,
@@ -220,8 +220,8 @@ export const Agenda: React.FC = () => {
 
       <div style={{ marginTop: 34, display: "flex", flexDirection: "column", gap: 16 }}>
         {[
-          { text: "С чего начинает врач, а что проверять бессмысленно", at: 170 },
-          { text: "Силовые: сколько нужно и как начать после 30", at: 230 },
+          { text: "С чего начинает врач, а что проверять бессмысленно", at: 270 },
+          { text: "Силовые: сколько нужно и как начать после 30", at: 400 },
         ].map((row) => {
           const p = enter(frame, row.at, 16);
           return (
@@ -250,8 +250,8 @@ export const Agenda: React.FC = () => {
           display: "flex",
           alignItems: "baseline",
           gap: 24,
-          opacity: Math.min(1, bounce(frame, fps, 300) * 1.4),
-          transform: `translateY(${(1 - bounce(frame, fps, 300)) * 40}px)`,
+          opacity: Math.min(1, bounce(frame, fps, 492) * 1.4),
+          transform: `translateY(${(1 - bounce(frame, fps, 492)) * 40}px)`,
         }}
       >
         <div
@@ -274,10 +274,10 @@ export const Agenda: React.FC = () => {
 };
 
 const TAKEAWAYS = [
-  { text: "Схема застоя веса по симптомам — поймёте, какой сценарий про вас", at: 10 },
-  { text: "Алгоритм: что корректировать первым, а на что не тратить силы и деньги", at: 84 },
-  { text: "Приёмы, как закрепить новое действие без силы воли", at: 168 },
-  { text: "Чек-лист: когда идти к врачу и что делать не нужно", at: 236 },
+  { text: "Схема застоя веса по симптомам — поймёте, какой сценарий про вас", at: 8 },
+  { text: "Алгоритм: что корректировать первым, а на что не тратить силы и деньги", at: 118 },
+  { text: "Приёмы, как закрепить новое действие без силы воли", at: 308 },
+  { text: "Чек-лист: когда идти к врачу и что делать не нужно", at: 404 },
 ];
 
 export const Takeaways: React.FC = () => {
@@ -392,7 +392,7 @@ export const Question: React.FC = () => {
       </div>
       <div
         style={{
-          ...riseStyle(enter(frame, 26, 16), 28),
+          ...riseStyle(enter(frame, 62, 16), 28),
           marginTop: 30,
           fontSize: 46,
           fontWeight: 600,
@@ -410,7 +410,7 @@ export const Question: React.FC = () => {
 export const Final: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pill = bounce(frame, fps, 24);
+  const pill = bounce(frame, fps, 34);
   return (
     <Stage bg={C.blue} grid={false}>
       <div
@@ -429,7 +429,7 @@ export const Final: React.FC = () => {
       </div>
       <div
         style={{
-          ...riseStyle(enter(frame, 14, 14), 26),
+          ...riseStyle(enter(frame, 30, 14), 26),
           marginTop: 28,
           fontSize: 44,
           fontWeight: 700,

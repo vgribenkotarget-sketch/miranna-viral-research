@@ -44,7 +44,7 @@ const Big: React.FC<{ children: React.ReactNode; size?: number; color?: string }
 export const Market: React.FC = () => {
   const frame = useCurrentFrame();
   const value = Math.round(
-    interpolate(frame, [8, 95], [0, 388], {
+    interpolate(frame, [26, 95], [0, 388], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: EASE_OUT,
@@ -72,7 +72,7 @@ export const Market: React.FC = () => {
             color: "#fff",
             letterSpacing: -2,
             paddingBottom: 18,
-            opacity: enter(frame, 70, 16),
+            opacity: enter(frame, 80, 16),
           }}
         >
           млрд
@@ -81,7 +81,7 @@ export const Market: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 88, 16), 26),
+          ...riseStyle(enter(frame, 108, 16), 26),
           marginTop: 24,
           fontSize: 46,
           fontWeight: 600,
@@ -93,7 +93,7 @@ export const Market: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 118, 18), 40),
+          ...riseStyle(enter(frame, 196, 18), 40),
           marginTop: 46,
           paddingTop: 34,
           borderTop: "3px solid rgba(255,255,255,0.16)",
@@ -116,13 +116,13 @@ export const Trials: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const filled = Math.floor(
-    interpolate(frame, [10, 88], [0, 120], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+    interpolate(frame, [12, 150], [0, 120], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
   );
-  const collapse = interpolate(frame, [94, 104], [1, 0], {
+  const collapse = interpolate(frame, [158, 170], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const zero = bounce(frame, fps, 104);
+  const zero = bounce(frame, fps, 168);
 
   return (
     <Stage>
@@ -191,7 +191,7 @@ export const Trials: React.FC = () => {
               marginTop: 18,
               maxWidth: 820,
               lineHeight: 1.22,
-              opacity: enter(frame, 118, 14),
+              opacity: enter(frame, 196, 14),
             }}
           >
             дали клинически значимое снижение веса
@@ -207,7 +207,7 @@ export const Trials: React.FC = () => {
               fontSize: 44,
               fontWeight: 800,
               letterSpacing: 1,
-              transform: `rotate(-3deg) scale(${bounce(frame, fps, 140)})`,
+              transform: `rotate(-3deg) scale(${bounce(frame, fps, 292)})`,
             }}
           >
             НИ ОДНА
@@ -219,15 +219,15 @@ export const Trials: React.FC = () => {
 };
 
 const TERMS = [
-  { text: "«Кортизоловый живот»", at: 4 },
-  { text: "«Усталость надпочечников»", at: 22 },
-  { text: "«Сломанный метаболизм»", at: 40 },
+  { text: "«Кортизоловый живот»", at: 6 },
+  { text: "«Усталость надпочечников»", at: 40 },
+  { text: "«Сломанный метаболизм»", at: 74 },
 ];
 
 const PRODUCTS = [
-  { name: "ДЕТОКС", at: 96 },
-  { name: "ЖИРОСЖИГАТЕЛЬ", at: 110 },
-  { name: "«ОТ КОРТИЗОЛА»", at: 124 },
+  { name: "ДЕТОКС", at: 140 },
+  { name: "ЖИРОСЖИГАТЕЛЬ", at: 168 },
+  { name: "«ОТ КОРТИЗОЛА»", at: 196 },
 ];
 
 export const Terms: React.FC = () => {
@@ -309,7 +309,7 @@ export const Terms: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 150, 16), 30),
+          ...riseStyle(enter(frame, 300, 16), 30),
           marginTop: 46,
           fontSize: 56,
           fontWeight: 800,
@@ -325,7 +325,7 @@ export const Terms: React.FC = () => {
 
 export const Doctor: React.FC = () => {
   const frame = useCurrentFrame();
-  const sweep = interpolate(frame, [42, 70], [0, 100], {
+  const sweep = interpolate(frame, [206, 244], [0, 100], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_OUT,
@@ -355,7 +355,7 @@ export const Doctor: React.FC = () => {
             lineHeight: 1.25,
             fontWeight: 600,
             color: C.inkSoft,
-            opacity: enter(frame, 26, 16),
+            opacity: enter(frame, 198, 16),
           }}
         >
           о том, что действительно{" "}
@@ -403,7 +403,7 @@ export const Event: React.FC = () => {
       </div>
       <div
         style={{
-          ...riseStyle(enter(frame, 46, 18), 36),
+          ...riseStyle(enter(frame, 150, 18), 36),
           marginTop: 44,
           fontSize: 50,
           lineHeight: 1.24,
