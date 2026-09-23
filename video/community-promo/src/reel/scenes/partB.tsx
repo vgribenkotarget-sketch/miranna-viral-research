@@ -1,8 +1,8 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { bounce, enter, EASE_OUT, riseStyle } from "../../promo/anim";
 import { C, F } from "../../promo/theme";
-import { Stage } from "../fx";
+import { Annotate, Clip, Flash, INK, Mark, Stage } from "../fx";
 
 const Kicker: React.FC<{ children: React.ReactNode; color?: string }> = ({
   children,
@@ -22,6 +22,13 @@ const Kicker: React.FC<{ children: React.ReactNode; color?: string }> = ({
   </div>
 );
 
+/** Opacity envelope for a footage insert. */
+const window = (frame: number, inAt: number, outAt: number, len = 10) =>
+  interpolate(frame, [inAt, inAt + len, outAt, outAt + len], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
 const STATS = [
   { value: "100+", label: "врачей в команде", at: 198 },
   { value: "35 000+", label: "пациентов в год", at: 262 },
@@ -34,7 +41,21 @@ export const Speaker: React.FC = () => {
   const card = bounce(frame, fps, 4);
 
   return (
-    <Stage>
+    <AbsoluteFill style={{ backgroundColor: INK }}>
+      <Clip
+        src="clips/doctor-desk.mp4"
+        darken={0.46}
+        opacity={window(frame, 0, 150, 12)}
+        position="center 25%"
+      />
+      <Clip
+        src="clips/doctor-desk.mp4"
+        darken={0.5}
+        startFrom={260}
+        opacity={window(frame, 430, 560, 12)}
+        position="center 40%"
+      />
+      <Stage bg="transparent" grid={false}>
       <div
         style={{
           display: "flex",
@@ -86,6 +107,16 @@ export const Speaker: React.FC = () => {
         Главный врач клиники в Санкт-Петербурге
       </div>
 
+      <Annotate
+        kind="circle"
+        at={280}
+        duration={16}
+        color={C.mint}
+        width={420}
+        height={150}
+        stroke={9}
+        style={{ left: 50, top: 900 }}
+      />
       <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 20 }}>
         {STATS.map((s) => {
           const p = bounce(frame, fps, s.at);
@@ -152,7 +183,9 @@ export const Speaker: React.FC = () => {
       >
         Знает и мировую науку, и то, с чем женщины реально приходят на приём
       </div>
-    </Stage>
+      </Stage>
+      <Flash at={0} color={C.mint} len={5} />
+    </AbsoluteFill>
   );
 };
 
@@ -163,7 +196,14 @@ export const Agenda: React.FC = () => {
   const { fps } = useVideoConfig();
 
   return (
-    <Stage>
+    <AbsoluteFill style={{ backgroundColor: INK }}>
+      <Clip src="clips/meal.mp4" darken={0.48} opacity={window(frame, 0, 100, 10)} position="center 30%" />
+      <Clip src="clips/apple.mp4" darken={0.46} opacity={window(frame, 100, 205, 10)} position="center 30%" />
+      <Clip src="clips/wraps.mp4" darken={0.46} opacity={window(frame, 378, 424, 8)} position="center 30%" />
+      <Clip src="clips/trx.mp4" darken={0.46} opacity={window(frame, 424, 462, 8)} position="center 35%" />
+      <Clip src="clips/boxjump.mp4" darken={0.46} opacity={window(frame, 462, 496, 8)} position="center 40%" />
+      <Clip src="clips/tape.mp4" darken={0.44} opacity={window(frame, 496, 640, 10)} position="center 35%" />
+      <Stage bg="transparent" grid={false}>
       <div style={riseStyle(enter(frame, 0, 12), 20)}>
         <Kicker>Разберём</Kicker>
       </div>
@@ -244,6 +284,16 @@ export const Agenda: React.FC = () => {
         })}
       </div>
 
+      <Annotate
+        kind="circle"
+        at={512}
+        duration={16}
+        color={C.mint}
+        width={520}
+        height={190}
+        stroke={10}
+        style={{ left: 50, top: 1090 }}
+      />
       <div
         style={{
           marginTop: 38,
@@ -269,12 +319,18 @@ export const Agenda: React.FC = () => {
           два клинических кейса, с цифрами и сроками
         </div>
       </div>
-    </Stage>
+      </Stage>
+      <Flash at={100} len={4} />
+      <Flash at={378} len={4} />
+      <Flash at={424} len={4} />
+      <Flash at={462} len={4} />
+      <Flash at={496} color={C.mint} len={5} />
+    </AbsoluteFill>
   );
 };
 
 const TAKEAWAYS = [
-  { text: "Схема застоя веса по симптомам — поймёте, какой сценарий про вас", at: 8 },
+  { text: "Схема застоя веса по симптомам", at: 8, mark: "поймёте, какой сценарий про вас" },
   { text: "Алгоритм: что корректировать первым, а на что не тратить силы и деньги", at: 118 },
   { text: "Приёмы, как закрепить новое действие без силы воли", at: 308 },
   { text: "Чек-лист: когда идти к врачу и что делать не нужно", at: 404 },
@@ -284,9 +340,11 @@ export const Takeaways: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <Stage bg={C.paper} dark={false}>
+    <AbsoluteFill style={{ backgroundColor: INK }}>
+      <Clip src="clips/checklist.mp4" darken={0.5} loopFrames={380} position="center 35%" />
+      <Stage bg="transparent" grid={false}>
       <div style={riseStyle(enter(frame, 0, 12), 20)}>
-        <Kicker color={C.blue}>Заберёте с собой</Kicker>
+        <Kicker color={C.mint}>Заберёте с собой</Kicker>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         {TAKEAWAYS.map((item) => {
@@ -318,17 +376,27 @@ export const Takeaways: React.FC = () => {
                   fontSize: 44,
                   lineHeight: 1.24,
                   fontWeight: 700,
-                  color: C.ink,
+                  color: "#fff",
                   maxWidth: 800,
                 }}
               >
                 {item.text}
+                {item.mark ? (
+                  <>
+                    {" "}
+                    <Mark at={item.at + 26} color={C.mint}>
+                      {item.mark}
+                    </Mark>
+                  </>
+                ) : null}
               </div>
             </div>
           );
         })}
       </div>
-    </Stage>
+      </Stage>
+      <Flash at={0} color={C.mint} len={5} />
+    </AbsoluteFill>
   );
 };
 
@@ -376,7 +444,9 @@ export const NoDiscipline: React.FC = () => {
 export const Question: React.FC = () => {
   const frame = useCurrentFrame();
   return (
-    <Stage>
+    <AbsoluteFill style={{ backgroundColor: INK }}>
+      <Clip src="clips/notebook.mp4" darken={0.44} position="center 30%" />
+      <Stage bg="transparent" grid={false}>
       <div
         style={{
           ...riseStyle(enter(frame, 0, 12), 30),
@@ -390,6 +460,16 @@ export const Question: React.FC = () => {
       >
         Ваш вопрос —<br />в прямом эфире
       </div>
+      <Annotate
+        kind="circle"
+        at={28}
+        duration={16}
+        color={C.mint}
+        width={640}
+        height={170}
+        stroke={10}
+        style={{ left: 50, top: 760 }}
+      />
       <div
         style={{
           ...riseStyle(enter(frame, 62, 16), 28),
@@ -403,7 +483,9 @@ export const Question: React.FC = () => {
       >
         разберёте собственный случай с доктором
       </div>
-    </Stage>
+      </Stage>
+      <Flash at={0} color={C.mint} len={5} />
+    </AbsoluteFill>
   );
 };
 
@@ -412,7 +494,10 @@ export const Final: React.FC = () => {
   const { fps } = useVideoConfig();
   const pill = bounce(frame, fps, 34);
   return (
-    <Stage bg={C.blue} grid={false}>
+    <AbsoluteFill style={{ backgroundColor: C.blue }}>
+      <Clip src="clips/laugh.mp4" darken={0.3} position="center 25%" />
+      <AbsoluteFill style={{ backgroundColor: "rgba(43,69,240,0.42)" }} />
+      <Stage bg="transparent" grid={false}>
       <div
         style={{
           ...riseStyle(enter(frame, 0, 12), 30),
@@ -427,6 +512,16 @@ export const Final: React.FC = () => {
         <br />
         <span style={{ color: C.mint }}>18:00 МСК</span>
       </div>
+      <Annotate
+        kind="circle"
+        at={18}
+        duration={16}
+        color={C.mint}
+        width={600}
+        height={150}
+        stroke={11}
+        style={{ left: 46, top: 752 }}
+      />
       <div
         style={{
           ...riseStyle(enter(frame, 30, 14), 26),
@@ -455,6 +550,8 @@ export const Final: React.FC = () => {
       >
         Ссылка в шапке профиля
       </div>
-    </Stage>
+      </Stage>
+      <Flash at={0} color={C.mint} len={5} />
+    </AbsoluteFill>
   );
 };
