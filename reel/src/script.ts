@@ -128,8 +128,13 @@ export const splitSentence = (index: number, parts: number): [number, number][] 
   ]);
 };
 
-/** The voiceover starts at frame 0; the phone UI clears the avatar at 4.6s. */
-export const AVATAR_IN = 138;
+/**
+ * Frame where the presenter enters. The second voiceover was exported straight
+ * from the generator, so it is clean from the first frame and this is 0; the
+ * first take was a phone screen recording whose player UI sat over her until
+ * 4.6s, which forced a matching trim on both video and clock.
+ */
+export const AVATAR_IN = 0;
 
 export const CAPTION_END = SENTENCES[SENTENCES.length - 1].end;
 export const OUTRO_LENGTH = 100;
