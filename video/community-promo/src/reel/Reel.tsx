@@ -10,12 +10,11 @@ import {
 import { C } from "../promo/theme";
 import { Avatar, Captions, Clip, Grain, INK, Progress } from "./fx";
 import { Agenda, Final, NoDiscipline, Question, Speaker, Takeaways } from "./scenes/partB";
-import { Doctor, Event, Market, Terms, Trials } from "./scenes/partA";
+import { Doctor, Event, Market, Terms } from "./scenes/partA";
 import { CUTAWAYS, SCENES, SceneId } from "./timeline";
 
 const COMPONENTS: Record<SceneId, React.FC> = {
   market: Market,
-  trials: Trials,
   terms: Terms,
   doctor: Doctor,
   event: Event,
@@ -110,7 +109,7 @@ export const Reel: React.FC = () => {
       <Avatar />
       <Grain opacity={0.12} />
       <Progress />
-      <Audio src={staticFile("vo-avatar.mp3")} />
+      <Audio src={staticFile("vo-fast.mp3")} />
     </AbsoluteFill>
   );
 };

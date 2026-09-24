@@ -10,7 +10,7 @@ import {
 } from "remotion";
 import { C, F } from "../promo/theme";
 import { CAPTIONS } from "./captions";
-import { AVATAR, DURATION } from "./timeline";
+import { AVATAR, AVATAR_RATE, DURATION } from "./timeline";
 
 export const INK = "#080A10";
 
@@ -210,7 +210,7 @@ export const Stage: React.FC<{
         paddingLeft: 84,
         paddingRight: 84,
         paddingTop: 300,
-        paddingBottom: 1000,
+        paddingBottom: 700,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -381,7 +381,8 @@ export const Avatar: React.FC = () => {
       }}
     >
       <OffthreadVideo
-        src={staticFile("avatar.mp4")}
+        src={staticFile("avatar-cut.mp4")}
+        playbackRate={AVATAR_RATE}
         muted
         style={{
           position: "absolute",
@@ -399,7 +400,7 @@ export const Avatar: React.FC = () => {
 /** Burned-in captions: one chunk at a time, popping in on its own beat. */
 export const Captions: React.FC = () => {
   const frame = useCurrentFrame();
-  const cue = frame < 3575 ? CAPTIONS.find((c) => frame >= c.from && frame < c.to) : undefined;
+  const cue = CAPTIONS.find((c) => frame >= c.from && frame < c.to);
   if (!cue) return null;
   const local = frame - cue.from;
   const p = interpolate(local, [0, 5], [0, 1], {
@@ -410,9 +411,9 @@ export const Captions: React.FC = () => {
     <div
       style={{
         position: "absolute",
-        left: 84,
-        right: 84,
-        bottom: 745,
+        left: 70,
+        width: 560,
+        bottom: 330,
         display: "flex",
       }}
     >
@@ -423,8 +424,8 @@ export const Captions: React.FC = () => {
           borderRadius: 18,
           padding: "20px 28px",
           fontFamily: F.sans,
-          fontSize: 52,
-          lineHeight: 1.14,
+          fontSize: 46,
+          lineHeight: 1.12,
           fontWeight: 800,
           letterSpacing: -1,
           color: "#fff",

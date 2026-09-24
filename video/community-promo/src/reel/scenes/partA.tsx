@@ -123,128 +123,8 @@ export const Market: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- trials
-const T0 = 340;
-export const Trials: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = (abs: number) => abs - T0;
-  const filled = Math.floor(
-    interpolate(frame, [t(B.hundredTwenty), t(B.trials) + 10], [0, 120], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    }),
-  );
-  const collapse = interpolate(frame, [t(B.noneGave) - 4, t(B.noneGave) + 8], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: INK }}>
-      <Clip
-        src="clips/handful.mp4"
-        darken={0.5}
-        opacity={win(frame, 0, t(B.noneGave) - 30, 10)}
-        position="center 35%"
-      />
-      <Motif
-        kind="rings"
-        opacity={interpolate(frame, [t(B.zero) - 6, t(B.zero) + 10], [0, 0.8], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        })}
-      />
-      <Stage bg="transparent" grid={false}>
-        <div style={riseStyle(enter(frame, t(B.sydney), 10), 20)}>
-          <Kicker>Университет Сиднея</Kicker>
-        </div>
-
-        <div style={{ position: "relative", height: 560 }}>
-          <div style={{ position: "absolute", inset: 0, opacity: collapse }}>
-            <Num size={150} color="#fff">
-              {filled}+
-            </Num>
-            <div
-              style={{
-                fontSize: 42,
-                fontWeight: 700,
-                color: "rgba(255,255,255,0.85)",
-                marginTop: 12,
-                maxWidth: 760,
-                lineHeight: 1.2,
-                opacity: enter(frame, t(B.trials), 10),
-              }}
-            >
-              испытаний добавок для похудения
-            </div>
-            <div
-              style={{
-                marginTop: 30,
-                display: "grid",
-                gridTemplateColumns: "repeat(20, 1fr)",
-                gap: 9,
-                maxWidth: 860,
-              }}
-            >
-              {new Array(120).fill(0).map((_, i) => (
-                <div
-                  key={i}
-                  style={{
-                    width: 26,
-                    height: 13,
-                    borderRadius: 7,
-                    backgroundColor: i < filled ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.16)",
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div style={{ position: "absolute", inset: 0, opacity: 1 - collapse }}>
-            <Circled at={t(B.zero) + 6} padX={52} padY={30} stroke={12}>
-              <Num size={280}>0</Num>
-            </Circled>
-            <div
-              style={{
-                fontSize: 48,
-                fontWeight: 800,
-                color: "#fff",
-                marginTop: 24,
-                maxWidth: 780,
-                lineHeight: 1.18,
-                opacity: enter(frame, t(B.zero) + 14, 10),
-              }}
-            >
-              дали значимый результат
-            </div>
-            <div
-              style={{
-                display: "inline-block",
-                marginTop: 26,
-                backgroundColor: C.coral,
-                color: "#fff",
-                padding: "14px 28px",
-                borderRadius: 14,
-                fontSize: 42,
-                fontWeight: 900,
-                letterSpacing: 1,
-                transform: `rotate(-3deg) scale(${bounce(frame, fps, t(B.noneTwice))})`,
-              }}
-            >
-              НИ ОДНА
-            </div>
-          </div>
-        </div>
-      </Stage>
-      <Flash at={t(B.noneGave)} len={4} />
-      <Flash at={t(B.noneTwice)} color={C.coral} len={5} />
-    </AbsoluteFill>
-  );
-};
-
 // ---------------------------------------------------------------- terms
-const R0 = 645;
+const R0 = 233;
 const TERMS = [
   { text: "«Кортизоловый живот»", d: 0 },
   { text: "«Усталость надпочечников»", d: 26 },
@@ -360,7 +240,7 @@ export const Terms: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- doctor
-const D0 = 960;
+const D0 = 428;
 export const Doctor: React.FC = () => {
   const frame = useCurrentFrame();
   const t = (abs: number) => abs - D0;
@@ -411,7 +291,7 @@ export const Doctor: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- event
-const E0 = 1172;
+const E0 = 578;
 export const Event: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
