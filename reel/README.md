@@ -43,18 +43,26 @@ ffmpeg -i voice16k.wav -af "silencedetect=noise=-34dB:d=0.28" -f null - 2>&1 \
 
 # 3. write "<start> <end>" pairs (seconds, one pause per line) to pauses.txt,
 #    then anchor the script's sentences to them
-SPEECH_END=49.39 python tools/align.py pauses.txt src/alignment.json
+SPEECH_END=48.02 python tools/align.py pauses.txt src/alignment.json
 ```
 
-`align.py` estimates each sentence's length in syllables, matches boundaries to
-detected pauses with a DP that minimises squared error, and interpolates any
-boundary that lands further than `DRIFT` seconds from its estimate — a pause
-inside a sentence would otherwise capture a boundary that belongs elsewhere.
+Not every sentence boundary is audible as a pause, and plenty of detected
+pauses sit inside a sentence (commas, em-dashes). So `align.py` does not try to
+anchor all of them: a DP chooses which boundaries to anchor and leaves the rest
+to be interpolated by syllable share inside the anchored span. It scores a
+choice by how even the resulting speaking rate is, because a misplaced boundary
+always makes one sentence implausibly fast and its neighbour implausibly slow.
+`SKIP_PENALTY` sets how reluctant it is to leave a boundary un-anchored.
 
-It prints syllables-per-second per sentence. **Check that number.** A near-constant
-rate (one speaker) means the anchors are right; a wide spread means some
-boundary latched onto the wrong pause. On the current cut it is 3.82 syl/s with
-a worst deviation of 12%; an earlier attempt sat at 31% and was visibly wrong.
+It prints syllables-per-second per sentence. **Check that number together with
+the anchored count** — never alone. Interpolated sentences get their time by
+syllable share, so they report an identical rate by construction; dropping
+`SKIP_PENALTY` low enough drives the spread towards zero while measuring almost
+nothing. Nine anchors at 16% beats five at 7%.
+
+An earlier objective — minimising deviation from a syllable-proportional
+estimate — scored 23% and then 34% on this material, because a comma pause kept
+capturing a boundary that belonged to the next sentence.
 
 If the script text changes, update `SENTENCES` in `tools/align.py` **and**
 `BLOCKS` in `src/script.ts` — they must agree, and `script.ts` throws at build
