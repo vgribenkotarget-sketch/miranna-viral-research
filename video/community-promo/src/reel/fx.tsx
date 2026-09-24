@@ -9,6 +9,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { C, F } from "../promo/theme";
+import { CAPTIONS } from "./captions";
 import { AVATAR, DURATION } from "./timeline";
 
 export const INK = "#080A10";
@@ -208,8 +209,8 @@ export const Stage: React.FC<{
       style={{
         paddingLeft: 84,
         paddingRight: 84,
-        paddingTop: 360,
-        paddingBottom: 720,
+        paddingTop: 340,
+        paddingBottom: 900,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -391,6 +392,151 @@ export const Avatar: React.FC = () => {
           maxWidth: "none",
         }}
       />
+    </div>
+  );
+};
+
+/** Burned-in captions: one chunk at a time, popping in on its own beat. */
+export const Captions: React.FC = () => {
+  const frame = useCurrentFrame();
+  const cue = CAPTIONS.find((c) => frame >= c.from && frame < c.to);
+  if (!cue) return null;
+  const local = frame - cue.from;
+  const p = interpolate(local, [0, 5], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 84,
+        right: 220,
+        bottom: 690,
+        display: "flex",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "rgba(8,10,16,0.82)",
+          borderLeft: `8px solid ${C.mint}`,
+          borderRadius: 18,
+          padding: "20px 28px",
+          fontFamily: F.sans,
+          fontSize: 50,
+          lineHeight: 1.16,
+          fontWeight: 800,
+          letterSpacing: -1,
+          color: "#fff",
+          opacity: p,
+          transform: `translateY(${(1 - p) * 16}px) scale(${0.97 + p * 0.03})`,
+          textWrap: "balance",
+        }}
+      >
+        {cue.text}
+      </div>
+    </div>
+  );
+};
+
+/** Animated motifs that belong to the topic, drawn over the footage. */
+export const Motif: React.FC<{
+  kind: "capsules" | "rings" | "ticker";
+  color?: string;
+  words?: string[];
+  opacity?: number;
+}> = ({ kind, color = C.mint, words = [], opacity = 1 }) => {
+  const frame = useCurrentFrame();
+
+  if (kind === "capsules") {
+    return (
+      <AbsoluteFill style={{ opacity, pointerEvents: "none" }}>
+        {new Array(14).fill(0).map((_, i) => {
+          const seed = random(`caps-${i}`);
+          const x = 60 + seed * 960;
+          const speed = 0.7 + random(`sp-${i}`) * 1.1;
+          const y = 1950 - ((frame * speed + seed * 1900) % 2100);
+          const rot = (frame * (0.6 + seed)) % 360;
+          return (
+            <div
+              key={i}
+              style={{
+                position: "absolute",
+                left: x,
+                top: y,
+                width: 56,
+                height: 26,
+                borderRadius: 13,
+                border: `3px solid ${color}`,
+                opacity: 0.35,
+                transform: `rotate(${rot}deg)`,
+              }}
+            />
+          );
+        })}
+      </AbsoluteFill>
+    );
+  }
+
+  if (kind === "rings") {
+    return (
+      <AbsoluteFill style={{ opacity, pointerEvents: "none" }}>
+        {[0, 1, 2].map((i) => {
+          const t = ((frame + i * 24) % 72) / 72;
+          const size = 320 + t * 780;
+          return (
+            <div
+              key={i}
+              style={{
+                position: "absolute",
+                left: 540 - size / 2,
+                top: 760 - size / 2,
+                width: size,
+                height: size,
+                borderRadius: size,
+                border: `4px solid ${color}`,
+                opacity: (1 - t) * 0.5,
+              }}
+            />
+          );
+        })}
+      </AbsoluteFill>
+    );
+  }
+
+  const strip = [...words, ...words, ...words];
+  const shift = (frame * 3.4) % 1600;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        top: 250,
+        overflow: "hidden",
+        opacity,
+        pointerEvents: "none",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          gap: 40,
+          transform: `translateX(${-shift}px)`,
+          whiteSpace: "nowrap",
+          fontFamily: F.sans,
+          fontSize: 44,
+          fontWeight: 900,
+          letterSpacing: 2,
+          textTransform: "uppercase",
+          color,
+          opacity: 0.55,
+        }}
+      >
+        {strip.map((w, i) => (
+          <span key={i}>{w} ·</span>
+        ))}
+      </div>
     </div>
   );
 };

@@ -1,8 +1,8 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { bounce, enter, EASE_OUT, riseStyle } from "../../promo/anim";
 import { C, F } from "../../promo/theme";
-import { Annotate, Clip, Flash, INK, Mark, Stage } from "../fx";
+import { Annotate, Clip, Flash, INK, Mark, Motif, Stage } from "../fx";
 
 const Kicker: React.FC<{ children: React.ReactNode; color?: string }> = ({
   children,
@@ -30,9 +30,9 @@ const window = (frame: number, inAt: number, outAt: number, len = 10) =>
   });
 
 const STATS = [
-  { value: "100+", label: "врачей в команде", at: 150 },
-  { value: "35 000+", label: "пациентов в год", at: 215 },
-  { value: "20", label: "стран, где она обучает эндокринологов", at: 280 },
+  { value: "100+", label: "врачей в команде", at: 198 },
+  { value: "35 000+", label: "пациентов в год", at: 262 },
+  { value: "20", label: "стран, где она обучает эндокринологов", at: 344 },
 ];
 
 export const Speaker: React.FC = () => {
@@ -45,14 +45,14 @@ export const Speaker: React.FC = () => {
       <Clip
         src="clips/doctor-desk.mp4"
         darken={0.46}
-        opacity={window(frame, 0, 160, 12)}
+        opacity={window(frame, 0, 150, 12)}
         position="center 25%"
       />
       <Clip
         src="clips/doctor-desk.mp4"
         darken={0.5}
         startFrom={260}
-        opacity={window(frame, 300, 440, 12)}
+        opacity={window(frame, 430, 560, 12)}
         position="center 40%"
       />
       <Stage bg="transparent" grid={false}>
@@ -67,24 +67,22 @@ export const Speaker: React.FC = () => {
       >
         <div
           style={{
-            width: 150,
-            height: 150,
-            borderRadius: 40,
-            backgroundColor: C.blue,
-            color: "#fff",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 62,
-            fontWeight: 800,
-            letterSpacing: -2,
+            width: 190,
+            height: 190,
+            borderRadius: 95,
+            overflow: "hidden",
+            border: `5px solid ${C.mint}`,
             flexShrink: 0,
+            boxShadow: "0 20px 50px rgba(0,0,0,0.45)",
           }}
         >
-          ЕС
+          <Img
+            src={staticFile("speaker.png")}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 22%" }}
+          />
         </div>
         <div>
-          <div style={{ fontSize: 72, fontWeight: 800, letterSpacing: -2.4, color: "#fff" }}>
+          <div style={{ fontSize: 60, fontWeight: 800, letterSpacing: -2, color: "#fff", whiteSpace: "nowrap" }}>
             Евгения Соколова
           </div>
           <div style={{ fontSize: 38, fontWeight: 700, color: C.mint, marginTop: 8 }}>
@@ -95,7 +93,7 @@ export const Speaker: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 60, 16), 30),
+          ...riseStyle(enter(frame, 108, 16), 30),
           marginTop: 30,
           fontSize: 42,
           fontWeight: 600,
@@ -109,13 +107,13 @@ export const Speaker: React.FC = () => {
 
       <Annotate
         kind="circle"
-        at={232}
+        at={280}
         duration={16}
         color={C.mint}
         width={430}
-        height={128}
+        height={122}
         stroke={9}
-        style={{ left: 46, top: 710 }}
+        style={{ left: 42, top: 634 }}
       />
       <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 20 }}>
         {STATS.map((s) => {
@@ -153,7 +151,7 @@ export const Speaker: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 380, 18), 34),
+          ...riseStyle(enter(frame, 462, 18), 34),
           marginTop: 34,
           fontSize: 40,
           fontWeight: 700,
@@ -171,7 +169,7 @@ export const Speaker: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 480, 20), 36),
+          ...riseStyle(enter(frame, 578, 20), 36),
           marginTop: 34,
           fontFamily: F.serif,
           fontStyle: "italic",
@@ -197,12 +195,13 @@ export const Agenda: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
-      <Clip src="clips/meal.mp4" darken={0.48} opacity={window(frame, 0, 90, 10)} position="center 30%" />
-      <Clip src="clips/apple.mp4" darken={0.46} opacity={window(frame, 85, 175, 10)} position="center 30%" />
-      <Clip src="clips/wraps.mp4" darken={0.46} opacity={window(frame, 358, 408, 8)} position="center 30%" />
-      <Clip src="clips/trx.mp4" darken={0.46} opacity={window(frame, 408, 448, 8)} position="center 35%" />
-      <Clip src="clips/boxjump.mp4" darken={0.46} opacity={window(frame, 448, 480, 8)} position="center 40%" />
-      <Clip src="clips/tape.mp4" darken={0.44} opacity={window(frame, 480, 620, 10)} position="center 35%" />
+      <Clip src="clips/meal.mp4" darken={0.48} opacity={window(frame, 0, 100, 10)} position="center 30%" />
+      <Clip src="clips/apple.mp4" darken={0.46} opacity={window(frame, 100, 205, 10)} position="center 30%" />
+      <Clip src="clips/wraps.mp4" darken={0.46} opacity={window(frame, 378, 424, 8)} position="center 30%" />
+      <Clip src="clips/trx.mp4" darken={0.46} opacity={window(frame, 424, 462, 8)} position="center 35%" />
+      <Clip src="clips/boxjump.mp4" darken={0.46} opacity={window(frame, 462, 496, 8)} position="center 40%" />
+      <Clip src="clips/tape.mp4" darken={0.44} opacity={window(frame, 496, 640, 10)} position="center 35%" />
+      <Motif kind="rings" color={C.mint} opacity={window(frame, 500, 620, 14) * 0.6} />
       <Stage bg="transparent" grid={false}>
       <div style={riseStyle(enter(frame, 0, 12), 20)}>
         <Kicker>Разберём</Kicker>
@@ -211,9 +210,9 @@ export const Agenda: React.FC = () => {
       <div
         style={{
           ...riseStyle(enter(frame, 6, 14), 26),
-          fontSize: 56,
+          fontSize: 50,
           fontWeight: 800,
-          letterSpacing: -1.8,
+          letterSpacing: -1.6,
           color: "#fff",
           maxWidth: 900,
           lineHeight: 1.1,
@@ -222,9 +221,9 @@ export const Agenda: React.FC = () => {
         Что кроме калорий может удерживать вес
       </div>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 30 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
         {CHIPS.map((chip, i) => {
-          const p = bounce(frame, fps, 60 + i * 25);
+          const p = bounce(frame, fps, 62 + i * 30);
           return (
             <div
               key={chip}
@@ -233,8 +232,8 @@ export const Agenda: React.FC = () => {
                 border: "2px solid rgba(255,255,255,0.18)",
                 color: "#fff",
                 borderRadius: 999,
-                padding: "18px 30px",
-                fontSize: 36,
+                padding: "13px 24px",
+                fontSize: 31,
                 fontWeight: 700,
                 opacity: Math.min(1, p * 1.4),
                 transform: `scale(${0.86 + p * 0.14})`,
@@ -248,20 +247,20 @@ export const Agenda: React.FC = () => {
 
       <div
         style={{
-          ...riseStyle(enter(frame, 178, 16), 26),
-          marginTop: 30,
-          fontSize: 40,
+          ...riseStyle(enter(frame, 208, 16), 26),
+          marginTop: 22,
+          fontSize: 34,
           fontWeight: 600,
-          color: "rgba(255,255,255,0.76)",
+          color: "rgba(255,255,255,0.78)",
         }}
       >
         Что из этого правда влияет и как именно
       </div>
 
-      <div style={{ marginTop: 34, display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ marginTop: 22, display: "flex", flexDirection: "column", gap: 12 }}>
         {[
-          { text: "С чего начинает врач, а что проверять бессмысленно", at: 245 },
-          { text: "Силовые: сколько нужно и как начать после 30", at: 370 },
+          { text: "С чего начинает врач, а что проверять бессмысленно", at: 270 },
+          { text: "Силовые: сколько нужно и как начать после 30", at: 400 },
         ].map((row) => {
           const p = enter(frame, row.at, 16);
           return (
@@ -270,9 +269,9 @@ export const Agenda: React.FC = () => {
               style={{
                 ...riseStyle(p, 30),
                 backgroundColor: "rgba(255,255,255,0.08)",
-                borderRadius: 22,
-                padding: "24px 28px",
-                fontSize: 38,
+                borderRadius: 20,
+                padding: "18px 24px",
+                fontSize: 33,
                 fontWeight: 700,
                 color: "#fff",
                 lineHeight: 1.2,
@@ -286,13 +285,13 @@ export const Agenda: React.FC = () => {
 
       <Annotate
         kind="circle"
-        at={495}
+        at={512}
         duration={16}
         color={C.mint}
-        width={480}
-        height={168}
+        width={520}
+        height={190}
         stroke={10}
-        style={{ left: 46, top: 1146 }}
+        style={{ left: 46, top: 880 }}
       />
       <div
         style={{
@@ -300,41 +299,41 @@ export const Agenda: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
-          gap: 6,
-          opacity: Math.min(1, bounce(frame, fps, 480) * 1.4),
+          gap: 4,
+          opacity: Math.min(1, bounce(frame, fps, 492) * 1.4),
           transform: `translateY(${(1 - bounce(frame, fps, 492)) * 40}px)`,
         }}
       >
         <div
           style={{
-            fontSize: 132,
+            fontSize: 92,
             fontWeight: 800,
             color: C.mint,
-            letterSpacing: -5,
+            letterSpacing: -3.4,
             fontVariantNumeric: "tabular-nums",
           }}
         >
           28 и 35
         </div>
-        <div style={{ fontSize: 38, fontWeight: 600, color: "#fff", maxWidth: 520, lineHeight: 1.2 }}>
+        <div style={{ fontSize: 36, fontWeight: 600, color: "#fff", maxWidth: 560, lineHeight: 1.2 }}>
           два клинических кейса, с цифрами и сроками
         </div>
       </div>
       </Stage>
-      <Flash at={90} len={4} />
-      <Flash at={358} len={4} />
-      <Flash at={408} len={4} />
-      <Flash at={448} len={4} />
-      <Flash at={480} color={C.mint} len={5} />
+      <Flash at={100} len={4} />
+      <Flash at={378} len={4} />
+      <Flash at={424} len={4} />
+      <Flash at={462} len={4} />
+      <Flash at={496} color={C.mint} len={5} />
     </AbsoluteFill>
   );
 };
 
 const TAKEAWAYS = [
-  { text: "Схема застоя веса по симптомам", at: 0, mark: "поймёте, какой сценарий про вас" },
-  { text: "Алгоритм: что корректировать первым, а на что не тратить силы и деньги", at: 103 },
-  { text: "Приёмы, как закрепить новое действие без силы воли", at: 226 },
-  { text: "Чек-лист: когда идти к врачу и что делать не нужно", at: 328 },
+  { text: "Схема застоя веса по симптомам", at: 8, mark: "поймёте, какой сценарий про вас" },
+  { text: "Алгоритм: что корректировать первым, а на что не тратить силы и деньги", at: 118 },
+  { text: "Приёмы, как закрепить новое действие без силы воли", at: 308 },
+  { text: "Чек-лист: когда идти к врачу и что делать не нужно", at: 404 },
 ];
 
 export const Takeaways: React.FC = () => {
@@ -469,7 +468,7 @@ export const Question: React.FC = () => {
         width={640}
         height={170}
         stroke={10}
-        style={{ left: 50, top: 678 }}
+        style={{ left: 50, top: 570 }}
       />
       <div
         style={{
@@ -518,10 +517,10 @@ export const Final: React.FC = () => {
         at={18}
         duration={16}
         color={C.mint}
-        width={600}
-        height={140}
+        width={590}
+        height={118}
         stroke={11}
-        style={{ left: 46, top: 648 }}
+        style={{ left: 42, top: 578 }}
       />
       <div
         style={{
