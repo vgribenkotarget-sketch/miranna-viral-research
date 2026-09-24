@@ -124,7 +124,7 @@ export const Market: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- terms
-const R0 = 233;
+const R0 = 336;
 const TERMS = [
   { text: "«Кортизоловый живот»", d: 0 },
   { text: "«Усталость надпочечников»", d: 26 },
@@ -179,59 +179,20 @@ export const Terms: React.FC = () => {
           </div>
         </div>
 
-        <div style={{ position: "absolute", left: 84, top: 470, opacity: smoothie }}>
-          <Sticker scale={bounce(frame, fps, t(B.detox))} rotate={-6} size={100}>
-            Детокс
-          </Sticker>
+        <div style={{ position: "absolute", left: 84, top: 330 }}>
+          {[
+            { text: "Детокс", at: t(B.detox), rotate: -6, color: C.coral, size: 92 },
+            { text: "Жиросжигатели", at: t(B.burners), rotate: 3, color: C.blue, size: 62 },
+            { text: "Дофаминовые прыжки", at: t(B.protocols), rotate: -3, color: C.ink, size: 52 },
+          ].map((s) => (
+            <div key={s.text} style={{ marginTop: 20, opacity: enter(frame, s.at - 4, 6) }}>
+              <Sticker scale={bounce(frame, fps, s.at)} rotate={s.rotate} size={s.size} color={s.color}>
+                {s.text}
+              </Sticker>
+            </div>
+          ))}
         </div>
 
-        <div
-          style={{
-            position: "absolute",
-            left: 84,
-            top: 470,
-            opacity: win(frame, t(B.burners) - 4, t(B.stands) - 14, 8),
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 14, maxWidth: 820 }}>
-            {[
-              { text: "жиросжигатели", at: t(B.burners) },
-              { text: "протоколы «от кортизола»", at: t(B.protocols) },
-            ].map((chip) => (
-              <div
-                key={chip.text}
-                style={{
-                  backgroundColor: "rgba(0,0,0,0.6)",
-                  border: "2px solid rgba(255,255,255,0.4)",
-                  color: "#fff",
-                  borderRadius: 999,
-                  padding: "16px 28px",
-                  fontSize: 38,
-                  fontWeight: 800,
-                  opacity: enter(frame, chip.at, 8),
-                  transform: `scale(${0.9 + enter(frame, chip.at, 8) * 0.1})`,
-                }}
-              >
-                {chip.text}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div
-          style={{
-            ...riseStyle(enter(frame, t(B.stands), 10), 26),
-            position: "absolute",
-            left: 84,
-            top: 700,
-            fontSize: 66,
-            fontWeight: 800,
-            letterSpacing: -2,
-            color: "#fff",
-          }}
-        >
-          А вес стоит.
-        </div>
       </Stage>
       <Flash at={t(B.sell) - 6} len={4} />
       <Flash at={t(B.protocols) - 6} len={4} />
@@ -240,7 +201,7 @@ export const Terms: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- doctor
-const D0 = 428;
+const D0 = 649;
 export const Doctor: React.FC = () => {
   const frame = useCurrentFrame();
   const t = (abs: number) => abs - D0;
@@ -291,7 +252,7 @@ export const Doctor: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- event
-const E0 = 578;
+const E0 = 864;
 export const Event: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();

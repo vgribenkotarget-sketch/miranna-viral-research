@@ -10,7 +10,7 @@ import {
 } from "remotion";
 import { C, F } from "../promo/theme";
 import { CAPTIONS } from "./captions";
-import { AVATAR, AVATAR_RATE, DURATION } from "./timeline";
+import { AVATAR, DURATION } from "./timeline";
 
 export const INK = "#080A10";
 
@@ -382,7 +382,6 @@ export const Avatar: React.FC = () => {
     >
       <OffthreadVideo
         src={staticFile("avatar-cut.mp4")}
-        playbackRate={AVATAR_RATE}
         muted
         style={{
           position: "absolute",

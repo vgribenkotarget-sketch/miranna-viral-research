@@ -7,7 +7,7 @@ import { Circled, Clip, Flash, INK, Motif, Stage, Struck } from "../fx";
 import { Kicker, Num, win } from "./partA";
 
 // ---------------------------------------------------------------- speaker
-const S0 = 770;
+const S0 = 1170;
 export const Speaker: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -96,7 +96,7 @@ export const Speaker: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- agenda
-const A0 = 1285;
+const A0 = 1918;
 const AGENDA = [
   "Отёки, стресс, насыщение, сахарные качели",
   "С чего начинает врач",
@@ -145,7 +145,7 @@ export const Agenda: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- takeaways
-const K0 = 1684;
+const K0 = 2506;
 const TAKEAWAYS = ["Схема застоя веса", "Алгоритм действий", "Привычки без силы воли", "Чек-лист к врачу"];
 
 export const Takeaways: React.FC = () => {
@@ -194,7 +194,7 @@ export const Takeaways: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- no discipline
-const N0 = 2034;
+const N0 = 3002;
 export const NoDiscipline: React.FC = () => {
   const frame = useCurrentFrame();
   const t = (abs: number) => abs - N0;
@@ -233,7 +233,7 @@ export const NoDiscipline: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- question
-const Q0 = 2118;
+const Q0 = 3133;
 export const Question: React.FC = () => {
   const frame = useCurrentFrame();
   const t = (abs: number) => abs - Q0;
@@ -274,7 +274,7 @@ export const Question: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- final
-const L0 = 2178;
+const L0 = 3225;
 export const Final: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();

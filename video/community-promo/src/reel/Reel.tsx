@@ -109,7 +109,7 @@ export const Reel: React.FC = () => {
       <Avatar />
       <Grain opacity={0.12} />
       <Progress />
-      <Audio src={staticFile("vo-fast.mp3")} />
+      <Audio src={staticFile("vo-cut.mp3")} />
     </AbsoluteFill>
   );
 };
