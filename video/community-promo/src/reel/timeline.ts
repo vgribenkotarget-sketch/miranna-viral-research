@@ -1,5 +1,5 @@
 export const FPS = 30;
-export const DURATION = 3845; // 128.2 s — both avatar parts joined, lip-synced to the client's own read
+export const DURATION = 3845; // 128.2 s — both avatar parts, lip-synced to the client's read
 
 export type SceneId =
   | "market"
@@ -14,29 +14,29 @@ export type SceneId =
   | "question"
   | "final";
 
-/** Scene boundaries follow the sentence alignment of the joined voice track. */
+/** Scene cuts sit just before the first word of the block, from the word alignment. */
 export const SCENES: { id: SceneId; from: number; to: number }[] = [
-  { id: "market", from: 0, to: 309 },
-  { id: "trials", from: 309, to: 620 },
-  { id: "terms", from: 620, to: 963 },
-  { id: "doctor", from: 963, to: 1241 },
-  { id: "event", from: 1241, to: 1492 },
-  { id: "speaker", from: 1492, to: 2316 },
-  { id: "agenda", from: 2316, to: 2974 },
-  { id: "takeaways", from: 2974, to: 3475 },
-  { id: "nodiscipline", from: 3475, to: 3570 },
-  { id: "question", from: 3570, to: 3708 },
-  { id: "final", from: 3708, to: DURATION },
+  { id: "market", from: 0, to: 340 },
+  { id: "trials", from: 340, to: 645 },
+  { id: "terms", from: 645, to: 960 },
+  { id: "doctor", from: 960, to: 1172 },
+  { id: "event", from: 1172, to: 1477 },
+  { id: "speaker", from: 1477, to: 2225 },
+  { id: "agenda", from: 2225, to: 2814 },
+  { id: "takeaways", from: 2814, to: 3307 },
+  { id: "nodiscipline", from: 3307, to: 3436 },
+  { id: "question", from: 3436, to: 3532 },
+  { id: "final", from: 3532, to: DURATION },
 ];
 
-/** Presenter bubble, bottom-right. Type and captions keep clear of this block. */
-export const AVATAR = { size: 420, right: 40, bottom: 250 };
+export const AVATAR = { size: 400, right: 44, bottom: 300 };
 
-/** Full-frame cutaways: footage alone, no layout, cut in on the beat. */
+/** Footage alone, no layout — the cut breathes between text blocks. */
 export const CUTAWAYS: { src: string; from: number; to: number; label?: string; position?: string }[] = [
-  { src: "clips/pills-bowl.mp4", from: 0, to: 28, position: "center 45%" },
-  { src: "clips/pour.mp4", from: 268, to: 309, label: "нам это продают", position: "center 45%" },
-  { src: "clips/handful.mp4", from: 452, to: 479, position: "center 35%" },
-  { src: "clips/tape.mp4", from: 2940, to: 2974, position: "center 35%" },
-  { src: "clips/trx.mp4", from: 3440, to: 3475, position: "center 40%" },
+  { src: "clips/pills-bowl.mp4", from: 0, to: 29, position: "center 45%" },
+  { src: "clips/pour.mp4", from: 300, to: 340, position: "center 45%" },
+  { src: "clips/handful.mp4", from: 496, to: 526, position: "center 35%" },
+  { src: "clips/meal.mp4", from: 2195, to: 2235, position: "center 30%" },
+  { src: "clips/tape.mp4", from: 2776, to: 2814, position: "center 35%" },
+  { src: "clips/trx.mp4", from: 3270, to: 3307, position: "center 40%" },
 ];

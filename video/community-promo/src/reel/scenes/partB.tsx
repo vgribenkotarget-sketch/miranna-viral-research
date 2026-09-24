@@ -1,555 +1,497 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { bounce, enter, EASE_OUT, riseStyle } from "../../promo/anim";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { bounce, enter, riseStyle } from "../../promo/anim";
 import { C, F } from "../../promo/theme";
-import { Annotate, Clip, Flash, INK, Mark, Motif, Stage } from "../fx";
+import { B } from "../beats";
+import { Circled, Clip, Flash, INK, Motif, Stage, Struck } from "../fx";
+import { Kicker, Num, win } from "./partA";
 
-const Kicker: React.FC<{ children: React.ReactNode; color?: string }> = ({
-  children,
-  color = C.mint,
-}) => (
-  <div
-    style={{
-      fontSize: 30,
-      fontWeight: 800,
-      letterSpacing: 3,
-      textTransform: "uppercase",
-      color,
-      marginBottom: 30,
-    }}
-  >
-    {children}
-  </div>
-);
-
-/** Opacity envelope for a footage insert. */
-const window = (frame: number, inAt: number, outAt: number, len = 10) =>
-  interpolate(frame, [inAt, inAt + len, outAt, outAt + len], [0, 1, 1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
+// ---------------------------------------------------------------- speaker
+const S0 = 1477;
 const STATS = [
-  { value: "100+", label: "врачей в команде", at: 198 },
-  { value: "35 000+", label: "пациентов в год", at: 262 },
-  { value: "20", label: "стран, где она обучает эндокринологов", at: 344 },
+  { value: "100+", label: "врачей в команде", at: B.team },
+  { value: "35 000+", label: "пациентов в год", at: B.patients, ring: true },
+  { value: "20", label: "стран", at: B.countries },
 ];
 
 export const Speaker: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const card = bounce(frame, fps, 4);
+  const t = (abs: number) => abs - S0;
+  const card = bounce(frame, fps, t(B.speakerName));
 
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
       <Clip
         src="clips/doctor-desk.mp4"
-        darken={0.46}
-        opacity={window(frame, 0, 150, 12)}
+        darken={0.5}
+        opacity={win(frame, 0, t(B.team) - 30, 12)}
         position="center 25%"
       />
       <Clip
         src="clips/doctor-desk.mp4"
-        darken={0.5}
-        startFrom={260}
-        opacity={window(frame, 430, 560, 12)}
+        startFrom={300}
+        darken={0.52}
+        opacity={win(frame, t(B.rare) - 10, t(B.rare) + 200, 12)}
         position="center 40%"
       />
       <Stage bg="transparent" grid={false}>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 28,
-          opacity: Math.min(1, card * 1.3),
-          transform: `translateY(${(1 - card) * 40}px)`,
-        }}
-      >
         <div
           style={{
-            width: 190,
-            height: 190,
-            borderRadius: 95,
-            overflow: "hidden",
-            border: `5px solid ${C.mint}`,
-            flexShrink: 0,
-            boxShadow: "0 20px 50px rgba(0,0,0,0.45)",
+            display: "flex",
+            alignItems: "center",
+            gap: 26,
+            opacity: Math.min(1, card * 1.4),
+            transform: `translateY(${(1 - card) * 34}px)`,
           }}
         >
-          <Img
-            src={staticFile("speaker.png")}
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 22%" }}
-          />
-        </div>
-        <div>
-          <div style={{ fontSize: 60, fontWeight: 800, letterSpacing: -2, color: "#fff", whiteSpace: "nowrap" }}>
-            Евгения Соколова
+          <div
+            style={{
+              width: 186,
+              height: 186,
+              borderRadius: 93,
+              overflow: "hidden",
+              border: `5px solid ${C.mint}`,
+              flexShrink: 0,
+              boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
+            }}
+          >
+            <Img
+              src={staticFile("speaker.png")}
+              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%" }}
+            />
           </div>
-          <div style={{ fontSize: 38, fontWeight: 700, color: C.mint, marginTop: 8 }}>
-            врач-эндокринолог
-          </div>
-        </div>
-      </div>
-
-      <div
-        style={{
-          ...riseStyle(enter(frame, 108, 16), 30),
-          marginTop: 30,
-          fontSize: 42,
-          fontWeight: 600,
-          color: "rgba(255,255,255,0.78)",
-          maxWidth: 860,
-          lineHeight: 1.25,
-        }}
-      >
-        Главный врач клиники в Санкт-Петербурге
-      </div>
-
-      <Annotate
-        kind="circle"
-        at={280}
-        duration={16}
-        color={C.mint}
-        width={430}
-        height={122}
-        stroke={9}
-        style={{ left: 42, top: 634 }}
-      />
-      <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 20 }}>
-        {STATS.map((s) => {
-          const p = bounce(frame, fps, s.at);
-          return (
+          <div>
             <div
-              key={s.value}
               style={{
-                display: "flex",
-                alignItems: "baseline",
-                gap: 26,
-                opacity: Math.min(1, p * 1.4),
-                transform: `translateX(${(1 - p) * 60}px)`,
+                fontSize: 58,
+                fontWeight: 800,
+                letterSpacing: -2,
+                color: "#fff",
+                whiteSpace: "nowrap",
               }}
             >
+              Евгения Соколова
+            </div>
+            <div style={{ fontSize: 36, fontWeight: 800, color: C.mint, marginTop: 6 }}>
+              врач-эндокринолог
+            </div>
+            <div
+              style={{
+                fontSize: 34,
+                fontWeight: 600,
+                color: "rgba(255,255,255,0.82)",
+                marginTop: 10,
+                opacity: enter(frame, t(B.chief), 8),
+              }}
+            >
+              главный врач клиники, Санкт-Петербург
+            </div>
+          </div>
+        </div>
+
+        <div style={{ marginTop: 34, display: "flex", flexDirection: "column", gap: 14 }}>
+          {STATS.map((s) => {
+            const p = bounce(frame, fps, t(s.at));
+            const number = <Num size={82}>{s.value}</Num>;
+            return (
               <div
+                key={s.value}
                 style={{
-                  fontSize: 92,
-                  fontWeight: 800,
-                  color: C.mint,
-                  letterSpacing: -3,
-                  fontVariantNumeric: "tabular-nums",
-                  minWidth: 300,
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 22,
+                  opacity: Math.min(1, p * 1.6),
+                  transform: `translateX(${(1 - p) * 46}px)`,
                 }}
               >
-                {s.value}
+                <div style={{ minWidth: 290 }}>
+                  {s.ring ? (
+                    <Circled at={t(s.at) + 12} padX={26} padY={12} stroke={9}>
+                      {number}
+                    </Circled>
+                  ) : (
+                    number
+                  )}
+                </div>
+                <div style={{ fontSize: 36, fontWeight: 700, color: "#fff" }}>{s.label}</div>
               </div>
-              <div style={{ fontSize: 40, fontWeight: 600, color: "#fff", lineHeight: 1.2 }}>
-                {s.label}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
 
-      <div
-        style={{
-          ...riseStyle(enter(frame, 462, 18), 34),
-          marginTop: 34,
-          fontSize: 40,
-          fontWeight: 700,
-          color: "#fff",
-          maxWidth: 880,
-          lineHeight: 1.26,
-          borderLeft: `6px solid ${C.blue}`,
-          paddingLeft: 24,
-        }}
-      >
-        Руководит первой в России магистратурой
-        <br />
-        по общественному здоровью
-      </div>
+        <div
+          style={{
+            ...riseStyle(enter(frame, t(B.masters), 10), 26),
+            marginTop: 26,
+            fontSize: 34,
+            fontWeight: 700,
+            color: "#fff",
+            borderLeft: `6px solid ${C.blue}`,
+            paddingLeft: 20,
+            maxWidth: 820,
+            lineHeight: 1.2,
+          }}
+        >
+          Магистратура Public Health Sciences, ИТМО
+        </div>
 
-      <div
-        style={{
-          ...riseStyle(enter(frame, 578, 20), 36),
-          marginTop: 34,
-          fontFamily: F.serif,
-          fontStyle: "italic",
-          fontSize: 48,
-          lineHeight: 1.24,
-          color: C.mint,
-          maxWidth: 900,
-        }}
-      >
-        Знает и мировую науку, и то, с чем женщины реально приходят на приём
-      </div>
+        <div
+          style={{
+            ...riseStyle(enter(frame, t(B.rare), 12), 28),
+            marginTop: 24,
+            fontFamily: F.serif,
+            fontStyle: "italic",
+            fontSize: 44,
+            lineHeight: 1.2,
+            color: C.mint,
+            maxWidth: 860,
+          }}
+        >
+          Объясняет биохимию нормальным языком
+        </div>
       </Stage>
-      <Flash at={0} color={C.mint} len={5} />
     </AbsoluteFill>
   );
 };
 
-const CHIPS = ["Отёки", "Стресс", "Нарушения насыщения", "Сахарные качели"];
+// ---------------------------------------------------------------- agenda
+const A0 = 2225;
+const CHIPS = [
+  { text: "Отёки", at: B.oedema },
+  { text: "Стресс", at: B.stress },
+  { text: "Насыщение", at: B.satiety },
+  { text: "Сахарные качели", at: B.swings },
+];
 
 export const Agenda: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const t = (abs: number) => abs - A0;
 
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
-      <Clip src="clips/meal.mp4" darken={0.48} opacity={window(frame, 0, 100, 10)} position="center 30%" />
-      <Clip src="clips/apple.mp4" darken={0.46} opacity={window(frame, 100, 205, 10)} position="center 30%" />
-      <Clip src="clips/wraps.mp4" darken={0.46} opacity={window(frame, 378, 424, 8)} position="center 30%" />
-      <Clip src="clips/trx.mp4" darken={0.46} opacity={window(frame, 424, 462, 8)} position="center 35%" />
-      <Clip src="clips/boxjump.mp4" darken={0.46} opacity={window(frame, 462, 496, 8)} position="center 40%" />
-      <Clip src="clips/tape.mp4" darken={0.44} opacity={window(frame, 496, 640, 10)} position="center 35%" />
-      <Motif kind="rings" color={C.mint} opacity={window(frame, 500, 620, 14) * 0.6} />
+      <Clip src="clips/apple.mp4" darken={0.5} opacity={win(frame, 0, t(B.doctorFirst) - 40, 10)} position="center 30%" />
+      <Clip src="clips/wraps.mp4" darken={0.48} opacity={win(frame, t(B.strength) - 16, t(B.strength) + 46, 8)} position="center 30%" />
+      <Clip src="clips/boxjump.mp4" darken={0.48} opacity={win(frame, t(B.strength) + 46, t(B.cases) - 16, 8)} position="center 40%" />
+      <Clip src="clips/tape.mp4" darken={0.44} opacity={win(frame, t(B.cases) - 16, 600, 10)} position="center 35%" />
+      <Motif kind="rings" color={C.mint} opacity={win(frame, t(B.ages), 600, 14) * 0.5} />
+
       <Stage bg="transparent" grid={false}>
-      <div style={riseStyle(enter(frame, 0, 12), 20)}>
-        <Kicker>Разберём</Kicker>
-      </div>
+        <div style={riseStyle(enter(frame, t(B.besides) - 6, 8), 18)}>
+          <Kicker>Разберём</Kicker>
+        </div>
+        <div
+          style={{
+            ...riseStyle(enter(frame, t(B.besides), 10), 24),
+            fontSize: 52,
+            fontWeight: 800,
+            letterSpacing: -1.6,
+            color: "#fff",
+            maxWidth: 880,
+            lineHeight: 1.08,
+          }}
+        >
+          Что ещё держит вес
+        </div>
 
-      <div
-        style={{
-          ...riseStyle(enter(frame, 6, 14), 26),
-          fontSize: 50,
-          fontWeight: 800,
-          letterSpacing: -1.6,
-          color: "#fff",
-          maxWidth: 900,
-          lineHeight: 1.1,
-        }}
-      >
-        Что кроме калорий может удерживать вес
-      </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 22 }}>
+          {CHIPS.map((chip, i) => {
+            const p = bounce(frame, fps, t(chip.at));
+            return (
+              <div
+                key={chip.text}
+                style={{
+                  backgroundColor: i % 2 === 0 ? C.blue : "rgba(255,255,255,0.12)",
+                  border: "2px solid rgba(255,255,255,0.22)",
+                  color: "#fff",
+                  borderRadius: 999,
+                  padding: "14px 26px",
+                  fontSize: 34,
+                  fontWeight: 800,
+                  opacity: Math.min(1, p * 1.6),
+                  transform: `scale(${0.84 + p * 0.16})`,
+                }}
+              >
+                {chip.text}
+              </div>
+            );
+          })}
+        </div>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
-        {CHIPS.map((chip, i) => {
-          const p = bounce(frame, fps, 62 + i * 30);
-          return (
-            <div
-              key={chip}
-              style={{
-                backgroundColor: i % 2 === 0 ? C.blue : "rgba(255,255,255,0.1)",
-                border: "2px solid rgba(255,255,255,0.18)",
-                color: "#fff",
-                borderRadius: 999,
-                padding: "13px 24px",
-                fontSize: 31,
-                fontWeight: 700,
-                opacity: Math.min(1, p * 1.4),
-                transform: `scale(${0.86 + p * 0.14})`,
-              }}
-            >
-              {chip}
-            </div>
-          );
-        })}
-      </div>
-
-      <div
-        style={{
-          ...riseStyle(enter(frame, 208, 16), 26),
-          marginTop: 22,
-          fontSize: 34,
-          fontWeight: 600,
-          color: "rgba(255,255,255,0.78)",
-        }}
-      >
-        Что из этого правда влияет и как именно
-      </div>
-
-      <div style={{ marginTop: 22, display: "flex", flexDirection: "column", gap: 12 }}>
-        {[
-          { text: "С чего начинает врач, а что проверять бессмысленно", at: 270 },
-          { text: "Силовые: сколько нужно и как начать после 30", at: 400 },
-        ].map((row) => {
-          const p = enter(frame, row.at, 16);
-          return (
+        <div style={{ marginTop: 24, display: "flex", flexDirection: "column", gap: 12 }}>
+          {[
+            { text: "С чего начинает врач", at: B.doctorFirst },
+            { text: "Силовые после 30: сколько и как", at: B.strength },
+          ].map((row) => (
             <div
               key={row.text}
               style={{
-                ...riseStyle(p, 30),
-                backgroundColor: "rgba(255,255,255,0.08)",
-                borderRadius: 20,
-                padding: "18px 24px",
-                fontSize: 33,
-                fontWeight: 700,
+                ...riseStyle(enter(frame, t(row.at), 10), 26),
+                backgroundColor: "rgba(0,0,0,0.5)",
+                borderLeft: `6px solid ${C.mint}`,
+                borderRadius: 18,
+                padding: "16px 22px",
+                fontSize: 36,
+                fontWeight: 800,
                 color: "#fff",
-                lineHeight: 1.2,
               }}
             >
               {row.text}
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
 
-      <Annotate
-        kind="circle"
-        at={512}
-        duration={16}
-        color={C.mint}
-        width={520}
-        height={190}
-        stroke={10}
-        style={{ left: 46, top: 880 }}
-      />
-      <div
-        style={{
-          marginTop: 30,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          gap: 4,
-          opacity: Math.min(1, bounce(frame, fps, 492) * 1.4),
-          transform: `translateY(${(1 - bounce(frame, fps, 492)) * 40}px)`,
-        }}
-      >
-        <div
-          style={{
-            fontSize: 92,
-            fontWeight: 800,
-            color: C.mint,
-            letterSpacing: -3.4,
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
-          28 и 35
+        <div style={{ marginTop: 28, display: "flex", alignItems: "baseline", gap: 20 }}>
+          <div
+            style={{
+              opacity: Math.min(1, bounce(frame, fps, t(B.ages)) * 1.6),
+              transform: `translateY(${(1 - bounce(frame, fps, t(B.ages))) * 30}px)`,
+            }}
+          >
+            <Circled at={t(B.ages) + 14} padX={26} padY={12}>
+              <Num size={96}>28 и 35</Num>
+            </Circled>
+          </div>
+          <div
+            style={{
+              fontSize: 34,
+              fontWeight: 700,
+              color: "#fff",
+              maxWidth: 380,
+              lineHeight: 1.15,
+              opacity: enter(frame, t(B.cases), 10),
+            }}
+          >
+            два кейса с цифрами
+          </div>
         </div>
-        <div style={{ fontSize: 36, fontWeight: 600, color: "#fff", maxWidth: 560, lineHeight: 1.2 }}>
-          два клинических кейса, с цифрами и сроками
-        </div>
-      </div>
       </Stage>
-      <Flash at={100} len={4} />
-      <Flash at={378} len={4} />
-      <Flash at={424} len={4} />
-      <Flash at={462} len={4} />
-      <Flash at={496} color={C.mint} len={5} />
+      <Flash at={t(B.strength) - 16} len={4} />
+      <Flash at={t(B.cases) - 16} color={C.mint} len={4} />
     </AbsoluteFill>
   );
 };
 
+// ---------------------------------------------------------------- takeaways
+const K0 = 2814;
 const TAKEAWAYS = [
-  { text: "Схема застоя веса по симптомам", at: 8, mark: "поймёте, какой сценарий про вас" },
-  { text: "Алгоритм: что корректировать первым, а на что не тратить силы и деньги", at: 118 },
-  { text: "Приёмы, как закрепить новое действие без силы воли", at: 308 },
-  { text: "Чек-лист: когда идти к врачу и что делать не нужно", at: 404 },
+  { text: "Схема застоя веса по симптомам", at: B.scheme },
+  { text: "Алгоритм: что корректировать первым", at: B.algorithm },
+  { text: "Привычки без силы воли", at: B.habits },
+  { text: "Чек-лист: когда идти к врачу", at: B.checklist },
 ];
 
 export const Takeaways: React.FC = () => {
   const frame = useCurrentFrame();
+  const t = (abs: number) => abs - K0;
 
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
-      <Clip src="clips/checklist.mp4" darken={0.5} loopFrames={380} position="center 35%" />
+      <Clip src="clips/checklist.mp4" darken={0.52} loopFrames={380} position="center 35%" />
       <Stage bg="transparent" grid={false}>
-      <div style={riseStyle(enter(frame, 0, 12), 20)}>
-        <Kicker color={C.mint}>Заберёте с собой</Kicker>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-        {TAKEAWAYS.map((item) => {
-          const p = enter(frame, item.at, 16);
-          return (
-            <div
-              key={item.text}
-              style={{ ...riseStyle(p, 34), display: "flex", gap: 20, alignItems: "flex-start" }}
-            >
+        <div style={riseStyle(enter(frame, t(B.scheme) - 8, 8), 18)}>
+          <Kicker>Заберёте с собой</Kicker>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          {TAKEAWAYS.map((item) => {
+            const p = enter(frame, t(item.at), 10);
+            return (
               <div
-                style={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: 26,
-                  backgroundColor: C.mint,
-                  color: C.ink,
-                  fontSize: 30,
-                  fontWeight: 900,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
+                key={item.text}
+                style={{ ...riseStyle(p, 28), display: "flex", gap: 18, alignItems: "center" }}
               >
-                ✓
+                <div
+                  style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: 24,
+                    backgroundColor: C.mint,
+                    color: C.ink,
+                    fontSize: 28,
+                    fontWeight: 900,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  ✓
+                </div>
+                <div style={{ fontSize: 42, lineHeight: 1.16, fontWeight: 800, color: "#fff", maxWidth: 780 }}>
+                  {item.text}
+                </div>
               </div>
-              <div
-                style={{
-                  fontSize: 44,
-                  lineHeight: 1.24,
-                  fontWeight: 700,
-                  color: "#fff",
-                  maxWidth: 800,
-                }}
-              >
-                {item.text}
-                {item.mark ? (
-                  <>
-                    {" "}
-                    <Mark at={item.at + 26} color={C.mint}>
-                      {item.mark}
-                    </Mark>
-                  </>
-                ) : null}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
       </Stage>
-      <Flash at={0} color={C.mint} len={5} />
     </AbsoluteFill>
   );
 };
 
+// ---------------------------------------------------------------- no discipline
+const N0 = 3307;
 export const NoDiscipline: React.FC = () => {
   const frame = useCurrentFrame();
-  const strike = interpolate(frame, [16, 34], [0, 100], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE_OUT,
-  });
+  const t = (abs: number) => abs - N0;
   return (
-    <Stage>
-      <div
-        style={{
-          ...riseStyle(enter(frame, 0, 10), 26),
-          fontSize: 92,
-          lineHeight: 1.06,
-          fontWeight: 800,
-          letterSpacing: -3,
-          color: "#fff",
-          maxWidth: 900,
-        }}
-      >
-        <span style={{ position: "relative", display: "inline-block" }}>
-          Дисциплина и мотивация
-          <span
-            style={{
-              position: "absolute",
-              left: 0,
-              top: "54%",
-              height: 8,
-              width: `${strike}%`,
-              backgroundColor: C.coral,
-              borderRadius: 4,
-            }}
-          />
-        </span>
-        <br />
-        <span style={{ color: C.mint }}>об этом говорить не будем</span>
-      </div>
-    </Stage>
+    <AbsoluteFill style={{ backgroundColor: INK }}>
+      <Clip src="clips/trx.mp4" darken={0.55} position="center 35%" />
+      <Stage bg="transparent" grid={false}>
+        <div style={riseStyle(enter(frame, t(B.discipline) - 8, 8), 24)}>
+          <Struck at={t(B.discipline) + 6}>
+            <span style={{ fontSize: 86, fontWeight: 800, letterSpacing: -3, color: "#fff" }}>
+              Дисциплина
+            </span>
+          </Struck>
+        </div>
+        <div style={{ ...riseStyle(enter(frame, t(B.discipline) + 18, 8), 24), marginTop: 12 }}>
+          <Struck at={t(B.discipline) + 30}>
+            <span style={{ fontSize: 86, fontWeight: 800, letterSpacing: -3, color: "#fff" }}>
+              Мотивация
+            </span>
+          </Struck>
+        </div>
+        <div
+          style={{
+            ...riseStyle(enter(frame, t(B.discipline) + 42, 10), 24),
+            marginTop: 26,
+            fontSize: 46,
+            fontWeight: 800,
+            color: C.mint,
+          }}
+        >
+          об этом не будет
+        </div>
+      </Stage>
+    </AbsoluteFill>
   );
 };
 
+// ---------------------------------------------------------------- question
+const Q0 = 3436;
 export const Question: React.FC = () => {
   const frame = useCurrentFrame();
+  const t = (abs: number) => abs - Q0;
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
       <Clip src="clips/notebook.mp4" darken={0.44} position="center 30%" />
       <Stage bg="transparent" grid={false}>
-      <div
-        style={{
-          ...riseStyle(enter(frame, 0, 12), 30),
-          fontSize: 88,
-          lineHeight: 1.06,
-          fontWeight: 800,
-          letterSpacing: -3,
-          color: "#fff",
-          maxWidth: 900,
-        }}
-      >
-        Ваш вопрос —<br />в прямом эфире
-      </div>
-      <Annotate
-        kind="circle"
-        at={28}
-        duration={16}
-        color={C.mint}
-        width={640}
-        height={170}
-        stroke={10}
-        style={{ left: 50, top: 570 }}
-      />
-      <div
-        style={{
-          ...riseStyle(enter(frame, 62, 16), 28),
-          marginTop: 30,
-          fontSize: 46,
-          fontWeight: 600,
-          color: "rgba(255,255,255,0.78)",
-          maxWidth: 820,
-          lineHeight: 1.25,
-        }}
-      >
-        разберёте собственный случай с доктором
-      </div>
+        <div
+          style={{
+            ...riseStyle(enter(frame, t(B.question), 10), 28),
+            fontSize: 80,
+            lineHeight: 1.06,
+            fontWeight: 800,
+            letterSpacing: -2.6,
+            color: "#fff",
+          }}
+        >
+          Ваш вопрос
+        </div>
+        <div style={{ marginTop: 14 }}>
+          <Circled at={t(B.ownCase)} padX={26} padY={12}>
+            <span
+              style={{
+                fontSize: 80,
+                lineHeight: 1.06,
+                fontWeight: 800,
+                letterSpacing: -2.6,
+                color: C.mint,
+                display: "inline-block",
+                opacity: enter(frame, t(B.ownCase) - 10, 8),
+              }}
+            >
+              в прямом эфире
+            </span>
+          </Circled>
+        </div>
       </Stage>
-      <Flash at={0} color={C.mint} len={5} />
     </AbsoluteFill>
   );
 };
 
+// ---------------------------------------------------------------- final
+const L0 = 3532;
 export const Final: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pill = bounce(frame, fps, 34);
+  const t = (abs: number) => abs - L0;
+  const pill = bounce(frame, fps, t(B.link));
+
   return (
     <AbsoluteFill style={{ backgroundColor: C.blue }}>
-      <Clip src="clips/laugh.mp4" darken={0.3} position="center 25%" />
-      <AbsoluteFill style={{ backgroundColor: "rgba(43,69,240,0.42)" }} />
+      <Clip src="clips/laugh.mp4" darken={0.28} position="center 25%" />
+      <AbsoluteFill style={{ backgroundColor: "rgba(43,69,240,0.45)" }} />
       <Stage bg="transparent" grid={false}>
-      <div
-        style={{
-          ...riseStyle(enter(frame, 0, 12), 30),
-          fontSize: 116,
-          lineHeight: 1,
-          fontWeight: 800,
-          letterSpacing: -4,
-          color: "#fff",
-        }}
-      >
-        8 октября
-        <br />
-        <span style={{ color: C.mint }}>18:00 МСК</span>
-      </div>
-      <Annotate
-        kind="circle"
-        at={18}
-        duration={16}
-        color={C.mint}
-        width={590}
-        height={118}
-        stroke={11}
-        style={{ left: 42, top: 578 }}
-      />
-      <div
-        style={{
-          ...riseStyle(enter(frame, 30, 14), 26),
-          marginTop: 28,
-          fontSize: 44,
-          fontWeight: 700,
-          color: "rgba(255,255,255,0.85)",
-        }}
-      >
-        Онлайн, в Zoom
-      </div>
-      <div
-        style={{
-          marginTop: 44,
-          alignSelf: "flex-start",
-          backgroundColor: "#fff",
-          color: C.ink,
-          borderRadius: 999,
-          padding: "28px 44px",
-          fontSize: 48,
-          fontWeight: 800,
-          letterSpacing: -1,
-          opacity: Math.min(1, pill * 1.3),
-          transform: `translateY(${(1 - pill) * 40}px)`,
-        }}
-      >
-        Ссылка в шапке профиля
-      </div>
+        <div
+          style={{
+            ...riseStyle(enter(frame, 0, 10), 26),
+            fontSize: 104,
+            lineHeight: 1,
+            fontWeight: 800,
+            letterSpacing: -3.6,
+            color: "#fff",
+          }}
+        >
+          8 октября
+        </div>
+        <div style={{ marginTop: 10 }}>
+          <Circled at={t(B.online) + 6} padX={26} padY={12}>
+            <span
+              style={{
+                fontSize: 104,
+                lineHeight: 1,
+                fontWeight: 800,
+                letterSpacing: -3.6,
+                color: C.mint,
+                display: "inline-block",
+              }}
+            >
+              18:00 МСК
+            </span>
+          </Circled>
+        </div>
+        <div
+          style={{
+            ...riseStyle(enter(frame, t(B.online), 8), 22),
+            marginTop: 26,
+            fontSize: 42,
+            fontWeight: 800,
+            color: "rgba(255,255,255,0.9)",
+          }}
+        >
+          онлайн, в Zoom
+        </div>
+        <div
+          style={{
+            marginTop: 34,
+            alignSelf: "flex-start",
+            backgroundColor: "#fff",
+            color: C.ink,
+            borderRadius: 999,
+            padding: "26px 42px",
+            fontSize: 46,
+            fontWeight: 800,
+            letterSpacing: -1,
+            opacity: Math.min(1, pill * 1.4),
+            transform: `translateY(${(1 - pill) * 34}px)`,
+          }}
+        >
+          Ссылка в шапке профиля
+        </div>
+        <div
+          style={{
+            ...riseStyle(enter(frame, t(B.waiting), 10), 22),
+            marginTop: 26,
+            fontSize: 44,
+            fontWeight: 800,
+            color: C.mint,
+          }}
+        >
+          Ждём вас
+        </div>
       </Stage>
       <Flash at={0} color={C.mint} len={5} />
     </AbsoluteFill>

@@ -209,8 +209,8 @@ export const Stage: React.FC<{
       style={{
         paddingLeft: 84,
         paddingRight: 84,
-        paddingTop: 340,
-        paddingBottom: 900,
+        paddingTop: 300,
+        paddingBottom: 1000,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -399,7 +399,7 @@ export const Avatar: React.FC = () => {
 /** Burned-in captions: one chunk at a time, popping in on its own beat. */
 export const Captions: React.FC = () => {
   const frame = useCurrentFrame();
-  const cue = CAPTIONS.find((c) => frame >= c.from && frame < c.to);
+  const cue = frame < 3575 ? CAPTIONS.find((c) => frame >= c.from && frame < c.to) : undefined;
   if (!cue) return null;
   const local = frame - cue.from;
   const p = interpolate(local, [0, 5], [0, 1], {
@@ -411,8 +411,8 @@ export const Captions: React.FC = () => {
       style={{
         position: "absolute",
         left: 84,
-        right: 220,
-        bottom: 690,
+        right: 84,
+        bottom: 745,
         display: "flex",
       }}
     >
@@ -423,11 +423,12 @@ export const Captions: React.FC = () => {
           borderRadius: 18,
           padding: "20px 28px",
           fontFamily: F.sans,
-          fontSize: 50,
-          lineHeight: 1.16,
+          fontSize: 52,
+          lineHeight: 1.14,
           fontWeight: 800,
           letterSpacing: -1,
           color: "#fff",
+          boxShadow: "0 18px 50px rgba(0,0,0,0.45)",
           opacity: p,
           transform: `translateY(${(1 - p) * 16}px) scale(${0.97 + p * 0.03})`,
           textWrap: "balance",
@@ -538,5 +539,86 @@ export const Motif: React.FC<{
         ))}
       </div>
     </div>
+  );
+};
+
+/**
+ * Draws a hand-made ellipse around whatever it wraps, so the mark always lands
+ * on the element instead of a guessed coordinate.
+ */
+export const Circled: React.FC<{
+  at: number;
+  children: React.ReactNode;
+  color?: string;
+  duration?: number;
+  stroke?: number;
+  padX?: number;
+  padY?: number;
+}> = ({ at, children, color = C.mint, duration = 14, stroke = 10, padX = 40, padY = 26 }) => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame, [at, at + duration], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <span style={{ position: "relative", display: "inline-block" }}>
+      {children}
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        style={{
+          position: "absolute",
+          left: -padX,
+          top: -padY,
+          width: `calc(100% + ${padX * 2}px)`,
+          height: `calc(100% + ${padY * 2}px)`,
+          overflow: "visible",
+          pointerEvents: "none",
+        }}
+      >
+        <path
+          d="M 4 52 C 2 14, 40 2, 70 8 C 98 16, 100 84, 62 94 C 24 100, 2 84, 6 42"
+          fill="none"
+          stroke={color}
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+          pathLength={1}
+          strokeDasharray={1}
+          strokeDashoffset={1 - p}
+          style={{ filter: "drop-shadow(0 6px 16px rgba(0,0,0,0.4))" }}
+        />
+      </svg>
+    </span>
+  );
+};
+
+/** Strike-through that draws itself across whatever it wraps. */
+export const Struck: React.FC<{
+  at: number;
+  children: React.ReactNode;
+  color?: string;
+  duration?: number;
+}> = ({ at, children, color = C.coral, duration = 12 }) => {
+  const frame = useCurrentFrame();
+  const w = interpolate(frame, [at, at + duration], [0, 100], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <span style={{ position: "relative", display: "inline-block" }}>
+      {children}
+      <span
+        style={{
+          position: "absolute",
+          left: -6,
+          top: "52%",
+          height: 8,
+          width: `${w}%`,
+          backgroundColor: color,
+          borderRadius: 4,
+        }}
+      />
+    </span>
   );
 };
