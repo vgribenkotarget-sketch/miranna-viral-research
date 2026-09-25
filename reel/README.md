@@ -122,3 +122,27 @@ also switches the GL renderer to `swangle`.
   padding — otherwise a four-badge grid silently collapses to one column.
 - Shots only a few frames long have no room for a spring; `Sticker` takes
   `instant` for those.
+
+## Reel 01 — paper collage (`src/collage/`)
+
+Webinar warm-up reel: how millennials tried to lose weight, 2005 → 2026, in a
+stop-motion newspaper-collage style. Composition `Reel01`, ~101 s, no audio —
+the voice is recorded to picture afterwards.
+
+- `kit.tsx` — newsprint page, ransom-note letters, captions, strips, stamps,
+  halftone paper fills, the hand-placed `drop` motion (held on twos).
+- `girl.tsx` — the heroine as a jointed paper puppet: poses are joint lists.
+- `Map.tsx` — the board-game route with all ten years; the hook is pasted over it.
+- `eras.tsx`, `Era2007.tsx` — one newspaper page per era.
+- `Reel01.tsx` — timeline: hook → iris into each era → hop along the map →
+  outro on the full map → final card. `LENS` holds each era's length in frames
+  (sized from syllables at 3.9/s); change it to re-time to a recorded voice.
+
+Assets expected in `public/` (git-ignored): `fonts/oldstandardtt-*`,
+`fonts/oswald-*`, `fonts/ptserif-*`, `fonts/rubikmonoone-*` (`-cyrillic` and
+`-latin` woff2 from Google Fonts), `fonts/golos.woff2`, and `grainA0.png`
+(1080x1920 alpha noise; see `tools/bake-grain.sh`).
+
+Render speed: the software rasteriser is the bottleneck. SVG blur filters on
+every cut-out and a full-frame `feTurbulence` grain made it ~4 s/frame; hard
+offset shadows drawn as path copies plus one static grain PNG bring it to ~1 s.
