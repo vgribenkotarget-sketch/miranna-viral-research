@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Captions, CREAM, Cut, Defs, INK, Newsprint, PAPER, Phrase, Ransom, Stamp, Strip, wob } from "./kit";
+import { ArtBox, Captions, CREAM, Cut, Defs, INK, Newsprint, PAPER, Phrase, Ransom, SAFE, Stamp, Strip, wob } from "./kit";
 import { Drop, Girl, Mood, Outfit, POSE, Pose } from "./girl";
 
 /* Each era is one newspaper page: masthead of its years, the year pasted in
@@ -8,8 +8,10 @@ import { Drop, Girl, Mood, Outfit, POSE, Pose } from "./girl";
  * line as ransom captions along the bottom. Timings are fractions of the
  * scene so the whole thing can be re-timed to the recorded voice. */
 
-type Props = { len: number };
-const useF = (len: number) => (x: number) => Math.round(x * len);
+/** `warp` maps a beat (fraction of the scene) to its frame; the reel passes
+ * one built from the recorded voice so each beat lands on its words. */
+type Props = { len: number; warp?: (x: number) => number };
+const useF = (len: number, warp?: (x: number) => number) => (x: number) => (warp ? warp(x) : Math.round(x * len));
 
 const Scene: React.FC<{
   year: number;
@@ -22,12 +24,14 @@ const Scene: React.FC<{
 }> = ({ year, title, issue, headline, phrases, children, html }) => (
   <AbsoluteFill style={{ background: PAPER }}>
     <Newsprint title={title} issue={issue} headline={headline} seed={`p${year}`} />
-    <Ransom lines={[String(year)]} at={3} rate={2} size={170} seed={`y${year}`} style={{ top: 336, left: 0, right: 0 }} />
-    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-      <Defs />
-      {children}
-    </svg>
-    {html}
+    <Ransom lines={[String(year)]} at={3} rate={2} size={SAFE.yearSize} seed={`y${year}`} style={{ top: SAFE.yearTop, left: 0, right: 0 }} />
+    <ArtBox>
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <Defs />
+        {children}
+      </svg>
+      {html}
+    </ArtBox>
     <Captions phrases={phrases} seed={`c${year}`} />
   </AbsoluteFill>
 );
@@ -87,9 +91,9 @@ const Buckwheat: React.FC = () => (
   </>
 );
 
-export const E2005: React.FC<Props> = ({ len }) => {
+export const E2005: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
-  const f = useF(len);
+  const f = useF(len, warp);
   const late = frame >= f(0.62);
   return (
     <Scene
@@ -153,9 +157,9 @@ const Sweat: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-export const E2010: React.FC<Props> = ({ len }) => {
+export const E2010: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
-  const f = useF(len);
+  const f = useF(len, warp);
   const wrapFrom = f(0.1);
   const n = Math.max(0, Math.min(6, Math.floor((frame - wrapFrom) / 4) + 1));
   const running = frame >= f(0.52);
@@ -211,9 +215,9 @@ const Curd: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   </>
 );
 
-export const E2012: React.FC<Props> = ({ len }) => {
+export const E2012: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
-  const f = useF(len);
+  const f = useF(len, warp);
   const plateR: Pose = { ...POSE.stand, ra: [[960, 1160], [1030, 1100]] };
   // Protein lands on the plate on each "белок" and keeps coming.
   const stack: { at: number; el: (y: number) => React.ReactNode }[] = [
@@ -298,9 +302,9 @@ const Calendar: React.FC<{ day: number; flipAt: number }> = ({ day, flipAt }) =>
   );
 };
 
-export const E2013: React.FC<Props> = ({ len }) => {
+export const E2013: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
-  const f = useF(len);
+  const f = useF(len, warp);
   const flips = [f(0.3), f(0.42), f(0.54)];
   const day = flips.filter((t) => frame >= t).length || 1;
   const lastFlip = [...flips].reverse().find((t) => frame >= t) ?? 0;
@@ -363,9 +367,9 @@ const Goji: React.FC = () => (
   </>
 );
 
-export const E2014: React.FC<Props> = ({ len }) => {
+export const E2014: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
-  const f = useF(len);
+  const f = useF(len, warp);
   const late = frame >= f(0.62);
   const x = Math.min(1, Math.floor((frame - f(0.64)) / 2) / 3);
   return (
@@ -458,9 +462,9 @@ const Polaroid: React.FC = () => (
   </g>
 );
 
-export const E2015: React.FC<Props> = ({ len }) => {
+export const E2015: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
-  const f = useF(len);
+  const f = useF(len, warp);
   const burpee = frame >= f(0.58);
   const cycle = [POSE.squat, POSE.jump, POSE.squat, POSE.stand];
   const pose = burpee ? cycle[Math.floor((frame - f(0.58)) / 5) % cycle.length] : POSE.stand;
@@ -510,9 +514,9 @@ const Clock: React.FC<{ minute: number; ring: boolean }> = ({ minute, ring }) =>
   </>
 );
 
-export const E2018: React.FC<Props> = ({ len }) => {
+export const E2018: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
-  const f = useF(len);
+  const f = useF(len, warp);
   const ring = frame >= f(0.66);
   // The minute hand ticks, held, toward twelve.
   const minute = ring ? 0 : -12 + Math.floor(((frame - f(0.1)) / (f(0.66) - f(0.1))) * 12);
@@ -585,9 +589,9 @@ const Card: React.FC<{ sticker: boolean }> = ({ sticker }) => (
   </>
 );
 
-export const E2023: React.FC<Props> = ({ len }) => {
+export const E2023: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
-  const f = useF(len);
+  const f = useF(len, warp);
   return (
     <Scene
       year={2023}
@@ -600,7 +604,7 @@ export const E2023: React.FC<Props> = ({ len }) => {
         { at: f(0.5), lines: ["«ПРИРОДНЫЙ ОЗЕМПИК»", "С МАРКЕТПЛЕЙСА"] },
         { at: f(0.82), lines: [] },
       ]}
-      html={<Stamp text="ВСПОМНИЛИ?" at={f(0.82)} top={1580} left={150} rot={-6} size={72} />}
+      html={<Stamp text="ВСПОМНИЛИ?" at={f(0.82)} top={1300} left={150} rot={-6} size={72} />}
     >
       <Drop at={f(0.05)} dx={-460} dy={-60} dr={-20} seed="pen" cx={270} cy={760}>
         <Pen />
@@ -615,9 +619,9 @@ export const E2023: React.FC<Props> = ({ len }) => {
 
 /* ---------------------------------------------------------------- 2026 */
 
-export const E2026: React.FC<Props> = ({ len }) => {
+export const E2026: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
-  const f = useF(len);
+  const f = useF(len, warp);
   const hop = frame >= f(0.8) && frame < f(0.8) + 8;
   return (
     <Scene
@@ -631,9 +635,9 @@ export const E2026: React.FC<Props> = ({ len }) => {
       ]}
       html={
         <>
-          <Strip text="СЛОМАННЫЙ МЕТАБОЛИЗМ" at={f(0.38)} top={660} rot={-5} size={50} bg="#F2C230" />
-          <Strip text="КОРТИЗОЛОВЫЙ ЖИВОТ" at={f(0.58)} top={1040} rot={4} size={50} bg="#E8B4B8" />
-          <Strip text="ДОФАМИНОВЫЕ ПРЫЖКИ" at={f(0.78)} top={1330} rot={-3} size={50} bg="#9ED9C2" />
+          <Strip text="СЛОМАННЫЙ МЕТАБОЛИЗМ" at={f(0.38)} top={660} rot={-5} size={60} bg="#F2C230" />
+          <Strip text="КОРТИЗОЛОВЫЙ ЖИВОТ" at={f(0.58)} top={1040} rot={4} size={60} bg="#E8B4B8" />
+          <Strip text="ДОФАМИНОВЫЕ ПРЫЖКИ" at={f(0.78)} top={1330} rot={-3} size={60} bg="#9ED9C2" />
         </>
       }
     >
@@ -644,8 +648,8 @@ export const E2026: React.FC<Props> = ({ len }) => {
 
 /* ---------------------------------------------------------------- final */
 
-export const Final: React.FC<Props> = ({ len }) => {
-  const f = useF(len);
+export const Final: React.FC<Props> = ({ len, warp }) => {
+  const f = useF(len, warp);
   return (
     <AbsoluteFill style={{ background: PAPER }}>
       <Newsprint seed="final" />
@@ -653,16 +657,16 @@ export const Final: React.FC<Props> = ({ len }) => {
         <Defs />
         <Cut d="M 50 180 L 1030 196 L 1040 1500 L 40 1486 Z" fill="url(#paperW)" edge={12} />
         <Drop at={f(0.5)} dy={500} dr={6} seed="fin" cx={540} cy={1500}>
-          <Girl x={540} foot={1490} scale={0.42} pose={POSE.stand} outfit={{ top: "url(#pink)", bottom: "url(#pinkDeep)", shoe: "#F4EFE4" }} mood="happy" />
+          <Girl x={540} foot={1440} scale={0.4} pose={POSE.stand} outfit={{ top: "url(#pink)", bottom: "url(#pinkDeep)", shoe: "#F4EFE4" }} mood="happy" />
         </Drop>
       </svg>
-      <Ransom lines={["8 ОКТЯБРЯ"]} at={4} rate={1.5} size={118} seed="fin8" style={{ top: 230, left: 0, right: 0 }} />
-      <Strip text="ВЕБИНАР · ОНЛАЙН · 18:00 МСК" at={f(0.08)} top={420} rot={2} size={40} bg="#1A1A1A" fg={CREAM} />
-      <Strip text="ВРАЧ-ЭНДОКРИНОЛОГ РАЗБЕРЁТ," at={f(0.14)} top={530} rot={-1.5} size={54} />
-      <Strip text="ЧТО ДЕЙСТВИТЕЛЬНО РАБОТАЕТ" at={f(0.26)} top={630} rot={1} size={54} bg="#F2C230" />
-      <Strip text="И ЧТО МОЖЕТ МЕШАТЬ," at={f(0.46)} top={770} rot={-1} size={54} />
-      <Strip text="ЕСЛИ ВЫ И ТАК" at={f(0.56)} top={870} rot={1.5} size={54} />
-      <Strip text="ВСЁ ДЕЛАЕТЕ ПРАВИЛЬНО" at={f(0.64)} top={970} rot={-1} size={54} bg="#9ED9C2" />
+      <Ransom lines={["8 ОКТЯБРЯ"]} at={4} rate={1.5} size={110} seed="fin8" style={{ top: 280, left: 0, right: 0 }} />
+      <Strip text="ВЕБИНАР · ОНЛАЙН · 18:00 МСК" at={f(0.08)} top={450} rot={2} size={36} bg="#1A1A1A" fg={CREAM} />
+      <Strip text="ВРАЧ-ЭНДОКРИНОЛОГ РАЗБЕРЁТ," at={f(0.14)} top={560} rot={-1.5} size={46} />
+      <Strip text="ЧТО ДЕЙСТВИТЕЛЬНО РАБОТАЕТ" at={f(0.26)} top={650} rot={1} size={46} bg="#F2C230" />
+      <Strip text="И ЧТО МОЖЕТ МЕШАТЬ," at={f(0.46)} top={780} rot={-1} size={46} />
+      <Strip text="ЕСЛИ ВЫ И ТАК" at={f(0.56)} top={870} rot={1.5} size={46} />
+      <Strip text="ВСЁ ДЕЛАЕТЕ ПРАВИЛЬНО" at={f(0.64)} top={960} rot={-1} size={46} bg="#9ED9C2" />
     </AbsoluteFill>
   );
 };

@@ -19,6 +19,21 @@ face("RubikMono", "rubikmonoone", "400");
 loadFont({ family: "Golos", url: staticFile("fonts/golos.woff2"), weight: "100 900" });
 
 export const PAPER = "#DCD2BC";
+
+/*
+ * Instagram Reels safe zone on 1080x1920: keep ~250 px clear at the top
+ * (Reels label, camera), ~450 px at the bottom (handle, caption, audio),
+ * 65-70 px at the sides, and the right-hand like/comment/share rail from
+ * mid-screen down. Scenes were drawn full-bleed; ArtBox shrinks the drawn
+ * area (y 600-1510) into y 790-1470, x 180-915, and captions sit above it.
+ */
+export const SAFE = { yearTop: 290, yearSize: 150, capTop: 490, capWidth: 860, capMax: 76 };
+const ART_K = 0.75;
+export const ArtBox: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: `translate(${540 - 540 * ART_K}px, ${790 - 600 * ART_K}px) scale(${ART_K})` }}>
+    {children}
+  </div>
+);
 export const INK = "#2B251D";
 export const CREAM = "#F4EFE4";
 
@@ -374,16 +389,16 @@ export type Phrase = { at: number; lines: string[] };
 /** Sequential ransom captions: each phrase replaces the previous one. */
 export const Captions: React.FC<{ phrases: Phrase[]; top?: number; seed: string; max?: number }> = ({
   phrases,
-  top = 1530,
+  top = SAFE.capTop,
   seed,
-  max = 84,
+  max = SAFE.capMax,
 }) => {
   const frame = useCurrentFrame();
   const i = phrases.findIndex((p, k) => frame >= p.at && (k === phrases.length - 1 || frame < phrases[k + 1].at));
   if (i < 0 || phrases[i].lines.length === 0) return null;
   const p = phrases[i];
   const longest = Math.max(...p.lines.map((l) => l.length));
-  const size = Math.min(max, 960 / (longest * 0.8));
+  const size = Math.min(max, SAFE.capWidth / (longest * 0.8));
   return <Ransom key={i} lines={p.lines} at={p.at} rate={1} size={size} seed={`${seed}-${i}`} style={{ top, left: 0, right: 0 }} />;
 };
 

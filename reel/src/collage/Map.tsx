@@ -45,6 +45,16 @@ export const STOP_S = YEARS.map((_, i) => (i * LENGTH) / (YEARS.length - 1));
 export const STOPS = STOP_S.map(at);
 export const STOP_R = 60;
 
+/** The board is drawn in page units and shown scaled into the Reels safe
+ * zone (y 700-1475, x 224-856) so the hook title fits above it. */
+export const BOARD = { k: 0.62, ox: 540 - 540 * 0.62, oy: 700 - 590 * 0.62 };
+export const boardPt = (p: { x: number; y: number }) => ({ x: BOARD.ox + p.x * BOARD.k, y: BOARD.oy + p.y * BOARD.k });
+export const BoardBox: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: `translate(${BOARD.ox}px, ${BOARD.oy}px) scale(${BOARD.k})` }}>
+    {children}
+  </div>
+);
+
 const CELL_STEP = 60;
 const CELL_COLORS = [CREAM, "#F2C230", "#E8B4B8", CREAM, "#F4EFE4", "#F2C230", "#C8322B"];
 const CELLS = Array.from({ length: Math.floor(LENGTH / CELL_STEP) + 1 }, (_, i) => i * CELL_STEP)
@@ -230,7 +240,7 @@ export const YearLabels: React.FC<{ from: number }> = ({ from }) => (
           lines={[String(YEARS[i])]}
           at={from + Math.ceil(cellsBefore / 1.25) + 4}
           rate={1}
-          size={44}
+          size={58}
           seed={`lbl${YEARS[i]}`}
           style={{ left: p.x - 150, width: 300, top: p.y + STOP_R + 10 }}
         />
@@ -304,7 +314,7 @@ const Stamp: React.FC<{ at: number }> = ({ at: t }) => {
   const k = frame - t;
   const scale = k < 2 ? 1.7 : k < 4 ? 0.94 : 1;
   return (
-    <div style={{ position: "absolute", top: 468, right: 40, transform: `rotate(-8deg) scale(${scale})` }}>
+    <div style={{ position: "absolute", top: 610, right: 90, transform: `rotate(-8deg) scale(${scale})` }}>
       <div
         style={{
           border: "7px solid #C8322B",
@@ -340,14 +350,14 @@ export const Hook: React.FC<{ out: number; t?: { kak: number; mil: number; mark:
   return (
     <>
       <div style={{ position: "absolute", inset: 0, transform: leave(frame, out, 0) }}>
-        <Strip text="КРАТКАЯ ИСТОРИЯ ТОГО," at={0} top={56} rot={-2} />
+        <Strip text="КРАТКАЯ ИСТОРИЯ ТОГО," at={0} top={262} rot={-2} />
       </div>
       <div style={{ position: "absolute", inset: 0, transform: leave(frame, out, 1) }}>
-        <Ransom lines={["КАК ХУДЕЛИ"]} at={t.kak} rate={1.2} size={108} seed="hk1" style={{ top: 150, left: 0, right: 0 }} />
+        <Ransom lines={["КАК ХУДЕЛИ"]} at={t.kak} rate={1.2} size={100} seed="hk1" style={{ top: 352, left: 0, right: 0 }} />
       </div>
       <div style={{ position: "absolute", inset: 0, transform: leave(frame, out, 2) }}>
-        <Ransom lines={["МИЛЛЕНИАЛЫ"]} at={t.mil} rate={1.5} size={96} seed="hk3" style={{ top: 300, left: 0, right: 0 }} />
-        <Marker at={t.mark} cx={540} cy={362} rx={500} ry={96} />
+        <Ransom lines={["МИЛЛЕНИАЛЫ"]} at={t.mil} rate={1.5} size={84} seed="hk3" style={{ top: 488, left: 0, right: 0 }} />
+        <Marker at={t.mark} cx={540} cy={540} rx={455} ry={84} />
       </div>
       <div style={{ position: "absolute", inset: 0, transform: leave(frame, out, 3) }}>
         <Stamp at={t.stamp} />

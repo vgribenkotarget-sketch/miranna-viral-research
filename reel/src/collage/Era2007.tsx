@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Captions, Cut, Defs, drop, Newsprint, Ransom, useStep, wob } from "./kit";
+import { ArtBox, Captions, Cut, Defs, drop, Newsprint, Ransom, SAFE, useStep, wob } from "./kit";
 
 export const ERA_2007 = 210;
 
@@ -215,11 +215,11 @@ const Bowl: React.FC = () => (
   </>
 );
 
-const Heroine: React.FC = () => {
+const Heroine: React.FC<{ w: (f: number) => number }> = ({ w }) => {
   const frame = useCurrentFrame();
   const s = useStep(2);
-  const BELT = 60;
-  const EAT_FROM = 84;
+  const BELT = w(60);
+  const EAT_FROM = w(84);
   const on = frame >= BELT + 6;
   // The belt buzzes her whole upper body; it is the only thing moving on ones.
   const buzz = on ? wob("buzz", frame, 4) : 0;
@@ -228,25 +228,25 @@ const Heroine: React.FC = () => {
   const surprised = on && frame < BELT + 22;
   return (
     <>
-      <Piece at={26} dy={320} dr={6} seed="legs" cx={770} cy={1350}>
+      <Piece at={w(26)} dy={320} dr={6} seed="legs" cx={770} cy={1350}>
         <Legs />
       </Piece>
-      <Piece at={30} dy={-520} dr={-8} seed="hairback" cx={770} cy={850}>
+      <Piece at={w(30)} dy={-520} dr={-8} seed="hairback" cx={770} cy={850}>
         <g transform={`translate(${buzz} 0)`}>
           <Cut d={HAIR_BACK} fill="url(#hair)" />
         </g>
       </Piece>
-      <Piece at={32} dx={380} dy={0} dr={10} seed="torso" cx={770} cy={1100}>
+      <Piece at={w(32)} dx={380} dy={0} dr={10} seed="torso" cx={770} cy={1100}>
         <g transform={`translate(${buzz} 0)`}>
           <Cut d="M 746 924 L 794 924 L 796 990 L 744 990 Z" fill="url(#skin)" edge={6} />
           <Hoodie />
           <Arm x={880} y={1000} pose={{ a1: -16, s1: 1, a2: 52 }} />
         </g>
       </Piece>
-      <Piece at={46} dy={180} dr={-4} seed="bowl" cx={720} cy={1250}>
+      <Piece at={w(46)} dy={180} dr={-4} seed="bowl" cx={720} cy={1250}>
         <Bowl />
       </Piece>
-      <Piece at={36} dy={-700} dr={-18} seed="head" cx={770} cy={840}>
+      <Piece at={w(36)} dy={-700} dr={-18} seed="head" cx={770} cy={840}>
         <g transform={`translate(${buzz} 0) rotate(${on ? wob("tilt", s, 2) : 0} 770 940)`}>
           <Face look={surprised ? 0 : -7} wide={surprised} chew={frame >= EAT_FROM && !eating && Math.floor(frame / 5) % 2 === 0} />
           <Cut
@@ -261,7 +261,7 @@ const Heroine: React.FC = () => {
         </g>
       </Piece>
       {on && <Bolts />}
-      <Piece at={40} dx={-300} dy={60} dr={-20} seed="arm" cx={666} cy={1000}>
+      <Piece at={w(40)} dx={-300} dy={60} dr={-20} seed="arm" cx={666} cy={1000}>
         <g transform={`translate(${buzz} 0)`}>
           <Arm x={664} y={1000} pose={pose} chip={frame >= EAT_FROM} />
         </g>
@@ -296,32 +296,36 @@ const NextPage: React.FC<{ at: number }> = ({ at }) => {
   );
 };
 
-export const Era2007: React.FC<{ next?: boolean }> = ({ next = true }) => (
+/** `w` maps a frame of the original 7-second cut to this cut, so the scene can
+ * be squeezed or stretched onto a recorded voice without redrawing it. */
+export const Era2007: React.FC<{ next?: boolean; w?: (f: number) => number }> = ({ next = true, w = (f) => f }) => (
   <AbsoluteFill style={{ background: "#DCD2BC" }}>
     <Newsprint title="ТЕЛЕГИД" issue="№ 14 · 2–8 апреля 2007 · программа передач" headline="ТЕЛЕМАГАЗИН: ЗВОНИТЕ ПРЯМО СЕЙЧАС" seed="tv07" />
-    <Ransom lines={["2007"]} at={4} rate={3} size={170} seed="y2007" style={{ top: 336, left: 0, right: 0 }} />
+    <Ransom lines={["2007"]} at={w(4)} rate={3} size={SAFE.yearSize} seed="y2007" style={{ top: SAFE.yearTop, left: 0, right: 0 }} />
+    <ArtBox>
     <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
       <Defs />
       <g transform="translate(-26 60) scale(0.9)">
-      <Piece at={10} dy={400} dr={4} seed="table" cx={265} cy={1200}>
+      <Piece at={w(10)} dy={400} dr={4} seed="table" cx={265} cy={1200}>
         <Table />
       </Piece>
-      <Piece at={14} dx={-420} dy={-80} dr={-16} seed="tv" cx={265} cy={920}>
+      <Piece at={w(14)} dx={-420} dy={-80} dr={-16} seed="tv" cx={265} cy={920}>
         <TV />
       </Piece>
       </g>
       <g transform="translate(770 1500) scale(1.12) translate(-770 -1500)">
-      <Piece at={20} dx={0} dy={500} dr={3} seed="sofa" cx={770} cy={1220}>
+      <Piece at={w(20)} dx={0} dy={500} dr={3} seed="sofa" cx={770} cy={1220}>
         <Sofa />
       </Piece>
-      <Heroine />
+      <Heroine w={w} />
       </g>
     </svg>
+    </ArtBox>
     <Captions
       seed="cap07"
       phrases={[
-        { at: 6, lines: ["ПОЯС-БАБОЧКА", "ИЗ ТЕЛЕМАГАЗИНА"] },
-        { at: 88, lines: ["КАЧАЕМ ПРЕСС,", "ПОКА СМОТРИМ", "ТЕЛЕВИЗОР"] },
+        { at: w(6), lines: ["ПОЯС-БАБОЧКА", "ИЗ ТЕЛЕМАГАЗИНА"] },
+        { at: w(88), lines: ["КАЧАЕМ ПРЕСС,", "ПОКА СМОТРИМ", "ТЕЛЕВИЗОР"] },
       ]}
     />
     {next && <NextPage at={186} />}

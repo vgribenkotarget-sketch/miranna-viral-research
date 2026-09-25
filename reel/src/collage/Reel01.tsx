@@ -3,7 +3,7 @@ import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Era2007 } from "./Era2007";
 import { E2005, E2010, E2012, E2013, E2014, E2015, E2018, E2023, E2026, Final } from "./eras";
 import { PAPER, Newsprint, Ransom } from "./kit";
-import { Board, Cam, camAt, FULL, hop, Hook, Key, STOP_R, STOP_S, STOPS, YearLabels } from "./Map";
+import { Board, BOARD, BoardBox, boardPt, Cam, camAt, FULL, hop, Hook, Key, STOP_R, STOP_S, STOPS, YearLabels } from "./Map";
 
 /*
  * Reel 01 — "how millennials lost weight", 2005 → 2026.
@@ -12,7 +12,7 @@ import { Board, Cam, camAt, FULL, hop, Hook, Key, STOP_R, STOP_S, STOPS, YearLab
  * measured 3.9/s plus sentence pauses) and the captions carry the words.
  */
 
-const Z = 2.3;
+const Z = 3.5;
 const HOOK = 176;
 const ZOOM = 18;
 const GAP = 16;
@@ -43,9 +43,10 @@ export const REEL01 = FINAL + FINAL_LEN;
 const on = (i: number): Cam => {
   const hw = 540 / Z;
   const hh = 960 / Z;
+  const p = boardPt(STOPS[i]);
   return {
-    x: Math.max(hw, Math.min(1080 - hw, STOPS[i].x)),
-    y: Math.max(hh, Math.min(1920 - hh, STOPS[i].y)),
+    x: Math.max(hw, Math.min(1080 - hw, p.x)),
+    y: Math.max(hh, Math.min(1920 - hh, p.y)),
     z: Z,
   };
 };
@@ -61,7 +62,7 @@ const KEYS: Key[] = [
   { f: OUT + 22, cam: FULL },
 ];
 
-const IRIS = [STOP_R * Z, 420, 820, 1300];
+const IRIS = [STOP_R * BOARD.k * Z, 420, 820, 1300];
 
 export const Reel01: React.FC = () => {
   const frame = useCurrentFrame();
@@ -84,8 +85,9 @@ export const Reel01: React.FC = () => {
   }
 
   const showMap = !irisFull && frame < FINAL + 12;
-  const sx = era >= 0 ? 540 + (STOPS[era].x - cam.x) * cam.z : 540;
-  const sy = era >= 0 ? 960 + (STOPS[era].y - cam.y) * cam.z : 960;
+  const stop = era >= 0 ? boardPt(STOPS[era]) : null;
+  const sx = stop ? 540 + (stop.x - cam.x) * cam.z : 540;
+  const sy = stop ? 960 + (stop.y - cam.y) * cam.z : 960;
 
   const Era = era >= 0 ? ERAS[era] : null;
   const finalK = Math.floor((frame - FINAL) / 2);
@@ -103,15 +105,17 @@ export const Reel01: React.FC = () => {
             }}
           >
             <Newsprint seed="map" />
-            <Board from={-12} token={token} />
-            <YearLabels from={-12} />
+            <BoardBox>
+              <Board from={-12} token={token} />
+              <YearLabels from={-12} />
+            </BoardBox>
           </AbsoluteFill>
           {frame < HOOK && <Hook out={150} t={{ kak: 34, mil: 66, mark: 92, stamp: 126 }} />}
           {frame >= OUT && (
             <>
-              <Ransom lines={["20 ЛЕТ —"]} at={OUT + 16} rate={1.5} size={120} seed="o1" style={{ top: 60, left: 0, right: 0 }} />
-              <Ransom lines={["ТЕ ЖЕ ОБЕЩАНИЯ"]} at={OUT + 44} rate={1} size={84} seed="o2" style={{ top: 240, left: 0, right: 0 }} />
-              <Ransom lines={["НОВЫМИ СЛОВАМИ"]} at={OUT + 84} rate={1} size={84} seed="o3" style={{ top: 380, left: 0, right: 0 }} />
+              <Ransom lines={["20 ЛЕТ —"]} at={OUT + 16} rate={1.5} size={110} seed="o1" style={{ top: 268, left: 0, right: 0 }} />
+              <Ransom lines={["ТЕ ЖЕ ОБЕЩАНИЯ"]} at={OUT + 44} rate={1} size={70} seed="o2" style={{ top: 420, left: 0, right: 0 }} />
+              <Ransom lines={["НОВЫМИ СЛОВАМИ"]} at={OUT + 84} rate={1} size={70} seed="o3" style={{ top: 548, left: 0, right: 0 }} />
             </>
           )}
         </>
