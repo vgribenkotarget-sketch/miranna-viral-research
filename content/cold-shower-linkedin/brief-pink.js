@@ -5,7 +5,13 @@ const path = require('path');
 
 const W = 1080, H = 1350;
 const font = (f) => fs.readFileSync(path.join(__dirname, 'fonts', f)).toString('base64');
-const C = { paper: '#F4F2EE', dot: '#D9D5CE', ink: '#111111', pink: '#F59AC6', hot: '#E8318A', tape: 'rgba(247,229,92,.88)', grey: '#8C8C8C' };
+const BASE = { paper: '#F4F2EE', dot: '#D9D5CE', ink: '#111111', grey: '#8C8C8C' };
+// pink = the reference look; brand = Miranna colors from the guides (blue #3D68E8, green #8BEA8B)
+const PALETTES = {
+  pink: { ...BASE, star: '#F59AC6', shadow: '#F59AC6', hot: '#E8318A', tape: 'rgba(247,229,92,.88)', folder: '#F59AC6', folderTab: '#E8318A' },
+  brand: { ...BASE, star: '#3D68E8', shadow: '#8BEA8B', hot: '#2F5BE0', tape: 'rgba(139,234,139,.9)', folder: '#8BEA8B', folderTab: '#3D68E8' },
+};
+let C = PALETTES.pink;
 
 const T = {
   en: {
@@ -48,7 +54,7 @@ function asterisk(cx, cy, L, w, rot) {
   return d;
 }
 
-const check = `<svg class="tick" viewBox="0 0 80 70"><path d="M6 40 C 16 46, 22 54, 28 62 C 40 38, 56 18, 76 6" fill="none" stroke="${C.hot}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const check = () => `<svg class="tick" viewBox="0 0 80 70"><path d="M6 40 C 16 46, 22 54, 28 62 C 40 38, 56 18, 76 6" fill="none" stroke="${C.hot}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const html = (t) => `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><style>
 @font-face{font-family:Head;src:url(data:font/ttf;base64,${font('Unbounded-800.ttf')})}
@@ -64,7 +70,7 @@ body{width:${W}px;height:${H}px;background:${C.paper};color:${C.ink};position:re
 h1{left:0;right:0;top:118px;text-align:center;font-family:Head;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:-.02em;font-size:${t.titleSize}px}
 .tape{left:50%;top:${t.lang === 'ru' ? 318 : 262}px;transform:translateX(-18%) rotate(-5deg);background:${C.tape};padding:2px 30px 8px;font-family:Hand;font-size:70px;line-height:1;white-space:nowrap;clip-path:polygon(1% 6%,4% 0,97% 3%,100% 12%,98% 94%,95% 100%,3% 97%,0 88%)}
 .sheet-wrap{left:108px;top:${t.lang === 'ru' ? 470 : 430}px;width:864px;transform:rotate(-1.6deg)}
-.shadow{position:absolute;inset:0;transform:translate(16px,16px);background:${C.pink};border:3px solid ${C.ink};border-radius:6px}
+.shadow{position:absolute;inset:0;transform:translate(16px,16px);background:${C.shadow};border:3px solid ${C.ink};border-radius:6px}
 .sheet{position:relative;background:#fff;border:3px solid ${C.ink};border-radius:6px;padding:46px 52px 34px}
 .row{display:grid;grid-template-columns:200px 1fr;align-items:baseline;padding:30px 0;border-bottom:2px dashed #CFCBC4}
 .row:last-child{border-bottom:none}
@@ -80,9 +86,9 @@ h1{left:0;right:0;top:118px;text-align:center;font-family:Head;font-weight:800;t
 .foot span:first-child{color:#6b6b6b}
 </style></head><body><div class="dots"></div>
 <svg class="abs" style="left:0;top:0" width="${W}" height="${H}">
-  <path d="${asterisk(975, 500, 250, 92, 14)}" fill="${C.pink}"/>
+  <path d="${asterisk(975, 500, 250, 92, 14)}" fill="${C.star}"/>
   <g transform="translate(-12,-12)"><path d="${asterisk(975, 500, 250, 92, 14)}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/></g>
-  <path d="${asterisk(118, 1178, 84, 32, -10)}" fill="${C.pink}"/>
+  <path d="${asterisk(118, 1178, 84, 32, -10)}" fill="${C.star}"/>
   <g transform="translate(-7,-7)"><path d="${asterisk(118, 1178, 84, 32, -10)}" fill="none" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/></g>
   <path d="M 870 78 C 910 74, 960 74, 1010 78 M 990 64 L 1012 78 L 990 92" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,0)"/>
 </svg>
@@ -90,7 +96,7 @@ h1{left:0;right:0;top:118px;text-align:center;font-family:Head;font-weight:800;t
 <h1 class="abs">${t.title}</h1>
 <div class="abs tape">${t.sub}</div>
 <div class="abs sheet-wrap"><div class="shadow"></div><div class="sheet">
-${t.rows.map(([l, v, k]) => `<div class="row ${k || ''}"><span class="label">${l}</span><div class="val">${k === 'check' ? `<span>${v}</span>${check}` : v}</div></div>`).join('')}
+${t.rows.map(([l, v, k]) => `<div class="row ${k || ''}"><span class="label">${l}</span><div class="val">${k === 'check' ? `<span>${v}</span>${check()}` : v}</div></div>`).join('')}
 </div></div>
 <svg class="abs clip" viewBox="0 0 64 130"><path d="M44 30 V104 a14 14 0 0 1 -28 0 V20 a10 10 0 0 1 20 0 V96 a4 4 0 0 1 -8 0 V34" fill="none" stroke="#9A9A9A" stroke-width="5" stroke-linecap="round"/></svg>
 <div class="abs foot"><span>${t.foot[0]}</span><span>${t.foot[1]}</span></div>
@@ -99,7 +105,9 @@ ${t.rows.map(([l, v, k]) => `<div class="row ${k || ''}"><span class="label">${l
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
-  for (const [k, t] of Object.entries(T)) {
+  const jobs = [['pink', 'en'], ['pink', 'ru'], ['brand', 'ru'], ['brand', 'en']];
+  for (const [pal, k] of jobs) {
+    C = PALETTES[pal]; const t = T[k];
     await page.setContent(html(t));
     await page.evaluate(() => document.fonts.ready);
     const box = await page.evaluate(() => {
@@ -107,7 +115,7 @@ ${t.rows.map(([l, v, k]) => `<div class="row ${k || ''}"><span class="label">${l
       return { h1: g('h1'), tape: g('.tape'), sheet: g('.sheet-wrap'), foot: g('.foot') };
     });
     console.log(k, JSON.stringify(box));
-    await page.screenshot({ path: path.join(__dirname, `brief-pink-${k}.png`) });
+    await page.screenshot({ path: path.join(__dirname, `brief-${pal}-${k}.png`) });
   }
   await browser.close();
 })();
