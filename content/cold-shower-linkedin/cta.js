@@ -24,11 +24,11 @@ const T = {
       ['5 Trackers Compared', 'Apple Watch, Whoop, Oura, Galaxy, Fitbit'],
     ],
     note: ['The best part:', 'real answers from women who’ve been there. HRT, supplements, energy.'],
-    cta: 'Join free', ctaSub: 'link in the first comment',
+    cta: 'Join free', ctaSub: 'link in bio',
     foot: ['Every source is linked', 'No ads · nothing to sell'],
   },
   ru: {
-    lang: 'ru', pill: 'Cold Shower · Холодный душ', title: ['Что', 'внутри'], sub: 'бесплатно, в Telegram', fresh: 'Новое',
+    lang: 'ru', pill: 'Сообщество «Холодный душ»', title: ['Что', 'внутри'], sub: 'бесплатно, в Telegram', fresh: 'Новое',
     items: [
       ['Силовые с нуля', 'План на 2 тренировки в неделю', 1],
       ['Тренировки для долгой и активной жизни', '14 слайдов', 1],
@@ -38,7 +38,7 @@ const T = {
       ['Сравнение 5 трекеров', 'Apple Watch, Whoop, Oura, Galaxy, Fitbit'],
     ],
     note: ['Самое ценное:', 'живые ответы женщин, которые уже через это прошли. ГЗТ, добавки, энергия.'],
-    cta: 'Вступить бесплатно', ctaSub: 'ссылка в первом комментарии',
+    cta: 'Вступить бесплатно', ctaSub: 'ссылка в шапке профиля',
     foot: ['У каждого тезиса есть источник', 'Без рекламы и продаж'],
   },
 };
@@ -103,7 +103,7 @@ h1{left:64px;top:118px;font-family:Head;font-weight:800;text-transform:uppercase
 
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
-  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   for (const [pal, k] of [['pink', 'en'], ['brand', 'ru'], ['brand', 'en']]) {
     await page.setContent(html(T[k], PALETTES[pal]));
     await page.evaluate(() => document.fonts.ready);

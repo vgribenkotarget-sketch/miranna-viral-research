@@ -26,7 +26,7 @@ const T = {
     foot: ['Summarised by Miranna', 'Cold Shower · Longevity for women'],
   },
   ru: {
-    lang: 'ru', handle: 'Cold Shower', num: 'ТЗ № 01', title: 'ТЗ:', sub: 'личный тренер', titleSize: 190,
+    lang: 'ru', handle: 'Холодный душ', num: 'ТЗ № 01', title: 'ТЗ:', sub: 'личный тренер', titleSize: 190,
     rows: [
       ['Задача', 'Научить меня тренироваться самой'],
       ['Объём', '6 упражнений на всё тело,<br>дважды в&nbsp;неделю'],
@@ -34,7 +34,7 @@ const T = {
       ['Приёмка', 'Прохожу программу сама, пока тренер&nbsp;смотрит', 'check'],
       ['Вне задачи', '<s>Рекорды</s><s>Тренировки до отказа</s>', 'strike'],
     ],
-    foot: ['Summarised by Miranna', 'Cold Shower · Холодный душ'],
+    foot: ['Summarised by Miranna', 'Сообщество «Холодный душ»'],
   },
 };
 
@@ -104,7 +104,7 @@ ${t.rows.map(([l, v, k]) => `<div class="row ${k || ''}"><span class="label">${l
 
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
-  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const jobs = [['pink', 'en'], ['pink', 'ru'], ['brand', 'ru'], ['brand', 'en']];
   for (const [pal, k] of jobs) {
     C = PALETTES[pal]; const t = T[k];
