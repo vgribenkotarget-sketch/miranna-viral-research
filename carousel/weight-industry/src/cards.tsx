@@ -4,7 +4,7 @@ import { C, sans, serif } from "./theme";
 
 export const CARDS: CardData[] = [
   {
-    theme: "wine",
+    theme: "white",
     Art: ArtRising,
     pre: "$",
     big: "388",
@@ -18,7 +18,7 @@ export const CARDS: CardData[] = [
     source: "The Business Research Company, 2026",
   },
   {
-    theme: "blush",
+    theme: "ice",
     Art: ArtForecast,
     pre: "$",
     big: "556",
@@ -32,7 +32,7 @@ export const CARDS: CardData[] = [
     source: "The Business Research Company, 2026",
   },
   {
-    theme: "pink",
+    theme: "navy",
     Art: ArtTape,
     big: "69–84%",
     bigSize: 215,
@@ -44,7 +44,7 @@ export const CARDS: CardData[] = [
     source: "National Eating Disorders Association, 2025",
   },
   {
-    theme: "cream",
+    theme: "sky",
     Art: ArtCalendar,
     big: "39%",
     bigSize: 300,
@@ -56,7 +56,7 @@ export const CARDS: CardData[] = [
     source: "British Journal of Psychiatry, ~6 000 детей",
   },
   {
-    theme: "wine",
+    theme: "navy",
     Art: ArtCompare,
     big: "62%",
     bigSize: 280,
@@ -68,7 +68,7 @@ export const CARDS: CardData[] = [
     source: "National Eating Disorders Association, 2025",
   },
   {
-    theme: "blush",
+    theme: "white",
     Art: ArtFine,
     pre: "$",
     big: "1,5",
@@ -83,7 +83,7 @@ export const CARDS: CardData[] = [
     source: "FTC, 2022",
   },
   {
-    theme: "wine",
+    theme: "navy",
     Art: ArtRisk,
     pre: "в",
     big: "18",
@@ -97,7 +97,7 @@ export const CARDS: CardData[] = [
     source: "NEDA / когортное исследование, 2025",
   },
   {
-    theme: "pink",
+    theme: "ice",
     Art: ArtHundred,
     big: "91%",
     bigSize: 300,
@@ -109,7 +109,7 @@ export const CARDS: CardData[] = [
     source: "Eating Disorder Statistics, 2026",
   },
   {
-    theme: "cream",
+    theme: "white",
     Art: ArtYoyo,
     big: "80%",
     unit: "возвращают вес",
@@ -123,14 +123,14 @@ export const CARDS: CardData[] = [
     source: "Root & Branch Nutrition",
   },
   {
-    theme: "wine",
+    theme: "navy",
     Art: ArtFinal,
     big: "",
     bigSize: 0,
     source: "",
     body: (
-      <div style={{ fontFamily: sans, color: C.cream }}>
-        <div style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 700, fontSize: 86, lineHeight: 1.05, color: C.berryLight }}>
+      <div style={{ fontFamily: sans, color: C.snow }}>
+        <div style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 700, fontSize: 86, lineHeight: 1.05, color: C.blueLight }}>
           Забота о теле — это прекрасно.
         </div>
         <div style={{ fontWeight: 600, fontSize: 42, lineHeight: 1.28, marginTop: 28, textWrap: "pretty" }}>
@@ -139,8 +139,8 @@ export const CARDS: CardData[] = [
         <div
           style={{
             marginTop: 40,
-            background: C.cream,
-            color: C.wine,
+            background: C.snow,
+            color: C.navy,
             borderRadius: 28,
             padding: "30px 34px",
             display: "flex",
@@ -156,10 +156,10 @@ export const CARDS: CardData[] = [
               overflow: "hidden",
               textAlign: "center",
               background: C.white,
-              boxShadow: "0 6px 16px rgba(42,6,22,0.18)",
+              boxShadow: "0 6px 16px rgba(11,22,64,0.18)",
             }}
           >
-            <div style={{ background: C.berry, color: C.white, fontWeight: 800, fontSize: 22, padding: "6px 0", letterSpacing: "0.1em" }}>
+            <div style={{ background: C.blue, color: C.white, fontWeight: 800, fontSize: 22, padding: "6px 0", letterSpacing: "0.1em" }}>
               ОКТ
             </div>
             <div style={{ fontWeight: 900, fontSize: 64, lineHeight: 1.15 }}>8</div>

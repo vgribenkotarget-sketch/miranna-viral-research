@@ -24,7 +24,7 @@ const Frame: React.FC<{
     >
       <defs>
         <filter id={`${id}-cut`} x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#2a0616" floodOpacity="0.28" />
+          <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#0B1640" floodOpacity="0.28" />
         </filter>
         {dots ? (
           <>
@@ -102,7 +102,7 @@ export const ArtRising: React.FC<ArtProps> = ({ t }) => (
     {(id) => (
       <>
         {[0, 1, 2, 3].map((i) => (
-          <Bar key={i} x={120 + i * 185} y={400 - i * 28} w={120 + i * 22} h={44 + i * 6} color={C.berryLight} filter={`url(#${id}-cut)`} />
+          <Bar key={i} x={120 + i * 185} y={400 - i * 28} w={120 + i * 22} h={44 + i * 6} color={C.blue} filter={`url(#${id}-cut)`} />
         ))}
         <ArrowUp
           points={[
@@ -114,7 +114,7 @@ export const ArtRising: React.FC<ArtProps> = ({ t }) => (
             [660, 110],
             [740, 150],
           ]}
-          color={C.cream}
+          color={C.navy}
           width={30}
           filter={`url(#${id}-cut)`}
         />
@@ -150,8 +150,8 @@ export const ArtForecast: React.FC<ArtProps> = ({ t }) => {
             const last = i === years.length - 1;
             return (
               <g key={y}>
-                <rect x={x} y={470 - h} width={120} height={h} fill={last ? C.berry : C.wine} opacity={last ? 1 : 0.18 + i * 0.12} filter={`url(#${id}-cut)`} />
-                <text x={x + 60} y={500} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={26} fill={C.wine} opacity={last ? 1 : 0.6}>
+                <rect x={x} y={470 - h} width={120} height={h} fill={last ? C.blue : C.navy} opacity={last ? 1 : 0.18 + i * 0.12} filter={`url(#${id}-cut)`} />
+                <text x={x + 60} y={500} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={26} fill={C.navy} opacity={last ? 1 : 0.6}>
                   {y}
                 </text>
               </g>
@@ -165,13 +165,13 @@ export const ArtForecast: React.FC<ArtProps> = ({ t }) => {
               [560, 110],
               [720, 40],
             ]}
-            color={C.wine}
+            color={C.navy}
             width={22}
             filter={`url(#${id}-cut)`}
           />
           <g transform="translate(830 40) rotate(8)" filter={`url(#${id}-cut)`}>
             <rect x={-70} y={-30} width={140} height={60} rx={30} fill={C.white} />
-            <text x={0} y={11} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={30} fill={C.berry}>
+            <text x={0} y={11} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={30} fill={C.blue}>
               +10%
             </text>
           </g>
@@ -213,7 +213,7 @@ export const ArtTape: React.FC<ArtProps> = ({ t }) => (
   <Frame dots={{ cx: 460, cy: 250, r: 300, color: t.dots }}>
     {(id) => (
       <>
-        <circle cx={470} cy={250} r={190} fill={C.berry} filter={`url(#${id}-cut)`} />
+        <circle cx={470} cy={250} r={190} fill={C.blue} filter={`url(#${id}-cut)`} />
         <Tape x={-40} y={330} len={1000} rot={-14} start={52} filter={`url(#${id}-cut)`} />
         <Tape x={200} y={-10} len={620} rot={32} start={81} filter={`url(#${id}-cut)`} />
       </>
@@ -229,14 +229,14 @@ export const ArtCalendar: React.FC<ArtProps> = ({ t }) => {
     <Frame dots={{ cx: 760, cy: 360, r: 240, color: t.dots }}>
       {(id) => (
         <>
-          <circle cx={700} cy={210} r={170} fill={C.berry} filter={`url(#${id}-cut)`} />
+          <circle cx={700} cy={210} r={170} fill={C.blue} filter={`url(#${id}-cut)`} />
           <g transform="translate(150 30) rotate(-5)" filter={`url(#${id}-cut)`}>
             <rect x={0} y={0} width={cell * 7 + 40} height={cell * 5 + 110} fill={C.white} />
-            <rect x={0} y={0} width={cell * 7 + 40} height={62} fill={C.wine} />
+            <rect x={0} y={0} width={cell * 7 + 40} height={62} fill={C.navy} />
             {Array.from({ length: 9 }).map((_, i) => (
-              <rect key={i} x={40 + i * 50} y={-16} width={12} height={34} rx={6} fill="#9a8f95" />
+              <rect key={i} x={40 + i * 50} y={-16} width={12} height={34} rx={6} fill="#8F97B3" />
             ))}
-            <text x={20} y={44} fontFamily={sans} fontWeight={800} fontSize={28} fill={C.cream} letterSpacing={4}>
+            <text x={20} y={44} fontFamily={sans} fontWeight={800} fontSize={28} fill={C.snow} letterSpacing={4}>
               ДИЕТА
             </text>
             {Array.from({ length: 35 }).map((_, i) => {
@@ -250,7 +250,7 @@ export const ArtCalendar: React.FC<ArtProps> = ({ t }) => {
                     {n}
                   </text>
                   {crossed.has(n) ? (
-                    <g stroke={C.berry} strokeWidth={6} strokeLinecap="round">
+                    <g stroke={C.pink} strokeWidth={6} strokeLinecap="round">
                       <line x1={cx - 20} y1={cy - 18} x2={cx + 21} y2={cy + 19} />
                       <line x1={cx + 19} y1={cy - 20} x2={cx - 18} y2={cy + 20} />
                     </g>
@@ -271,11 +271,11 @@ export const ArtCompare: React.FC<ArtProps> = ({ t }) => (
     {(id) => (
       <>
         {[
-          { label: "девочки", w: 800, color: C.berryLight, y: 120 },
-          { label: "мальчики — вдвое меньше", w: 400, color: C.cream, y: 300 },
+          { label: "девочки", w: 800, color: C.blueLight, y: 120 },
+          { label: "мальчики — вдвое меньше", w: 400, color: C.snow, y: 300 },
         ].map((b) => (
           <g key={b.label}>
-            <text x={40} y={b.y - 24} fontFamily={sans} fontWeight={700} fontSize={44} fill={C.cream}>
+            <text x={40} y={b.y - 24} fontFamily={sans} fontWeight={700} fontSize={44} fill={C.snow}>
               {b.label}
             </text>
             <rect x={40} y={b.y} width={b.w} height={110} fill={b.color} filter={`url(#${id}-cut)`} />
@@ -295,25 +295,25 @@ export const ArtFine: React.FC<ArtProps> = ({ t }) => (
           <rect x={0} y={0} width={240} height={470} rx={40} fill={C.ink} />
           <rect x={14} y={14} width={212} height={442} rx={28} fill={C.white} />
           <rect x={90} y={26} width={60} height={12} rx={6} fill={C.ink} />
-          <circle cx={120} cy={170} r={70} fill={C.pink} />
-          <circle cx={120} cy={170} r={40} fill="none" stroke={C.wine} strokeWidth={8} />
-          <line x1={120} y1={170} x2={144} y2={146} stroke={C.berry} strokeWidth={8} strokeLinecap="round" />
-          <rect x={50} y={280} width={140} height={18} rx={9} fill={C.pink} />
-          <rect x={70} y={314} width={100} height={18} rx={9} fill={C.pink} />
+          <circle cx={120} cy={170} r={70} fill={C.sky} />
+          <circle cx={120} cy={170} r={40} fill="none" stroke={C.navy} strokeWidth={8} />
+          <line x1={120} y1={170} x2={144} y2={146} stroke={C.blue} strokeWidth={8} strokeLinecap="round" />
+          <rect x={50} y={280} width={140} height={18} rx={9} fill={C.sky} />
+          <rect x={70} y={314} width={100} height={18} rx={9} fill={C.sky} />
           <g transform="translate(60 360)">
-            <rect x={0} y={0} width={120} height={60} rx={30} fill={C.berry} />
+            <rect x={0} y={0} width={120} height={60} rx={30} fill={C.blue} />
             <text x={60} y={42} textAnchor="middle" fontFamily={sans} fontWeight={900} fontSize={34} fill={C.white}>
               8+
             </text>
           </g>
         </g>
         <g transform="translate(610 250) rotate(-16)" opacity={0.95}>
-          <rect x={-190} y={-80} width={380} height={160} rx={14} fill="none" stroke={C.berry} strokeWidth={10} />
-          <rect x={-172} y={-62} width={344} height={124} rx={8} fill="none" stroke={C.berry} strokeWidth={4} />
-          <text x={0} y={10} textAnchor="middle" fontFamily={sans} fontWeight={900} fontSize={66} fill={C.berry} letterSpacing={6}>
+          <rect x={-190} y={-80} width={380} height={160} rx={14} fill="none" stroke={C.pink} strokeWidth={10} />
+          <rect x={-172} y={-62} width={344} height={124} rx={8} fill="none" stroke={C.pink} strokeWidth={4} />
+          <text x={0} y={10} textAnchor="middle" fontFamily={sans} fontWeight={900} fontSize={66} fill={C.pink} letterSpacing={6}>
             ШТРАФ
           </text>
-          <text x={0} y={50} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={24} fill={C.berry} letterSpacing={8}>
+          <text x={0} y={50} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={24} fill={C.pink} letterSpacing={8}>
             FTC · 2022
           </text>
         </g>
@@ -328,16 +328,16 @@ export const ArtRisk: React.FC<ArtProps> = ({ t }) => (
     {(id) => (
       <>
         <g>
-          <circle cx={130} cy={230} r={36} fill={C.cream} filter={`url(#${id}-cut)`} />
-          <text x={130} y={330} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={40} fill={C.cream}>
+          <circle cx={130} cy={230} r={36} fill={C.snow} filter={`url(#${id}-cut)`} />
+          <text x={130} y={330} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={40} fill={C.snow}>
             без диет
           </text>
         </g>
-        <line x1={270} y1={80} x2={270} y2={420} stroke={C.cream} strokeOpacity={0.3} strokeWidth={3} strokeDasharray="8 10" />
+        <line x1={270} y1={80} x2={270} y2={420} stroke={C.snow} strokeOpacity={0.3} strokeWidth={3} strokeDasharray="8 10" />
         {Array.from({ length: 18 }).map((_, i) => (
-          <circle key={i} cx={370 + (i % 6) * 92} cy={110 + Math.floor(i / 6) * 92} r={36} fill={C.berryLight} filter={`url(#${id}-cut)`} />
+          <circle key={i} cx={370 + (i % 6) * 92} cy={110 + Math.floor(i / 6) * 92} r={36} fill={C.blueLight} filter={`url(#${id}-cut)`} />
         ))}
-        <text x={600} y={440} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={40} fill={C.cream}>
+        <text x={600} y={440} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={40} fill={C.snow}>
           жёсткие ограничения
         </text>
       </>
@@ -355,9 +355,9 @@ export const ArtHundred: React.FC<ArtProps> = ({ t }) => (
           const cx = 250 + (i % 10) * 46;
           const cy = 40 + Math.floor(i / 10) * 46;
           return on ? (
-            <circle key={i} cx={cx} cy={cy} r={18} fill={C.wine} />
+            <circle key={i} cx={cx} cy={cy} r={18} fill={C.navy} />
           ) : (
-            <circle key={i} cx={cx} cy={cy} r={16} fill="none" stroke={C.wine} strokeWidth={4} />
+            <circle key={i} cx={cx} cy={cy} r={16} fill="none" stroke={C.navy} strokeWidth={4} />
           );
         })}
       </g>
@@ -388,12 +388,12 @@ export const ArtYoyo: React.FC<ArtProps> = ({ t }) => {
     <Frame dots={{ cx: 460, cy: 250, r: 330, color: t.dots }}>
       {(id) => (
         <>
-          <path d={d} fill="none" stroke={C.wine} strokeWidth={22} strokeLinecap="round" filter={`url(#${id}-cut)`} />
+          <path d={d} fill="none" stroke={C.navy} strokeWidth={22} strokeLinecap="round" filter={`url(#${id}-cut)`} />
           {pts
             .filter((_, i) => i % 2 === 1)
             .map(([x, y], i) => (
               <g key={i} transform={`translate(${x} ${y + 60})`} filter={`url(#${id}-cut)`}>
-                <circle r={42} fill={C.berry} />
+                <circle r={42} fill={C.blue} />
                 <text y={16} textAnchor="middle" fontFamily={sans} fontWeight={900} fontSize={46} fill={C.white}>
                   $
                 </text>
@@ -410,14 +410,14 @@ export const ArtFinal: React.FC<ArtProps> = ({ t }) => (
   <Frame dots={{ cx: 700, cy: 220, r: 280, color: t.dots }}>
     {(id) => (
       <>
-        <circle cx={560} cy={260} r={200} fill={C.pink} filter={`url(#${id}-cut)`} />
-        <circle cx={560} cy={260} r={150} fill="none" stroke={C.wine} strokeWidth={4} opacity={0.35} />
+        <circle cx={560} cy={260} r={200} fill={C.sky} filter={`url(#${id}-cut)`} />
+        <circle cx={560} cy={260} r={150} fill="none" stroke={C.navy} strokeWidth={4} opacity={0.35} />
         <path
           d="M560 350 C 470 290, 450 210, 510 190 C 540 180, 555 200, 560 215 C 565 200, 580 180, 610 190 C 670 210, 650 290, 560 350 Z"
-          fill={C.berry}
+          fill={C.pink}
         />
-        <Bar x={170} y={330} w={170} h={50} color={C.berryLight} filter={`url(#${id}-cut)`} />
-        <Bar x={800} y={120} w={120} h={40} color={C.cream} filter={`url(#${id}-cut)`} />
+        <Bar x={170} y={330} w={170} h={50} color={C.blueLight} filter={`url(#${id}-cut)`} />
+        <Bar x={800} y={120} w={120} h={40} color={C.snow} filter={`url(#${id}-cut)`} />
       </>
     )}
   </Frame>

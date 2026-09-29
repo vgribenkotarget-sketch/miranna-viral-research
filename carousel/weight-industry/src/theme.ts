@@ -17,19 +17,20 @@ Promise.all(faces.map((f) => f.load()))
   .catch((err) => console.error(err));
 
 export const C = {
-  wine: "#5B0B34",
-  wineDeep: "#3E0623",
-  berry: "#E5145F",
-  berryLight: "#FF3D7F",
-  blush: "#FFDCCF",
-  pink: "#F7C8DA",
-  cream: "#F6EEE3",
-  ink: "#24101A",
+  navy: "#12206A",
+  blue: "#2450E0",
+  blueLight: "#86A8FF",
+  ice: "#EAF0FF",
+  sky: "#D6E3FF",
+  snow: "#F5F8FF",
+  pink: "#E8336F",
+  pinkLight: "#FF86AE",
+  ink: "#0E1433",
   white: "#FFFFFF",
   tape: "#F4D22A",
 };
 
-export type ThemeName = "wine" | "blush" | "pink" | "cream";
+export type ThemeName = "navy" | "ice" | "sky" | "white";
 
 export type Theme = {
   bg: string;
@@ -41,36 +42,36 @@ export type Theme = {
 };
 
 export const THEMES: Record<ThemeName, Theme> = {
-  wine: {
-    bg: C.wine,
-    text: C.cream,
-    number: C.berryLight,
-    muted: "rgba(246,238,227,0.62)",
-    accent: C.berryLight,
-    dots: "rgba(255,61,127,0.55)",
+  navy: {
+    bg: C.navy,
+    text: C.snow,
+    number: C.blueLight,
+    muted: "rgba(245,248,255,0.62)",
+    accent: C.pinkLight,
+    dots: "rgba(134,168,255,0.45)",
   },
-  blush: {
-    bg: C.blush,
-    text: C.wine,
-    number: C.berry,
-    muted: "rgba(91,11,52,0.6)",
-    accent: C.berry,
-    dots: "rgba(229,20,95,0.35)",
+  ice: {
+    bg: C.ice,
+    text: C.navy,
+    number: C.blue,
+    muted: "rgba(18,32,106,0.6)",
+    accent: C.pink,
+    dots: "rgba(36,80,224,0.28)",
   },
-  pink: {
-    bg: C.pink,
-    text: C.wine,
-    number: C.wine,
-    muted: "rgba(91,11,52,0.6)",
-    accent: C.berry,
-    dots: "rgba(91,11,52,0.28)",
+  sky: {
+    bg: C.sky,
+    text: C.navy,
+    number: C.blue,
+    muted: "rgba(18,32,106,0.62)",
+    accent: C.pink,
+    dots: "rgba(18,32,106,0.22)",
   },
-  cream: {
-    bg: C.cream,
-    text: C.wine,
-    number: C.berry,
-    muted: "rgba(91,11,52,0.58)",
-    accent: C.berry,
-    dots: "rgba(229,20,95,0.3)",
+  white: {
+    bg: C.white,
+    text: C.navy,
+    number: C.blue,
+    muted: "rgba(18,32,106,0.58)",
+    accent: C.pink,
+    dots: "rgba(36,80,224,0.22)",
   },
 };
