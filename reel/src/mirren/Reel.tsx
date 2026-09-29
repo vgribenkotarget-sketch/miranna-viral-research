@@ -296,11 +296,11 @@ const Sixty: React.FC<{ d: number }> = ({ d }) => (
 const Last: React.FC = () => (
   <Plate base={C.cyan} ray={C.violet} raySpeed={0.46} dot="rgba(10,1,24,0.28)">
     <Top pad={300}>
-      <PunchLine text={"12 MIN\nYOU DO"} size={150} color={C.ink} stroke={C.white} strokeWidth={10} delay={2} rotate={-2} />
-      <div style={{ height: 26 }} />
-      <PunchLine text={">"} size={150} color={C.magenta} stroke={C.ink} strokeWidth={12} delay={beat("last", 113)} />
-      <div style={{ height: 16 }} />
-      <PunchLine text={"1 HOUR\nYOU SKIP"} size={150} color={C.white} stroke={C.ink} strokeWidth={13} delay={beat("last", 115)} rotate={2} />
+      <PunchLine text={"12 MIN\nYOU DO"} size={118} color={C.ink} stroke={C.white} strokeWidth={10} delay={2} rotate={-2} />
+      <div style={{ height: 18 }} />
+      <PunchLine text={">"} size={118} color={C.magenta} stroke={C.ink} strokeWidth={12} delay={beat("last", 113)} />
+      <div style={{ height: 10 }} />
+      <PunchLine text={"1 HOUR\nYOU SKIP"} size={118} color={C.white} stroke={C.ink} strokeWidth={13} delay={beat("last", 115)} rotate={2} />
     </Top>
     <Flash at={0} color={C.white} len={3} />
   </Plate>
