@@ -146,3 +146,20 @@ Assets expected in `public/` (git-ignored): `fonts/oldstandardtt-*`,
 Render speed: the software rasteriser is the bottleneck. SVG blur filters on
 every cut-out and a full-frame `feTurbulence` grain made it ~4 s/frame; hard
 offset shadows drawn as path copies plus one static grain PNG bring it to ~1 s.
+
+## Helen Mirren reel (`src/mirren/`)
+
+Same grammar as the JLo cut: one outlined photo up front, then her own
+footage (muted, trimmed to shots with her in frame) alternating with graphic
+cards, avatar presenter in the corner, word-by-word captions. Composition
+`Mirren`, ~48 s.
+
+- Captions are timed from a word-level transcript of the avatar's voice
+  (`tools/asr_words.py`, sherpa-onnx zipformer-en) instead of pause
+  alignment; `script.ts` maps each caption word to the transcript words it
+  covers, so every badge and cut can be pinned to its spoken word.
+- Music is `tools/music.py`: an original I–V–vi–IV bed synthesised from
+  sines and noise, so it carries no third-party licence.
+- Assets expected in `public/mirren/` (git-ignored): `m01..m18.mp4` clips,
+  `hook.png`, `presenter.webm`, `bed.wav`, `impact.wav`; voice in
+  `public/voice-mirren.m4a`.

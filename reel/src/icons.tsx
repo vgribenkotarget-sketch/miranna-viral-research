@@ -190,6 +190,141 @@ const HeartHands: React.FC<GlyphProps> = ({ color, frame }) => {
   );
 };
 
+
+/* ---- Reel: Helen Mirren's XBX plan -------------------------------- */
+
+const swing = (frame: number, period: number) => (Math.sin(frame / period) + 1) / 2;
+
+const Stretch: React.FC<GlyphProps> = ({ color, frame }) => {
+  const t = swing(frame, 8);
+  const hx = 60 + t * 6;
+  const hy = 66 + t * 8;
+  return (
+    <g stroke={color} {...S}>
+      <line x1="38" y1="52" x2="38" y2="88" />
+      <line x1="38" y1="52" x2={hx} y2={hy} />
+      <circle cx={hx + 6} cy={hy + 6} r="7" />
+      <line x1={hx - 6} y1={hy - 4} x2="44" y2="88" />
+    </g>
+  );
+};
+
+const SitUp: React.FC<GlyphProps> = ({ color, frame }) => {
+  const t = swing(frame, 7);
+  const a = (-10 - t * 55) * (Math.PI / 180);
+  const sx = 40 - Math.cos(a) * 30;
+  const sy = 80 + Math.sin(a) * 30;
+  return (
+    <g stroke={color} {...S}>
+      <line x1="8" y1="88" x2="92" y2="88" opacity={0.5} />
+      <polyline points="40,80 62,60 80,82" />
+      <line x1="40" y1="80" x2={sx} y2={sy} />
+      <circle cx={sx - 6} cy={sy - 4} r="7" />
+    </g>
+  );
+};
+
+const PushUp: React.FC<GlyphProps> = ({ color, frame }) => {
+  const d = swing(frame, 6) * 12;
+  return (
+    <g stroke={color} {...S}>
+      <line x1="8" y1="86" x2="92" y2="86" opacity={0.5} />
+      <line x1="86" y1="80" x2="32" y2={58 + d} />
+      <circle cx="22" cy={54 + d} r="7" />
+      <polyline points={`32,${58 + d} ${30 - d * 0.3},${70 + d * 0.4} 32,80`} />
+    </g>
+  );
+};
+
+const LegRaise: React.FC<GlyphProps> = ({ color, frame }) => {
+  const a = (8 + swing(frame, 7) * 62) * (Math.PI / 180);
+  return (
+    <g stroke={color} {...S}>
+      <line x1="8" y1="86" x2="92" y2="86" opacity={0.5} />
+      <circle cx="16" cy="72" r="7" />
+      <line x1="24" y1="76" x2="58" y2="78" />
+      <line x1="58" y1="78" x2={58 + Math.cos(a) * 34} y2={78 - Math.sin(a) * 34} />
+    </g>
+  );
+};
+
+const Run: React.FC<GlyphProps> = ({ color, frame }) => {
+  const k = Math.floor(frame / 5) % 2;
+  return (
+    <g stroke={color} {...S}>
+      <circle cx="56" cy="18" r="8" />
+      <line x1="52" y1="30" x2="46" y2="58" />
+      {k ? (
+        <>
+          <polyline points="46,58 62,70 58,88" />
+          <polyline points="46,58 34,72 20,72" />
+          <polyline points="50,36 66,46 74,38" />
+          <polyline points="50,36 36,44 30,56" />
+        </>
+      ) : (
+        <>
+          <polyline points="46,58 40,74 50,88" />
+          <polyline points="46,58 58,70 72,66" />
+          <polyline points="50,36 38,46 34,38" />
+          <polyline points="50,36 62,46 66,58" />
+        </>
+      )}
+    </g>
+  );
+};
+
+const Stairs: React.FC<GlyphProps> = ({ color, frame }) => {
+  const step = Math.floor(frame / 8) % 4;
+  return (
+    <g stroke={color} {...S}>
+      <polyline points="10,88 10,70 30,70 30,52 50,52 50,34 70,34 70,16 90,16" />
+      <circle cx={20 + step * 20} cy={60 - step * 18} r="6" fill={color} />
+    </g>
+  );
+};
+
+const Stopwatch: React.FC<GlyphProps> = ({ color, frame }) => {
+  const a = (frame * 6) % 360;
+  return (
+    <g stroke={color} {...S}>
+      <circle cx="50" cy="56" r="32" />
+      <line x1="44" y1="14" x2="56" y2="14" />
+      <line x1="50" y1="14" x2="50" y2="24" />
+      <line x1="50" y1="56" x2="50" y2="34" transform={`rotate(${a} 50 56)`} />
+    </g>
+  );
+};
+
+const Calendar: React.FC<GlyphProps> = ({ color }) => (
+  <g stroke={color} {...S}>
+    <rect x="14" y="22" width="72" height="64" rx="8" />
+    <line x1="14" y1="40" x2="86" y2="40" />
+    <line x1="32" y1="12" x2="32" y2="28" />
+    <line x1="68" y1="12" x2="68" y2="28" />
+    <circle cx="34" cy="58" r="3" fill={color} />
+    <circle cx="50" cy="58" r="3" fill={color} />
+    <circle cx="66" cy="58" r="3" fill={color} />
+    <circle cx="34" cy="72" r="3" fill={color} />
+  </g>
+);
+
+const Plane: React.FC<GlyphProps> = ({ color, frame }) => {
+  const y = Math.sin(frame / 9) * 3;
+  return (
+    <g stroke={color} {...S} transform={`translate(0 ${y})`}>
+      <path d="M50 10 L56 38 L90 56 L90 64 L56 54 L54 78 L66 88 L34 88 L46 78 L44 54 L10 64 L10 56 L44 38 Z" />
+    </g>
+  );
+};
+
+const Mat: React.FC<GlyphProps> = ({ color }) => (
+  <g stroke={color} {...S}>
+    <path d="M10 70 L70 70 L90 50 L30 50 Z" />
+    <path d="M10 70 L10 78 L70 78 L70 70" />
+    <path d="M70 78 L90 58 L90 50" />
+  </g>
+);
+
 const GLYPHS = {
   dumbbell: Dumbbell,
   barbell: Barbell,
@@ -205,6 +340,16 @@ const GLYPHS = {
   wine: WineGlass,
   breath: Breath,
   heart: HeartHands,
+  stretch: Stretch,
+  situp: SitUp,
+  pushup: PushUp,
+  legraise: LegRaise,
+  run: Run,
+  stairs: Stairs,
+  stopwatch: Stopwatch,
+  calendar: Calendar,
+  plane: Plane,
+  mat: Mat,
 } as const;
 
 export type IconName = keyof typeof GLYPHS;
