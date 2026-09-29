@@ -177,3 +177,10 @@ for i in 0 1 2 3 4 5 6; do ffmpeg -i out/pano.png -vf "crop=1080:1350:$((i*1080)
 
 The walker is seven strides cut out of a stock clip (rembg `u2net_human_seg`,
 matte cleaned to the largest solid component) in `public/autumn/g1..g7.png`.
+
+Video version (`AutumnSlide`, one clip per slide, `--props='{"slide":N}'`):
+the walker crosses each slide left to right in ~4.5 s, so swiping hands her
+on to the next card. Her walk is a profile clip cut out frame by frame and
+stabilised on her feet (`tools/stabilise_walk.py`), looped on a 38-frame
+stride pair, and moved at the speed measured from her planted foot so it
+does not skate. Frames go in `public/autumn/walk/0001..0102.png`.
