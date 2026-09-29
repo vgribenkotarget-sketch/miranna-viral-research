@@ -1,4 +1,4 @@
-import { ArtCalendar, ArtCompare, ArtFinal, ArtFine, ArtForecast, ArtHundred, ArtRising, ArtRisk, ArtTape, ArtYoyo } from "./art";
+import { ArtCalendar, ArtCompare, ArtFinal, ArtFine, ArtForecast, ArtHundred, ArtRising, ArtRisk, ArtYoyo } from "./art";
 import { CardData, Hl } from "./Card";
 import { C, sans, serif } from "./theme";
 
@@ -30,18 +30,6 @@ export const CARDS: CardData[] = [
       </>
     ),
     source: "The Business Research Company, 2026",
-  },
-  {
-    theme: "navy",
-    Art: ArtTape,
-    big: "69–84%",
-    bigSize: 215,
-    body: (
-      <>
-        женщин недовольны своим телом и <Hl>хотят весить меньше</Hl>
-      </>
-    ),
-    source: "National Eating Disorders Association, 2025",
   },
   {
     theme: "sky",

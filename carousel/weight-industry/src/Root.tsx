@@ -14,7 +14,7 @@ const renderCard = (i: number) => {
   return <StatCard d={d} n={i + 1} />;
 };
 
-// All ten cards side by side (5×2) for a quick overview.
+// All cards in a 3-column grid for a quick overview.
 const Overview: React.FC = () => {
   const s = 0.36;
   return (
@@ -41,6 +41,6 @@ export const RemotionRoot: React.FC = () => (
         height={H}
       />
     ))}
-    <Still id="Overview" component={Overview} width={Math.round(40 * 2 + 5 * W * 0.36 + 4 * 24)} height={Math.round(40 * 2 + 2 * H * 0.36 + 24)} />
+    <Still id="Overview" component={Overview} width={Math.ceil(40 * 2 + 3 * W * 0.36 + 2 * 24) + 2} height={Math.round(40 * 2 + 3 * H * 0.36 + 2 * 24)} />
   </>
 );

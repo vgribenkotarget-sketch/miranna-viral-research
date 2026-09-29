@@ -2,7 +2,7 @@ import React, { useId } from "react";
 import { AbsoluteFill } from "remotion";
 import { C, THEMES, Theme, ThemeName, sans, serif } from "./theme";
 
-export const TOTAL = 10;
+export const TOTAL = 9;
 export const LABEL = "Индустрия похудения";
 
 export type CardData = {
