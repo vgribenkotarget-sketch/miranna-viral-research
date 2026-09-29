@@ -252,7 +252,10 @@ const GIRLS: { slide: number; x: number; src: string }[] = [
  * leaves at the right, so swiping hands her on to the next slide.
  * WALK_SPEED is matched to her stride so her planted foot does not skate.
  */
-export const WALK_FRAMES = 38; // one full stride pair; frame 39 ≈ frame 1
+/* Frames 1–99 play once (one natural head turn around 19–58), then the walk
+ * loops on 63–99, a clean-profile stride pair whose end matches its start. */
+export const WALK_FRAMES = 99;
+const LOOP_FROM = 62;
 export const WALK_H = 760;
 export const WALK_SPEED = 12.7; // px per frame at WALK_H, measured from the planted foot
 export const WALK_W = 520; // stabilised canvas width at WALK_H
@@ -261,7 +264,8 @@ export const SLIDE_FRAMES = Math.ceil((SLIDE_W + WALK_W) / WALK_SPEED) + 8;
 const Walker: React.FC<{ slide: number; offset: number }> = ({ slide, offset }) => {
   const frame = useCurrentFrame();
   const x = slide * SLIDE_W - WALK_W / 2 + frame * WALK_SPEED;
-  const n = ((frame + offset) % WALK_FRAMES) + 1;
+  void offset;
+  const n = (frame < WALK_FRAMES ? frame : LOOP_FROM + ((frame - WALK_FRAMES) % (WALK_FRAMES - LOOP_FROM))) + 1;
   return (
     <>
       <svg viewBox={`0 0 ${PANO_W} ${SLIDE_H}`} width={PANO_W} height={SLIDE_H} style={{ position: "absolute", inset: 0 }}>
