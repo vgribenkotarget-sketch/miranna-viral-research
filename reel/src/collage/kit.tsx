@@ -130,6 +130,17 @@ const HALFTONE: Record<string, [string, string, number]> = {
   amber: ["#D0842A", "#A45F14", 2.4],
   paperW: ["#F7F4EC", "#E2DCCD", 1.6],
   red: ["#D8392F", "#A82219", 2.4],
+  orange: ["#E98A3B", "#C2651F", 2.4],
+  rust: ["#B8452B", "#8E2E1B", 2.4],
+  mustard: ["#E2B33C", "#BE8F1F", 2.3],
+  bark: ["#7A5238", "#583824", 2.6],
+  stone: ["#B9B2A6", "#968E82", 2.2],
+  wood: ["#A9764A", "#855630", 2.4],
+  puddle: ["#8FA8B8", "#6F8A9C", 2.2],
+  wall: ["#D9C2A2", "#BCA27F", 2.2],
+  glow: ["#FBD77A", "#F0B94A", 2.0],
+  trench: ["#C9A77C", "#A88659", 2.3],
+  pigeon: ["#9A98A2", "#75737E", 2.2],
   slipper: ["#F4EFE4", "#CFC6B4", 2.2],
 };
 

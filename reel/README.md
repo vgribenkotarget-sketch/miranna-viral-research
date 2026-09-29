@@ -163,3 +163,17 @@ cards, avatar presenter in the corner, word-by-word captions. Composition
 - Assets expected in `public/mirren/` (git-ignored): `m01..m18.mp4` clips,
   `hook.png`, `presenter.webm`, `bed.wav`, `impact.wav`; voice in
   `public/voice-mirren.m4a`.
+
+## Carousel: «Осенняя прогулка по маминым фразам» (`src/carousel/Autumn.tsx`)
+
+Walking-through-slides carousel in the Miranna feed style (cream ground,
+royal blue `#2F4FEB`, Golos caps with the consequence in blue italic). One
+7560×1350 still (`Autumn`), cut into seven 1080×1350 slides:
+
+```bash
+npx remotion still Autumn out/pano.png --image-format=png
+for i in 0 1 2 3 4 5 6; do ffmpeg -i out/pano.png -vf "crop=1080:1350:$((i*1080)):0" -q:v 2 out/slide-$((i+1)).jpg; done
+```
+
+The walker is seven strides cut out of a stock clip (rembg `u2net_human_seg`,
+matte cleaned to the largest solid component) in `public/autumn/g1..g7.png`.
