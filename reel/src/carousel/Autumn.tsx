@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 /** Keep a dash with the word before it, and short words (не, в, на, а) with the word after. */
-const nb = (t: string) =>
+export const nb = (t: string) =>
   t.replace(/ —/g, "\u00A0—").replace(/(^|\s)([А-Яа-яЁё]{1,2}) /g, "$1$2\u00A0");
 
 /*
@@ -23,7 +23,7 @@ export const SLIDE_H = 1350;
 export const SLIDES = 7;
 export const PANO_W = SLIDE_W * SLIDES;
 
-const B = {
+export const B = {
   blue: "#2F4FEB",
   blueSoft: "#DDE4FF",
   blueMid: "#9FB0F7",
@@ -52,7 +52,7 @@ const PHRASES: [string, string][] = [
 
 /* ---- photo props ------------------------------------------------------- */
 
-const P = (n: string) => staticFile(`autumn/props/${n}.png`);
+export const P = (n: string) => staticFile(`autumn/props/${n}.png`);
 const LEAVES = [1, 2, 3, 4, 5].map((k) => P(`leaf${k}`));
 
 /** A cut-out standing on the floor: centre x, width, how far its base sinks below FLOOR. */
@@ -92,7 +92,7 @@ const Prop: React.FC<{ src: string; x: number; w?: number; h?: number; sink?: nu
 );
 
 /** A photographed leaf; `turn` spins it in 3D so it flutters as it falls. */
-const PhotoLeaf: React.FC<{ x: number; y: number; r: number; size: number; k: number; turn?: number }> = ({ x, y, r, size, k, turn = 0 }) => (
+export const PhotoLeaf: React.FC<{ x: number; y: number; r: number; size: number; k: number; turn?: number }> = ({ x, y, r, size, k, turn = 0 }) => (
   <Img
     src={LEAVES[k % LEAVES.length]}
     style={{
@@ -109,15 +109,15 @@ const PhotoLeaf: React.FC<{ x: number; y: number; r: number; size: number; k: nu
 
 loadFont({ family: "Pangolin", url: staticFile("fonts/pangolin-cyr.woff2"), unicodeRange: "U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116" });
 loadFont({ family: "Pangolin", url: staticFile("fonts/pangolin-latin.woff2") });
-const HAND = "Pangolin, sans-serif";
+export const HAND = "Pangolin, sans-serif";
 
 /* One text accent (the consequence, in the girl's orange); every drawn mark —
  * outline, stars, the tail to the object — is Miranna blue. Ink for the rest. */
-const ACCENT = "#D9621E";
-const DOODLE = B.blue;
+export const ACCENT = "#D9621E";
+export const DOODLE = B.blue;
 
 /** Marker edge: a light displacement so the type doesn't look typeset. */
-const RoughDefs: React.FC = () => (
+export const RoughDefs: React.FC = () => (
   <svg width={0} height={0} style={{ position: "absolute" }}>
     <filter id="marker" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves={2} seed={3} />
@@ -127,7 +127,7 @@ const RoughDefs: React.FC = () => (
 );
 
 /** A five-point star drawn in one go, ends not quite meeting. */
-const Star: React.FC<{ x: number; y: number; r: number; rot?: number; seed: string }> = ({ x, y, r, rot = 0, seed }) => {
+export const Star: React.FC<{ x: number; y: number; r: number; rot?: number; seed: string }> = ({ x, y, r, rot = 0, seed }) => {
   const frame = useCurrentFrame();
   const boil = Math.floor(frame / 4);
   const j = (k: number) => (random(`${seed}${k}${boil}`) - 0.5) * r * 0.14;
@@ -247,7 +247,7 @@ const GIRLS: { slide: number; x: number; src: string }[] = [
 /* Frames 1–99 play once (one natural head turn around 19–58), then the walk
  * loops on 63–99, a clean-profile stride pair whose end matches its start. */
 export const WALK_FRAMES = 99;
-const LOOP_FROM = 62;
+export const LOOP_FROM = 62;
 export const WALK_H = 760;
 export const WALK_SPEED = 12.7; // px per frame at WALK_H, measured from the planted foot
 export const WALK_W = 520; // stabilised canvas width at WALK_H

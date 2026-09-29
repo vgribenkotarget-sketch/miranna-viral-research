@@ -61,3 +61,9 @@ noise = ndimage.gaussian_filter(rng.random((sh, sw)), 5); noise = (noise - noise
 fall = np.array(blob(sw, sh, 0.2, 9)) / 255.0
 a = np.clip((noise * fall * 1.9 - 0.55) * 6, 0, 1) * 255
 s.putalpha(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))); s.save(f"{OUT}/seeds.png")
+
+# story ground: 1080 wide leaf-litter band with a ragged top (one crop, no tiling — mirrored tiles read as a kaleidoscope)
+t = texture("pexels-seda-nur-korkmaz-325097232-14516673.jpg", 1080, 440, (0, 0.3, 1, 0.72))
+x = np.arange(1080); top = 30 + 8 * np.sin(x / 47) + 6 * np.sin(x / 19 + 1) + rng.normal(0, 2.5, 1080)
+mask = (np.arange(440)[:, None] > top[None, :]).astype(np.uint8) * 255
+t.putalpha(Image.fromarray(mask).filter(ImageFilter.GaussianBlur(1.2))); t.save(f"{OUT}/ground_story.png")
