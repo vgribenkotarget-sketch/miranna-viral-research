@@ -1,24 +1,20 @@
 import React from "react";
 import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
-import "../collage/kit"; // registers the Golos face
-
-// Golos here is a Cyrillic-only cut; Latin (the "Miranna" chip) falls through to Montserrat.
-loadFont({ family: "MontserratL", url: staticFile("fonts/montserrat-latin.woff2"), weight: "100 900" });
-const SANS = "Golos, MontserratL, sans-serif";
 /** Keep a dash with the word before it, and short words (не, в, на, а) with the word after. */
 const nb = (t: string) =>
   t.replace(/ —/g, "\u00A0—").replace(/(^|\s)([А-Яа-яЁё]{1,2}) /g, "$1$2\u00A0");
 
 /*
- * «Осенняя прогулка по маминым фразам» — walking-through-slides carousel in
- * the Miranna feed style: cream ground, royal-blue type in bold caps, the
- * consequence of each phrase in blue italic, a small kicker line on top.
+ * «Осенняя прогулка по маминым фразам» — walking-through-slides carousel.
+ * Cream ground, lowercase marker handwriting: the phrase in ink, what mum
+ * said would happen in orange. Hand-drawn marks (outline around the walker,
+ * stars, a tail pointing at the object) are Miranna blue.
  *
- * One 7560×1350 panorama cut into seven 1080×1350 (4:5) slides. The same
- * woman (cut out of a stock walking clip, seven different strides) walks the
- * whole strip, once per slide, past a small flat object for each phrase.
- * Text never crosses a slide edge.
+ * One 7560×1350 panorama cut into seven 1080×1350 (4:5) slides. Each slide
+ * is its own clip in which the same woman walks in at the left edge and out
+ * at the right, past the object the phrase is about. Text never crosses a
+ * slide edge.
  */
 
 export const SLIDE_W = 1080;
@@ -47,7 +43,7 @@ const PHRASES: [string, string][] = [
   ["Не сиди на холодном —", "детей не будет!"],
   ["С мокрой головой не выходи —", "менингит будет!"],
   ["Не сиди близко к телевизору —", "зрение испортишь!"],
-  ["Суп надо есть каждый день,", "а то желудок испортишь!"],
+  ["Суп надо есть\nкаждый день,", "а то желудок испортишь!"],
   ["Не грызи семечки —", "аппендицит будет!"],
   ["Не читай в темноте —", "зрение посадишь!"],
   ["Бутерброды —", "это не еда!"],
@@ -55,7 +51,7 @@ const PHRASES: [string, string][] = [
 
 /* ---- flat props, drawn at slide coordinates ------------------------------ */
 
-const LEAF = [B.orange, B.rust, B.ochre, B.blue];
+const LEAF = [B.orange, B.rust, B.ochre, "#B8743A"];
 
 const Leaf: React.FC<{ x: number; y: number; r: number; s: number; c: string }> = ({ x, y, r, s, c }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
@@ -170,31 +166,66 @@ const SandwichBag: React.FC<{ x: number }> = ({ x }) => (
   </g>
 );
 
-/* ---- type -------------------------------------------------------------- */
+/* ---- type: handwritten marker ------------------------------------------ */
 
-const Kicker: React.FC<{ slide: number }> = ({ slide }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: slide * SLIDE_W + 80,
-      top: 76,
-      width: SLIDE_W - 160,
-      display: "flex",
-      justifyContent: "space-between",
-      fontFamily: SANS,
-      fontWeight: 600,
-      fontSize: 24,
-      letterSpacing: "0.14em",
-      color: "rgba(14,20,48,0.55)",
-      textTransform: "uppercase",
-    }}
-  >
-    <span>Осенняя прогулка · мамины фразы</span>
-    <span>
-      {String(slide + 1).padStart(2, "0")} / {String(SLIDES).padStart(2, "0")}
-    </span>
-  </div>
+loadFont({ family: "Pangolin", url: staticFile("fonts/pangolin-cyr.woff2"), unicodeRange: "U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116" });
+loadFont({ family: "Pangolin", url: staticFile("fonts/pangolin-latin.woff2") });
+const HAND = "Pangolin, sans-serif";
+
+/* One text accent (the consequence, in the girl's orange); every drawn mark —
+ * outline, stars, the tail to the object — is Miranna blue. Ink for the rest. */
+const ACCENT = "#D9621E";
+const DOODLE = B.blue;
+
+/** Marker edge: a light displacement so the type doesn't look typeset. */
+const RoughDefs: React.FC = () => (
+  <svg width={0} height={0} style={{ position: "absolute" }}>
+    <filter id="marker" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves={2} seed={3} />
+      <feDisplacementMap in="SourceGraphic" scale={3.2} />
+    </filter>
+  </svg>
 );
+
+/** A five-point star drawn in one go, ends not quite meeting. */
+const Star: React.FC<{ x: number; y: number; r: number; rot?: number; seed: string }> = ({ x, y, r, rot = 0, seed }) => {
+  const frame = useCurrentFrame();
+  const boil = Math.floor(frame / 4);
+  const j = (k: number) => (random(`${seed}${k}${boil}`) - 0.5) * r * 0.14;
+  const pts = Array.from({ length: 11 }, (_, k) => {
+    const a = ((k % 10) * Math.PI) / 5 - Math.PI / 2;
+    const rr = k % 2 ? r * 0.44 : r;
+    return [Math.cos(a) * rr + j(k), Math.sin(a) * rr + j(k + 20)];
+  });
+  pts[10] = [pts[10][0] + r * 0.12, pts[10][1] - r * 0.1];
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot + (random(`${seed}r${boil}`) - 0.5) * 6})`}>
+      <path
+        d={"M " + pts.map((q) => q.join(" ")).join(" L ")}
+        fill="none"
+        stroke={DOODLE}
+        strokeWidth={6}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+};
+
+/** Hand-drawn tail from the phrase down to the thing mum was talking about. */
+const Tail: React.FC<{ p: [number, number, number, number, number, number] }> = ({ p: [sx, sy, cx, cy, ex, ey] }) => {
+  const frame = useCurrentFrame();
+  const draw = Math.min(1, Math.max(0, (frame - 4) / 14));
+  const ang = Math.atan2(ey - cy, ex - cx);
+  const h = (da: number) => `${ex - 30 * Math.cos(ang + da)} ${ey - 30 * Math.sin(ang + da)}`;
+  const st = { fill: "none", stroke: DOODLE, strokeWidth: 6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <g>
+      <path d={`M ${sx} ${sy} Q ${cx} ${cy} ${ex} ${ey}`} {...st} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
+      {draw >= 1 && <path d={`M ${h(0.5)} L ${ex} ${ey} L ${h(-0.45)}`} {...st} />}
+    </g>
+  );
+};
 
 const Phrase: React.FC<{ slide: number; plain: string; accent: string; size: number; top: number }> = ({
   slide,
@@ -203,36 +234,34 @@ const Phrase: React.FC<{ slide: number; plain: string; accent: string; size: num
   size,
   top,
 }) => (
-  <div style={{ position: "absolute", left: slide * SLIDE_W + 80, top, width: SLIDE_W - 160 }}>
+  <div style={{ position: "absolute", left: slide * SLIDE_W + 84, top, width: SLIDE_W - 168, filter: "url(#marker)" }}>
+    <div style={{ fontFamily: HAND, fontSize: size, lineHeight: 1.04, color: B.ink, whiteSpace: "pre-line" }}>{nb(plain.toLowerCase())}</div>
     <div
       style={{
-        fontFamily: SANS,
-        fontWeight: 800,
-        fontSize: size,
-        lineHeight: 0.98,
-        letterSpacing: "-0.02em",
-        color: B.ink,
-        textTransform: "uppercase",
+        marginTop: size * 0.16,
+        fontFamily: HAND,
+        fontSize: size * 1.12,
+        lineHeight: 1.02,
+        color: ACCENT,
+        transform: "rotate(-2deg)",
+        transformOrigin: "left center",
       }}
     >
-      {nb(plain)}
-    </div>
-    <div
-      style={{
-        marginTop: size * 0.12,
-        fontFamily: SANS,
-        fontWeight: 700,
-        fontStyle: "italic",
-        fontSize: size * 1.02,
-        lineHeight: 1,
-        letterSpacing: "-0.02em",
-        color: B.blue,
-      }}
-    >
-      {accent}
+      {nb(accent.toLowerCase())}
     </div>
   </div>
 );
+
+/** Per slide: the tail (start, control, end) from the phrase to the object, and two stars [x, y, r]. */
+const DOODLES: { tail: [number, number, number, number, number, number]; stars: [number, number, number][] }[] = [
+  { tail: [760, 640, 900, 720, 860, FLOOR - 290], stars: [[930, 150, 30], [990, 230, 18]] },
+  { tail: [760, 500, 930, 700, 820, FLOOR - 70], stars: [[940, 110, 28], [880, 470, 18]] },
+  { tail: [780, 500, 940, 620, 860, FLOOR - 440], stars: [[960, 110, 28], [1000, 190, 17]] },
+  { tail: [800, 500, 960, 640, 830, FLOOR - 360], stars: [[960, 110, 28], [900, 470, 17]] },
+  { tail: [620, 400, 760, 640, 660, FLOOR - 130], stars: [[940, 110, 28], [990, 190, 17]] },
+  { tail: [780, 420, 960, 560, 860, FLOOR - 560], stars: [[950, 110, 28], [990, 190, 17]] },
+  { tail: [560, 380, 820, 520, 830, FLOOR - 300], stars: [[950, 110, 28], [880, 400, 18]] },
+];
 
 /* ---- panorama ------------------------------------------------------------ */
 
@@ -261,6 +290,10 @@ export const WALK_SPEED = 12.7; // px per frame at WALK_H, measured from the pla
 export const WALK_W = 520; // stabilised canvas width at WALK_H
 export const SLIDE_FRAMES = Math.ceil((SLIDE_W + WALK_W) / WALK_SPEED) + 8;
 
+/* outline frames: the walk canvas (574×839) padded by 70 px on every side */
+const OL_PAD = (70 * WALK_H) / 839;
+const OL_K = (839 + 140) / 839;
+
 const Walker: React.FC<{ slide: number; offset: number }> = ({ slide, offset }) => {
   const frame = useCurrentFrame();
   const x = slide * SLIDE_W - WALK_W / 2 + frame * WALK_SPEED;
@@ -271,6 +304,10 @@ const Walker: React.FC<{ slide: number; offset: number }> = ({ slide, offset }) 
       <svg viewBox={`0 0 ${PANO_W} ${SLIDE_H}`} width={PANO_W} height={SLIDE_H} style={{ position: "absolute", inset: 0 }}>
         <ellipse cx={x} cy={FLOOR + 6} rx={150} ry={20} fill="rgba(14,20,48,0.16)" />
       </svg>
+      <Img
+        src={staticFile(`autumn/outline/${String(n).padStart(4, "0")}.png`)}
+        style={{ position: "absolute", height: WALK_H * OL_K, left: x - WALK_W / 2 - OL_PAD, top: FLOOR + 10 - WALK_H - OL_PAD }}
+      />
       <Img
         src={staticFile(`autumn/walk/${String(n).padStart(4, "0")}.png`)}
         style={{ position: "absolute", height: WALK_H, left: x - WALK_W / 2, top: FLOOR + 10 - WALK_H }}
@@ -300,6 +337,7 @@ export const AutumnPanorama: React.FC<{ walkSlide?: number }> = ({ walkSlide }) 
 
   return (
     <AbsoluteFill style={{ width: PANO_W, height: SLIDE_H, background: B.cream }}>
+      <RoughDefs />
       <svg viewBox={`0 0 ${PANO_W} ${SLIDE_H}`} width={PANO_W} height={SLIDE_H} style={{ position: "absolute", inset: 0 }}>
         <rect x={0} y={FLOOR} width={PANO_W} height={SLIDE_H - FLOOR} fill={B.sand} />
         {ground.map((l, i) => (
@@ -314,6 +352,10 @@ export const AutumnPanorama: React.FC<{ walkSlide?: number }> = ({ walkSlide }) 
         <Pigeon x={X(4, 940)} flip />
         <Lamp x={X(5, 820)} />
         <SandwichBag x={X(6, 820)} />
+        {DOODLES.map((d, i) => {
+          const [sx, sy, cx, cy, ex, ey] = d.tail;
+          return <Tail key={i} p={[X(i, sx), sy, X(i, cx), cy, X(i, ex), ey]} />;
+        })}
         {!video &&
           GIRLS.map((g) => (
             <ellipse key={g.slide} cx={X(g.slide, g.x)} cy={FLOOR + 6} rx={150} ry={20} fill="rgba(14,20,48,0.16)" />
@@ -347,43 +389,31 @@ export const AutumnPanorama: React.FC<{ walkSlide?: number }> = ({ walkSlide }) 
         ))}
       </svg>
 
-      {/* slide 1: title chip + the accent phrase */}
-      <div style={{ position: "absolute", left: 80, top: 70, display: "flex", gap: 14, alignItems: "center" }}>
-        <div
-          style={{
-            background: B.blue,
-            color: B.white,
-            fontFamily: SANS,
-            fontWeight: 700,
-            fontSize: 30,
-            padding: "12px 22px",
-            borderRadius: 14,
-          }}
-        >
-          Осенняя прогулка по маминым фразам
-        </div>
-        <div
-          style={{
-            background: B.white,
-            color: B.blue,
-            fontFamily: SANS,
-            fontWeight: 800,
-            fontSize: 26,
-            padding: "12px 18px",
-            borderRadius: 14,
-          }}
-        >
-          Miranna
-        </div>
+      {/* cover: small kicker, then the first phrase as the one big thing on the page */}
+      <div
+        style={{
+          position: "absolute",
+          left: 84,
+          top: 104,
+          fontFamily: HAND,
+          fontSize: 40,
+          color: "rgba(14,20,48,0.62)",
+          filter: "url(#marker)",
+        }}
+      >
+        осенняя прогулка по маминым фразам
       </div>
-      <Phrase slide={0} plain={PHRASES[0][0]} accent={PHRASES[0][1]} size={96} top={170} />
+      <Phrase slide={0} plain={PHRASES[0][0]} accent={PHRASES[0][1]} size={104} top={196} />
 
       {PHRASES.slice(1).map(([plain, accent], i) => (
-        <React.Fragment key={i}>
-          <Kicker slide={i + 1} />
-          <Phrase slide={i + 1} plain={plain} accent={accent} size={plain.length > 24 ? 66 : 78} top={140} />
-        </React.Fragment>
+        <Phrase key={i} slide={i + 1} plain={plain} accent={accent} size={plain.length > 24 ? 76 : 86} top={150} />
       ))}
+
+      <svg viewBox={`0 0 ${PANO_W} ${SLIDE_H}`} width={PANO_W} height={SLIDE_H} style={{ position: "absolute", inset: 0 }}>
+        {DOODLES.map((d, i) =>
+          d.stars.map(([x, y, r], k) => <Star key={`${i}-${k}`} x={X(i, x)} y={y} r={r} rot={k * 17} seed={`st${i}${k}`} />),
+        )}
+      </svg>
     </AbsoluteFill>
   );
 };
