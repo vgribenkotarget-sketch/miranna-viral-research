@@ -358,7 +358,7 @@ const S5: React.FC = () => {
 const POINTS = ["какие биохаки подходят именно женщинам", "что подтверждено наукой, а\u00A0что\u00A0нет", "в каком исследовании это нашли и на ком проверяли"];
 
 /** The link sticker goes in the empty band under «Вступайте по ссылке ниже». */
-export const LINK_TOP = 1290;
+export const LINK_TOP = 1370;
 
 const S6: React.FC = () => {
   const frame = useCurrentFrame();
@@ -369,10 +369,12 @@ const S6: React.FC = () => {
           {nb("Мы проверяем за вас")}
         </Title>
         <Body at={10} top={28}>
-          {nb("В сообществе Miranna разбираем wellness и биохаки для женщин:")}
+          {"В сообществе "}
+          <span style={{ whiteSpace: "nowrap", color: C.blue, fontWeight: 700 }}>«Миранна. Холодный душ»</span>
+          {nb(" разбираем wellness и биохаки для женщин:")}
         </Body>
       </Column>
-      <div style={{ position: "absolute", left: SIDE, top: 700, width: W - SIDE * 2, display: "flex", flexDirection: "column", gap: 30 }}>
+      <div style={{ position: "absolute", left: SIDE, top: 790, width: W - SIDE * 2, display: "flex", flexDirection: "column", gap: 30 }}>
         {POINTS.map((t, i) => {
           const tick = interpolate(frame, [40 + i * 18, 52 + i * 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
           return (
@@ -387,7 +389,7 @@ const S6: React.FC = () => {
         })}
       </div>
       <Stamp at={100} text={"ПРОВЕРЕНО\nДЛЯ ЖЕНЩИН"} x={590} y={398} size={30} rot={-8} color={C.orange} />
-      <Rise at={96} style={{ position: "absolute", left: SIDE, top: 1170, fontFamily: SANS, fontWeight: 800, fontSize: 66, lineHeight: 1.05, letterSpacing: "-0.02em", color: C.blue }}>
+      <Rise at={96} style={{ position: "absolute", left: SIDE, top: 1250, fontFamily: SANS, fontWeight: 800, fontSize: 66, lineHeight: 1.05, letterSpacing: "-0.02em", color: C.blue }}>
         {nb("Вступайте по ссылке ниже")}
       </Rise>
     </Frame>
@@ -415,12 +417,6 @@ const S7: React.FC = () => {
           return <Person key={i} x={SIDE + i * 114} y={1300} s={96} color={i % 2 ? C.blue : C.orange} scale={p} />;
         })}
       </svg>
-      <Column top={1470}>
-        <Body at={40} top={0} weight={600} color={C.ink}>
-          {nb("Сауна и холод для женщин — разбор в ")}
-          <span style={{ color: C.blue, fontWeight: 800 }}>Miranna</span>.
-        </Body>
-      </Column>
     </Frame>
   );
 };
