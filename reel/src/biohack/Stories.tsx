@@ -370,8 +370,8 @@ const S6: React.FC = () => {
         </Title>
         <Body at={10} top={28}>
           {"В сообществе "}
-          <span style={{ whiteSpace: "nowrap", color: C.blue, fontWeight: 700 }}>«Миранна. Холодный душ»</span>
-          {nb(" разбираем wellness и биохаки для женщин:")}
+          <span style={{ whiteSpace: "nowrap", color: C.blue, fontWeight: 700 }}>«Холодный душ»</span>
+          {nb(" разбираем wellness и биохаки для\u00A0женщин:")}
         </Body>
       </Column>
       <div style={{ position: "absolute", left: SIDE, top: 790, width: W - SIDE * 2, display: "flex", flexDirection: "column", gap: 30 }}>
