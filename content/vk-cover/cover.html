@@ -3,67 +3,29 @@
 <style>
 @font-face{font-family:Head;src:url(fonts/Unbounded-800.ttf)}
 @font-face{font-family:Mono;src:url(fonts/GeistMono-Regular.ttf)}
-@font-face{font-family:Body;font-weight:500;src:url(fonts/Onest-500.ttf)}
-@font-face{font-family:Body;font-weight:700;src:url(fonts/Onest-700.ttf)}
-:root{--ink:#16161D;--grey:#5C5F6B;--blue:#3D6AE8;--logo:#7AA2FF;--pale:#D6E2FC;--peri:#9BAEE5;--pink:#FDB8F6;--lime:#D4FF3A;--paper:#F9F8F6}
+:root{--ink:#16161D;--blue:#3D6AE8}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:768px;overflow:hidden}
-body{font-family:Body,sans-serif;color:var(--ink);position:relative;
- background:linear-gradient(100deg,#E3E8FB 0%,#F4F4F8 30%,var(--paper) 55%,#EEF7F1 100%)}
+body{color:var(--ink);position:relative;
+ background:linear-gradient(100deg,#E3E8FB 0%,#F4F4F8 30%,#F9F8F6 55%,#EEF7F1 100%)}
 .abs{position:absolute}
 .safe{left:362px;top:184px;width:1196px;height:400px}
 .guide{outline:2px dashed red}
-/* pixel steps, as in the brand graphics */
-.px{background:#ECECEF;border-radius:4px}
-/* logo */
-.logo{left:362px;top:184px;width:58px;height:58px;border-radius:14px}
-.eyebrow{left:438px;top:198px;font-family:Mono;font-size:24px;letter-spacing:4px;color:var(--blue)}
-h1{left:362px;top:266px;width:760px;font-family:Head;font-size:44px;line-height:1.14;letter-spacing:-1px}
+.eyebrow{left:362px;top:268px;font-family:Mono;font-size:26px;letter-spacing:5px;color:var(--blue)}
+h1{left:362px;top:318px;font-family:Head;font-size:84px;line-height:1.08;letter-spacing:-1.5px;white-space:nowrap}
 h1 em{font-style:normal;color:var(--blue)}
-.lead{left:364px;top:396px;width:700px;font-size:24px;line-height:1.38;font-weight:500;color:#2A2C35}
-.chips{left:362px;top:530px;display:flex;gap:10px}
-.chips span{background:#fff;border:1.5px solid #DADDE8;border-radius:999px;padding:9px 18px;font-size:19px;font-weight:700;color:#2A2C35}
-.chips span:first-child{background:var(--lime);border-color:var(--lime)}
-/* event card */
-.card{left:1118px;top:184px;width:440px;height:400px;border-radius:30px;background:var(--pale);overflow:hidden}
-.card .photo{position:absolute;right:-78px;bottom:0;height:330px}
-.card .txt{position:absolute;left:30px;top:30px;width:270px}
-.tag{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:17px;border-radius:999px;padding:7px 14px}
-.date{margin-top:16px;font-family:Head;font-size:30px;line-height:1.05;letter-spacing:-.5px}
-.date span{display:block;font-family:Body;font-weight:700;font-size:20px;letter-spacing:0;color:var(--blue);margin-top:6px}
-.topic{margin-top:18px;font-weight:700;font-size:23px;line-height:1.2}
-.who{position:absolute;left:30px;bottom:28px;width:215px;font-size:16px;line-height:1.3;color:#3B3E4A;font-weight:500}
-.who b{display:block;font-size:19px;color:var(--ink)}
 </style></head><body>
 <svg class="abs" style="left:0;top:0" width="1920" height="768" id="art"></svg>
 <div class="abs safe" id="safe"></div>
-
-<img class="abs logo" src="miranna-logo.png">
 <div class="abs eyebrow">БИОХАКИНГ КЛУБ MIRANNA</div>
-<h1 class="abs">Вебинары с&nbsp;экспертами<br>и&nbsp;<em>врачами</em> для&nbsp;женщин</h1>
-<div class="abs lead">Онлайн-встречи с практикующими врачами: что говорит наука о&nbsp;женском теле — и&nbsp;ответы на ваши вопросы в&nbsp;эфире.</div>
-<div class="abs chips"><span>онлайн</span><span>запись после эфира</span><span>вопросы врачу в&nbsp;эфире</span></div>
-
-<div class="abs card">
-  <img class="photo" src="sokolova-cut.png">
-  <div class="txt">
-    <span class="tag">Ближайшая встреча</span>
-    <div class="date">8 октября<span>18:00 МСК · онлайн</span></div>
-    <div class="topic">Почему вес встал после&nbsp;30</div>
-  </div>
-  <div class="who"><b>Евгения Соколова</b>врач-эндокринолог, главный врач «Клиники Фомина»</div>
-</div>
-
+<h1 class="abs">Вебинары с&nbsp;<em>врачами</em><br>о&nbsp;женском здоровье</h1>
 <script>
 const svg=document.getElementById('art');
 const add=s=>svg.insertAdjacentHTML('beforeend',s);
-// colour tiles on the right edge (brand squares)
 [[1640,92,150,'#3D6AE8'],[1748,236,128,'#FDB8F6'],[1612,404,118,'#D4FF3A'],[1780,470,150,'#9BAEE5'],[1660,600,104,'#D6E2FC']]
  .forEach(([x,y,s,c])=>add(`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="26" fill="${c}"/>`));
-// pixel steps on the left edge
 const g=48;[[0,10],[1,10],[0,11],[2,11],[1,12],[3,12],[0,13],[2,13],[4,13],[1,14],[3,14],[5,14],[0,2],[1,3],[0,4],[2,4],[1,5],[0,6]]
  .forEach(([cx,cy])=>add(`<rect x="${40+cx*g}" y="${cy*g-80}" width="${g}" height="${g}" rx="4" fill="#E7E8EE" opacity=".9"/>`));
-if(location.hash==='#evergreen'){document.querySelector('.card').innerHTML=`<img class="photo" src="sokolova-cut.png"><div class="txt"><span class="tag">Как это устроено</span><div class="date">Один врач —<br>одна тема</div><div class="topic">45 минут разбора и&nbsp;ваши вопросы в&nbsp;эфире</div></div><div class="who"><b>Евгения Соколова</b>врач-эндокринолог, спикер первой встречи</div>`;}
 if(location.hash==='#guide')document.getElementById('safe').classList.add('guide');
 </script>
 </body></html>
