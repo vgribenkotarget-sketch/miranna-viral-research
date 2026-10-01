@@ -8,6 +8,7 @@ import { MapProto, MAP_PROTO } from "./collage/Map";
 import { Reel01, REEL01 } from "./collage/Reel01";
 import { MirrenReel, MIRREN_TOTAL } from "./mirren/Reel";
 import { AutumnPanorama, AutumnSlide, PANO_W, SLIDE_FRAMES, SLIDE_H, SLIDE_W } from "./carousel/Autumn";
+import { AdviceBingo, AdviceChat, AdviceReceipt } from "./advice/Mockups";
 import { AutumnStory, STORY_FRAMES, STORY_H, STORY_W } from "./carousel/AutumnStory";
 import { FPS, H, W } from "./theme";
 import "./index.css";
@@ -27,6 +28,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Reel01" component={Reel01} durationInFrames={REEL01} fps={FPS} width={W} height={H} />
     <Composition id="Autumn" component={AutumnPanorama} durationInFrames={1} fps={FPS} width={PANO_W} height={SLIDE_H} />
     <Composition id="AutumnSlide" component={AutumnSlide} durationInFrames={SLIDE_FRAMES} fps={FPS} width={SLIDE_W} height={SLIDE_H} defaultProps={{ slide: 0 }} />
+    <Composition id="AdviceChat" component={AdviceChat} durationInFrames={165} fps={FPS} width={1080} height={1920} />
+    <Composition id="AdviceBingo" component={AdviceBingo} durationInFrames={120} fps={FPS} width={1080} height={1920} />
+    <Composition id="AdviceReceipt" component={AdviceReceipt} durationInFrames={150} fps={FPS} width={1080} height={1920} />
     <Composition id="AutumnStory" component={AutumnStory} durationInFrames={STORY_FRAMES} fps={FPS} width={STORY_W} height={STORY_H} defaultProps={{ story: 0 }} />
     <Composition id="Mirren" component={MirrenReel} durationInFrames={MIRREN_TOTAL} fps={FPS} width={W} height={H} />
     <Composition id="Reel" component={Reel} durationInFrames={TOTAL} fps={FPS} width={W} height={H} />
