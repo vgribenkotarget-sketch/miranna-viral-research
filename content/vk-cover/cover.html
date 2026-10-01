@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Head;src:url(fonts/Unbounded-800.ttf)}
+@font-face{font-family:Hand;src:url(fonts/Caveat-700.ttf)}
+@font-face{font-family:Body;font-weight:500;src:url(fonts/Onest-500.ttf)}
+@font-face{font-family:Body;font-weight:700;src:url(fonts/Onest-700.ttf)}
+:root{--paper:#F4F2EE;--dot:#D9D5CE;--ink:#111111;--grey:#5E5E5E;--blue:#3D68E8;--tape:rgba(139,234,139,.92);--soft:#E3E9FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:768px;overflow:hidden}
+body{background:var(--paper);font-family:Body,sans-serif;color:var(--ink);position:relative}
+.dots{position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1.8px,transparent 2px);background-size:24px 24px;background-position:12px 12px}
+.abs{position:absolute}
+/* safe zone 1196x400 centred: x 362..1558, y 184..584 */
+.safe{left:362px;top:184px;width:1196px;height:400px}
+.guide{outline:2px dashed red}
+.pill{left:362px;top:184px;font-weight:700;font-size:22px;background:#E8E5DF;border-radius:999px;padding:8px 20px;letter-spacing:.2px}
+h1{left:362px;top:240px;font-family:Head;font-size:84px;line-height:.98;letter-spacing:-1px;text-transform:uppercase}
+.tape{left:985px;top:252px;transform:rotate(-4deg);background:var(--tape);padding:4px 28px 10px;font-family:Hand;font-size:50px;line-height:1;white-space:nowrap;
+ clip-path:polygon(1% 6%,4% 0,97% 3%,100% 12%,98% 94%,95% 100%,3% 97%,0 88%)}
+.lead{left:364px;top:432px;width:715px;font-size:25px;line-height:1.34;font-weight:500}
+.cards{left:1110px;top:362px;width:428px;display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:7px 16px;box-shadow:6px 6px 0 var(--ink);display:flex;align-items:center;gap:14px}
+.card:nth-child(1){background:var(--tape)}
+.card:nth-child(2){background:var(--soft)}
+.card b{font-weight:700;font-size:21px;line-height:1.15;display:block}
+.card i{font-style:normal;color:var(--grey);font-size:16px;font-weight:500}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:18px;display:grid;place-items:center}
+.foot{left:364px;top:552px;font-size:19px;color:var(--grey);font-weight:500}
+</style></head><body>
+<div class="dots"></div>
+<svg class="abs" style="left:0;top:0" width="1920" height="768" id="art"></svg>
+<div class="abs safe" id="safe"></div>
+
+<div class="abs pill">Miranna · женское здоровье по науке</div>
+<h1 class="abs">Здоровье<br>без шума</h1>
+<div class="abs tape">прочитали всё за вас</div>
+<div class="abs lead">Разбираем исследования о женском здоровье, говорим с&nbsp;врачами и проверяем, что из велнеса реально работает.</div>
+<div class="abs foot">У каждого тезиса есть источник</div>
+
+<div class="abs cards">
+  <div class="card"><span class="num">1</span><div><b>Разборы исследований</b><i>коротко и с источниками</i></div></div>
+  <div class="card"><span class="num">2</span><div><b>Биохакинг-клуб</b><i>встречи с врачами онлайн</i></div></div>
+  <div class="card"><span class="num">3</span><div><b>Сообщество «Холодный душ»</b><i>бесплатно, в Telegram</i></div></div>
+</div>
+
+<script>
+function asterisk(cx,cy,r,w,n){ // n arms, arm length r, arm width w
+  let d='';for(let i=0;i<n;i++){const a=Math.PI*i/n*2/2*2/ (2) ;}
+  const pts=[];const arms=n;
+  for(let i=0;i<arms;i++){
+    const a=i*Math.PI/arms*2/2; // half-turn spacing handled below
+  }
+  // build union of rotated rounded bars via path of a single bar rotated
+  let p='';
+  for(let i=0;i<3;i++){
+    const a=i*Math.PI/3; const c=Math.cos(a), s=Math.sin(a);
+    const hw=w/2;
+    const corners=[[-r,-hw],[r,-hw],[r,hw],[-r,hw]].map(([x,y])=>[cx+x*c-y*s,cy+x*s+y*c]);
+    p+='M'+corners.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L')+'Z ';
+  }
+  return p;
+}
+const svg=document.getElementById('art');
+function star(cx,cy,r,w,rot){
+  const d=asterisk(cx,cy,r,w), d2=asterisk(cx+11,cy+11,r,w);
+  const g=`<g transform="rotate(${rot} ${cx} ${cy})">
+   <path d="${d2}" fill="#111" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+   <path d="${d}" fill="#111" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+   <path d="${d}" fill="#3D68E8"/></g>`;
+  svg.insertAdjacentHTML('beforeend',g);
+}
+star(1760,250,150,62,8);
+star(150,610,95,40,-12);
+star(1655,640,46,20,20);
+// arrow doodle
+//svg.insertAdjacentHTML('beforeend','<path d="M 1150 205 C 1230 195, 1330 195, 1420 205 M 1395 188 L 1422 205 L 1395 222" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>');
+document.fonts.ready.then(()=>{});
+const h=document.querySelector('h1');const r=document.createRange();
+if(location.hash==='#guide'){document.getElementById('safe').classList.add('guide')}
+</script>
+</body></html>
