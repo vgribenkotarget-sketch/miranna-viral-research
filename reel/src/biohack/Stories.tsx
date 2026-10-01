@@ -306,7 +306,7 @@ const S5: React.FC = () => {
   return (
     <Frame>
       <Column>
-        <Title size={76}>{nb("Прежде чем попробовать новый биохак, задай три вопроса:")}</Title>
+        <Title size={76}>{nb("Прежде чем попробовать новый биохак, задайте три вопроса:")}</Title>
       </Column>
       <div style={{ position: "absolute", left: SIDE, top: 760, width: W - SIDE * 2, display: "flex", flexDirection: "column", gap: 54 }}>
         {QUESTIONS.map((q, i) => (
@@ -357,7 +357,7 @@ const S5: React.FC = () => {
 
 const POINTS = ["какие биохаки подходят именно женщинам", "что подтверждено наукой, а\u00A0что\u00A0нет", "в каком исследовании это нашли и на ком проверяли"];
 
-/** The link sticker goes in the empty band under «Вступай по ссылке ниже». */
+/** The link sticker goes in the empty band under «Вступайте по ссылке ниже». */
 export const LINK_TOP = 1290;
 
 const S6: React.FC = () => {
@@ -366,7 +366,7 @@ const S6: React.FC = () => {
     <Frame>
       <Column>
         <Title size={88}>
-          {nb("Мы проверяем за тебя")}
+          {nb("Мы проверяем за вас")}
         </Title>
         <Body at={10} top={28}>
           {nb("В сообществе Miranna разбираем wellness и биохаки для женщин:")}
@@ -386,9 +386,9 @@ const S6: React.FC = () => {
           );
         })}
       </div>
-      <Stamp at={100} text={"ПРОВЕРЕНО\nДЛЯ ЖЕНЩИН"} x={590} y={388} size={34} rot={-8} color={C.orange} />
+      <Stamp at={100} text={"ПРОВЕРЕНО\nДЛЯ ЖЕНЩИН"} x={590} y={398} size={30} rot={-8} color={C.orange} />
       <Rise at={96} style={{ position: "absolute", left: SIDE, top: 1170, fontFamily: SANS, fontWeight: 800, fontSize: 66, lineHeight: 1.05, letterSpacing: "-0.02em", color: C.blue }}>
-        {nb("Вступай по ссылке ниже")}
+        {nb("Вступайте по ссылке ниже")}
       </Rise>
     </Frame>
   );
@@ -406,7 +406,7 @@ const S7: React.FC = () => {
     <Frame>
       <Column>
         <Title size={96}>
-          Какой биохак пробовала <span style={{ color: C.orange }}>ты?</span>
+          Какой биохак пробовали <span style={{ color: C.orange }}>вы?</span>
         </Title>
       </Column>
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
