@@ -5,6 +5,7 @@ import "../collage/kit"; // Golos
 
 /*
  * «На ком проверяли?» — six animated stories (1080×1920) for RU Instagram.
+ * Seven slides; slide 6 is the call to join the community.
  * One visual device throughout: little people. Orange = women, blue = men.
  * Every study gets an ink stamp with who it was actually tested on.
  *
@@ -52,7 +53,7 @@ const Person: React.FC<{ x: number; y: number; s: number; color: string; scale?:
 );
 
 /** Ink rubber stamp that slams in. */
-const Stamp: React.FC<{ at: number; text: string; x: number; y: number; size?: number; rot?: number }> = ({ at, text, x, y, size = 50, rot = -9 }) => {
+const Stamp: React.FC<{ at: number; text: string; x: number; y: number; size?: number; rot?: number; color?: string }> = ({ at, text, x, y, size = 50, rot = -9, color = C.ink }) => {
   const p = usePop(at, 11);
   if (p <= 0.001) return null;
   return (
@@ -62,9 +63,9 @@ const Stamp: React.FC<{ at: number; text: string; x: number; y: number; size?: n
         left: x,
         top: y,
         padding: "14px 28px",
-        border: `7px solid ${C.ink}`,
+        border: `7px solid ${color}`,
         borderRadius: 16,
-        color: C.ink,
+        color,
         fontFamily: SANS,
         fontWeight: 900,
         fontSize: size,
@@ -119,15 +120,30 @@ const Frame: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   </AbsoluteFill>
 );
 
+/** Compact citation: a paper icon, who and when, and where it was published. */
+const Source: React.FC<{ at?: number; who: string; where: string }> = ({ at = 20, who, where }) => (
+  <Rise at={at} style={{ marginTop: 26, display: "inline-flex", alignItems: "center", gap: 18, padding: "14px 24px 14px 18px", background: "#fff", borderRadius: 18, boxShadow: "0 6px 18px rgba(14,20,48,0.08)" }}>
+    <svg width={38} height={46} viewBox="0 0 38 46" style={{ flex: "0 0 auto" }}>
+      <path d="M 3 3 H 25 L 35 13 V 43 H 3 Z" fill={C.cream} stroke={C.ink} strokeWidth={3} strokeLinejoin="round" />
+      <path d="M 25 3 V 13 H 35" fill="none" stroke={C.ink} strokeWidth={3} strokeLinejoin="round" />
+      <path d="M 10 22 H 28 M 10 29 H 28 M 10 36 H 21" stroke={C.ink} strokeWidth={3} strokeLinecap="round" />
+    </svg>
+    <div style={{ fontFamily: SANS, lineHeight: 1.2 }}>
+      <div style={{ fontWeight: 700, fontSize: 30, color: C.ink }}>{who}</div>
+      <div style={{ fontWeight: 500, fontSize: 26, color: "rgba(14,20,48,0.55)" }}>{where}</div>
+    </div>
+  </Rise>
+);
+
 /* ---- 1. hook: 6 of 100 -------------------------------------------------- */
 
 const WOMEN_ONLY = new Set([13, 27, 41, 58, 74, 86]);
 
 const S1: React.FC = () => {
   const frame = useCurrentFrame();
-  const cell = 70;
+  const cell = 64;
   const gx = (W - cell * 10) / 2;
-  const gy = 770;
+  const gy = 830;
   const light = usePop(70, 10);
   return (
     <Frame>
@@ -137,6 +153,7 @@ const S1: React.FC = () => {
           <span style={{ color: C.orange }}>6</span>
           {nb(" участвуют одни женщины")}
         </Title>
+        <Source who="Cowley et al., 2021 · 5 261 исследование" where="Women in Sport and Physical Activity Journal" />
       </Column>
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
         {Array.from({ length: 100 }, (_, i) => {
@@ -156,7 +173,7 @@ const S1: React.FC = () => {
           );
         })}
       </svg>
-      <Rise at={80} style={{ position: "absolute", left: SIDE, top: 1484, fontFamily: HAND, fontSize: 40, color: C.orange }}>
+      <Rise at={80} style={{ position: "absolute", left: SIDE, top: 1478, fontFamily: HAND, fontSize: 40, color: C.orange }}>
         ● исследования только на женщинах
       </Rise>
       <Column top={1556}>
@@ -180,6 +197,7 @@ const S2: React.FC = () => {
       <Column>
         <Title>Ледяная ванна после зала</Title>
         <Body at={10}>{nb("12 недель силовых, после каждой тренировки — 10 минут в холодной воде. Мышцы и сила росли хуже, чем без холода.")}</Body>
+        <Source who="Roberts et al., 2015" where="The Journal of Physiology" />
       </Column>
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
         {Array.from({ length: 21 }, (_, i) => {
@@ -212,6 +230,7 @@ const S3: React.FC = () => {
       <Column>
         <Title size={74}>{nb("Сауна «на 41% снижает риск болезней лёгких»")}</Title>
         <Body at={10}>{nb("Эту цифру получили на 2 210 финских мужчинах 42–61 года.")}</Body>
+        <Source who="Kunutsor, Laukkanen et al., 2017" where="European Journal of Epidemiology" />
       </Column>
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
         {Array.from({ length: shown }, (_, i) => (
@@ -251,6 +270,7 @@ const S4: React.FC = () => {
       <Column>
         <Title size={72}>{nb("Исследование о голодании, которое растаскивают на советы")}</Title>
         <Body at={10}>{nb("Есть только 4 часа в сутки, иногда голодать по двое суток.")}</Body>
+        <Source who="Исследование DELTA, 2026" where="PLOS ONE · Национальный университет Сингапура" />
       </Column>
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
         <circle cx={cx} cy={cy} r={R} fill="none" stroke={C.muted} strokeWidth={44} />
@@ -333,13 +353,54 @@ const S5: React.FC = () => {
   );
 };
 
-/* ---- 6. poll ------------------------------------------------------------ */
+/* ---- 6. CTA: community -------------------------------------------------- */
+
+const POINTS = ["какие биохаки подходят именно женщинам", "что подтверждено наукой, а\u00A0что\u00A0нет", "в каком исследовании это нашли и на ком проверяли"];
+
+/** The link sticker goes in the empty band under «Вступай по ссылке ниже». */
+export const LINK_TOP = 1290;
+
+const S6: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <Frame>
+      <Column>
+        <Title size={88}>
+          {nb("Мы проверяем за тебя")}
+        </Title>
+        <Body at={10} top={28}>
+          {nb("В сообществе Miranna разбираем wellness и биохаки для женщин:")}
+        </Body>
+      </Column>
+      <div style={{ position: "absolute", left: SIDE, top: 700, width: W - SIDE * 2, display: "flex", flexDirection: "column", gap: 30 }}>
+        {POINTS.map((t, i) => {
+          const tick = interpolate(frame, [40 + i * 18, 52 + i * 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          return (
+            <Rise key={i} at={30 + i * 18} style={{ display: "flex", alignItems: "center", gap: 26 }}>
+              <svg width={64} height={64} style={{ flex: "0 0 auto" }}>
+                <circle cx={32} cy={32} r={30} fill={C.orange} />
+                <path d="M 18 33 L 28 43 L 47 22" fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - tick} />
+              </svg>
+              <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 46, lineHeight: 1.15, color: C.ink }}>{nb(t)}</div>
+            </Rise>
+          );
+        })}
+      </div>
+      <Stamp at={100} text={"ПРОВЕРЕНО\nДЛЯ ЖЕНЩИН"} x={590} y={388} size={34} rot={-8} color={C.orange} />
+      <Rise at={96} style={{ position: "absolute", left: SIDE, top: 1170, fontFamily: SANS, fontWeight: 800, fontSize: 66, lineHeight: 1.05, letterSpacing: "-0.02em", color: C.blue }}>
+        {nb("Вступай по ссылке ниже")}
+      </Rise>
+    </Frame>
+  );
+};
+
+/* ---- 7. poll ------------------------------------------------------------ */
 
 /** The poll sticker goes in the empty band between STICKER_TOP and STICKER_BOTTOM. */
 export const STICKER_TOP = 720;
 export const STICKER_BOTTOM = 1260;
 
-const S6: React.FC = () => {
+const S7: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <Frame>
@@ -364,7 +425,7 @@ const S6: React.FC = () => {
   );
 };
 
-const SLIDES = [S1, S2, S3, S4, S5, S6];
+const SLIDES = [S1, S2, S3, S4, S5, S6, S7];
 
 export const BiohackStory: React.FC<{ slide: number }> = ({ slide }) => {
   const S = SLIDES[slide];
