@@ -121,6 +121,8 @@ WHO = """
  <div class="wc"><b><i style="background:var(--peri)"></i>Возвращение к работе</b><span>Коуч по карьерным переходам, карьерные коучи, эксперт по поиску работы</span></div>
 </div>"""
 
+TRUST = '<div class="trust"><span>✓ Все коучи сертифицированы</span><span>✓ Отбираем вручную</span><span>✓ Только по приглашению</span></div>'
+
 A = f"""
 <div class="top"><img src="logo.png"><span class="chip">MIRANNA <b>×</b> MAMA FEST</span></div>
 <div class="flow">
@@ -133,6 +135,61 @@ A = f"""
 </div>
 <div class="who-h">Кто вас ждёт<span>— выберите своего специалиста</span></div>
 {WHO}
+<div class="steps-h">Скидка в 3 шага</div>
+<div class="steps">
+  <div class="st"><div class="n">1</div><b>Скачайте приложение</b><span>по кнопке ниже</span></div>
+  <div class="st"><div class="n">2</div><b>Выберите коуча</b><span>под свой запрос</span></div>
+  <div class="st"><div class="n">3</div><b>Примените промокод</b><span>при оплате сессии</span></div>
+</div>
+<a class="cta" href="{APP_LINK}"><div><b>Скачать Miranna</b><small>iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
+{CS_BLOCK}
+</div>
+<div class="fine"><span>Образовательный формат, не заменяет медицинскую помощь.</span><span>miranna.io</span></div>
+"""
+
+
+A2_CSS = """
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2mm}
+.ft{background:#fff;border:.3mm solid #E4E6EF;border-radius:3.4mm;padding:2.2mm 2.6mm}
+.ft b{display:block;font-weight:700;font-size:8pt;line-height:1.2;margin-bottom:.7mm}
+.ft span{display:block;font-size:6.6pt;line-height:1.3;color:var(--sub)}
+.more{display:flex;align-items:baseline;gap:2mm;flex-wrap:wrap}
+.more b{font-weight:800;font-size:12pt;letter-spacing:-.01em}
+.more b em{font-style:normal;color:var(--blue)}
+.a2 .offer{min-height:18mm}
+.a2 .offer .l{padding:3mm 0 3mm 6mm}
+.a2 .offer .r{padding:3mm 5mm 3mm 0}
+.wl{background:#fff;border:.3mm solid #E4E6EF;border-radius:3.4mm;padding:2mm 3mm;display:flex;flex-direction:column;gap:1.1mm;flex:none}
+.wl div{font-size:6.8pt;line-height:1.3;color:var(--sub)}
+.wl b{color:var(--ink);font-weight:700;font-size:7.4pt;margin-right:1.4mm}
+.wl i{display:inline-block;width:2.2mm;height:2.2mm;border-radius:.5mm;margin-right:1.4mm;vertical-align:.1mm}
+.a2 .wc{padding:1.8mm 2.6mm}
+.a2 .flow{gap:2.3mm}
+"""
+
+A2 = f"""
+<div class="top"><img src="logo.png"><span class="chip">MIRANNA <b>×</b> MAMA FEST</span></div>
+<div class="flow">
+<h1 style="font-size:20pt">Забота о себе, на которую <em>правда есть время</em></h1>
+<div class="lead">Miranna — главное из книг и подкастов о здоровье, психологии и привычках в коротких видео- и аудиоразборах.</div>
+<div class="feat">
+  <div class="ft"><b>🎧 Слушать на ходу</b><span>На прогулке с коляской или пока малыш спит</span></div>
+  <div class="ft"><b>📚 Без воды</b><span>Huberman, Mel Robbins и другие — коротко</span></div>
+  <div class="ft"><b>🔬 С опорой на науку</b><span>Без мифов и чувства вины</span></div>
+</div>
+<div class="more"><b>А ещё — <em>личные коучи</em></b></div>
+{TRUST}
+<div class="offer">
+  <div class="l"><div class="big" style="font-size:30pt">−40%</div><div class="cap">на сессию с любым<br>коучем Miranna</div></div>
+  <div class="r"><span class="code-l">ПРОМОКОД</span><span class="code">{PROMO}</span><span class="valid">действует до {VALID}</span></div>
+</div>
+<div class="who-h">Кто вас ждёт<span>— выберите своего специалиста</span></div>
+<div class="wl">
+ <div><i style="background:var(--pink)"></i><b>Материнство и дети</b><span>детский психолог, коучи по родительству, специалисты по СДВГ</span></div>
+ <div><i style="background:var(--blue)"></i><b>Стресс и усталость</b><span>коучи по стресс-менеджменту и ментальному благополучию, нейрокоуч</span></div>
+ <div><i style="background:var(--lime)"></i><b>Тело и питание</b><span>нутрициологи, диетолог, коучи по здоровью, коуч по гормонам и циклу</span></div>
+ <div><i style="background:var(--peri)"></i><b>Возвращение к работе</b><span>коуч по карьерным переходам, карьерные коучи</span></div>
+</div>
 <div class="steps-h">Скидка в 3 шага</div>
 <div class="steps">
   <div class="st"><div class="n">1</div><b>Скачайте приложение</b><span>по кнопке ниже</span></div>
@@ -170,6 +227,7 @@ def cert(CERT_CODE):
 <div class="fine"><span>Сертификат одноразовый, не обменивается на деньги. Не заменяет медицинскую помощь.</span><span>miranna.io</span></div>
 """
 
+(HERE / "flyer-a2-app-promo40.html").write_text(page(A2, "Miranna × Mama Fest — приложение + −40%").replace("<body>", "<body class=\"a2\">").replace("</style>", A2_CSS + "</style>", 1))
 (HERE / "flyer-a-promo40.html").write_text(page(A, "Miranna × Mama Fest — −40%"))
 for code in CERT_CODES:
     (HERE / f"flyer-b-certificate-{code[-4:]}.html").write_text(page(cert(code), f"Miranna × Mama Fest — сертификат {code}"))
