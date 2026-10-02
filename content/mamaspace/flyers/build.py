@@ -4,16 +4,13 @@ import pathlib
 HERE = pathlib.Path(__file__).parent
 FONTS = (HERE / "fonts.css").read_text()
 
-ONELINK = "https://miran.onelink.me/FJ1l"
-UTM = "utm_source=mamaspace&utm_medium=flyer&utm_campaign=mamafest_autumn2026"
-LINK_A = f"{ONELINK}?pid=mamaspace&c=mamafest_autumn2026&af_adset=flyer_promo40&{UTM}&utm_content=promo40"
-LINK_B = f"{ONELINK}?pid=mamaspace&c=mamafest_autumn2026&af_adset=flyer_cert&{UTM}&utm_content=cert"
+APP_LINK = "https://miran.onelink.me/FJ1l?af_xp=custom&pid=partner&c=mamaspace"
 TG = "https://t.me/+DpOEZM2_wgUzM2My"
 
 # Placeholders until the client sends real data
 PROMO = "MIRANNA500"
 PROMO_FREE = "MIRANNA92"
-CERT_CODE = "MF-2026-0417"
+CERT_CODES = ["MF-2026-0417", "MF-2026-0418", "MF-2026-0419"]
 VALID = "31 октября 2026"
 PATH_PROMO = "Профиль → Промокод"
 PATH_CERT = "Профиль → Сертификат"
@@ -116,17 +113,17 @@ COACH_CSS = """
 
 WHO = """
 <div class="who">
- <div class="wc"><b><i style="background:var(--pink)"></i>Материнство и дети</b><span>Детский психолог, коучи по родительству, специалист по особенным детям</span></div>
- <div class="wc"><b><i style="background:var(--blue)"></i>Стресс и усталость</b><span>Психиатр-психотерапевт, психотерапевт, коучи ментального благополучия</span></div>
- <div class="wc"><b><i style="background:var(--lime)"></i>Тело и питание</b><span>Врач — коуч по здоровью, нутрициологи, коуч по гормонам и циклу</span></div>
- <div class="wc"><b><i style="background:var(--peri)"></i>Возвращение к работе</b><span>Коуч по выходу на работу после декрета, карьерные коучи</span></div>
+ <div class="wc"><b><i style="background:var(--pink)"></i>Материнство и дети</b><span>Детский психолог, коучи по осознанному родительству (ICF PCC), специалисты по СДВГ и аутизму</span></div>
+ <div class="wc"><b><i style="background:var(--blue)"></i>Стресс и усталость</b><span>Коучи по стресс-менеджменту и ментальному благополучию (ICF), коуч позитивной психологии, нейрокоуч</span></div>
+ <div class="wc"><b><i style="background:var(--lime)"></i>Тело и питание</b><span>Нутрициологи, в т.ч. по фертильности, диетолог, коучи по здоровью, коуч по гормонам и циклу</span></div>
+ <div class="wc"><b><i style="background:var(--peri)"></i>Возвращение к работе</b><span>Коуч по карьерным переходам, карьерные коучи ICF, эксперт по поиску работы</span></div>
 </div>"""
 
 A = f"""
 <div class="top"><img src="logo.png"><span class="chip">MIRANNA <b>×</b> MAMA FEST</span></div>
 <div class="flow">
 <h1 style="font-size:20pt">Личный коуч, когда нужен <em>живой разговор</em></h1>
-<div class="lead">50 специалистов в приложении Miranna: психологи, психотерапевты, коучи с сертификатом ICF и нутрициологи. Онлайн-сессия один на один — о том, что важно вам сейчас.</div>
+<div class="lead">50 специалистов в Miranna: психологи, нутрициологи, коучи по родительству, стрессу и ментальному благополучию, карьерные коучи ICF. Онлайн, один на один.</div>
 <div class="offer">
   <div class="l"><div class="big" style="font-size:40pt">−40%</div><div class="cap">на сессию с любым<br>коучем Miranna</div></div>
   <div class="r"><span class="code-l">ПРОМОКОД</span><span class="code">{PROMO}</span><span class="valid">действует до {VALID}</span></div>
@@ -137,38 +134,39 @@ A = f"""
 <div class="steps">
   <div class="st"><div class="n">1</div><b>Скачайте приложение</b><span>по кнопке ниже</span></div>
   <div class="st"><div class="n">2</div><b>Выберите коуча</b><span>под свой запрос</span></div>
-  <div class="st"><div class="n">3</div><b>Примените промокод</b><span>при оплате сессии: <code>{PROMO}</code></span></div>
+  <div class="st"><div class="n">3</div><b>Примените промокод</b><span>при оплате сессии</span></div>
 </div>
-<a class="cta" href="{LINK_A}"><div><b>Скачать Miranna</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
+<a class="cta" href="{APP_LINK}"><div><b>Скачать Miranna</b><small>iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
 {CS_BLOCK}
 </div>
 <div class="fine"><span>Образовательный формат, не заменяет медицинскую помощь.</span><span>miranna.io</span></div>
 """
 
-B = f"""
+def cert(CERT_CODE):
+    return f"""
 <div class="top"><img src="logo.png"><span class="chip">ПОДАРОК <b>·</b> MIRANNA × MAMA FEST</span></div>
 <div class="flow">
 <h1 style="font-size:20pt">Ваша бесплатная <em>сессия с&nbsp;коучем</em></h1>
-<div class="lead">Онлайн-сессия один на один с одним из 50 специалистов: психологи, психотерапевты, коучи ICF, нутрициологи.</div>
+<div class="lead">Онлайн-сессия один на один с одним из 50 специалистов: психологи, нутрициологи, коучи по родительству, стрессу и ментальному благополучию, карьерные коучи.</div>
 <div class="offer">
-  <div class="l"><div class="big" style="font-size:24pt">Сертификат</div><div class="cap">на 1 сессию с любым<br>коучем — скидка 100%</div><div class="cap" style="margin-top:1.6mm;font-size:7.4pt;opacity:.85">Сертификат № {CERT_CODE}</div></div>
+  <div class="l"><div class="big" style="font-size:24pt">Сертификат</div><div class="cap">на 1 сессию с любым<br>коучем.</div><div class="cap" style="margin-top:1.6mm;font-size:7.4pt;opacity:.85">Сертификат № {CERT_CODE}</div></div>
   <div class="r"><span class="code-l">ПРОМОКОД</span><span class="code">{PROMO_FREE}</span><span class="valid">действует до {VALID}</span></div>
 </div>
-<div class="note">💬 <b>Не получилось?</b> Напишите в&nbsp;чат поддержки в&nbsp;приложении, укажите <b>№ {CERT_CODE}</b> — активируем.</div>
 <div class="who-h">Кто вас ждёт<span>— выберите своего специалиста</span></div>
 {WHO}
 <div class="steps-h">Сессия в 3 шага</div>
 <div class="steps">
   <div class="st"><div class="n">1</div><b>Скачайте приложение</b><span>по кнопке ниже</span></div>
   <div class="st"><div class="n">2</div><b>Выберите коуча</b><span>под свой запрос</span></div>
-  <div class="st"><div class="n">3</div><b>Примените промокод</b><span>при оплате: <code>{PROMO_FREE}</code></span></div>
+  <div class="st"><div class="n">3</div><b>Примените промокод</b><span>при оплате сессии</span></div>
 </div>
-<a class="cta" href="{LINK_B}"><div><b>Скачать Miranna</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
+<a class="cta" href="{APP_LINK}"><div><b>Скачать Miranna</b><small>iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
 {CS_BLOCK}
 </div>
 <div class="fine"><span>Сертификат одноразовый, не обменивается на деньги. Не заменяет медицинскую помощь.</span><span>miranna.io</span></div>
 """
 
 (HERE / "flyer-a-promo40.html").write_text(page(A, "Miranna × Mama Fest — −40%"))
-(HERE / "flyer-b-certificate.html").write_text(page(B, "Miranna × Mama Fest — сертификат"))
+for code in CERT_CODES:
+    (HERE / f"flyer-b-certificate-{code[-4:]}.html").write_text(page(cert(code), f"Miranna × Mama Fest — сертификат {code}"))
 print("ok")
