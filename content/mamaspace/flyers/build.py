@@ -35,6 +35,7 @@ a{color:inherit;text-decoration:none}
 
 h1{font-weight:800;font-size:20pt;line-height:1.06;letter-spacing:-.025em;width:110mm}
 h1 em{font-style:normal;color:var(--blue)}
+.lead b.ink{color:var(--ink);font-weight:600}
 .lead{font-size:9pt;line-height:1.45;color:var(--sub);font-weight:500;margin-top:2.6mm;width:112mm}
 h2{font-weight:800;font-size:12.5pt;letter-spacing:-.015em}
 h2 em{font-style:normal;color:var(--blue)}
@@ -144,21 +145,13 @@ A = f"""
 <div class="top"><img src="logo.png"><span class="chip">MIRANNA <b>×</b> MAMA FEST</span></div>
 <section>
 <h1>Забота о себе, на которую <em>правда есть время</em></h1>
-<div class="lead">Miranna — короткие аудиоразборы книг о женском здоровье и физиологии и подкастов экспертов, которые занимаются именно женским здоровьем и велнесом.</div>
-<div class="feat">
-  <div><b>🎧 На ходу</b><span>На прогулке с коляской или пока малыш спит</span></div>
-  <div><b>📚 Без воды</b><span>Только главное из каждой книги и выпуска</span></div>
-  <div><b>🔬 С опорой на науку</b><span>Без мифов и чувства вины</span></div>
-</div>
+<div class="lead"><b class="ink">Miranna — женское здоровье в коротких аудио:</b> главное из книг и подкастов экспертов по женской физиологии и велнесу. <b class="ink">А ещё — открытая база сертифицированных коучей</b> на любые темы: от материнства до карьеры.</div>
+<div class="trust" style="margin-top:2.6mm"><b>✓</b> Отбираем вручную &nbsp; <b>✓</b> Только по приглашению &nbsp; <b>✓</b> Онлайн, один на один</div>
 </section>
-<section>
-<h2>А ещё — <em>личные коучи</em></h2>
-{TRUST}
 <div class="offer">
   <div><div class="big" style="font-size:32pt">−40%</div><div class="cap">на сессию с любым<br>коучем Miranna</div></div>
   <div class="r"><span class="code-l">ПРОМОКОД</span><span class="code">{PROMO}</span><span class="valid">действует до {VALID}</span></div>
 </div>
-</section>
 {WHO}
 {steps("Скидка в 3 шага")}
 {CTA}
