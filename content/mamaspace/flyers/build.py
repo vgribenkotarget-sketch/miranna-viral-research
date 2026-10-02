@@ -11,8 +11,9 @@ LINK_B = f"{ONELINK}?pid=mamaspace&c=mamafest_autumn2026&af_adset=flyer_cert&{UT
 TG = "https://t.me/+DpOEZM2_wgUzM2My"
 
 # Placeholders until the client sends real data
-PROMO = "MAMAFEST40"
-CERT_CODE = "XXXX-XXXX"
+PROMO = "MIRANNA500"
+PROMO_FREE = "MIRANNA92"
+CERT_CODE = "MF-2026-0417"
 VALID = "31 октября 2026"
 PATH_PROMO = "Профиль → Промокод"
 PATH_CERT = "Профиль → Сертификат"
@@ -35,9 +36,9 @@ a{color:inherit;text-decoration:none}
 h1{position:absolute;top:25mm;left:0;width:112mm;font-weight:800;font-size:23pt;line-height:1.04;letter-spacing:-.025em}
 h1 em{font-style:normal;color:var(--blue)}
 .lead{position:absolute;left:0;width:116mm;font-size:9.1pt;line-height:1.42;color:var(--sub);font-weight:500}
-.offer{position:absolute;left:0;right:0;border-radius:5mm;background:var(--blue);color:#fff;display:flex;align-items:stretch;overflow:hidden}
+.offer{position:absolute;left:0;right:0;min-height:24mm;border-radius:5mm;background:var(--blue);color:#fff;display:flex;align-items:stretch;overflow:hidden}
 .offer .big{font-family:'Unbounded',sans-serif;font-weight:800;line-height:.9;letter-spacing:-.04em}
-.offer .l{padding:5.5mm 0 5mm 6mm;display:flex;flex-direction:column;justify-content:center}
+.offer .l{padding:4.2mm 0 4mm 6mm;display:flex;flex-direction:column;justify-content:center}
 .offer .cap{font-size:8.8pt;font-weight:600;margin-top:2.4mm;opacity:.95;line-height:1.3}
 .offer .r{margin-left:auto;padding:5mm 5mm 5mm 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:1.6mm}
 .code-l{font-family:'JetBrains Mono',monospace;font-size:6.6pt;letter-spacing:.25em;opacity:.85}
@@ -54,8 +55,8 @@ h1 em{font-style:normal;color:var(--blue)}
 .cta b{font-weight:700;font-size:11pt}
 .cta small{display:block;font-size:6.4pt;opacity:.6;font-weight:500;margin-top:.4mm;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
 .arrow{width:8.6mm;height:8.6mm;border-radius:50%;background:var(--lime);display:grid;place-items:center}
-.cs{position:absolute;left:0;right:0;border-radius:4.4mm;background:#EEF3FF;border:.3mm solid #D9E2FA;display:flex;gap:3.6mm;align-items:center;padding:3.6mm 3.6mm 3.6mm 3.6mm}
-.cs img{width:14mm;height:14mm;border-radius:50%;flex:none}
+.cs{position:absolute;left:0;right:0;border-radius:4.4mm;background:#EEF3FF;border:.3mm solid #D9E2FA;display:flex;gap:3.2mm;align-items:center;padding:2.8mm 3.2mm}
+.cs img{width:12mm;height:12mm;border-radius:50%;flex:none}
 .cs .t{flex:1}
 .cs .t b{display:block;font-weight:700;font-size:8.8pt;margin-bottom:.8mm}
 .cs .t span{display:block;font-size:6.9pt;line-height:1.35;color:var(--sub)}
@@ -76,55 +77,96 @@ DECOR = """
 """
 
 CS_BLOCK = f"""
-<a class="cs" href="{TG}" style="top:{{top}}mm">
+<a class="cs" href="{TG}">
   <img src="cs-avatar.jpg">
   <div class="t"><b>«Холодный душ» — бесплатно в Telegram</b>
-  <span>Разбираем исследования о женском здоровье, у каждого тезиса есть источник. Гайды, карта добавок и живые ответы мам, которые уже через это прошли.</span></div>
+  <span>Разбираем исследования о женском здоровье — с источниками. Гайды, карта добавок и живые ответы мам.</span></div>
   <span class="btn">Вступить</span>
 </a>"""
 
 def page(body, title):
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>{title}</title>
-<style>{FONTS}{CSS}</style></head><body>{DECOR}<div class="wrap">{body}</div></body></html>"""
+<style>{FONTS}{CSS}{COACH_CSS}</style></head><body>{DECOR}<div class="wrap">{body}</div></body></html>"""
+
+COACH_CSS = """
+.flow{position:absolute;top:21mm;left:0;right:0;bottom:11mm;display:flex;flex-direction:column;gap:2.7mm}
+.flow>*{position:static!important}
+.flow h1{width:112mm}
+.flow .cta{flex:none;height:11.5mm!important}
+.flow .offer,.flow .who,.flow .steps,.flow .note,.flow .cs{flex:none}
+.flow .steps-h,.flow .who-h{margin-bottom:-1.4mm}
+.flow .cs{margin-top:auto}
+.st{padding:2.6mm 3mm 2.8mm!important}
+.st{display:grid!important;grid-template-columns:5.4mm 1fr;grid-template-rows:auto 1fr;column-gap:2mm;row-gap:.6mm;align-content:start}
+.st b{grid-column:2;grid-row:1;margin-bottom:0!important}
+.st span{grid-column:2;grid-row:2}
+.st .n{width:5.4mm;height:5.4mm;font-size:7.2pt;margin-bottom:0;grid-column:1;grid-row:1/3}
+.st b{font-size:8.2pt!important}
+
+.who-h{position:absolute;left:0;font-weight:700;font-size:10pt}
+.who-h span{font-weight:500;color:var(--sub);font-size:8pt;margin-left:1.6mm}
+.who{position:absolute;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:2.2mm}
+.wc{background:#fff;border:.3mm solid #E4E6EF;border-radius:3.4mm;padding:2.1mm 2.8mm}
+.wc b{display:block;font-weight:700;font-size:8.2pt;margin-bottom:.7mm}
+.wc span{display:block;font-size:6.7pt;line-height:1.32;color:var(--sub)}
+.wc i{font-style:normal;display:inline-block;width:2.4mm;height:2.4mm;border-radius:.6mm;margin-right:1.4mm;vertical-align:.1mm}
+.note{position:absolute;left:0;right:0;background:#FFF8D6;border:.3mm solid #F1E39A;border-radius:3mm;padding:1.8mm 3mm;font-size:6.9pt;line-height:1.35}
+.note b{font-weight:700}
+"""
+
+WHO = """
+<div class="who">
+ <div class="wc"><b><i style="background:var(--pink)"></i>Материнство и дети</b><span>Детский психолог, коучи по родительству, специалист по особенным детям</span></div>
+ <div class="wc"><b><i style="background:var(--blue)"></i>Стресс и усталость</b><span>Психиатр-психотерапевт, психотерапевт, коучи ментального благополучия</span></div>
+ <div class="wc"><b><i style="background:var(--lime)"></i>Тело и питание</b><span>Врач — коуч по здоровью, нутрициологи, коуч по гормонам и циклу</span></div>
+ <div class="wc"><b><i style="background:var(--peri)"></i>Возвращение к работе</b><span>Коуч по выходу на работу после декрета, карьерные коучи</span></div>
+</div>"""
 
 A = f"""
 <div class="top"><img src="logo.png"><span class="chip">MIRANNA <b>×</b> MAMA FEST</span></div>
-<h1>Забота о себе, на&nbsp;которую <em>правда есть время</em></h1>
-<div class="lead" style="top:47mm">Miranna — приложение, где главное из книг и подкастов о&nbsp;здоровье, психологии и&nbsp;материнстве собрано в&nbsp;короткие разборы. А&nbsp;когда нужен живой разговор — коучи и&nbsp;детские психологи прямо в&nbsp;телефоне.</div>
-<div class="bul" style="top:66mm"><span>🎧 Слушать на прогулке с коляской</span><span>🔬 Только по науке</span><span>💬 Сессии с коучами</span></div>
-<div class="offer" style="top:78mm;height:32mm">
-  <div class="l"><div class="big" style="font-size:44pt">−40%</div><div class="cap">для участниц<br>Mama Fest</div></div>
+<div class="flow">
+<h1 style="font-size:20pt">Личный коуч, когда нужен <em>живой разговор</em></h1>
+<div class="lead">50 специалистов в приложении Miranna: психологи, психотерапевты, коучи с сертификатом ICF и нутрициологи. Онлайн-сессия один на один — о том, что важно вам сейчас.</div>
+<div class="offer">
+  <div class="l"><div class="big" style="font-size:40pt">−40%</div><div class="cap">на сессию с любым<br>коучем Miranna</div></div>
   <div class="r"><span class="code-l">ПРОМОКОД</span><span class="code">{PROMO}</span><span class="valid">действует до {VALID}</span></div>
 </div>
-<div class="steps-h" style="top:117mm">Скидка в 3 шага</div>
-<div class="steps" style="top:124mm">
-  <div class="st"><div class="n">1</div><b>Скачайте Miranna</b><span>по кнопке ниже</span></div>
-  <div class="st"><div class="n">2</div><b>Откройте раздел</b><span><code>{PATH_PROMO}</code></span></div>
-  <div class="st"><div class="n">3</div><b>Введите код</b><span><code>{PROMO}</code> — скидка применится сразу</span></div>
+<div class="who-h">Кто вас ждёт<span>— выберите своего специалиста</span></div>
+{WHO}
+<div class="steps-h">Скидка в 3 шага</div>
+<div class="steps">
+  <div class="st"><div class="n">1</div><b>Скачайте приложение</b><span>по кнопке ниже</span></div>
+  <div class="st"><div class="n">2</div><b>Выберите коуча</b><span>под свой запрос</span></div>
+  <div class="st"><div class="n">3</div><b>Примените промокод</b><span>при оплате сессии: <code>{PROMO}</code></span></div>
 </div>
-<a class="cta" href="{LINK_A}" style="top:156mm"><div><b>Скачать Miranna</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
-{CS_BLOCK.replace('{top}','174.5')}
-<div class="fine"><span>Образовательный контент, не медицинская консультация.</span><span>miranna.io</span></div>
+<a class="cta" href="{LINK_A}"><div><b>Скачать Miranna</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
+{CS_BLOCK}
+</div>
+<div class="fine"><span>Образовательный формат, не заменяет медицинскую помощь.</span><span>miranna.io</span></div>
 """
 
 B = f"""
 <div class="top"><img src="logo.png"><span class="chip">ПОДАРОК <b>·</b> MIRANNA × MAMA FEST</span></div>
-<h1>Ваша бесплатная <em>сессия с&nbsp;коучем</em></h1>
-<div class="lead" style="top:47mm">Личный разговор со специалистом в&nbsp;приложении Miranna: детские психологи, коучи по&nbsp;родительству, работа со&nbsp;стрессом и&nbsp;усталостью. Выберите того, кто подходит именно вам.</div>
-<div class="bul" style="top:66mm"><span>👶 Родительство</span><span>🌿 Стресс и усталость</span><span>✨ Личный рост</span></div>
-<div class="offer" style="top:78mm;height:32mm">
-  <div class="l"><div class="big" style="font-size:26pt">1&nbsp;сессия</div><div class="cap">с коучем — бесплатно,<br>сертификат на ваше имя</div></div>
-  <div class="r"><span class="code-l">КОД СЕРТИФИКАТА</span><span class="code">{CERT_CODE}</span><span class="valid">действует до {VALID}</span></div>
+<div class="flow">
+<h1 style="font-size:20pt">Ваша бесплатная <em>сессия с&nbsp;коучем</em></h1>
+<div class="lead">Онлайн-сессия один на один с одним из 50 специалистов: психологи, психотерапевты, коучи ICF, нутрициологи.</div>
+<div class="offer">
+  <div class="l"><div class="big" style="font-size:24pt">Сертификат</div><div class="cap">на 1 сессию с любым<br>коучем — скидка 100%</div><div class="cap" style="margin-top:1.6mm;font-size:7.4pt;opacity:.85">Сертификат № {CERT_CODE}</div></div>
+  <div class="r"><span class="code-l">ПРОМОКОД</span><span class="code">{PROMO_FREE}</span><span class="valid">действует до {VALID}</span></div>
 </div>
-<div class="steps-h" style="top:117mm">Сессия в 3 шага</div>
-<div class="steps" style="top:124mm">
-  <div class="st"><div class="n">1</div><b>Скачайте Miranna</b><span>по кнопке ниже</span></div>
-  <div class="st"><div class="n">2</div><b>Введите код</b><span>в разделе <code>{PATH_CERT}</code></span></div>
-  <div class="st"><div class="n">3</div><b>Выберите коуча</b><span>и удобное время</span></div>
+<div class="note">💬 <b>Не получилось?</b> Напишите в&nbsp;чат поддержки в&nbsp;приложении, укажите <b>№ {CERT_CODE}</b> — активируем.</div>
+<div class="who-h">Кто вас ждёт<span>— выберите своего специалиста</span></div>
+{WHO}
+<div class="steps-h">Сессия в 3 шага</div>
+<div class="steps">
+  <div class="st"><div class="n">1</div><b>Скачайте приложение</b><span>по кнопке ниже</span></div>
+  <div class="st"><div class="n">2</div><b>Выберите коуча</b><span>под свой запрос</span></div>
+  <div class="st"><div class="n">3</div><b>Примените промокод</b><span>при оплате: <code>{PROMO_FREE}</code></span></div>
 </div>
-<a class="cta" href="{LINK_B}" style="top:156mm"><div><b>Активировать сессию</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
-{CS_BLOCK.replace('{top}','174.5')}
-<div class="fine"><span>Сертификат одноразовый, не обменивается на деньги. Не медицинская консультация.</span><span>miranna.io</span></div>
+<a class="cta" href="{LINK_B}"><div><b>Скачать Miranna</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
+{CS_BLOCK}
+</div>
+<div class="fine"><span>Сертификат одноразовый, не обменивается на деньги. Не заменяет медицинскую помощь.</span><span>miranna.io</span></div>
 """
 
 (HERE / "flyer-a-promo40.html").write_text(page(A, "Miranna × Mama Fest — −40%"))

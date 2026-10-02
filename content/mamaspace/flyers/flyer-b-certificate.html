@@ -34,9 +34,9 @@ a{color:inherit;text-decoration:none}
 h1{position:absolute;top:25mm;left:0;width:112mm;font-weight:800;font-size:23pt;line-height:1.04;letter-spacing:-.025em}
 h1 em{font-style:normal;color:var(--blue)}
 .lead{position:absolute;left:0;width:116mm;font-size:9.1pt;line-height:1.42;color:var(--sub);font-weight:500}
-.offer{position:absolute;left:0;right:0;border-radius:5mm;background:var(--blue);color:#fff;display:flex;align-items:stretch;overflow:hidden}
+.offer{position:absolute;left:0;right:0;min-height:24mm;border-radius:5mm;background:var(--blue);color:#fff;display:flex;align-items:stretch;overflow:hidden}
 .offer .big{font-family:'Unbounded',sans-serif;font-weight:800;line-height:.9;letter-spacing:-.04em}
-.offer .l{padding:5.5mm 0 5mm 6mm;display:flex;flex-direction:column;justify-content:center}
+.offer .l{padding:4.2mm 0 4mm 6mm;display:flex;flex-direction:column;justify-content:center}
 .offer .cap{font-size:8.8pt;font-weight:600;margin-top:2.4mm;opacity:.95;line-height:1.3}
 .offer .r{margin-left:auto;padding:5mm 5mm 5mm 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:1.6mm}
 .code-l{font-family:'JetBrains Mono',monospace;font-size:6.6pt;letter-spacing:.25em;opacity:.85}
@@ -53,8 +53,8 @@ h1 em{font-style:normal;color:var(--blue)}
 .cta b{font-weight:700;font-size:11pt}
 .cta small{display:block;font-size:6.4pt;opacity:.6;font-weight:500;margin-top:.4mm;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
 .arrow{width:8.6mm;height:8.6mm;border-radius:50%;background:var(--lime);display:grid;place-items:center}
-.cs{position:absolute;left:0;right:0;border-radius:4.4mm;background:#EEF3FF;border:.3mm solid #D9E2FA;display:flex;gap:3.6mm;align-items:center;padding:3.6mm 3.6mm 3.6mm 3.6mm}
-.cs img{width:14mm;height:14mm;border-radius:50%;flex:none}
+.cs{position:absolute;left:0;right:0;border-radius:4.4mm;background:#EEF3FF;border:.3mm solid #D9E2FA;display:flex;gap:3.2mm;align-items:center;padding:2.8mm 3.2mm}
+.cs img{width:12mm;height:12mm;border-radius:50%;flex:none}
 .cs .t{flex:1}
 .cs .t b{display:block;font-weight:700;font-size:8.8pt;margin-bottom:.8mm}
 .cs .t span{display:block;font-size:6.9pt;line-height:1.35;color:var(--sub)}
@@ -62,6 +62,30 @@ h1 em{font-style:normal;color:var(--blue)}
 .fine{position:absolute;left:0;right:0;bottom:6mm;font-size:5.9pt;color:#8A8D99;display:flex;justify-content:space-between}
 .bul{position:absolute;left:0;right:0;display:flex;gap:2mm;flex-wrap:wrap}
 .bul span{font-size:7.3pt;font-weight:600;background:#fff;border:.3mm solid #E1E4EE;border-radius:999px;padding:1.3mm 2.8mm}
+
+.flow{position:absolute;top:21mm;left:0;right:0;bottom:11mm;display:flex;flex-direction:column;gap:2.7mm}
+.flow>*{position:static!important}
+.flow h1{width:112mm}
+.flow .cta{flex:none;height:11.5mm!important}
+.flow .offer,.flow .who,.flow .steps,.flow .note,.flow .cs{flex:none}
+.flow .steps-h,.flow .who-h{margin-bottom:-1.4mm}
+.flow .cs{margin-top:auto}
+.st{padding:2.6mm 3mm 2.8mm!important}
+.st{display:grid!important;grid-template-columns:5.4mm 1fr;grid-template-rows:auto 1fr;column-gap:2mm;row-gap:.6mm;align-content:start}
+.st b{grid-column:2;grid-row:1;margin-bottom:0!important}
+.st span{grid-column:2;grid-row:2}
+.st .n{width:5.4mm;height:5.4mm;font-size:7.2pt;margin-bottom:0;grid-column:1;grid-row:1/3}
+.st b{font-size:8.2pt!important}
+
+.who-h{position:absolute;left:0;font-weight:700;font-size:10pt}
+.who-h span{font-weight:500;color:var(--sub);font-size:8pt;margin-left:1.6mm}
+.who{position:absolute;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:2.2mm}
+.wc{background:#fff;border:.3mm solid #E4E6EF;border-radius:3.4mm;padding:2.1mm 2.8mm}
+.wc b{display:block;font-weight:700;font-size:8.2pt;margin-bottom:.7mm}
+.wc span{display:block;font-size:6.7pt;line-height:1.32;color:var(--sub)}
+.wc i{font-style:normal;display:inline-block;width:2.4mm;height:2.4mm;border-radius:.6mm;margin-right:1.4mm;vertical-align:.1mm}
+.note{position:absolute;left:0;right:0;background:#FFF8D6;border:.3mm solid #F1E39A;border-radius:3mm;padding:1.8mm 3mm;font-size:6.9pt;line-height:1.35}
+.note b{font-weight:700}
 </style></head><body>
 <div class="hero"></div>
 <div class="tile" style="right:-4mm;top:7mm;width:17mm;height:17mm;background:var(--blue)"></div>
@@ -70,26 +94,36 @@ h1 em{font-style:normal;color:var(--blue)}
 <div class="px" style="right:24mm;top:48mm"></div><div class="px" style="right:19mm;top:53mm"></div><div class="px" style="right:14mm;top:48mm"></div><div class="px" style="right:9mm;top:58mm"></div>
 <div class="wrap">
 <div class="top"><img src="logo.png"><span class="chip">ПОДАРОК <b>·</b> MIRANNA × MAMA FEST</span></div>
-<h1>Ваша бесплатная <em>сессия с&nbsp;коучем</em></h1>
-<div class="lead" style="top:47mm">Личный разговор со специалистом в&nbsp;приложении Miranna: детские психологи, коучи по&nbsp;родительству, работа со&nbsp;стрессом и&nbsp;усталостью. Выберите того, кто подходит именно вам.</div>
-<div class="bul" style="top:66mm"><span>👶 Родительство</span><span>🌿 Стресс и усталость</span><span>✨ Личный рост</span></div>
-<div class="offer" style="top:78mm;height:32mm">
-  <div class="l"><div class="big" style="font-size:26pt">1&nbsp;сессия</div><div class="cap">с коучем — бесплатно,<br>сертификат на ваше имя</div></div>
-  <div class="r"><span class="code-l">КОД СЕРТИФИКАТА</span><span class="code">XXXX-XXXX</span><span class="valid">действует до 31 октября 2026</span></div>
+<div class="flow">
+<h1 style="font-size:20pt">Ваша бесплатная <em>сессия с&nbsp;коучем</em></h1>
+<div class="lead">Онлайн-сессия один на один с одним из 50 специалистов: психологи, психотерапевты, коучи ICF, нутрициологи.</div>
+<div class="offer">
+  <div class="l"><div class="big" style="font-size:24pt">Сертификат</div><div class="cap">на 1 сессию с любым<br>коучем — скидка 100%</div><div class="cap" style="margin-top:1.6mm;font-size:7.4pt;opacity:.85">Сертификат № MF-2026-0417</div></div>
+  <div class="r"><span class="code-l">ПРОМОКОД</span><span class="code">MIRANNA92</span><span class="valid">действует до 31 октября 2026</span></div>
 </div>
-<div class="steps-h" style="top:117mm">Сессия в 3 шага</div>
-<div class="steps" style="top:124mm">
-  <div class="st"><div class="n">1</div><b>Скачайте Miranna</b><span>по кнопке ниже</span></div>
-  <div class="st"><div class="n">2</div><b>Введите код</b><span>в разделе <code>Профиль → Сертификат</code></span></div>
-  <div class="st"><div class="n">3</div><b>Выберите коуча</b><span>и удобное время</span></div>
-</div>
-<a class="cta" href="https://miran.onelink.me/FJ1l?pid=mamaspace&c=mamafest_autumn2026&af_adset=flyer_cert&utm_source=mamaspace&utm_medium=flyer&utm_campaign=mamafest_autumn2026&utm_content=cert" style="top:156mm"><div><b>Активировать сессию</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow"><svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="#14151C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<div class="note">💬 <b>Не получилось?</b> Напишите в&nbsp;чат поддержки в&nbsp;приложении, укажите <b>№ MF-2026-0417</b> — активируем.</div>
+<div class="who-h">Кто вас ждёт<span>— выберите своего специалиста</span></div>
 
-<a class="cs" href="https://t.me/+DpOEZM2_wgUzM2My" style="top:174.5mm">
+<div class="who">
+ <div class="wc"><b><i style="background:var(--pink)"></i>Материнство и дети</b><span>Детский психолог, коучи по родительству, специалист по особенным детям</span></div>
+ <div class="wc"><b><i style="background:var(--blue)"></i>Стресс и усталость</b><span>Психиатр-психотерапевт, психотерапевт, коучи ментального благополучия</span></div>
+ <div class="wc"><b><i style="background:var(--lime)"></i>Тело и питание</b><span>Врач — коуч по здоровью, нутрициологи, коуч по гормонам и циклу</span></div>
+ <div class="wc"><b><i style="background:var(--peri)"></i>Возвращение к работе</b><span>Коуч по выходу на работу после декрета, карьерные коучи</span></div>
+</div>
+<div class="steps-h">Сессия в 3 шага</div>
+<div class="steps">
+  <div class="st"><div class="n">1</div><b>Скачайте приложение</b><span>по кнопке ниже</span></div>
+  <div class="st"><div class="n">2</div><b>Выберите коуча</b><span>под свой запрос</span></div>
+  <div class="st"><div class="n">3</div><b>Примените промокод</b><span>при оплате: <code>MIRANNA92</code></span></div>
+</div>
+<a class="cta" href="https://miran.onelink.me/FJ1l?pid=mamaspace&c=mamafest_autumn2026&af_adset=flyer_cert&utm_source=mamaspace&utm_medium=flyer&utm_campaign=mamafest_autumn2026&utm_content=cert"><div><b>Скачать Miranna</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow"><svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="#14151C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+
+<a class="cs" href="https://t.me/+DpOEZM2_wgUzM2My">
   <img src="cs-avatar.jpg">
   <div class="t"><b>«Холодный душ» — бесплатно в Telegram</b>
-  <span>Разбираем исследования о женском здоровье, у каждого тезиса есть источник. Гайды, карта добавок и живые ответы мам, которые уже через это прошли.</span></div>
+  <span>Разбираем исследования о женском здоровье — с источниками. Гайды, карта добавок и живые ответы мам.</span></div>
   <span class="btn">Вступить</span>
 </a>
-<div class="fine"><span>Сертификат одноразовый, не обменивается на деньги. Не медицинская консультация.</span><span>miranna.io</span></div>
+</div>
+<div class="fine"><span>Сертификат одноразовый, не обменивается на деньги. Не заменяет медицинскую помощь.</span><span>miranna.io</span></div>
 </div></body></html>
