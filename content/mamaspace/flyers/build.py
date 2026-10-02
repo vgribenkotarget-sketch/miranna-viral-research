@@ -115,10 +115,10 @@ COACH_CSS = """
 
 WHO = """
 <div class="who">
- <div class="wc"><b><i style="background:var(--pink)"></i>Материнство и дети</b><span>Детский психолог, коучи по осознанному родительству, специалисты по СДВГ и аутизму</span></div>
- <div class="wc"><b><i style="background:var(--blue)"></i>Стресс и усталость</b><span>Коучи по стресс-менеджменту и ментальному благополучию, коуч позитивной психологии, нейрокоуч</span></div>
- <div class="wc"><b><i style="background:var(--lime)"></i>Тело и питание</b><span>Нутрициологи, в т.ч. по фертильности, диетолог, коучи по здоровью, коуч по гормонам и циклу</span></div>
- <div class="wc"><b><i style="background:var(--peri)"></i>Возвращение к работе</b><span>Коуч по карьерным переходам, карьерные коучи, эксперт по поиску работы</span></div>
+ <div class="wc"><b><i style="background:var(--pink)"></i>Материнство и дети</b><span>Детский психолог, коучи по родительству</span></div>
+ <div class="wc"><b><i style="background:var(--blue)"></i>Стресс и усталость</b><span>Коучи по стресс-менеджменту</span></div>
+ <div class="wc"><b><i style="background:var(--lime)"></i>Тело и питание</b><span>Нутрициологи, коучи по здоровью</span></div>
+ <div class="wc"><b><i style="background:var(--peri)"></i>Возвращение к работе</b><span>Карьерные коучи</span></div>
 </div>"""
 
 TRUST = '<div class="trust"><span>✓ Все коучи сертифицированы</span><span>✓ Отбираем вручную</span><span>✓ Только по приглашению</span></div>'
@@ -185,10 +185,10 @@ A2 = f"""
 </div>
 <div class="who-h">Кто вас ждёт<span>— выберите своего специалиста</span></div>
 <div class="wl">
- <div><i style="background:var(--pink)"></i><b>Материнство и дети</b><span>детский психолог, коучи по родительству, специалисты по СДВГ</span></div>
- <div><i style="background:var(--blue)"></i><b>Стресс и усталость</b><span>коучи по стресс-менеджменту и ментальному благополучию, нейрокоуч</span></div>
- <div><i style="background:var(--lime)"></i><b>Тело и питание</b><span>нутрициологи, диетолог, коучи по здоровью, коуч по гормонам и циклу</span></div>
- <div><i style="background:var(--peri)"></i><b>Возвращение к работе</b><span>коуч по карьерным переходам, карьерные коучи</span></div>
+ <div><i style="background:var(--pink)"></i><b>Материнство и дети</b><span>детский психолог, коучи по родительству</span></div>
+ <div><i style="background:var(--blue)"></i><b>Стресс и усталость</b><span>коучи по стресс-менеджменту</span></div>
+ <div><i style="background:var(--lime)"></i><b>Тело и питание</b><span>нутрициологи, коучи по здоровью</span></div>
+ <div><i style="background:var(--peri)"></i><b>Возвращение к работе</b><span>карьерные коучи</span></div>
 </div>
 <div class="steps-h">Скидка в 3 шага</div>
 <div class="steps">
