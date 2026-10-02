@@ -129,8 +129,8 @@ def footer(fine):
 <section>
 <a class="cs" href="{TG}">
   <img src="cs-avatar.jpg">
-  <div class="t"><b>«Холодный душ» — бесплатно в Telegram</b>
-  <span>Разбираем исследования о женском здоровье — с источниками. Гайды, карта добавок и живые ответы мам.</span></div>
+  <div class="t"><b>Сообщество «Холодный душ»</b>
+  <span>Женщины делятся личным опытом, а мы — выводами научных исследований простым языком.</span></div>
   <span class="btn">Вступить →</span>
 </a>
 <div class="fine"><span>{fine}</span><span>miranna.io</span></div>
@@ -144,7 +144,7 @@ A = f"""
 <div class="top"><img src="logo.png"><span class="chip">MIRANNA <b>×</b> MAMA FEST</span></div>
 <section>
 <h1>Забота о себе, на которую <em>правда есть время</em></h1>
-<div class="lead">Miranna — главное из книг и подкастов о здоровье, психологии и привычках в коротких видео- и аудиоразборах.</div>
+<div class="lead">Miranna — главное из книг и подкастов о здоровье, психологии и привычках в коротких аудиоразборах.</div>
 <div class="feat">
   <div><b>🎧 На ходу</b><span>На прогулке с коляской или пока малыш спит</span></div>
   <div><b>📚 Без воды</b><span>Huberman, Mel Robbins и другие — коротко</span></div>
