@@ -1,0 +1,132 @@
+"""Builds the two Mama Fest flyers (HTML) — render to PDF with headless Chromium (render.sh)."""
+import pathlib
+
+HERE = pathlib.Path(__file__).parent
+FONTS = (HERE / "fonts.css").read_text()
+
+ONELINK = "https://miran.onelink.me/FJ1l"
+UTM = "utm_source=mamaspace&utm_medium=flyer&utm_campaign=mamafest_autumn2026"
+LINK_A = f"{ONELINK}?pid=mamaspace&c=mamafest_autumn2026&af_adset=flyer_promo40&{UTM}&utm_content=promo40"
+LINK_B = f"{ONELINK}?pid=mamaspace&c=mamafest_autumn2026&af_adset=flyer_cert&{UTM}&utm_content=cert"
+TG = "https://t.me/+DpOEZM2_wgUzM2My"
+
+# Placeholders until the client sends real data
+PROMO = "MAMAFEST40"
+CERT_CODE = "XXXX-XXXX"
+VALID = "31 октября 2026"
+PATH_PROMO = "Профиль → Промокод"
+PATH_CERT = "Профиль → Сертификат"
+
+CSS = """
+@page{size:148mm 210mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#14151C;--sub:#4B4E5C;--blue:#3D6AE8;--blue-d:#2D55CF;--pale:#D6E2FC;--peri:#9BAEE5;--pink:#FDB8F6;--lime:#D4FF3A;--paper:#FAF9F7}
+html,body{width:148mm;height:210mm}
+body{font-family:'Golos Text',sans-serif;color:var(--ink);background:var(--paper);position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.hero{position:absolute;left:0;top:0;width:148mm;height:92mm;background:linear-gradient(115deg,#DCE5FD 0%,#E8EDFB 55%,#EEF6F0 100%);clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+.tile{position:absolute;border-radius:3.2mm}
+.px{position:absolute;width:5mm;height:5mm;border-radius:.6mm;background:#fff;opacity:.55}
+.wrap{position:absolute;left:11mm;right:11mm;top:0;bottom:0}
+.top{position:absolute;top:10mm;left:0;right:0;display:flex;align-items:center;gap:2.6mm}
+.top img{width:8.5mm;height:8.5mm;border-radius:2.2mm}
+.chip{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:7.4pt;letter-spacing:.32em;color:var(--blue)}
+.chip b{color:var(--ink);font-weight:500}
+h1{position:absolute;top:25mm;left:0;width:112mm;font-weight:800;font-size:23pt;line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{position:absolute;left:0;width:116mm;font-size:9.1pt;line-height:1.42;color:var(--sub);font-weight:500}
+.offer{position:absolute;left:0;right:0;border-radius:5mm;background:var(--blue);color:#fff;display:flex;align-items:stretch;overflow:hidden}
+.offer .big{font-family:'Unbounded',sans-serif;font-weight:800;line-height:.9;letter-spacing:-.04em}
+.offer .l{padding:5.5mm 0 5mm 6mm;display:flex;flex-direction:column;justify-content:center}
+.offer .cap{font-size:8.8pt;font-weight:600;margin-top:2.4mm;opacity:.95;line-height:1.3}
+.offer .r{margin-left:auto;padding:5mm 5mm 5mm 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:1.6mm}
+.code-l{font-family:'JetBrains Mono',monospace;font-size:6.6pt;letter-spacing:.25em;opacity:.85}
+.code{background:var(--lime);color:var(--ink);font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13pt;letter-spacing:.08em;padding:2.4mm 4mm;border-radius:2.6mm;border:.45mm dashed rgba(20,21,28,.55)}
+.valid{font-size:6.8pt;opacity:.85}
+.steps{position:absolute;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.st{background:#fff;border-radius:4mm;padding:3.2mm 3.4mm 3.4mm;border:.3mm solid #E4E6EF}
+.n{width:6.4mm;height:6.4mm;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:8pt;display:grid;place-items:center;margin-bottom:1.8mm}
+.st b{display:block;font-weight:700;font-size:8.6pt;line-height:1.2;margin-bottom:1mm}
+.st span{font-size:7.2pt;line-height:1.3;color:var(--sub);display:block}
+.st code{font-family:'JetBrains Mono',monospace;font-size:6.9pt;background:#F1F3FA;padding:.2mm 1mm;border-radius:1mm;color:var(--ink)}
+.steps-h{position:absolute;left:0;font-weight:700;font-size:10pt}
+.cta{position:absolute;left:0;right:0;height:13mm;border-radius:3.6mm;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 3mm 0 5.5mm}
+.cta b{font-weight:700;font-size:11pt}
+.cta small{display:block;font-size:6.4pt;opacity:.6;font-weight:500;margin-top:.4mm;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+.arrow{width:8.6mm;height:8.6mm;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.cs{position:absolute;left:0;right:0;border-radius:4.4mm;background:#EEF3FF;border:.3mm solid #D9E2FA;display:flex;gap:3.6mm;align-items:center;padding:3.6mm 3.6mm 3.6mm 3.6mm}
+.cs img{width:14mm;height:14mm;border-radius:50%;flex:none}
+.cs .t{flex:1}
+.cs .t b{display:block;font-weight:700;font-size:8.8pt;margin-bottom:.8mm}
+.cs .t span{display:block;font-size:6.9pt;line-height:1.35;color:var(--sub)}
+.cs .btn{flex:none;background:var(--blue);color:#fff;font-weight:700;font-size:7.6pt;padding:2.6mm 3.4mm;border-radius:2.6mm;white-space:nowrap}
+.fine{position:absolute;left:0;right:0;bottom:6mm;font-size:5.9pt;color:#8A8D99;display:flex;justify-content:space-between}
+.bul{position:absolute;left:0;right:0;display:flex;gap:2mm;flex-wrap:wrap}
+.bul span{font-size:7.3pt;font-weight:600;background:#fff;border:.3mm solid #E1E4EE;border-radius:999px;padding:1.3mm 2.8mm}
+"""
+
+ARROW = '<svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="#14151C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+DECOR = """
+<div class="hero"></div>
+<div class="tile" style="right:-4mm;top:7mm;width:17mm;height:17mm;background:var(--blue)"></div>
+<div class="tile" style="right:14.5mm;top:7mm;width:9mm;height:9mm;background:var(--pink)"></div>
+<div class="tile" style="right:-2mm;top:25.5mm;width:10mm;height:10mm;background:var(--lime)"></div>
+<div class="px" style="right:24mm;top:48mm"></div><div class="px" style="right:19mm;top:53mm"></div><div class="px" style="right:14mm;top:48mm"></div><div class="px" style="right:9mm;top:58mm"></div>
+"""
+
+CS_BLOCK = f"""
+<a class="cs" href="{TG}" style="top:{{top}}mm">
+  <img src="cs-avatar.jpg">
+  <div class="t"><b>«Холодный душ» — бесплатно в Telegram</b>
+  <span>Разбираем исследования о женском здоровье, у каждого тезиса есть источник. Гайды, карта добавок и живые ответы мам, которые уже через это прошли.</span></div>
+  <span class="btn">Вступить</span>
+</a>"""
+
+def page(body, title):
+    return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>{title}</title>
+<style>{FONTS}{CSS}</style></head><body>{DECOR}<div class="wrap">{body}</div></body></html>"""
+
+A = f"""
+<div class="top"><img src="logo.png"><span class="chip">MIRANNA <b>×</b> MAMA FEST</span></div>
+<h1>Забота о себе, на&nbsp;которую <em>правда есть время</em></h1>
+<div class="lead" style="top:47mm">Miranna — приложение, где главное из книг и подкастов о&nbsp;здоровье, психологии и&nbsp;материнстве собрано в&nbsp;короткие разборы. А&nbsp;когда нужен живой разговор — коучи и&nbsp;детские психологи прямо в&nbsp;телефоне.</div>
+<div class="bul" style="top:66mm"><span>🎧 Слушать на прогулке с коляской</span><span>🔬 Только по науке</span><span>💬 Сессии с коучами</span></div>
+<div class="offer" style="top:78mm;height:32mm">
+  <div class="l"><div class="big" style="font-size:44pt">−40%</div><div class="cap">для участниц<br>Mama Fest</div></div>
+  <div class="r"><span class="code-l">ПРОМОКОД</span><span class="code">{PROMO}</span><span class="valid">действует до {VALID}</span></div>
+</div>
+<div class="steps-h" style="top:117mm">Скидка в 3 шага</div>
+<div class="steps" style="top:124mm">
+  <div class="st"><div class="n">1</div><b>Скачайте Miranna</b><span>по кнопке ниже</span></div>
+  <div class="st"><div class="n">2</div><b>Откройте раздел</b><span><code>{PATH_PROMO}</code></span></div>
+  <div class="st"><div class="n">3</div><b>Введите код</b><span><code>{PROMO}</code> — скидка применится сразу</span></div>
+</div>
+<a class="cta" href="{LINK_A}" style="top:156mm"><div><b>Скачать Miranna</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
+{CS_BLOCK.replace('{top}','174.5')}
+<div class="fine"><span>Образовательный контент, не медицинская консультация.</span><span>miranna.io</span></div>
+"""
+
+B = f"""
+<div class="top"><img src="logo.png"><span class="chip">ПОДАРОК <b>·</b> MIRANNA × MAMA FEST</span></div>
+<h1>Ваша бесплатная <em>сессия с&nbsp;коучем</em></h1>
+<div class="lead" style="top:47mm">Личный разговор со специалистом в&nbsp;приложении Miranna: детские психологи, коучи по&nbsp;родительству, работа со&nbsp;стрессом и&nbsp;усталостью. Выберите того, кто подходит именно вам.</div>
+<div class="bul" style="top:66mm"><span>👶 Родительство</span><span>🌿 Стресс и усталость</span><span>✨ Личный рост</span></div>
+<div class="offer" style="top:78mm;height:32mm">
+  <div class="l"><div class="big" style="font-size:26pt">1&nbsp;сессия</div><div class="cap">с коучем — бесплатно,<br>сертификат на ваше имя</div></div>
+  <div class="r"><span class="code-l">КОД СЕРТИФИКАТА</span><span class="code">{CERT_CODE}</span><span class="valid">действует до {VALID}</span></div>
+</div>
+<div class="steps-h" style="top:117mm">Сессия в 3 шага</div>
+<div class="steps" style="top:124mm">
+  <div class="st"><div class="n">1</div><b>Скачайте Miranna</b><span>по кнопке ниже</span></div>
+  <div class="st"><div class="n">2</div><b>Введите код</b><span>в разделе <code>{PATH_CERT}</code></span></div>
+  <div class="st"><div class="n">3</div><b>Выберите коуча</b><span>и удобное время</span></div>
+</div>
+<a class="cta" href="{LINK_B}" style="top:156mm"><div><b>Активировать сессию</b><small>miran.onelink.me · iOS и Android</small></div><span class="arrow">{ARROW}</span></a>
+{CS_BLOCK.replace('{top}','174.5')}
+<div class="fine"><span>Сертификат одноразовый, не обменивается на деньги. Не медицинская консультация.</span><span>miranna.io</span></div>
+"""
+
+(HERE / "flyer-a-promo40.html").write_text(page(A, "Miranna × Mama Fest — −40%"))
+(HERE / "flyer-b-certificate.html").write_text(page(B, "Miranna × Mama Fest — сертификат"))
+print("ok")
