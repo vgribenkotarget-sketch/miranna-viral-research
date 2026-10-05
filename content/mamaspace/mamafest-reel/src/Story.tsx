@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, interpolate, Easing, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 
-for (const s of ["cyrillic", "latin"]) loadFont({ family: "Caveat", url: staticFile(`fonts/Caveat-700-${s}.woff2`), weight: "700" });
+for (const s of ["cyrillic", "latin"]) loadFont({ family: "Caveat", url: staticFile(`fonts/Caveat-700-${s}.woff2`), weight: "400 700" });
 for (const s of ["cyrillic", "latin"]) loadFont({ family: "JBM", url: staticFile(`fonts/JetBrainsMono-800-${s}.woff2`), weight: "800" });
 
 // "Upside Down" ~106.9 BPM at 30 fps
@@ -82,7 +82,7 @@ const Hand: React.FC<{ x: number; y: number; size?: number; c?: string; at?: num
   const f = useCurrentFrame();
   const t = io(f, [at, at + 14], [0, 100]);
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, fontFamily: HAND, fontWeight: 700, fontSize: size, lineHeight: 1.05, color: c, transform: `rotate(${rot}deg)`,
+    <div style={{ position: "absolute", left: x, top: y, width: w, fontFamily: HAND, fontWeight: 700, fontSynthesis: "none", fontVariationSettings: "'wght' 700", fontSize: size, lineHeight: 1.05, color: c, transform: `rotate(${rot}deg)`,
       clipPath: `inset(-20% ${100 - t}% -20% -5%)` }}>{children}</div>
   );
 };
