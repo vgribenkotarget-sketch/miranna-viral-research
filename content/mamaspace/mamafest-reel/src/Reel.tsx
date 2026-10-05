@@ -5,9 +5,9 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
 
-const C = { ink: "#14151C", blue: "#3D6AE8", lime: "#D4FF3A", pink: "#FDB8F6", paper: "#F7F6F3", pale: "#D6E2FC" };
-const F = "Golos";
-const U = "Unbounded";
+export const C = { ink: "#14151C", blue: "#3D6AE8", lime: "#D4FF3A", pink: "#FDB8F6", paper: "#F7F6F3", pale: "#D6E2FC" };
+export const F = "Golos";
+export const U = "Unbounded";
 for (const w of [500, 600, 700, 800]) {
   for (const s of ["cyrillic", "latin"]) loadFont({ family: F, url: staticFile(`fonts/GolosText-${w}-${s}.woff2`), weight: String(w) });
 }
@@ -20,7 +20,7 @@ const io = (f: number, a: number[], b: number[]) =>
 /* ---------- building blocks ---------- */
 
 // A video shot: trimmed source, punch-in at the start and a slow drift, muted.
-const Shot: React.FC<{ src: string; from: number; dur: number; zoom?: [number, number]; origin?: string }> = ({ src, from, dur, zoom = [1.12, 1.0], origin = "50% 50%" }) => {
+export const Shot: React.FC<{ src: string; from: number; dur: number; zoom?: [number, number]; origin?: string }> = ({ src, from, dur, zoom = [1.12, 1.0], origin = "50% 50%" }) => {
   const f = useCurrentFrame();
   const s = interpolate(f, [0, dur], zoom, { extrapolateRight: "clamp", easing: Easing.bezier(0.33, 0, 0.2, 1) });
   return (
@@ -34,7 +34,7 @@ const Shot: React.FC<{ src: string; from: number; dur: number; zoom?: [number, n
 };
 
 // A still photo with Ken Burns.
-const Still: React.FC<{ src: string; dur: number; zoom: [number, number]; origin: string }> = ({ src, dur, zoom, origin }) => {
+export const Still: React.FC<{ src: string; dur: number; zoom: [number, number]; origin: string }> = ({ src, dur, zoom, origin }) => {
   const f = useCurrentFrame();
   const s = interpolate(f, [0, dur], zoom, { extrapolateRight: "clamp", easing: Easing.bezier(0.45, 0, 0.55, 1) });
   return (
@@ -70,7 +70,7 @@ const Caption: React.FC<{ kicker?: string; text: string; accent?: string; y?: nu
   );
 };
 
-const Brand: React.FC<{ dark?: boolean }> = ({ dark }) => (
+export const Brand: React.FC<{ dark?: boolean }> = ({ dark }) => (
   <div style={{ position: "absolute", top: 100, left: 80, display: "flex", alignItems: "center", gap: 18 }}>
     <Img src={staticFile("logo.png")} style={{ width: 64, height: 64, borderRadius: 16 }} />
     <span style={{ fontFamily: F, fontWeight: 700, fontSize: 32, letterSpacing: "0.18em", color: dark ? C.ink : "#fff" }}>ПАРТНЁР MAMA FEST 2026</span>
@@ -169,7 +169,7 @@ const ShotScene: React.FC<{ src: string; from: number; dur: number; origin?: str
   </AbsoluteFill>
 );
 
-const Outro: React.FC = () => {
+export const Outro: React.FC = () => {
   const f = useCurrentFrame();
   const a = io(f, [0, 16], [0, 1]);
   const b = io(f, [12, 30], [0, 1]);
