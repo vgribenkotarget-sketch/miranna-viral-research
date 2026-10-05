@@ -1,11 +1,12 @@
 import React from "react";
-import { AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, interpolate, Easing, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, interpolate, Easing, useCurrentFrame } from "remotion";
 import { Brand, C, Outro } from "./Reel";
 
-// 120 BPM at 30 fps: one beat = 15 frames, one bar = 60 frames.
-const B = 15;
-const BAR = 60;
-export const DUMP_TOTAL = 8 * BAR;
+// Cut to "Upside Down" (~106.9 BPM): one beat ≈ 16.84 frames at 30 fps.
+const B = (30 * 60) / 106.9;
+const BAR = 4 * B;
+const AUDIO_OFFSET = 7; // first downbeat sits 0.23 s into the track
+export const DUMP_TOTAL = Math.round(8 * BAR);
 
 type Src = { v?: string; from?: number; p?: string };
 const pool: Record<string, Src> = {
@@ -43,7 +44,7 @@ const Swap: React.FC<{ items: [number, string, string?][]; style: React.CSSPrope
         const end = items[i + 1]?.[0] ?? 10000;
         if (f < at - 10 || f >= end) return null;
         return (
-          <Sequence key={i} from={at} layout="none">
+          <Sequence key={i} from={Math.round(at)} layout="none">
             <div style={{ position: "absolute", inset: 0, transform: `scale(${pop(f - at)})` }}><Media k={k} origin={o} /></div>
           </Sequence>
         );
@@ -87,7 +88,7 @@ const bars: React.ReactNode[] = [
   // 2 — 2x2 grid, one tile per beat
   <AbsoluteFill style={{ background: C.paper }}>
     {(["q1", "nazaClose", "cartoon", "slide"] as const).map((k, i) => (
-      <Sequence key={k} from={i * B} layout="none">
+      <Sequence key={k} from={Math.round(i * B)} layout="none">
         <Swap style={{ left: G + (i % 2) * ((W - 3 * G) / 2 + G), top: 190 + Math.floor(i / 2) * (790 + G), width: (W - 3 * G) / 2, height: 790 }} items={[[0, k, "75% 40%"]]} />
       </Sequence>
     ))}
@@ -101,7 +102,7 @@ const bars: React.ReactNode[] = [
   </AbsoluteFill>,
   // 4 — full bleed, cut every half beat
   <AbsoluteFill style={{ background: "#000" }}>
-    <Swap radius={0} style={{ inset: 0 }} items={[[0, "fairMid"], [8, "nazaWide"], [15, "q2", "95% 45%"], [23, "certCrowd"], [30, "quoteV", "35% 45%"], [38, "fairWide"], [45, "cartoonEnd"], [53, "certStart"]]} />
+    <Swap radius={0} style={{ inset: 0 }} items={([["fairMid"], ["nazaWide"], ["q2", "95% 45%"], ["certCrowd"], ["quoteV", "35% 45%"], ["fairWide"], ["cartoonEnd"], ["certStart"]] as [string, string?][]).map(([k, o], n) => [n * B / 2, k, o] as [number, string, string?])} />
   </AbsoluteFill>,
   // 5 — triptych
   <AbsoluteFill style={{ background: C.paper }}>
@@ -120,12 +121,14 @@ const bars: React.ReactNode[] = [
 
 export const Dump: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
+    <Audio src={staticFile("upside.wav")} trimBefore={AUDIO_OFFSET}
+      volume={(f) => interpolate(f, [0, 4, DUMP_TOTAL - 24, DUMP_TOTAL], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
     {bars.map((node, i) => (
       <React.Fragment key={i}>
-        <Sequence from={i * BAR} durationInFrames={BAR} premountFor={20}>
+        <Sequence from={Math.round(i * BAR)} durationInFrames={Math.round((i + 1) * BAR) - Math.round(i * BAR)} premountFor={20}>
           <AbsoluteFill>{node}{i < 7 && <Brand dark={[0, 2, 5].includes(i)} />}</AbsoluteFill>
         </Sequence>
-        {i > 0 && <Sequence from={i * BAR} durationInFrames={6}><Flash /></Sequence>}
+        {i > 0 && <Sequence from={Math.round(i * BAR)} durationInFrames={6}><Flash /></Sequence>}
       </React.Fragment>
     ))}
   </AbsoluteFill>
