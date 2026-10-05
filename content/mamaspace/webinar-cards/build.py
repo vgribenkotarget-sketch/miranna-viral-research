@@ -41,29 +41,31 @@ body{background:linear-gradient(160deg,#E4EBFD 0%,#EEF1FB 45%,#F7F6F3 100%)}
 .tag i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:block}
 h1{margin-top:30px;font-weight:800;font-size:112px;line-height:.98;letter-spacing:-.035em;color:var(--ink)}
 h1 em{font-style:normal;color:var(--blue)}
-.sub{margin-top:26px;font-size:38px;line-height:1.25;font-weight:500;width:560px;color:#2A2C38}
-.date{margin-top:40px;display:inline-flex;align-items:center;gap:20px;background:#fff;border-radius:28px;padding:22px 30px;box-shadow:0 10px 30px rgba(61,106,232,.12);align-self:flex-start}
-.date b{display:block;font-size:34px;font-weight:800}
-.date span{font-size:24px;color:var(--sub);font-weight:500}
-.date .ic{width:64px;height:64px;border-radius:18px;background:var(--lime);display:grid;place-items:center}
-.photo{position:absolute;right:0;bottom:0;width:520px;height:640px;border-radius:260px 0 0 0;overflow:hidden;background:var(--wine)}
-.photo img{position:absolute;inset:0;width:100%;height:100%}
-.photo:after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,rgba(38,11,12,.75) 0%,rgba(38,11,12,0) 38%)}
-.who{position:absolute;left:72px;bottom:72px;width:470px}
-.who b{display:block;font-size:44px;font-weight:800;letter-spacing:-.015em}
-.who span{display:block;margin-top:10px;font-size:24px;line-height:1.35;color:var(--sub)}
+.sub{margin-top:26px;font-size:34px;line-height:1.28;font-weight:500;width:450px;color:#2A2C38}
+.arch{position:absolute;right:0;bottom:0;width:540px;height:770px;border-radius:270px 270px 0 0;background:radial-gradient(120% 90% at 50% 30%,#5A82F0 0%,#3D6AE8 55%,#2D55CF 100%);overflow:hidden}
+.arch img{position:absolute;left:-125px;bottom:0;width:780px}
+.dot{position:absolute;right:430px;top:560px;width:96px;height:96px;border-radius:28px;background:var(--lime);transform:rotate(10deg)}
+.left{position:absolute;left:72px;bottom:72px;width:440px}
+.date{display:flex;align-items:center;gap:18px;background:#fff;border-radius:26px;padding:20px 24px;box-shadow:0 10px 30px rgba(61,106,232,.12)}
+.date b{display:block;font-size:31px;font-weight:800}
+.date span{font-size:21px;color:var(--sub);font-weight:500}
+.date .ic{width:60px;height:60px;flex:none;border-radius:18px;background:var(--lime);display:grid;place-items:center}
+.who{margin-top:40px}
+.who b{display:block;font-size:42px;font-weight:800;letter-spacing:-.015em}
+.who span{display:block;margin-top:10px;font-size:23px;line-height:1.35;color:var(--sub)}
 .who span strong{color:var(--ink);font-weight:700}
-.blob{position:absolute;right:430px;bottom:560px;width:120px;height:120px;border-radius:32px;background:var(--pink);transform:rotate(12deg)}
 """, f"""
-<div class="photo"><img src="speaker-cover.jpg"></div>
+<div class="arch"><img src="sokolova-cut.png"></div>
 <div class="pad">
 {brand(1)}
 <span class="pill tag" style="align-self:flex-start"><i></i>Онлайн-встреча с врачом</span>
 <h1>Почему<br><em>вес встал</em></h1>
 <div class="sub">Что реально держит килограммы после 30 — и как их сдвинуть</div>
-<div class="date"><div class="ic">{ICON['cal']}</div><div><b>8 октября, 21:00</b><span>по Бишкеку · 18:00 по Москве</span></div></div>
 </div>
+<div class="left">
+<div class="date"><div class="ic">{ICON['cal']}</div><div><b>8 октября, 21:00</b><span>по Бишкеку · 18:00 по Москве</span></div></div>
 <div class="who"><b>Евгения Соколова</b><span><strong>Врач-эндокринолог</strong>, главный врач «Клиники Фомина» в Санкт-Петербурге</span></div>
+</div>
 """)
 
 # 2 — numbers -------------------------------------------------------------
@@ -154,8 +156,8 @@ h2 em{font-style:normal;color:var(--lime)}
 # 5 — speaker -------------------------------------------------------------
 C5 = page("""
 body{background:var(--wine);color:#fff}
-.photo{position:absolute;right:-230px;top:0;height:720px}
-.shade{position:absolute;inset:0 0 auto 0;height:760px;background:linear-gradient(90deg,var(--wine) 44%,rgba(74,21,24,0) 62%),linear-gradient(0deg,var(--wine) 4%,rgba(74,21,24,0) 30%)}
+.photo{position:absolute;right:-90px;top:-14px;height:790px}
+.shade{position:absolute;inset:0 0 auto 0;height:790px;background:linear-gradient(90deg,var(--wine) 40%,rgba(74,21,24,0) 64%),linear-gradient(0deg,var(--wine) 6%,rgba(74,21,24,0) 34%)}
 .lbl{margin-top:70px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:24px;padding:12px 24px}
 .name{margin-top:28px;font-weight:800;font-size:84px;line-height:.98;letter-spacing:-.03em}
 .role{margin-top:16px;font-size:32px;color:#F3D6D8;font-weight:500}
@@ -167,7 +169,7 @@ body{background:var(--wine);color:#fff}
 .quote{margin-top:22px;display:flex;gap:18px;align-items:center;border:2px solid rgba(212,255,58,.6);border-radius:26px;padding:20px 26px;font-size:24px;line-height:1.35;font-weight:600}
 .quote i{font-style:normal;font-size:34px}
 """, f"""
-<img class="photo" src="speaker.jpg"><div class="shade"></div>
+<img class="photo" src="sokolova-src.png"><div class="shade"></div>
 <div class="pad">
 {brand(5, "#F3D6D8", "#fff")}
 <span class="pill lbl">Ведёт встречу</span>
