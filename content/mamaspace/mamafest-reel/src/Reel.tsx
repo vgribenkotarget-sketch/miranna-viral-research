@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile,
+  AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile,
   interpolate, Easing, useCurrentFrame,
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
@@ -73,7 +73,7 @@ const Caption: React.FC<{ kicker?: string; text: string; accent?: string; y?: nu
 const Brand: React.FC<{ dark?: boolean }> = ({ dark }) => (
   <div style={{ position: "absolute", top: 100, left: 80, display: "flex", alignItems: "center", gap: 18 }}>
     <Img src={staticFile("logo.png")} style={{ width: 64, height: 64, borderRadius: 16 }} />
-    <span style={{ fontFamily: F, fontWeight: 700, fontSize: 32, letterSpacing: "0.18em", color: dark ? C.ink : "#fff" }}>MIRANNA × MAMA FEST</span>
+    <span style={{ fontFamily: F, fontWeight: 700, fontSize: 32, letterSpacing: "0.18em", color: dark ? C.ink : "#fff" }}>ПАРТНЁР MAMA FEST 2026</span>
   </div>
 );
 
@@ -185,10 +185,10 @@ const Outro: React.FC = () => {
           Спасибо,<br /><span style={{ color: C.blue }}>Mama Space!</span>
         </div>
         <div style={{ opacity: b, transform: `translateY(${(1 - b) * 30}px)`, marginTop: 40, fontFamily: F, fontWeight: 600, fontSize: 46, lineHeight: 1.3, color: "#2A2C38" }}>
-          Miranna — приложение о женском здоровье: саммари книг и сертифицированные коучи
+          Мы были рады стать партнёрами Mama Fest и подарить мамам сессии с коучами
         </div>
         <div style={{ opacity: c, marginTop: 44, display: "inline-block", fontFamily: F, fontWeight: 700, fontSize: 36, color: "#fff", background: C.blue, padding: "18px 34px", borderRadius: 999 }}>
-          До встречи на следующем Mama Fest
+          Miranna — приложение о женском здоровье
         </div>
       </div>
     </AbsoluteFill>
@@ -198,26 +198,31 @@ const Outro: React.FC = () => {
 /* ---------- timeline (30 fps) ---------- */
 
 const T: [number, React.ReactNode, boolean?][] = [
-  [80, <Opening />],
-  [75, <ShotScene src="IMG_8386" from={0} dur={75} zoom={[1.15, 1.02]} />, true],
+  [60, <AbsoluteFill><Shot src="IMG_8379" from={0} dur={60} zoom={[1.2, 1.04]} /><Shade top bottom={false} /><Brand /></AbsoluteFill>],
+  [60, <ShotScene src="IMG_8386" from={0} dur={60} zoom={[1.15, 1.02]} />, true],
   [120, <Montage shots={[
-    { src: "IMG_8382", from: 2.0, dur: 34 },
+    { src: "IMG_8382", from: 2.0, dur: 30 },
     { src: "IMG_8383", from: 0.4, dur: 30 },
-    { src: "IMG_8384", from: 0.2, dur: 26 },
+    { src: "IMG_8384", from: 0.2, dur: 30 },
     { src: "IMG_8381", from: 0.0, dur: 30 },
   ]} />, true],
-  [114, <Montage shots={[
-    { src: "IMG_8392", from: 4.6, dur: 40 },
-    { src: "IMG_8391", from: 1.0, dur: 36 },
-    { src: "IMG_8397", from: 2.0, dur: 38 },
+  [120, <Montage shots={[
+    { src: "IMG_8392", from: 4.6, dur: 30 },
+    { src: "IMG_8391", from: 1.0, dur: 30 },
+    { src: "IMG_8397", from: 2.0, dur: 30 },
+    { src: "IMG_8396", from: 1.0, dur: 30 },
   ]} />, true],
-  [66, <Partner />, true],
-  [120, <StillScene src="IMG_8406" dur={120} zoom={[1.0, 1.45]} origin="62% 36%" />, true],
-  [90, <ShotScene src="IMG_8405" from={16.4} dur={90} zoom={[1.1, 1.22]} origin="50% 60%" note="3 счастливицы выиграли бесплатные сессии с коучами Miranna" />],
-  [90, <ShotScene src="IMG_8405" from={5.4} dur={90} zoom={[1.08, 1.2]} origin="62% 75%" />],
-  [90, <AbsoluteFill><Still src="IMG_8398" dur={90} zoom={[1.0, 1.2]} origin="45% 40%" /><Shade top bottom={false} /><Brand /></AbsoluteFill>, true],
+  [60, <ShotScene src="IMG_8385" from={0.0} dur={60} zoom={[1.0, 1.25]} origin="50% 40%" />],
+  [90, <StillScene src="IMG_8406" dur={90} zoom={[1.0, 1.45]} origin="62% 36%" />, true],
+  [90, <ShotScene src="IMG_8405" from={16.4} dur={90} zoom={[1.1, 1.22]} origin="50% 60%" />],
+  [60, <ShotScene src="IMG_8405" from={5.4} dur={60} zoom={[1.08, 1.2]} origin="62% 75%" />],
+  [60, <AbsoluteFill><Still src="IMG_8398" dur={60} zoom={[1.0, 1.2]} origin="45% 40%" /><Shade top bottom={false} /><Brand /></AbsoluteFill>, true],
   [120, <Outro />, true],
 ];
+
+// Presenter's own words over the certificate moment, music ducked underneath.
+const VOICE_AT = 432;
+const VOICE_LEN = 113;
 
 export const TOTAL = T.reduce((s, [d]) => s + d, 0);
 
@@ -225,6 +230,11 @@ export const Reel: React.FC = () => {
   let at = 0;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
+      <Audio src={staticFile("music.wav")} volume={(f) => {
+        const duck = interpolate(f, [VOICE_AT - 8, VOICE_AT, VOICE_AT + VOICE_LEN, VOICE_AT + VOICE_LEN + 10], [1, 0.32, 0.32, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        return 0.9 * duck;
+      }} />
+      <Sequence from={VOICE_AT} durationInFrames={VOICE_LEN}><Audio src={staticFile("voice.wav")} volume={1} /></Sequence>
       {T.map(([d, node, flash], i) => {
         const el = (
           <React.Fragment key={i}>
