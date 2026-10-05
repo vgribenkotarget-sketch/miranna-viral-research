@@ -9,7 +9,7 @@ for (const s of ["cyrillic", "latin"]) loadFont({ family: "JBM", url: staticFile
 const B = (30 * 60) / 106.9;
 const BAR = 4 * B;
 const AUDIO_OFFSET = 7;
-export const STORY_TOTAL = Math.round(14 * BAR);
+export const STORY_TOTAL = Math.round(13.5 * BAR);
 
 const INK = "#1C1B22", ORANGE = "#F06034", BLUE = "#2F5BD8", PINK = "#FDB8F6", LIME = "#D4FF3A", PAPER = "#F7F3EC";
 const HAND = "Caveat", MONO = "JBM";
@@ -301,7 +301,6 @@ const Dump3a: React.FC = () => {
       <Flower x={-20} y={1300} s={0.9} at={6} />
       <Flower x={860} y={300} s={0.7} at={10} rot={30} />
       <Hand x={90} y={1460} size={92} at={8} c={INK} rot={-3}>мамы с малышами</Hand>
-      <Hand x={330} y={1565} size={92} at={14} c={ORANGE} rot={-3}>от 0 до 3 лет</Hand>
     </AbsoluteFill>
   );
 };
@@ -346,7 +345,7 @@ const Whoosh: React.FC = () => {
 
 const H = B / 2;
 const scenes: [number, React.ReactNode][] = [
-  [2, <Calendar />],
+  [1.5, <Calendar />],
   [2, <Door />],
   [1, <Full items={[[0, "IMG_8382", 2.4], [B, "IMG_8383", 0.4], [B * 2, "IMG_8381", 0.2], [B * 3, "IMG_8384", 1.4, "40% 40%"]]}
     deco={<><Flower x={-40} y={1580} s={1.1} at={4} rot={-15} /><Flower x={840} y={1660} s={0.8} at={B} rot={20} /><Star x={930} y={260} s={1.2} at={B * 2} c={LIME} /></>} />],
