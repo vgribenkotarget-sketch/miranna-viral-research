@@ -3,7 +3,7 @@ Synthesised from scratch (sines, saws, noise, envelopes), so it contains no
 third-party recording or sample. One bar = 2 s = 60 frames at 30 fps.
 
 Structure (bars): 0 intro (pad, filtered hats) | 1-5 groove | 6 break + riser |
-7-11 drop with lead | 12-13 outro (pad, no drums, fade)."""
+7-9 drop with lead | 10-11 breakdown (no drums) | 12-13 outro (pad, no drums, fade)."""
 import numpy as np, soundfile as sf, sys
 SR = 48000; BPM = 120; beat = 60 / BPM; bar = 4 * beat
 BARS = 14; DUR = BARS * bar + 0.5
@@ -43,7 +43,8 @@ def stab(notes, dur, cutoff):
 for b in range(BARS):
     t0 = b * bar; root, ch = prog[b % 4]
     intro, brk, outro = b == 0, b == 6, b >= 12
-    drop = 7 <= b <= 11
+    drop = 7 <= b <= 9
+    soft = b in (10, 11)
     # pad on every bar
     n = int(bar * SR)
     pad = sum(lp(saw(hz(m), n) + saw(hz(m) * 1.006, n), 0.04) for m in ch)
@@ -51,7 +52,7 @@ for b in range(BARS):
     add(pad, t0, 0, 0.06 if not drop else 0.045)
     for k in range(4):
         tb = t0 + k * beat
-        if not (intro or brk or outro):
+        if not (intro or brk or outro or soft):
             add(kick, tb, 0, 1.0)
             if k in (1, 3): add(clap, tb, 0.1, 0.45)
             add(ohat, tb + beat / 2, -0.25, 0.22)                # offbeat open hat
@@ -59,19 +60,19 @@ for b in range(BARS):
             # offbeat bass (house)
             bn = int(beat * 0.45 * SR)
             add(lp(saw(hz(root - 12), bn), 0.08) * env(bn, 0.003, 0.12), tb + beat / 2, 0, 0.55)
-        elif intro or outro:
+        elif intro or outro or soft:
             for q in (0.5,): add(hat, tb + q * beat, 0.3, 0.06)
     # chord stabs on the "and" of 2 and 4
     if not (intro or outro):
         for k in (1, 3):
             add(stab(ch, beat * 0.4, 0.18 if drop else 0.1), t0 + k * beat + beat / 2, 0.2, 0.05)
     # lead in the drop: plucky 8ths
-    if drop:
+    if drop or soft:
         for i in range(8):
             m = lead_line[(b * 8 + i) % len(lead_line)]
             pn = int(beat * 0.45 * SR); tt = np.arange(pn) / SR
             pl = (np.sin(2 * np.pi * hz(m) * tt) + 0.4 * np.sin(2 * np.pi * hz(m) * 2 * tt)) * env(pn, 0.002, 0.14)
-            add(pl, t0 + i * beat / 2, -0.3 if i % 2 else 0.3, 0.11)
+            add(pl, t0 + i * beat / 2, -0.3 if i % 2 else 0.3, 0.11 if drop else 0.07)
     # break: riser (filtered noise sweep + snare roll) into the drop
     if brk:
         n = int(bar * SR); sweep = rng.standard_normal(n)

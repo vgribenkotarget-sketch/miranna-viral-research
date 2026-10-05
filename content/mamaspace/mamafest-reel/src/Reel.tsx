@@ -22,7 +22,7 @@ const io = (f: number, a: number[], b: number[]) =>
 // A video shot: trimmed source, punch-in at the start and a slow drift, muted.
 const Shot: React.FC<{ src: string; from: number; dur: number; zoom?: [number, number]; origin?: string }> = ({ src, from, dur, zoom = [1.12, 1.0], origin = "50% 50%" }) => {
   const f = useCurrentFrame();
-  const s = interpolate(f, [0, dur], zoom, { extrapolateRight: "clamp" });
+  const s = interpolate(f, [0, dur], zoom, { extrapolateRight: "clamp", easing: Easing.bezier(0.33, 0, 0.2, 1) });
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       <OffthreadVideo
@@ -198,25 +198,33 @@ const Outro: React.FC = () => {
 /* ---------- timeline (30 fps) ---------- */
 
 const T: [number, React.ReactNode, boolean?][] = [
-  [60, <AbsoluteFill><Shot src="IMG_8379" from={0} dur={60} zoom={[1.2, 1.04]} /><Shade top bottom={false} /><Brand /></AbsoluteFill>],
-  [60, <ShotScene src="IMG_8386" from={0} dur={60} zoom={[1.15, 1.02]} />, true],
+  // 1. Hook: the wall of envelopes "Найди своё"
+  [60, <ShotScene src="IMG_8384" from={0.0} dur={60} zoom={[1.0, 1.6]} origin="45% 40%" />],
+  // 2. Arrival: moms, strollers, the fair
   [120, <Montage shots={[
-    { src: "IMG_8382", from: 2.0, dur: 30 },
     { src: "IMG_8383", from: 0.4, dur: 30 },
-    { src: "IMG_8384", from: 0.2, dur: 30 },
+    { src: "IMG_8382", from: 2.0, dur: 30 },
     { src: "IMG_8381", from: 0.0, dur: 30 },
+    { src: "IMG_8386", from: 3.4, dur: 30 },
   ]} />, true],
-  [120, <Montage shots={[
-    { src: "IMG_8392", from: 4.6, dur: 30 },
-    { src: "IMG_8391", from: 1.0, dur: 30 },
-    { src: "IMG_8397", from: 2.0, dur: 30 },
-    { src: "IMG_8396", from: 1.0, dur: 30 },
-  ]} />, true],
-  [60, <ShotScene src="IMG_8385" from={0.0} dur={60} zoom={[1.0, 1.25]} origin="50% 40%" />],
+  // 3. Question one on the big screen, then the hall listening
+  [90, <ShotScene src="IMG_8391" from={0.6} dur={90} zoom={[1.1, 1.65]} origin="90% 37%" />, true],
+  [30, <ShotScene src="IMG_8405" from={6.2} dur={30} zoom={[1.15, 1.3]} origin="85% 80%" />],
+  // 4. Question two, then fast cuts into the break
+  [60, <ShotScene src="IMG_8393" from={4.0} dur={60} zoom={[1.15, 1.75]} origin="98% 44%" />, true],
+  [60, <Montage shots={[
+    { src: "IMG_8397", from: 2.0, dur: 15 },
+    { src: "IMG_8396", from: 1.0, dur: 15 },
+    { src: "IMG_8392", from: 1.0, dur: 15 },
+    { src: "IMG_8385", from: 0.4, dur: 15 },
+  ]} />],
+  // 5. Turn: the certificate on screen (drop + presenter's line), a mom walks to the stage
   [90, <StillScene src="IMG_8406" dur={90} zoom={[1.0, 1.45]} origin="62% 36%" />, true],
   [90, <ShotScene src="IMG_8405" from={16.4} dur={90} zoom={[1.1, 1.22]} origin="50% 60%" />],
-  [60, <ShotScene src="IMG_8405" from={5.4} dur={60} zoom={[1.08, 1.2]} origin="62% 75%" />],
-  [60, <AbsoluteFill><Still src="IMG_8398" dur={60} zoom={[1.0, 1.2]} origin="45% 40%" /><Shade top bottom={false} /><Brand /></AbsoluteFill>, true],
+  // 6. Resolution: "the best thing is a loving mom next to them"
+  [45, <ShotScene src="IMG_8401" from={0.0} dur={45} zoom={[1.0, 1.15]} origin="40% 40%" />, true],
+  [75, <AbsoluteFill><Still src="IMG_8398" dur={75} zoom={[1.0, 1.1]} origin="28% 44%" /><Shade top bottom={false} /><Brand /></AbsoluteFill>],
+  // 7. Outro
   [120, <Outro />, true],
 ];
 
