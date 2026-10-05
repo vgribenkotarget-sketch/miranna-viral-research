@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, interpolate, Easing, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, interpolate, Easing, useCurrentFrame } from "remotion";
 import { Brand, C, Outro } from "./Reel";
 
 // 120 BPM at 30 fps: one beat = 15 frames, one bar = 60 frames.
@@ -9,13 +9,15 @@ export const DUMP_TOTAL = 8 * BAR;
 
 type Src = { v?: string; from?: number; p?: string };
 const pool: Record<string, Src> = {
-  wall: { v: "IMG_8384", from: 0.2 }, backdrop: { v: "IMG_8379", from: 0.5 }, strollers: { v: "IMG_8383", from: 0.4 },
-  fair: { v: "IMG_8382", from: 2.4 }, easel: { v: "IMG_8381", from: 0.2 }, hallBaby: { v: "IMG_8386", from: 0.2 },
-  hall: { v: "IMG_8385", from: 0.0 }, q1: { v: "IMG_8391", from: 1.0 }, naza: { v: "IMG_8392", from: 5.0 },
-  q2: { v: "IMG_8393", from: 4.0 }, slide: { v: "IMG_8396", from: 1.0 }, speaker: { v: "IMG_8397", from: 2.0 },
-  quoteV: { v: "IMG_8401", from: 0.2 }, momStand: { v: "IMG_8405", from: 6.2 }, momWalk: { v: "IMG_8405", from: 16.4 },
-  certV: { v: "IMG_8408", from: 0.0 },
-  cert: { p: "IMG_8406" }, cert2: { p: "IMG_8407" }, quote: { p: "IMG_8398" }, stage: { p: "IMG_8407" },
+  wall: { v: "IMG_8384", from: 0.2 }, backdrop: { v: "IMG_8379", from: 0.5 }, photozone: { v: "IMG_8383", from: 0.4 },
+  fair: { v: "IMG_8382", from: 2.4 }, fairWide: { v: "IMG_8382", from: 0.2 }, easel: { v: "IMG_8381", from: 0.2 },
+  screenBaby: { v: "IMG_8386", from: 0.1 }, screenHall: { v: "IMG_8385", from: 3.0 },
+  q1: { v: "IMG_8391", from: 1.0 }, nazaClose: { v: "IMG_8392", from: 5.0 }, nazaWide: { v: "IMG_8392", from: 0.3 },
+  q2Stand: { v: "IMG_8393", from: 3.8 }, q2: { v: "IMG_8393", from: 0.4 }, slide: { v: "IMG_8396", from: 1.0 },
+  cartoon: { v: "IMG_8397", from: 2.0 }, cartoonEnd: { v: "IMG_8397", from: 4.6 }, quoteV: { v: "IMG_8401", from: 0.2 },
+  certStart: { v: "IMG_8408", from: 0.2 }, momBaby: { v: "IMG_8405", from: 9.4 }, momWalk: { v: "IMG_8405", from: 16.4 },
+  certCrowd: { v: "IMG_8405", from: 26.0 }, certEnd: { v: "IMG_8405", from: 35.5 }, certWide: { v: "IMG_8405", from: 1.5 }, nazaMid: { v: "IMG_8392", from: 2.6 }, wallZoom: { v: "IMG_8384", from: 1.6 }, fairMid: { v: "IMG_8382", from: 1.0 },
+  certPhoto: { p: "IMG_8406" }, certPhoto2: { p: "IMG_8407" }, quote: { p: "IMG_8398" }, festScreen: { p: "IMG_8388" },
 };
 
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
@@ -73,18 +75,18 @@ const G = 24;   // gutter
 const W = 1080, H = 1920;
 
 const bars: React.ReactNode[] = [
-  // 0 — hook: one big framed shot, punch on every beat
+  // 0 — hook: one framed shot, punch on every other beat
   <AbsoluteFill style={{ background: C.paper }}>
-    <Swap style={{ left: G, top: 190, width: W - 2 * G, height: H - 190 - 120 }} items={[[0, "wall", "45% 40%"], [B * 2, "backdrop"], [B * 3, "strollers"]]} />
+    <Swap style={{ left: G, top: 190, width: W - 2 * G, height: H - 190 - 120 }} items={[[0, "wall", "45% 40%"], [B * 2, "backdrop"], [B * 3, "photozone"]]} />
   </AbsoluteFill>,
   // 1 — two stacked
   <AbsoluteFill style={{ background: C.blue }}>
-    <Swap style={{ left: G, top: 190, width: W - 2 * G, height: 800 }} items={[[0, "fair"], [B * 2, "hallBaby"]]} />
-    <Swap style={{ left: G, top: 190 + 800 + G, width: W - 2 * G, height: 800 }} items={[[0, "easel"], [B * 2, "quoteV", "30% 45%"]]} />
+    <Swap style={{ left: G, top: 190, width: W - 2 * G, height: 800 }} items={[[0, "fair"], [B * 2, "screenBaby"]]} />
+    <Swap style={{ left: G, top: 190 + 800 + G, width: W - 2 * G, height: 800 }} items={[[0, "easel"], [B * 2, "festScreen", "50% 40%"]]} />
   </AbsoluteFill>,
   // 2 — 2x2 grid, one tile per beat
   <AbsoluteFill style={{ background: C.paper }}>
-    {(["q1", "naza", "speaker", "slide"] as const).map((k, i) => (
+    {(["q1", "nazaClose", "cartoon", "slide"] as const).map((k, i) => (
       <Sequence key={k} from={i * B} layout="none">
         <Swap style={{ left: G + (i % 2) * ((W - 3 * G) / 2 + G), top: 190 + Math.floor(i / 2) * (790 + G), width: (W - 3 * G) / 2, height: 790 }} items={[[0, k, "75% 40%"]]} />
       </Sequence>
@@ -92,25 +94,25 @@ const bars: React.ReactNode[] = [
   </AbsoluteFill>,
   // 3 — polaroids drop onto blue
   <AbsoluteFill style={{ background: C.blue }}>
-    <Polaroid k="stage" at={0} x={70} y={260} w={560} rot={-7} />
-    <Polaroid k="strollers" at={B} x={470} y={420} w={520} rot={6} />
+    <Polaroid k="certPhoto2" at={0} x={70} y={260} w={560} rot={-7} origin="60% 40%" />
+    <Polaroid k="q2Stand" at={B} x={470} y={420} w={520} rot={6} origin="60% 60%" />
     <Polaroid k="quote" at={B * 2} x={110} y={860} w={560} rot={4} origin="30% 45%" />
-    <Polaroid k="momStand" at={B * 3} x={450} y={1040} w={540} rot={-5} origin="80% 80%" />
+    <Polaroid k="momBaby" at={B * 3} x={450} y={1040} w={540} rot={-5} origin="75% 80%" />
   </AbsoluteFill>,
   // 4 — full bleed, cut every half beat
   <AbsoluteFill style={{ background: "#000" }}>
-    <Swap radius={0} style={{ inset: 0 }} items={[[0, "backdrop"], [8, "fair"], [15, "q2", "95% 45%"], [23, "momStand", "80% 80%"], [30, "slide"], [38, "strollers"], [45, "naza"], [53, "backdrop"]]} />
+    <Swap radius={0} style={{ inset: 0 }} items={[[0, "fairMid"], [8, "nazaWide"], [15, "q2", "95% 45%"], [23, "certCrowd"], [30, "quoteV", "35% 45%"], [38, "fairWide"], [45, "cartoonEnd"], [53, "certStart"]]} />
   </AbsoluteFill>,
   // 5 — triptych
   <AbsoluteFill style={{ background: C.paper }}>
     {[0, 1, 2].map((i) => (
       <Swap key={i} style={{ left: G + i * ((W - 4 * G) / 3 + G), top: 190, width: (W - 4 * G) / 3, height: H - 190 - 120 }}
-        items={[[0, ["hallBaby", "q1", "easel"][i], "70% 50%"], [B * 2 + i * 5, ["momStand", "speaker", "quoteV"][i], "70% 60%"]]} />
+        items={[[0, ["wallZoom", "momWalk", "nazaMid"][i], ["85% 20%", "60% 65%", "60% 45%"][i]]]} />
     ))}
   </AbsoluteFill>,
-  // 6 — the certificate moment
+  // 6 — the certificate moment, full frame
   <AbsoluteFill style={{ background: C.blue }}>
-    <Swap style={{ left: G, top: 190, width: W - 2 * G, height: H - 190 - 120 }} items={[[0, "cert", "62% 40%"], [B * 2, "momWalk", "50% 60%"]]} />
+    <Swap style={{ left: G, top: 190, width: W - 2 * G, height: H - 190 - 120 }} items={[[0, "certPhoto", "62% 40%"]]} />
   </AbsoluteFill>,
   // 7 — thank-you card
   <Outro />,
@@ -118,7 +120,6 @@ const bars: React.ReactNode[] = [
 
 export const Dump: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
-    <Audio src={staticFile("music_dump.wav")} volume={0.9} />
     {bars.map((node, i) => (
       <React.Fragment key={i}>
         <Sequence from={i * BAR} durationInFrames={BAR} premountFor={20}>
