@@ -11,7 +11,7 @@ That feeling has a name: imposter syndrome. Across 62 studies, 9–82% of people
 
 It rarely looks like doubt. More often it looks like skipping the job post until you tick every box, over-preparing for meetings you could run in your sleep, or calling your wins "good timing" in your review.
 
-On October 20, we're hosting a free interactive workshop with SheSharp and Sanna Välttilä-Wit, a mental well-being coach with an MSc in Applied Positive Psychology and Coaching Psychology.
+On October 20, we're hosting a free online workshop with SheSharp and Sanna Välttilä-Wit, a mental well-being coach with an MSc in Applied Positive Psychology and Coaching Psychology.
 
 You'll learn how to:
 → Recognize your imposter patterns: self-doubt, perfectionism, fear of failure
@@ -23,6 +23,7 @@ You'll learn how to:
 You'll leave with exercises you can use the next day.
 
 📅 Tuesday, October 20 · 18:30 CEST
+💻 Online
 💸 Free
 🔗 Register: [ССЫЛКА]
 
