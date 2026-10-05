@@ -83,6 +83,19 @@ const Flash: React.FC = () => {
   return <AbsoluteFill style={{ background: "#fff", opacity: interpolate(f, [0, 2, 7], [0, 0.85, 0], { extrapolateRight: "clamp" }) }} />;
 };
 
+// Small, quiet caption: used once, on the certificate moment.
+const Note: React.FC<{ text: string; delay?: number }> = ({ text, delay = 8 }) => {
+  const f = useCurrentFrame() - delay;
+  const o = io(f, [0, 12], [0, 1]);
+  return (
+    <div style={{ position: "absolute", left: 80, right: 80, bottom: 170, opacity: o, transform: `translateY(${(1 - o) * 20}px)` }}>
+      <div style={{ display: "inline-block", fontFamily: F, fontWeight: 600, fontSize: 40, lineHeight: 1.3, color: "#fff", background: "rgba(20,21,28,.55)", padding: "16px 26px", borderRadius: 22 }}>
+        {text}
+      </div>
+    </div>
+  );
+};
+
 /* ---------- scenes ---------- */
 
 const Opening: React.FC = () => {
@@ -94,18 +107,12 @@ const Opening: React.FC = () => {
       <Shot src="IMG_8379" from={0} dur={80} zoom={[1.18, 1.04]} />
       <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(20,10,30,.75) 0%, rgba(20,10,30,0) 55%)" }} />
       <Brand />
-      <div style={{ position: "absolute", left: 80, right: 80, bottom: 260 }}>
-        <div style={{ opacity: w1, transform: `translateY(${(1 - w1) * 40}px)`, fontFamily: F, fontWeight: 700, fontSize: 38, color: C.lime, marginBottom: 18 }}>4 октября · Бишкек</div>
-        <div style={{ opacity: w2, transform: `translateY(${(1 - w2) * 50}px)`, fontFamily: U, fontWeight: 800, fontSize: 112, lineHeight: 0.98, letterSpacing: "-0.03em", color: "#fff" }}>
-          Mama Fest<br /><span style={{ color: C.pink }}>Осень 2026</span>
-        </div>
-      </div>
-    </AbsoluteFill>
+          </AbsoluteFill>
   );
 };
 
 // Fast montage of short shots with one caption over all of them.
-const Montage: React.FC<{ shots: { src: string; from: number; dur: number; origin?: string }[]; kicker: string; text: string; accent?: string }> = ({ shots, kicker, text, accent }) => {
+const Montage: React.FC<{ shots: { src: string; from: number; dur: number; origin?: string }[]; }> = ({ shots }) => {
   let at = 0;
   return (
     <AbsoluteFill>
@@ -120,7 +127,7 @@ const Montage: React.FC<{ shots: { src: string; from: number; dur: number; origi
       })}
       <Shade top />
       <Brand />
-      <Caption kicker={kicker} text={text} accent={accent} />
+      
     </AbsoluteFill>
   );
 };
@@ -144,21 +151,21 @@ const Partner: React.FC = () => {
   );
 };
 
-const StillScene: React.FC<{ src: string; dur: number; zoom: [number, number]; origin: string; kicker: string; text: string; accent?: string }> = (p) => (
+const StillScene: React.FC<{ src: string; dur: number; zoom: [number, number]; origin: string; note?: string }> = (p) => (
   <AbsoluteFill>
     <Still src={p.src} dur={p.dur} zoom={p.zoom} origin={p.origin} />
     <Shade top />
     <Brand />
-    <Caption kicker={p.kicker} text={p.text} accent={p.accent} />
+    {p.note && <Note text={p.note} />}
   </AbsoluteFill>
 );
 
-const ShotScene: React.FC<{ src: string; from: number; dur: number; origin?: string; zoom?: [number, number]; kicker: string; text: string; accent?: string }> = (p) => (
+const ShotScene: React.FC<{ src: string; from: number; dur: number; origin?: string; zoom?: [number, number]; note?: string }> = (p) => (
   <AbsoluteFill>
     <Shot src={p.src} from={p.from} dur={p.dur} origin={p.origin} zoom={p.zoom} />
     <Shade top />
     <Brand />
-    <Caption kicker={p.kicker} text={p.text} accent={p.accent} />
+    {p.note && <Note text={p.note} />}
   </AbsoluteFill>
 );
 
@@ -192,22 +199,22 @@ const Outro: React.FC = () => {
 
 const T: [number, React.ReactNode, boolean?][] = [
   [80, <Opening />],
-  [75, <ShotScene src="IMG_8386" from={0} dur={75} zoom={[1.15, 1.02]} kicker="Технопарк" text="Полный зал." accent="Все билеты проданы" />, true],
-  [120, <Montage kicker="Атмосфера" text="Мамы, малыши" accent="и партнёры" shots={[
+  [75, <ShotScene src="IMG_8386" from={0} dur={75} zoom={[1.15, 1.02]} />, true],
+  [120, <Montage shots={[
     { src: "IMG_8382", from: 2.0, dur: 34 },
     { src: "IMG_8383", from: 0.4, dur: 30 },
     { src: "IMG_8384", from: 0.2, dur: 26 },
     { src: "IMG_8381", from: 0.0, dur: 30 },
   ]} />, true],
-  [114, <Montage kicker="На сцене" text="Эксперты" accent="о материнстве" shots={[
+  [114, <Montage shots={[
     { src: "IMG_8392", from: 4.6, dur: 40 },
     { src: "IMG_8391", from: 1.0, dur: 36 },
     { src: "IMG_8397", from: 2.0, dur: 38 },
   ]} />, true],
   [66, <Partner />, true],
-  [120, <StillScene src="IMG_8406" dur={120} zoom={[1.0, 1.45]} origin="62% 36%" kicker="Подарок от Miranna" text="3 бесплатные сессии" accent="с коучем" />, true],
-  [90, <ShotScene src="IMG_8405" from={16.4} dur={90} zoom={[1.1, 1.22]} origin="50% 60%" kicker="Розыгрыш" text="Разыгрываем сертификаты" accent="среди мам" />],
-  [90, <ShotScene src="IMG_8405" from={5.4} dur={90} zoom={[1.08, 1.2]} origin="62% 75%" kicker="Для всех участниц" text="−40% на сессию" accent="с любым коучем" />],
+  [120, <StillScene src="IMG_8406" dur={120} zoom={[1.0, 1.45]} origin="62% 36%" />, true],
+  [90, <ShotScene src="IMG_8405" from={16.4} dur={90} zoom={[1.1, 1.22]} origin="50% 60%" note="3 счастливицы выиграли бесплатные сессии с коучами Miranna" />],
+  [90, <ShotScene src="IMG_8405" from={5.4} dur={90} zoom={[1.08, 1.2]} origin="62% 75%" />],
   [90, <AbsoluteFill><Still src="IMG_8398" dur={90} zoom={[1.0, 1.2]} origin="45% 40%" /><Shade top bottom={false} /><Brand /></AbsoluteFill>, true],
   [120, <Outro />, true],
 ];
