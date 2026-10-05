@@ -46,8 +46,8 @@ h1 em{font-style:normal;color:var(--blue)}
 .date b{display:block;font-size:34px;font-weight:800}
 .date span{font-size:24px;color:var(--sub);font-weight:500}
 .date .ic{width:64px;height:64px;border-radius:18px;background:var(--lime);display:grid;place-items:center}
-.photo{position:absolute;right:0;bottom:0;width:520px;height:640px;border-radius:260px 0 0 0;overflow:hidden;background:var(--wine)}
-.photo img{position:absolute;left:-40px;bottom:0;height:640px}
+.photo{position:absolute;right:24px;bottom:0;width:500px;height:620px;border-radius:250px 250px 0 0;overflow:hidden;background:var(--wine)}
+.photo img{position:absolute;left:-52px;bottom:0;height:620px}
 .who{position:absolute;left:72px;bottom:72px;width:470px}
 .who b{display:block;font-size:44px;font-weight:800;letter-spacing:-.015em}
 .who span{display:block;margin-top:10px;font-size:24px;line-height:1.35;color:var(--sub)}
