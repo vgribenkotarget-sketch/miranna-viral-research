@@ -2,14 +2,14 @@ import React from "react";
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, interpolate, Easing, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 
-for (const w of [600, 700]) for (const s of ["cyrillic", "latin"]) loadFont({ family: "Caveat", url: staticFile(`fonts/Caveat-${w}-${s}.woff2`), weight: String(w) });
+for (const s of ["cyrillic", "latin"]) loadFont({ family: "Caveat", url: staticFile(`fonts/Caveat-700-${s}.woff2`), weight: "700" });
 for (const s of ["cyrillic", "latin"]) loadFont({ family: "JBM", url: staticFile(`fonts/JetBrainsMono-800-${s}.woff2`), weight: "800" });
 
 // "Upside Down" ~106.9 BPM at 30 fps
 const B = (30 * 60) / 106.9;
 const BAR = 4 * B;
 const AUDIO_OFFSET = 7;
-export const STORY_TOTAL = Math.round(8 * BAR);
+export const STORY_TOTAL = Math.round(14 * BAR);
 
 const INK = "#1C1B22", ORANGE = "#F06034", BLUE = "#2F5BD8", PINK = "#FDB8F6", LIME = "#D4FF3A", PAPER = "#F7F3EC";
 const HAND = "Caveat", MONO = "JBM";
@@ -233,12 +233,31 @@ const Door: React.FC = () => {
 };
 
 /* ---------- scene 3: doodle photo-dump ---------- */
+// Full-screen festival footage, cut on the beat, a few drawn elements on top, no caption.
+const Full: React.FC<{ items: [number, string, number, string?][]; deco: React.ReactNode }> = ({ items, deco }) => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    <Swaps items={items} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 18%)" }} />
+    {deco}
+    <Plate dark={false} />
+  </AbsoluteFill>
+);
+
+const Scribble: React.FC<{ at?: number }> = ({ at = 0 }) => {
+  const f = useCurrentFrame();
+  return (
+    <svg width="1080" height="1920" style={{ position: "absolute", left: 0, top: 0 }}>
+      <rect x="40" y="200" width="1000" height="1660" rx="40" fill="none" stroke={LIME} strokeWidth={10} strokeDasharray="2 26" strokeLinecap="round" opacity={io(f, [at, at + 8], [0, 1])} />
+    </svg>
+  );
+};
+
 const Dump1: React.FC = () => (
   <AbsoluteFill>
     <Paper />
     <Plate />
     <Wavy x={150} y={300} w={780} h={1040} rot={-2}>
-      <Swaps items={[[0, "IMG_8384", 0.2, "45% 40%"], [B, "IMG_8383", 0.4], [B * 2, "IMG_8381", 0.2], [B * 3, "IMG_8382", 2.4]]} />
+      <Swaps items={[[0, "IMG_8379", 1.4], [B, "IMG_8385", 3.0], [B * 2, "IMG_8382", 0.2], [B * 3, "IMG_8383", 1.8]]} />
     </Wavy>
     <Flower x={-30} y={240} s={0.9} at={4} rot={-15} />
     <Flower x={850} y={1180} s={0.8} at={B} rot={25} />
@@ -269,40 +288,37 @@ const Dump2: React.FC = () => (
   </AbsoluteFill>
 );
 
-const Dump3: React.FC = () => {
+const Dump3a: React.FC = () => {
   const f = useCurrentFrame();
   const sticker = io(f, [0, 12], [0, 1], popE);
-  const second = f >= B * 2;
   return (
     <AbsoluteFill>
-      {!second ? (
-        <>
-          <AbsoluteFill style={{ background: `repeating-linear-gradient(90deg, #FFD9F7 0 46px, #FFF2FC 46px 92px)` }} />
-          <Paper color="transparent" />
-          <Plate />
-          <Img src={staticFile("st_8383_cut.png")} style={{ position: "absolute", left: 90, top: 380, width: 900, transform: `scale(${sticker}) rotate(${(1 - sticker) * 10 - 3}deg)` }} />
-          <Tape x={360} y={350} w={300} rot={4} />
-          <Flower x={-20} y={1300} s={0.9} at={6} />
-          <Flower x={860} y={300} s={0.7} at={10} rot={30} />
-          <Hand x={90} y={1460} size={92} at={8} c={INK} rot={-3}>мамы с малышами</Hand>
-          <Hand x={330} y={1565} size={92} at={14} c={ORANGE} rot={-3}>от 0 до 3 лет</Hand>
-        </>
-      ) : (
-        <Sequence from={Math.round(B * 2)} layout="none">
-          <Paper />
-          <Plate />
-          <Wavy x={110} y={330} w={860} h={980} rot={2}>
-            <Img src={staticFile("photos/IMG_8406.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "62% 40%", transform: "scale(1.5)", transformOrigin: "62% 38%" }} />
-          </Wavy>
-          <Star x={60} y={300} s={1.1} at={4} />
-          <Star x={940} y={1250} s={0.9} at={8} c={BLUE} />
-          <Hand x={80} y={1440} size={86} at={6} c={INK} rot={-3}>Miranna подарила мамам</Hand>
-          <Hand x={150} y={1545} size={86} at={12} c={BLUE} rot={-3}>3 сессии с коучами ♡</Hand>
-        </Sequence>
-      )}
+      <AbsoluteFill style={{ background: `repeating-linear-gradient(90deg, #FFD9F7 0 46px, #FFF2FC 46px 92px)` }} />
+      <Paper color="transparent" />
+      <Plate />
+      <Img src={staticFile("st_8383_cut.png")} style={{ position: "absolute", left: 90, top: 380, width: 900, transform: `scale(${sticker}) rotate(${(1 - sticker) * 10 - 3}deg)` }} />
+      <Tape x={360} y={350} w={300} rot={4} />
+      <Flower x={-20} y={1300} s={0.9} at={6} />
+      <Flower x={860} y={300} s={0.7} at={10} rot={30} />
+      <Hand x={90} y={1460} size={92} at={8} c={INK} rot={-3}>мамы с малышами</Hand>
+      <Hand x={330} y={1565} size={92} at={14} c={ORANGE} rot={-3}>от 0 до 3 лет</Hand>
     </AbsoluteFill>
   );
 };
+
+const Dump3b: React.FC = () => (
+  <AbsoluteFill>
+    <Paper />
+    <Plate />
+    <Wavy x={110} y={330} w={860} h={980} rot={2}>
+      <Img src={staticFile("photos/IMG_8406.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "62% 40%", transform: "scale(1.5)", transformOrigin: "62% 38%" }} />
+    </Wavy>
+    <Star x={60} y={300} s={1.1} at={4} />
+    <Star x={940} y={1250} s={0.9} at={8} c={BLUE} />
+    <Hand x={80} y={1440} size={86} at={6} c={INK} rot={-3}>Miranna подарила мамам</Hand>
+    <Hand x={150} y={1545} size={86} at={12} c={BLUE} rot={-3}>3 сессии с коучами ♡</Hand>
+  </AbsoluteFill>
+);
 
 const Thanks: React.FC = () => {
   const f = useCurrentFrame();
@@ -328,12 +344,24 @@ const Whoosh: React.FC = () => {
   return <AbsoluteFill style={{ background: "#fff", opacity: interpolate(f, [0, 2, 7], [0, 0.85, 0], cl) }} />;
 };
 
+const H = B / 2;
 const scenes: [number, React.ReactNode][] = [
   [2, <Calendar />],
   [2, <Door />],
+  [1, <Full items={[[0, "IMG_8382", 2.4], [B, "IMG_8383", 0.4], [B * 2, "IMG_8381", 0.2], [B * 3, "IMG_8384", 1.4, "40% 40%"]]}
+    deco={<><Flower x={-40} y={1580} s={1.1} at={4} rot={-15} /><Flower x={840} y={1660} s={0.8} at={B} rot={20} /><Star x={930} y={260} s={1.2} at={B * 2} c={LIME} /></>} />],
   [1, <Dump1 />],
+  [1, <Full items={[[0, "IMG_8392", 0.3], [H, "IMG_8393", 0.4], [B, "IMG_8397", 2.0], [B + H, "IMG_8396", 1.0], [B * 2, "IMG_8392", 5.0], [B * 2 + H, "IMG_8391", 1.0], [B * 3, "IMG_8405", 26.0], [B * 3 + H, "IMG_8397", 4.6]]}
+    deco={<><Scribble at={2} /><Star x={80} y={1700} at={6} c={LIME} /><Star x={960} y={1640} s={0.8} at={B * 2} c={PINK} /></>} />],
   [1, <Dump2 />],
-  [1, <Dump3 />],
+  [1, <Full items={[[0, "IMG_8393", 3.8, "60% 60%"], [B, "IMG_8405", 9.4, "70% 80%"], [B * 2, "IMG_8405", 31.0], [B * 3, "IMG_8386", 0.1]]}
+    deco={<><Heart x={760} y={1500} s={1.2} at={4} c={PINK} /><Heart x={90} y={300} s={0.7} at={B * 2} c={LIME} /></>} />],
+  [1, <Dump3a />],
+  [1, <Full items={[[0, "IMG_8401", 0.2, "35% 45%"], [B * 2, "IMG_8405", 1.5]]}
+    deco={<><Flower x={860} y={1620} s={0.9} at={4} rot={10} /><Star x={60} y={1680} s={1.1} at={B} c={LIME} /></>} />],
+  [1, <Dump3b />],
+  [1, <Full items={[[0, "IMG_8405", 16.4, "50% 60%"], [B * 2, "IMG_8379", 0.5], [B * 2 + H, "IMG_8384", 0.2, "45% 40%"], [B * 3, "IMG_8383", 1.4], [B * 3 + H, "IMG_8382", 0.2]]}
+    deco={<><Scribble at={2} /><Heart x={80} y={1560} s={1.0} at={B} c={PINK} /><Flower x={850} y={250} s={0.8} at={B * 2} rot={20} /></>} />],
   [1, <Thanks />],
 ];
 
@@ -341,8 +369,16 @@ export const Story: React.FC = () => {
   let bars = 0;
   return (
     <AbsoluteFill style={{ background: "#fff" }}>
-      <Audio src={staticFile("upside.wav")} trimBefore={AUDIO_OFFSET}
-        volume={(fr) => interpolate(fr, [0, 4, STORY_TOTAL - 24, STORY_TOTAL], [0, 1, 1, 0], cl)} />
+      {[0, 1].map((k) => {
+        const from = Math.round(k * 8 * BAR);
+        const dur = k === 0 ? Math.round(8 * BAR) : STORY_TOTAL - from;
+        return (
+          <Sequence key={k} from={from} durationInFrames={dur}>
+            <Audio src={staticFile("upside.wav")} trimBefore={AUDIO_OFFSET}
+              volume={(fr) => interpolate(fr + from, [0, 4, STORY_TOTAL - 30, STORY_TOTAL], [0, 1, 1, 0], cl)} />
+          </Sequence>
+        );
+      })}
       {scenes.map(([n, node], i) => {
         const from = Math.round(bars * BAR), to = Math.round((bars + n) * BAR);
         bars += n;
