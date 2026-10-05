@@ -153,8 +153,8 @@ h2 em{font-style:normal;color:var(--lime)}
 # 5 — speaker -------------------------------------------------------------
 C5 = page("""
 body{background:var(--wine);color:#fff}
-.photo{position:absolute;right:-20px;top:0;height:720px}
-.shade{position:absolute;inset:0 0 auto 0;height:760px;background:linear-gradient(90deg,var(--wine) 22%,rgba(74,21,24,0) 55%),linear-gradient(0deg,var(--wine) 4%,rgba(74,21,24,0) 30%)}
+.photo{position:absolute;right:-230px;top:0;height:720px}
+.shade{position:absolute;inset:0 0 auto 0;height:760px;background:linear-gradient(90deg,var(--wine) 44%,rgba(74,21,24,0) 62%),linear-gradient(0deg,var(--wine) 4%,rgba(74,21,24,0) 30%)}
 .lbl{margin-top:70px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:24px;padding:12px 24px}
 .name{margin-top:28px;font-weight:800;font-size:84px;line-height:.98;letter-spacing:-.03em}
 .role{margin-top:16px;font-size:32px;color:#F3D6D8;font-weight:500}
