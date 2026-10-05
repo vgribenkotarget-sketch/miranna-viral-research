@@ -174,7 +174,6 @@ const Calendar: React.FC = () => {
         <Seq dir="wake" prefix="w" start={Math.round(B * 1.6)} n={108} style={{ left: 0, top: 0, width: 860 }} />
         <Tape x={480} y={-24} w={260} rot={-5} />
       </div>
-      <Hand x={80} y={1560} size={96} at={Math.round(B * 2.6)} c={INK} rot={-4} w={950}>сегодня тот самый день ♡</Hand>
     </AbsoluteFill>
   );
 };
