@@ -24,14 +24,11 @@ You'll learn how to:
 💻 Online · free
 🔗 Save your spot: link in @shesharp bio
 
-Why Miranna? 💙
-Miranna is a women's health and well-being app. Inside:
-• Short audio summaries of books and podcasts by experts in women's health
-• 50 certified coaches, hand-picked one by one and invite-only, from different countries and coaching in different languages
-• Career, confidence, stress, parenting, nutrition and more
-• Read a coach's profile and book a session right in the app
+Sanna is one of 50 coaches on Miranna, our women's health and well-being app. We pick every coach by hand, and they join by invitation only. They live in different countries, coach in different languages and cover everything from career and confidence to stress, parenting and nutrition. You can read their profiles and book a session right in the app.
 
-Can't wait until Oct 20? Your first session is 40% off with code [ПРОМОКОД]. App link in @miranna bio.
+Miranna also has short audio summaries of books and podcasts by women's health experts, for when you want the big ideas without reading the whole book.
+
+If the workshop leaves you wanting more, Sanna is there too. App link in @miranna bio 💙
 
 Follow @miranna for more tools from coaches and experts, without the noise.
 
