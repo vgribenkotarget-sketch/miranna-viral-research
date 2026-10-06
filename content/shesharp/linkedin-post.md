@@ -28,7 +28,7 @@ You'll leave with exercises you can use the next day.
 💸 Free
 🔗 Register: https://www.meetup.com/shesharp/events/316809810/
 
-This workshop brings together two teams with a shared goal.
+This workshop is a collaboration between SheSharp and Miranna.
 
 SheSharp is an Amsterdam-based non-profit that makes it easier for women and non-binary people to enter, stay and grow in tech.
 
