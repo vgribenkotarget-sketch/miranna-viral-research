@@ -24,7 +24,7 @@ You'll learn how to:
 💻 Online · free
 🔗 Save your spot: link in @shesharp bio
 
-Sanna is one of 50 coaches on Miranna, our women's health and well-being app. We pick every coach by hand, and they join by invitation only. They live in different countries, coach in different languages and cover everything from career and confidence to stress, parenting and nutrition. You can read their profiles and book a session right in the app.
+Sanna is one of 50 certified coaches on Miranna, our women's health and well-being app. We pick every coach by hand, and they join by invitation only. They live in different countries, coach in different languages and cover everything from career and confidence to stress, parenting and nutrition. You can read their profiles and book a session right in the app.
 
 Miranna also has short audio summaries of books and podcasts by women's health experts, for when you want the big ideas without reading the whole book.
 
