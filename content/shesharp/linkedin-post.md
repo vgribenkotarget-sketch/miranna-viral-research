@@ -12,7 +12,7 @@ That feeling has a name: imposter syndrome. Across 62 studies, 9–82% of people
 
 It rarely looks like doubt. More often it looks like skipping the job post until you tick every box, over-preparing for meetings you could run in your sleep, or calling your wins "good timing" in your review.
 
-On October 20, we're hosting a free online workshop with SheSharp, led by Sanna Välttilä-Wit, one of the coaches on Miranna. Sanna is a certified mental well-being and applied positive psychology coach with an MSc in Applied Positive Psychology and Coaching Psychology, and almost 20 years of corporate experience before she started coaching in 2019.
+On October 20, we're hosting a free online workshop with SheSharp, led by @Sanna Välttilä-Wit, a certified mental well-being and applied positive psychology coach with an MSc in Applied Positive Psychology and Coaching Psychology.
 
 You'll learn how to:
 → Recognize your imposter patterns: self-doubt, perfectionism, fear of failure
@@ -28,7 +28,7 @@ You'll leave with exercises you can use the next day.
 💸 Free
 🔗 Register: https://www.meetup.com/shesharp/events/316809810/
 
-A few words about Sanna. At Miranna, our women's health and well-being app, we don't recruit coaches through an open call. We find them one by one and invite only the people we'd trust with our own questions. @Sanna Välttilä-Wit is exactly that kind of coach: she spent almost 20 years in corporate life before she started coaching, so she knows these meeting rooms from the inside.
+A few words about Sanna. At Miranna, our women's health and well-being app, we don't recruit coaches through an open call. We find them one by one and invite only the people we'd trust with our own questions. Sanna is exactly that kind of coach: she spent almost 20 years in corporate life before she started coaching in 2019, so she knows these meeting rooms from the inside.
 
 Today Miranna has 50 certified coaches from different countries, coaching in different languages, on everything from career and confidence to stress, parenting and nutrition. Next to them are short audio summaries of books and podcasts by women's health experts, for the weeks when a whole book just isn't happening.
 
