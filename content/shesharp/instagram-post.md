@@ -11,7 +11,7 @@ You got the role. You did the work. So why does it still feel like luck? 🫠
 
 That's imposter syndrome, and you're in good company: across 62 studies, 9–82% of people reported it (Bravata et al., 2020).
 
-On Oct 20, Sanna Välttilä-Wit, a coach from the Miranna app, is hosting a free online workshop with SheSharp. Sanna holds an MSc in Applied Positive Psychology and Coaching Psychology and has been coaching professionals since 2019.
+On Oct 20, @shesharp and Miranna are hosting a free online workshop led by Sanna Välttilä-Wit, a Certified Mental Well-Being & Applied Positive Psychology Coach with an MSc in Applied Positive Psychology and Coaching Psychology.
 
 You'll learn how to:
 → spot your imposter patterns
@@ -24,14 +24,14 @@ You'll learn how to:
 💻 Online · free
 🔗 Save your spot: link in @shesharp bio
 
-Sanna is one of 50 certified coaches on Miranna, our women's health and well-being app. We pick every coach by hand, and they join by invitation only. They live in different countries, coach in different languages and cover everything from career and confidence to stress, parenting and nutrition. You can read their profiles and book a session right in the app.
+SheSharp is an Amsterdam-based non-profit that makes it easier for women and non-binary people to enter, stay and grow in tech.
 
-Miranna also has short audio summaries of books and podcasts by women's health experts, for when you want the big ideas without reading the whole book.
+Miranna is an app with summaries of books and podcasts on women's health and an open directory of vetted women coaches across specialties, from career and leadership to stress, parenting and nutrition. Sanna is one of the coaches on Miranna.
 
-If the workshop leaves you wanting more, Sanna is there too. App link in @miranna bio 💙
+Thank you, Sanna, for sharing your experience, and thank you, SheSharp, for creating this evening with us 💙
 
-Follow @miranna for more tools from coaches and experts, without the noise.
+Want to keep working with Sanna after the workshop? You can book a session with her in the Miranna app. Link in @miranna bio.
 
-Send this to the friend who still calls her wins “good timing” 💛
+Send this to the friend who still calls her wins "good timing" 💛
 
 #impostersyndrome #womenintech #careergrowth #confidence #shesharp #miranna
