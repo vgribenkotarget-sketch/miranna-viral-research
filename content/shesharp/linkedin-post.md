@@ -12,7 +12,7 @@ That feeling has a name: imposter syndrome. Across 62 studies, 9–82% of people
 
 It rarely looks like doubt. More often it looks like skipping the job post until you tick every box, over-preparing for meetings you could run in your sleep, or calling your wins "good timing" in your review.
 
-On October 20, we're hosting a free online workshop with SheSharp, led by @Sanna Välttilä-Wit, a certified mental well-being and applied positive psychology coach with an MSc in Applied Positive Psychology and Coaching Psychology.
+On October 20, @SheSharp and Miranna are hosting a free online workshop led by @Sanna Välttilä-Wit. Sanna is a Certified Mental Well-Being & Applied Positive Psychology Coach with an MSc in Applied Positive Psychology and Coaching Psychology, accredited by the European Mentoring and Coaching Council. Before coaching, she spent more than ten years in corporate roles, and today she focuses on workplace well-being and resilience.
 
 You'll learn how to:
 → Recognize your imposter patterns: self-doubt, perfectionism, fear of failure
@@ -28,13 +28,15 @@ You'll leave with exercises you can use the next day.
 💸 Free
 🔗 Register: https://www.meetup.com/shesharp/events/316809810/
 
-A few words about Sanna. At Miranna, our women's health and well-being app, we don't recruit coaches through an open call. We find them one by one and invite only the people we'd trust with our own questions. Sanna is exactly that kind of coach: she spent almost 20 years in corporate life before she started coaching in 2019, so she knows these meeting rooms from the inside.
+This workshop brings together two teams with a shared goal.
 
-Today Miranna has 50 certified coaches from different countries, coaching in different languages, on everything from career and confidence to stress, parenting and nutrition. Next to them are short audio summaries of books and podcasts by women's health experts, for the weeks when a whole book just isn't happening.
+SheSharp is an Amsterdam-based non-profit that makes it easier for women and non-binary people to enter, stay and grow in tech.
 
-Sanna, thank you for creating this workshop with us and SheSharp 💙
+Miranna is a well-being platform that brings together short audio from trusted experts, 1:1 guidance from certified coaches, and community, all in one place. Sanna is one of the coaches on Miranna.
 
-If you'd like to keep working with Sanna after October 20, you'll find her on Miranna: [ССЫЛКА НА ПРИЛОЖЕНИЕ]
+Thank you, Sanna, for sharing your experience, and thank you, SheSharp, for creating this evening with us 💙
+
+If you'd like to keep working with Sanna after the workshop, you can book a session with her in the Miranna app: [ССЫЛКА НА ПРИЛОЖЕНИЕ]
 
 Who's one person you'd want in the room with you? Tag them below.
 
