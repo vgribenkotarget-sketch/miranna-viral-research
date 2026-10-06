@@ -26,17 +26,13 @@ You'll leave with exercises you can use the next day.
 📅 Tuesday, October 20 · 18:30 CEST
 💻 Online
 💸 Free
-🔗 Register: [ССЫЛКА НА MEETUP]
+🔗 Register: https://www.meetup.com/shesharp/events/316809810/
 
-About Miranna
-Miranna is a women's health and well-being app built for women who want straight answers, not more noise:
-• Short audio summaries of books and podcasts by experts in women's health and physiology
-• 50 certified coaches across career and leadership, confidence, stress and mental well-being, parenting, nutrition and hormonal health
-• Every coach is hand-picked and joins by invitation only. They come from different countries and coach in different languages
-• You can read a coach's full background and book a session right in the app
+Sanna is one of 50 certified coaches on Miranna, our women's health and well-being app. We pick every coach by hand, and they join by invitation only. They live in different countries, coach in different languages and work with career and leadership, confidence, stress, parenting, nutrition and hormonal health. You can read each coach's full background and book a session right in the app.
 
-If you'd rather start now, your first coaching session is 40% off with code [ПРОМОКОД]: [ССЫЛКА НА ПРИЛОЖЕНИЕ]
-And our free community for women, where we break down new research in plain language: [ССЫЛКА НА СООБЩЕСТВО]
+Miranna also has short audio summaries of books and podcasts by experts in women's health and physiology, for when you want the key ideas without reading the whole book.
+
+If the workshop leaves you wanting to keep going, Sanna is on Miranna too: [ССЫЛКА НА ПРИЛОЖЕНИЕ]
 
 Follow Miranna for more from our coaches and experts.
 
