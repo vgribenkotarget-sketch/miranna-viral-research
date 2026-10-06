@@ -32,7 +32,7 @@ This workshop is a collaboration between SheSharp and Miranna.
 
 SheSharp is an Amsterdam-based non-profit that makes it easier for women and non-binary people to enter, stay and grow in tech.
 
-Miranna is a well-being platform that brings together short audio from trusted experts, 1:1 guidance from certified coaches, and community, all in one place. Sanna is one of the coaches on Miranna.
+Miranna is an app with summaries of books and podcasts on women's health and an open directory of vetted women coaches across specialties, from career and leadership to stress, parenting and nutrition. Sanna is one of the coaches on Miranna.
 
 Thank you, Sanna, for sharing your experience, and thank you, SheSharp, for creating this evening with us 💙
 
