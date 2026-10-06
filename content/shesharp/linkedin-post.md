@@ -28,13 +28,13 @@ You'll leave with exercises you can use the next day.
 💸 Free
 🔗 Register: https://www.meetup.com/shesharp/events/316809810/
 
-Sanna is one of 50 certified coaches on Miranna, our women's health and well-being app. We pick every coach by hand, and they join by invitation only. They live in different countries, coach in different languages and work with career and leadership, confidence, stress, parenting, nutrition and hormonal health. You can read each coach's full background and book a session right in the app.
+A few words about Sanna. At Miranna, our women's health and well-being app, we don't recruit coaches through an open call. We find them one by one and invite only the people we'd trust with our own questions. @Sanna Välttilä-Wit is exactly that kind of coach: she spent almost 20 years in corporate life before she started coaching, so she knows these meeting rooms from the inside.
 
-Miranna also has short audio summaries of books and podcasts by experts in women's health and physiology, for when you want the key ideas without reading the whole book.
+Today Miranna has 50 certified coaches from different countries, coaching in different languages, on everything from career and confidence to stress, parenting and nutrition. Next to them are short audio summaries of books and podcasts by women's health experts, for the weeks when a whole book just isn't happening.
 
-If the workshop leaves you wanting to keep going, Sanna is on Miranna too: [ССЫЛКА НА ПРИЛОЖЕНИЕ]
+Sanna, thank you for creating this workshop with us and SheSharp 💙
 
-Follow Miranna for more from our coaches and experts.
+If you'd like to keep working with Sanna after October 20, you'll find her on Miranna: [ССЫЛКА НА ПРИЛОЖЕНИЕ]
 
 Who's one person you'd want in the room with you? Tag them below.
 
