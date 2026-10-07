@@ -96,3 +96,57 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(tmp / n, n)
 shutil.rmtree(tmp)
 print("ok", OUT)
+
+
+# Точечная вёрстка отдельных слайдов (текст не меняется, только размеры и положение)
+from pptx import Presentation  # noqa: E402
+from pptx.util import Emu, Inches, Pt  # noqa: E402
+from lxml import etree  # noqa: E402
+
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+prs = Presentation(OUT)
+by_name = lambda s, n: next(sh for sh in s.shapes if sh.name == n)
+
+# Слайд 2: цифры не наезжают на подписи, подписи выровнены по одной линии и по центру цифры,
+# список регалий — читаемым кеглем и одним цветом
+s2 = prs.slides[1]
+for num, lab in (("Text 5", "Text 6"), ("Text 8", "Text 9"), ("Text 10", "Text 11")):
+    n, l = by_name(s2, num), by_name(s2, lab)
+    n.left, n.width = Inches(0.89 + 5.11), Inches(2.45)
+    l.left, l.width, l.top, l.height = Inches(8.6), Inches(4.1), n.top, n.height
+    l.text_frame._txBody.find(A + "bodyPr").set("anchor", "ctr")
+bul = by_name(s2, "Text 2")
+body = bul.text_frame._txBody
+bp = body.find(A + "bodyPr")
+for ch in list(bp):
+    bp.remove(ch)
+bul.top, bul.height, bul.width = Inches(2.05), Inches(4.55), Inches(4.75)
+for p in body.findall(A + "p"):
+    ppr = p.find(A + "pPr")
+    if ppr is not None:
+        ls = ppr.find(A + "lnSpc")
+        if ls is not None:
+            ppr.remove(ls)
+        sa = etree.SubElement(ppr, A + "spcAft")
+        etree.SubElement(sa, A + "spcPts").set("val", "300")
+        ppr.insert(0, sa)
+    for r in p.findall(A + "r") + p.findall(A + "endParaRPr"):
+        rpr = r if r.tag == A + "endParaRPr" else r.find(A + "rPr")
+        rpr.set("sz", "1150")
+        for f in rpr.findall(A + "solidFill"):
+            rpr.remove(f)
+        sf = etree.Element(A + "solidFill")
+        etree.SubElement(sf, A + "srgbClr").set("val", "2A2C38")
+        rpr.insert(0, sf)
+
+# Слайд 6: заголовок не вылезает за край и не заходит под логотип
+s6 = prs.slides[5]
+t = by_name(s6, "Заголовок 1")
+t.left, t.top, t.width, t.height = Inches(0.52), Inches(0.3), Inches(11.4), Inches(1.05)
+pic = by_name(s6, "Объект 4")
+ratio = pic.width / pic.height
+pic.top, pic.height = Inches(1.45), Inches(4.75)
+pic.width = int(pic.height * ratio)
+pic.left = int((prs.slide_width - pic.width) / 2)
+prs.save(OUT)
+print("slides 2, 6 adjusted")
