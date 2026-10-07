@@ -9,21 +9,36 @@ body{background:%(bg)s;display:grid;place-items:center}
 .ic svg,.ic img{width:100%%;height:100%%;display:block;object-fit:contain}
 </style></head><body><div class="halo"></div><div class="ic">%(icon)s</div></body></html>"""
 
+# Клуб: смарт-кольцо — главный гаджет биохакинга и одновременно «кольцо» клуба; лаймовый сенсор = пиксель из логотипа.
 CLUB = f"""<svg viewBox="0 0 420 420">
-  <path d="M236 30 L92 238 H198 L172 390 L328 168 H220 Z" fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"/>
-  <path d="M352 40 Q358 76 392 82 Q358 88 352 124 Q346 88 312 82 Q346 76 352 40 Z" fill="{LIME}" stroke="{LIME}" stroke-width="8" stroke-linejoin="round"/>
-  <circle cx="70" cy="110" r="16" fill="{LIME}"/>
+  <defs><clipPath id="hole"><ellipse cx="210" cy="176" rx="118" ry="70"/></clipPath></defs>
+  <path d="M30 176 V244 A180 112 0 0 0 390 244 V176 Z" fill="{PERI}"/>
+  <ellipse cx="210" cy="176" rx="180" ry="112" fill="#fff"/>
+  <g clip-path="url(#hole)">
+    <rect x="0" y="0" width="420" height="420" fill="#C9D6F7"/>
+    <ellipse cx="210" cy="244" rx="118" ry="70" fill="{BLUE}"/>
+  </g>
+  <rect x="186" y="116" width="48" height="30" rx="5" fill="{LIME}"/>
 </svg>"""
 
+# Гайды: маршрут от старта к цели — гайд как путь, финиш = лаймовый пиксель.
 GUIDES = f"""<svg viewBox="0 0 420 420">
-  <rect x="118" y="38" width="236" height="300" rx="34" fill="{PERI}" transform="rotate(8 236 188)"/>
-  <path d="M88 72 a34 34 0 0 1 34 -34 H260 L326 104 V350 a34 34 0 0 1 -34 34 H122 a34 34 0 0 1 -34 -34 Z" fill="#fff"/>
-  <path d="M260 38 V84 a20 20 0 0 0 20 20 H326" fill="none" stroke="{PERI}" stroke-width="14" stroke-linejoin="round"/>
-  <path d="M136 176 H278 M136 236 H278 M136 296 H226" stroke="{BLUE}" stroke-width="24" stroke-linecap="round"/>
-  <path d="M136 38 V122 L164 102 L192 122 V38 Z" fill="{LIME}"/>
+  <path d="M92 352 C 92 270, 330 300, 318 210 S 110 170, 120 110 S 260 60, 300 70" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-dasharray="2 50"/>
+  <circle cx="92" cy="352" r="38" fill="#fff"/><circle cx="92" cy="352" r="14" fill="{BLUE}"/>
+  <rect x="290" y="26" width="84" height="84" rx="10" fill="{LIME}"/>
 </svg>"""
 
-WE = '<img src="m-mark.png" style="width:86%;height:86%;margin:7%">'
+# Мы: три круга — команда, эксперты и участницы; общее пересечение подсвечено лаймом.
+WE = f"""<svg viewBox="0 0 420 420">
+  <defs>
+    <clipPath id="a"><circle cx="210" cy="140" r="112"/></clipPath>
+    <clipPath id="b"><circle cx="146" cy="252" r="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#a)"><g clip-path="url(#b)"><circle cx="274" cy="252" r="112" fill="{LIME}"/></g></g>
+  <circle cx="210" cy="140" r="112" fill="none" stroke="#fff" stroke-width="22"/>
+  <circle cx="146" cy="252" r="112" fill="none" stroke="#fff" stroke-width="22"/>
+  <circle cx="274" cy="252" r="112" fill="none" stroke="#fff" stroke-width="22"/>
+</svg>"""
 
 for name, icon in [("klub", CLUB), ("gaidy", GUIDES), ("my", WE)]:
     open(f"{name}.html", "w").write(BASE % {"bg": BLUE, "icon": icon})
