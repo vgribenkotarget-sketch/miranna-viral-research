@@ -167,7 +167,9 @@ def esc(s):
 
 
 def md(s):
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(s))
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(s))
+    # диапазоны вида «3–4» не разрываем переносом строки
+    return re.sub(r"(\d+(?:,\d+)?–\d+(?:,\d+)?)", r'<span style="white-space:nowrap">\1</span>', s)
 
 
 def block(b):
