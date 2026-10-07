@@ -28,16 +28,13 @@ GUIDES = f"""<svg viewBox="0 0 420 420">
   <rect x="290" y="26" width="84" height="84" rx="10" fill="{LIME}"/>
 </svg>"""
 
-# Мы: три круга — команда, эксперты и участницы; общее пересечение подсвечено лаймом.
+# Мы: диалог — мы на связи с участницами; «печатает…» из трёх пикселей, последний лаймовый.
 WE = f"""<svg viewBox="0 0 420 420">
-  <defs>
-    <clipPath id="a"><circle cx="210" cy="140" r="112"/></clipPath>
-    <clipPath id="b"><circle cx="146" cy="252" r="112"/></clipPath>
-  </defs>
-  <g clip-path="url(#a)"><g clip-path="url(#b)"><circle cx="274" cy="252" r="112" fill="{LIME}"/></g></g>
-  <circle cx="210" cy="140" r="112" fill="none" stroke="#fff" stroke-width="22"/>
-  <circle cx="146" cy="252" r="112" fill="none" stroke="#fff" stroke-width="22"/>
-  <circle cx="274" cy="252" r="112" fill="none" stroke="#fff" stroke-width="22"/>
+  <path d="M176 70 H352 a40 40 0 0 1 40 40 V218 a40 40 0 0 1 -40 40 H340 V300 L296 258 H176 a40 40 0 0 1 -40 -40 V110 a40 40 0 0 1 40 -40 Z" fill="{PERI}"/>
+  <path d="M68 150 H262 a42 42 0 0 1 42 42 V306 a42 42 0 0 1 -42 42 H128 L74 392 V348 H68 a42 42 0 0 1 -42 -42 V192 a42 42 0 0 1 42 -42 Z" fill="#fff"/>
+  <rect x="78" y="226" width="44" height="44" rx="7" fill="{BLUE}"/>
+  <rect x="143" y="226" width="44" height="44" rx="7" fill="{BLUE}"/>
+  <rect x="208" y="226" width="44" height="44" rx="7" fill="{LIME}"/>
 </svg>"""
 
 for name, icon in [("klub", CLUB), ("gaidy", GUIDES), ("my", WE)]:
