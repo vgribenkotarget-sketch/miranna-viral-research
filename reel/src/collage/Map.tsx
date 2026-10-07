@@ -57,11 +57,9 @@ export const BoardBox: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
 const CELL_STEP = 60;
 const CELL_COLORS = [CREAM, "#F2C230", "#E8B4B8", CREAM, "#F4EFE4", "#F2C230", "#C8322B"];
-const CELLS = Array.from({ length: Math.floor(LENGTH / CELL_STEP) + 1 }, (_, i) => i * CELL_STEP)
-  .filter((s) => STOP_S.every((ss) => Math.abs(ss - s) > STOP_R + 26))
-  .map((s, i) => ({ s, ...at(s), color: CELL_COLORS[i % CELL_COLORS.length] }));
-
 /* ---- stop icons: small cut-outs, drawn around (0,0) ------------------- */
+
+export type IconFn = (year: number) => React.ReactNode;
 
 const Icon: React.FC<{ year: number }> = ({ year }) => {
   switch (year) {
@@ -178,76 +176,99 @@ const Token: React.FC<{ x: number; y: number; lift: number }> = ({ x, y, lift })
 
 /* ---- the whole board as one page ------------------------------------- */
 
-/** Frame-driven reveal: cells lay down one per frame from `from`. */
-export const Board: React.FC<{ from: number; token: { s: number; lift: number } | null }> = ({ from, token }) => {
-  const frame = useCurrentFrame();
-  const laid = (frame - from) * 1.25;
-  const s = Math.floor(frame / 3);
-  const route = Array.from({ length: 200 }, (_, i) => at((i / 199) * LENGTH))
-    .map((p, i) => `${i ? "L" : "M"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-    .join(" ");
-  const pos = token ? at(token.s) : null;
-  return (
-    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-      <Defs />
-      <defs>
-        <pattern id="sky" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="11" height="11" fill="#9CC6E4" />
-          <circle cx="5.5" cy="5.5" r="2.2" fill="#7FB0D6" />
-        </pattern>
-      </defs>
-      {/* The board sheet, torn out of a kids' magazine and pasted on the news page. */}
-      <g transform={`rotate(-1.2 540 1210) translate(${wob("sheet", s, 1)} 0)`}>
-        <Cut
-          d="M 34 590 L 180 604 L 330 586 L 520 600 L 700 588 L 880 602 L 1046 592 L 1052 1830 L 860 1818 L 640 1834 L 420 1820 L 220 1836 L 28 1824 Z"
-          fill="url(#sky)"
-          edge={12}
-        />
-      </g>
-      <path d={route} stroke="#2B4C9B" strokeWidth={72} fill="none" strokeLinejoin="round" opacity={0.28} />
-      {CELLS.map((c, i) =>
-        i < laid ? (
-          <g key={i} transform={`translate(${c.x} ${c.y}) rotate(${c.a + wob(`c${i}`, 0, 5)})`}>
-            <Cut d="M -22 -24 L 22 -24 L 22 24 L -22 24 Z" fill={c.color} edge={5} />
-          </g>
-        ) : null,
-      )}
-      {STOPS.map((p, i) => {
-        const cellsBefore = CELLS.filter((c) => c.s < STOP_S[i]).length;
-        const k = drop(frame, from + Math.ceil(cellsBefore / 1.25));
-        if (k === null) return null;
-        return (
-          <g key={YEARS[i]} transform={`translate(${p.x} ${p.y - 200 * k}) rotate(${-10 * k + wob(`st${i}`, s, 2)})`}>
-            <circle r={STOP_R} fill={CREAM} stroke="#C8322B" strokeWidth={9} />
-            <circle r={STOP_R + 10} fill="none" stroke={CREAM} strokeWidth={8} />
-            <Icon year={YEARS[i]} />
-          </g>
-        );
-      })}
-      {pos && <Token x={pos.x} y={pos.y - 34} lift={token!.lift} />}
-    </svg>
-  );
-};
+/** A board for any list of years: stops spread evenly along the route. */
+export const makeBoard = (years: number[], icon: IconFn) => {
+  const stopS = years.map((_, i) => (i * LENGTH) / (years.length - 1));
+  const stops = stopS.map(at);
+  const cells = Array.from({ length: Math.floor(LENGTH / CELL_STEP) + 1 }, (_, i) => i * CELL_STEP)
+    .filter((s) => stopS.every((ss) => Math.abs(ss - s) > STOP_R + 26))
+    .map((s, i) => ({ s, ...at(s), color: CELL_COLORS[i % CELL_COLORS.length] }));
+  const before = (i: number) => cells.filter((c) => c.s < stopS[i]).length;
 
-/** Years as ransom stickers next to each stop, in page coordinates. */
-export const YearLabels: React.FC<{ from: number }> = ({ from }) => (
-  <>
-    {STOPS.map((p, i) => {
-      const cellsBefore = CELLS.filter((c) => c.s < STOP_S[i]).length;
-      return (
+  /** Frame-driven reveal: cells lay down one per frame from `from`. */
+  const Board: React.FC<{ from: number; token: { s: number; lift: number } | null }> = ({ from, token }) => {
+    const frame = useCurrentFrame();
+    const laid = (frame - from) * 1.25;
+    const s = Math.floor(frame / 3);
+    const route = Array.from({ length: 200 }, (_, i) => at((i / 199) * LENGTH))
+      .map((p, i) => `${i ? "L" : "M"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+      .join(" ");
+    const pos = token ? at(token.s) : null;
+    return (
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <Defs />
+        <defs>
+          <pattern id="sky" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="11" height="11" fill="#9CC6E4" />
+            <circle cx="5.5" cy="5.5" r="2.2" fill="#7FB0D6" />
+          </pattern>
+        </defs>
+        {/* The board sheet, torn out of a kids' magazine and pasted on the news page. */}
+        <g transform={`rotate(-1.2 540 1210) translate(${wob("sheet", s, 1)} 0)`}>
+          <Cut
+            d="M 34 590 L 180 604 L 330 586 L 520 600 L 700 588 L 880 602 L 1046 592 L 1052 1830 L 860 1818 L 640 1834 L 420 1820 L 220 1836 L 28 1824 Z"
+            fill="url(#sky)"
+            edge={12}
+          />
+        </g>
+        <path d={route} stroke="#2B4C9B" strokeWidth={72} fill="none" strokeLinejoin="round" opacity={0.28} />
+        {cells.map((c, i) =>
+          i < laid ? (
+            <g key={i} transform={`translate(${c.x} ${c.y}) rotate(${c.a + wob(`c${i}`, 0, 5)})`}>
+              <Cut d="M -22 -24 L 22 -24 L 22 24 L -22 24 Z" fill={c.color} edge={5} />
+            </g>
+          ) : null,
+        )}
+        {stops.map((p, i) => {
+          const k = drop(frame, from + Math.ceil(before(i) / 1.25));
+          if (k === null) return null;
+          return (
+            <g key={years[i]} transform={`translate(${p.x} ${p.y - 200 * k}) rotate(${-10 * k + wob(`st${i}`, s, 2)})`}>
+              <circle r={STOP_R} fill={CREAM} stroke="#C8322B" strokeWidth={9} />
+              <circle r={STOP_R + 10} fill="none" stroke={CREAM} strokeWidth={8} />
+              {icon(years[i])}
+            </g>
+          );
+        })}
+        {pos && <Token x={pos.x} y={pos.y - 34} lift={token!.lift} />}
+      </svg>
+    );
+  };
+
+  /** Years as ransom stickers next to each stop, in page coordinates. */
+  const YearLabels: React.FC<{ from: number }> = ({ from }) => (
+    <>
+      {stops.map((p, i) => (
         <Ransom
-          key={YEARS[i]}
-          lines={[String(YEARS[i])]}
-          at={from + Math.ceil(cellsBefore / 1.25) + 4}
+          key={years[i]}
+          lines={[String(years[i])]}
+          at={from + Math.ceil(before(i) / 1.25) + 4}
           rate={1}
           size={58}
-          seed={`lbl${YEARS[i]}`}
+          seed={`lbl${years[i]}`}
           style={{ left: p.x - 150, width: 300, top: p.y + STOP_R + 10 }}
         />
-      );
-    })}
-  </>
-);
+      ))}
+    </>
+  );
+
+  /** Token hops from stop i to stop i+1 in H arcs. */
+  const hop = (frame: number, t: number, i: number, H = 4, per = 6) => {
+    if (frame < t) return { s: stopS[i], lift: 0 };
+    const k = Math.min(H, (frame - t) / per);
+    const n = Math.floor(k);
+    const within = Math.floor(((k - n) * per) / 2) / (per / 2);
+    const s = stopS[i] + ((stopS[i + 1] - stopS[i]) * Math.min(H, n + within)) / H;
+    const lift = n >= H ? 0 : Math.sin(within * Math.PI) * 60;
+    return { s, lift };
+  };
+
+  return { stopS, stops, Board, YearLabels, hop };
+};
+
+const DEFAULT = makeBoard(YEARS, (year) => <Icon year={year} />);
+export const Board = DEFAULT.Board;
+export const YearLabels = DEFAULT.YearLabels;
 
 /* ======================================================================
  * Hook title, pasted over the board in the first seconds.
@@ -342,22 +363,26 @@ const leave = (frame: number, t: number, i: number) => {
   return `translateY(${y}px) rotate(${(i % 2 ? 1 : -1) * 6 * Math.min(k + 1, 3)}deg)`;
 };
 
-export const Hook: React.FC<{ out: number; t?: { kak: number; mil: number; mark: number; stamp: number } }> = ({
+export type HookText = { strip: string; l1: string; l2: string; s1?: number; s2?: number; markRx?: number };
+const HOOK01: HookText = { strip: "КРАТКАЯ ИСТОРИЯ ТОГО,", l1: "КАК ХУДЕЛИ", l2: "МИЛЛЕНИАЛЫ" };
+
+export const Hook: React.FC<{ out: number; t?: { kak: number; mil: number; mark: number; stamp: number }; text?: HookText }> = ({
   out,
   t = { kak: 5, mil: 18, mark: 40, stamp: 96 },
+  text = HOOK01,
 }) => {
   const frame = useCurrentFrame();
   return (
     <>
       <div style={{ position: "absolute", inset: 0, transform: leave(frame, out, 0) }}>
-        <Strip text="КРАТКАЯ ИСТОРИЯ ТОГО," at={0} top={262} rot={-2} />
+        <Strip text={text.strip} at={0} top={262} rot={-2} />
       </div>
       <div style={{ position: "absolute", inset: 0, transform: leave(frame, out, 1) }}>
-        <Ransom lines={["КАК ХУДЕЛИ"]} at={t.kak} rate={1.2} size={100} seed="hk1" style={{ top: 352, left: 0, right: 0 }} />
+        <Ransom lines={[text.l1]} at={t.kak} rate={1.2} size={text.s1 ?? 100} seed="hk1" style={{ top: 352, left: 0, right: 0 }} />
       </div>
       <div style={{ position: "absolute", inset: 0, transform: leave(frame, out, 2) }}>
-        <Ransom lines={["МИЛЛЕНИАЛЫ"]} at={t.mil} rate={1.5} size={84} seed="hk3" style={{ top: 488, left: 0, right: 0 }} />
-        <Marker at={t.mark} cx={540} cy={540} rx={455} ry={84} />
+        <Ransom lines={[text.l2]} at={t.mil} rate={1.5} size={text.s2 ?? 84} seed="hk3" style={{ top: 488, left: 0, right: 0 }} />
+        <Marker at={t.mark} cx={540} cy={540} rx={text.markRx ?? 455} ry={84} />
       </div>
       <div style={{ position: "absolute", inset: 0, transform: leave(frame, out, 3) }}>
         <Stamp at={t.stamp} />

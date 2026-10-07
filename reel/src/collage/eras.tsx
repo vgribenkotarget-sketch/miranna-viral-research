@@ -10,10 +10,10 @@ import { Drop, Girl, Mood, Outfit, POSE, Pose } from "./girl";
 
 /** `warp` maps a beat (fraction of the scene) to its frame; the reel passes
  * one built from the recorded voice so each beat lands on its words. */
-type Props = { len: number; warp?: (x: number) => number };
-const useF = (len: number, warp?: (x: number) => number) => (x: number) => (warp ? warp(x) : Math.round(x * len));
+export type Props = { len: number; warp?: (x: number) => number };
+export const useF = (len: number, warp?: (x: number) => number) => (x: number) => (warp ? warp(x) : Math.round(x * len));
 
-const Scene: React.FC<{
+export const Scene: React.FC<{
   year: number;
   title: string;
   issue: string;
@@ -37,7 +37,7 @@ const Scene: React.FC<{
 );
 
 /** The heroine walks on as one piece, then stays put. */
-const Her: React.FC<{ x: number; pose: Pose; outfit: Outfit; look?: number; mood?: Mood; over?: React.ReactNode; handR?: React.ReactNode; handL?: React.ReactNode; scale?: number }> = (p) => (
+export const Her: React.FC<{ x: number; pose: Pose; outfit: Outfit; look?: number; mood?: Mood; over?: React.ReactNode; handR?: React.ReactNode; handL?: React.ReactNode; scale?: number }> = (p) => (
   <Drop at={8} dy={520} dr={5} seed={`her${p.x}`} cx={p.x} cy={1300}>
     <Girl foot={1500} {...p} />
   </Drop>
@@ -138,7 +138,7 @@ const Film: React.FC<{ n: number }> = ({ n }) => (
   </>
 );
 
-const Sweat: React.FC<{ frame: number }> = ({ frame }) => {
+export const Sweat: React.FC<{ frame: number }> = ({ frame }) => {
   const s = Math.floor(frame / 4);
   const drops: [number, number][] = [
     [390, 760],
@@ -338,7 +338,7 @@ export const E2013: React.FC<Props> = ({ len, warp }) => {
 
 /* ---------------------------------------------------------------- 2014 */
 
-const Burst: React.FC<{ cx: number; cy: number; r: number; fill: string }> = ({ cx, cy, r, fill }) => {
+export const Burst: React.FC<{ cx: number; cy: number; r: number; fill: string }> = ({ cx, cy, r, fill }) => {
   const pts = Array.from({ length: 28 }, (_, i) => {
     const a = (i / 28) * Math.PI * 2;
     const rr = i % 2 ? r * 0.72 : r;
