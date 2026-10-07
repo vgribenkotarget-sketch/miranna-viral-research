@@ -1,6 +1,9 @@
 # Чек-лист Евгении Соколовой «Когда вес встал» в оформлении Miranna.
 # Текст автора перенесён из source.pdf без изменений; **…** = жирное, как в оригинале.
 import re
+import sys
+
+MOBILE = "mobile" in sys.argv[1:]
 
 TITLE = "Чек-лист: когда вес встал"
 LEAD = "Когда точно нужно идти к врачу, к какому именно и что самостоятельно делать не нужно. По материалам встречи «Почему вес встал»."
@@ -178,6 +181,15 @@ def block(b):
         return f'<h3>{md(b[1])}</h3>'
     if kind == "checks":
         return '<ul class="checks">' + "".join(f'<li><span class="cb"></span><div>{md(x)}</div></li>' for x in b[1]) + "</ul>"
+    if kind == "table" and MOBILE:
+        # на телефоне строка таблицы = карточка, подписи полей берутся из шапки автора
+        head, rows = b[1], b[2]
+        cards = ""
+        for row in rows:
+            first = f'<div class="rc-main">{md(row[0])}</div>'
+            rest = "".join(f'<div class="rc-f"><small>{md(h)}</small><div>{md(c)}</div></div>' for h, c in zip(head[1:], row[1:]))
+            cards += f'<div class="rc"><small class="rc-h">{md(head[0])}</small>{first}{rest}</div>'
+        return f'<div class="rcards">{cards}</div>'
     if kind == "table":
         head, rows = b[1], b[2]
         cls = "tb3" if len(head) == 3 else "tb2"
@@ -195,7 +207,7 @@ def step(num, title, blocks, i):
             f'<h2>{md(title)}</h2></div>' + "".join(block(b) for b in blocks) + "</section>")
 
 
-CSS = open("style.css").read()
+CSS = open("style.css").read() + (open("mobile.css").read() if MOBILE else "")
 html = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>{esc(TITLE)}</title>
 <link rel="stylesheet" href="fonts.css"><style>{CSS}</style></head><body>
 <header class="cover">
@@ -219,4 +231,4 @@ html = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>{es
 </section>
 </main>
 </body></html>"""
-open("guide.html", "w").write(html)
+open("guide-mobile.html" if MOBILE else "guide.html", "w").write(html)
