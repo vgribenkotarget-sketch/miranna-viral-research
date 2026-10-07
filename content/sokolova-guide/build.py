@@ -199,11 +199,11 @@ CSS = open("style.css").read()
 html = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>{esc(TITLE)}</title>
 <link rel="stylesheet" href="fonts.css"><style>{CSS}</style></head><body>
 <header class="cover">
-  <div class="brand"><img src="logo.png"><span>MIRANNA <i>·</i> БИОХАКИНГ-КЛУБ</span></div>
+  <div class="brand"><img src="logo-small.png"><span>MIRANNA <i>·</i> БИОХАКИНГ-КЛУБ</span></div>
   <div class="tl t1"></div><div class="tl t2"></div>
   <h1>{md(TITLE)}</h1>
   <p class="lead">{md(LEAD)}</p>
-  <div class="author"><img src="sokolova-src.png"><div><small>Автор</small><b>{esc(AUTHOR_NAME)}</b><span>{esc(AUTHOR_ROLE)}</span></div></div>
+  <div class="author"><img src="sokolova-avatar.jpg"><div><small>Автор</small><b>{esc(AUTHOR_NAME)}</b><span>{esc(AUTHOR_ROLE)}</span></div></div>
 </header>
 <main>
 {"".join(step(n, t, b, i) for i, (n, t, b) in enumerate(STEPS))}
@@ -213,7 +213,7 @@ html = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>{es
 </footer>
 <section class="club">
   <div class="tl"></div>
-  <div class="brand"><img src="logo.png"><span>MIRANNA <i>·</i> БИОХАКИНГ-КЛУБ</span></div>
+  <div class="brand"><img src="logo-small.png"><span>MIRANNA <i>·</i> БИОХАКИНГ-КЛУБ</span></div>
   <h4>Разборы с врачами — в Биохакинг-клубе Miranna</h4>
   <span class="url">club.miranna.io</span>
 </section>
