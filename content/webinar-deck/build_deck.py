@@ -998,5 +998,23 @@ chrome(s, 51, dark=True)
 # мастер: фон по умолчанию — наш
 prs.slide_masters[0].background.fill.solid()
 prs.slide_masters[0].background.fill.fore_color.rgb = rgb(BG)
+# Уникальные id фигур во всей презентации (по 1000 на слайд): превью iOS/Quick Look иначе путает фигуры
+# соседних слайдов. Анимации автора ссылались на удалённые старые фигуры — такие анимации снимаем.
+for n, sl in enumerate(prs.slides, 1):
+    root = sl._element
+    alive = {el.get("id") for el in root.iter(qn("p:cNvPr"))}
+    timing = root.find(qn("p:timing"))
+    if timing is not None:
+        refs = {el.get("spid") for el in timing.iter(qn("p:spTgt"))}
+        if refs - alive:
+            root.remove(timing)
+    remap = {}
+    for k, el in enumerate(root.iter(qn("p:cNvPr")), 1):
+        remap[el.get("id")] = str(n * 1000 + k)
+        el.set("id", remap[el.get("id")])
+    for el in root.iter():
+        if el.get("spid") in remap:
+            el.set("spid", remap[el.get("spid")])
+
 prs.save(OUT)
 print("saved", OUT)
