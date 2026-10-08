@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Miranna — о нас</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#14151C;--sub:#545766;--line:#E3E5EE;--blue:#3D6AE8;--blue-d:#2D55CF;--pale:#D6E2FC;--pink:#FDB8F6;--lime:#D4FF3A;--bg:#F5F7FD}
+html,body{width:1920px;height:1080px}
+body{font-family:'Golos Text',sans-serif;color:var(--ink);background:var(--bg);position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
+.tile{position:absolute;border-radius:30px}
+.wrap{position:absolute;left:86px;right:86px;top:70px;bottom:64px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:20px;letter-spacing:.28em;color:var(--blue)}
+.top img{width:58px;height:58px;border-radius:16px}
+h1{margin-top:34px;font-weight:800;font-size:76px;line-height:1.02;letter-spacing:-.03em;max-width:1350px}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{margin-top:20px;font-size:28px;line-height:1.4;color:var(--sub);font-weight:500;max-width:1300px}
+.cols{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.col{background:#fff;border:2px solid var(--line);border-radius:34px;padding:34px 34px 30px;display:flex;flex-direction:column}
+.col.hl{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:16px;letter-spacing:.18em;padding:9px 16px;border-radius:999px;background:var(--pale);color:var(--blue-d)}
+.hl .tag{background:var(--lime);color:var(--ink)}
+h2{margin-top:20px;font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-.01em}
+p{margin-top:12px;font-size:21px;line-height:1.42;color:var(--sub)}
+.hl p{color:#C9CCDA}
+.qr{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:22px}
+.qr img{width:150px;height:150px;border-radius:16px;border:2px solid var(--line);background:#fff;padding:8px}
+.hl .qr img{border-color:#fff}
+.qr b{display:block;font-size:22px;font-weight:700;line-height:1.25}
+.qr span{display:block;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--blue-d)}
+.hl .qr span{color:var(--lime)}
+</style></head>
+<body>
+<div class="tile" style="right:-40px;top:70px;width:170px;height:170px;background:var(--blue);transform:rotate(14deg)"></div>
+<div class="tile" style="right:150px;top:56px;width:70px;height:70px;background:var(--lime);transform:rotate(-10deg)"></div>
+<div class="tile" style="right:60px;top:250px;width:56px;height:56px;border-radius:18px;background:var(--pink);transform:rotate(8deg)"></div>
+<div class="wrap">
+  <div class="top"><img src="logo.png"><span>MIRANNA · О НАС</span></div>
+  <h1>Miranna — <em>о женском здоровье</em>, без мифов и без чувства вины</h1>
+  <div class="lead">Мы собираем научные знания о женской физиологии и превращаем их в понятные шаги: в приложении, в клубе с врачами и в сообществе.</div>
+  <div class="cols">
+    <div class="col">
+      <span class="tag">ПРИЛОЖЕНИЕ</span>
+      <h2>Саммари и коучи</h2>
+      <p>Короткие аудиосаммари книг и подкастов экспертов по женскому здоровью. И открытая база сертифицированных коучей: от материнства до карьеры.</p>
+      <div class="qr"><img src="qr-app.png"><div><b>Скачать Miranna</b><span>iOS · Android</span></div></div>
+    </div>
+    <div class="col hl">
+      <span class="tag">БИОХАКИНГ-КЛУБ</span>
+      <h2>Встречи с врачами</h2>
+      <p>Онлайн-разборы с врачами и экспертами, как сегодняшний с Евгенией Соколовой. Наука о женском организме — простым языком.</p>
+      <div class="qr"><img src="qr-club.png"><div><b>Вступить в клуб</b><span>club.miranna.io</span></div></div>
+    </div>
+    <div class="col">
+      <span class="tag">СООБЩЕСТВО</span>
+      <h2>«Холодный душ»</h2>
+      <p>Бесплатное сообщество в Telegram: разбираем свежие исследования о женском здоровье, а участницы обсуждают их и делятся опытом.</p>
+      <div class="qr"><img src="qr-cold.png"><div><b>Присоединиться</b><span>t.me/holoddush</span></div></div>
+    </div>
+  </div>
+</div>
+</body></html>
