@@ -36,10 +36,19 @@ def rgb(h):
 
 
 # ---------------------------------------------------------------- чтение исходника
+BR = "\n"   # маркер переноса строки внутри абзаца (a:br у автора)
+
+
 def runs_of(par):
     out = []
-    for r in par.runs:
-        out.append((r.text, bool(r.font.bold), bool(r.font.italic)))
+    for el in par._p:
+        if el.tag == qn("a:r"):
+            rpr = el.find(qn("a:rPr"))
+            b = rpr is not None and rpr.get("b") == "1"
+            it = rpr is not None and rpr.get("i") == "1"
+            out.append((el.findtext(qn("a:t")) or "", b, it))
+        elif el.tag == qn("a:br"):
+            out.append((BR, False, False))
     return out
 
 
@@ -108,6 +117,8 @@ def text(slide, x, y, w, h, pars, size=14, color=INK, font=GOLOS, bold=None, ita
     tf.auto_size = None
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     tf.vertical_anchor = anchor
+    if anchor == MSO_ANCHOR.MIDDLE:
+        spacing = min(spacing, 1.05)
     for i, pr in enumerate(pars):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         p.alignment = align
@@ -127,6 +138,9 @@ def text(slide, x, y, w, h, pars, size=14, color=INK, font=GOLOS, bold=None, ita
             bu = pPr.makeelement(qn("a:buChar"), {"char": "■"})
             pPr.append(bu)
         for j, (t, b, it) in enumerate(pr):
+            if t == BR:
+                p.add_line_break()
+                continue
             r = p.add_run()
             r.text = t
             f = r.font
@@ -274,6 +288,9 @@ def table(slide, src, x, y, w, col_w, size=12, head_fill=INK, hl_last=False, row
             for k, pr in enumerate(cell_pars or [[("", False, False)]]):
                 p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
                 for (tx, b, it) in pr:
+                    if tx == BR:
+                        p.add_line_break()
+                        continue
                     rr = p.add_run()
                     rr.text = tx
                     rr.font.name = MONO if head else GOLOS
@@ -842,7 +859,7 @@ for sh in list(s.shapes):
     if sh.is_placeholder and sh.has_text_frame and not sh.text_frame.text.strip():
         remove(sh)
 set_bg(s, INK)
-chrome(s, 39, dark=True)
+deco_text(s, 11.73, 7.0, 1.0, 0.25, "39", size=9, font=MONO, color="FFFFFF", align=PP_ALIGN.RIGHT)
 
 # 40 — препарат
 s = S(40)
@@ -901,15 +918,28 @@ chrome(s, 43)
 
 
 # 44, 45, 47 — списки
+DASH_FIX = ("Действия важны сейчас", "Все сложности")  # слайд 47, правка заказчика
+
+
+def fix_dash(pr):
+    full = "".join(t for t, *_ in pr)
+    if not full.startswith(DASH_FIX):
+        return pr
+    return [(t.replace("  - ", " – ").replace(" - ", " – "), b, i) for t, b, i in pr]
+
+
 def list_slide(n, title_name, body_name, src_name=None, two_cols=False, numbered=False):
     s = S(n)
     tp, body = P(s, title_name), P(s, body_name)
+    if n == 47:
+        body = [fix_dash(pr) for pr in body]
     src = P(s, src_name) if src_name else None
     clear(s)
     set_bg(s, BG)
-    title(s, tp, y=0.6, size=32, h=0.9)
+    title(s, tp, y=0.6, size=32, h=1.3)
     nrow = (len(body) + 1) // 2 if two_cols else len(body)
-    top, bottom = 1.65, 6.7
+    long_title = len("".join(t for t, *_ in tp[0])) > 45
+    top, bottom = (2.2 if long_title else 1.65), 6.7
     gap = 0.16
     rh = (bottom - top - gap * (nrow - 1)) / nrow
     for i, pr in enumerate(body):
@@ -923,7 +953,7 @@ def list_slide(n, title_name, body_name, src_name=None, two_cols=False, numbered
             deco_text(s, x + 0.3, y, 0.8, rh, f"{i + 1:02d}", size=20, font=UNB, bold=True, color=BLUE, anchor=MSO_ANCHOR.MIDDLE)
             tx = x + 1.2
         else:
-            box(s, x + 0.3, y + rh / 2 - 0.09, 0.18, 0.18, BLUE, None, 0.05, "mir-dot")
+            box(s, x + 0.3, y + rh / 2 - 0.08, 0.16, 0.16, BLUE, None, 0.04, "mir-dot")
             tx = x + 0.7
         text(s, tx, y, cwid - (tx - x) - 0.3, rh, [pr], size=(15 if numbered else 13.5), color="2A2C38",
              spacing=1.15, anchor=MSO_ANCHOR.MIDDLE, name="body")
@@ -982,7 +1012,7 @@ source(s, src, x=7.75, y=4.6, w=2.6, size=9)
 chrome(s, 49)
 
 # 50 — контакты и программа ИТМО: оставляем вёрстку автора
-chrome(S(50), 50, dark=True)
+deco_text(S(50), 11.73, 7.0, 1.0, 0.25, "50", size=9, font=MONO, color="6B6F80", align=PP_ALIGN.RIGHT)
 
 # 51 — цитата (тёмный)
 s = S(51)
