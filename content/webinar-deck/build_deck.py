@@ -933,6 +933,8 @@ def list_slide(n, title_name, body_name, src_name=None, two_cols=False, numbered
     tp, body = P(s, title_name), P(s, body_name)
     if n == 47:
         body = [fix_dash(pr) for pr in body]
+    if n == 45:  # опечатка у автора, правка заказчика
+        body = [[(t.replace("активностью вен этой", "активностью вне этой"), b, i) for t, b, i in pr] for pr in body]
     src = P(s, src_name) if src_name else None
     clear(s)
     set_bg(s, BG)
@@ -1011,8 +1013,35 @@ to_front(s, qr)
 source(s, src, x=7.75, y=4.6, w=2.6, size=9)
 chrome(s, 49)
 
-# 50 — контакты и программа ИТМО: оставляем вёрстку автора
-deco_text(S(50), 11.73, 7.0, 1.0, 0.25, "50", size=9, font=MONO, color="6B6F80", align=PP_ALIGN.RIGHT)
+# 50 — контакты. Программу ИТМО на этом вебинаре не продаём — убрана; остаются фото, QR телеграм-канала и контакты
+s = S(50)
+grp = find(s, "Google Shape;397;p59")
+email = paras(next(sh for sh in grp.shapes if sh.name == "Google Shape;400;p59"))
+handle = P(s, "TextBox 1")
+for nm in ("Google Shape;398;p59", "Google Shape;399;p59"):   # вынимаем картинки из группы
+    el = next(sh for sh in grp.shapes if sh.name == nm)._element
+    s.shapes._spTree.append(el)
+clear(s, {"Google Shape;398;p59", "Google Shape;399;p59"})
+set_bg(s, INK)
+tiles(s, [(6.6, 0.9, 0.9, LIME, 12), (7.35, 2.05, 0.45, PINK, -10), (6.3, 6.1, 0.6, BLUE, 18)])
+photo, qr = find(s, "Google Shape;399;p59"), find(s, "Google Shape;398;p59")
+photo.left, photo.top, photo.width, photo.height = I(X0), I(1.2), I(2.3), I(2.3)
+g = photo._element.spPr.find(qn("a:prstGeom"))
+if g is None:
+    g = photo._element.spPr.makeelement(qn("a:prstGeom"), {"prst": "ellipse"})
+    photo._element.spPr.append(g)
+g.set("prst", "ellipse")
+deco_text(s, X0, 3.9, 6.0, 0.8, "Евгения Соколова", size=40, bold=True, color="FFFFFF")
+text(s, X0, 4.85, 6.0, 0.5, handle, size=22, color=LIME, bold=True, name="handle")
+text(s, X0, 5.45, 6.0, 0.5, email, size=18, color="C9CCDA", bold=False, name="email")
+# в картинке QR сверху остаётся край фото — срезаем его и кладём QR на свою белую карточку
+ct0, cb0 = qr.crop_top, qr.crop_bottom
+qr.crop_top = ct0 + 0.04
+qr.height = int(qr.height * (1 - qr.crop_top - cb0) / (1 - ct0 - cb0))
+box(s, 8.35, 1.0, 4.38, 5.3, "FFFFFF", None, 0.35, "mir-qr-card")
+fit(qr, 8.55, 1.2, 3.98, 4.9)
+to_front(s, qr)
+deco_text(s, 11.73, 7.0, 1.0, 0.25, "50", size=9, font=MONO, color="6B6F80", align=PP_ALIGN.RIGHT)
 
 # 51 — цитата (тёмный)
 s = S(51)
