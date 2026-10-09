@@ -1,126 +1,152 @@
-"""Сторис к посту «Мы сравнили 5 трекеров» (1080x1920). Боли — из отзывов пользовательниц,
-ответы — из гайда «Умные часы и кольца» (guide.pdf). Пустые места внизу — под стикеры Instagram.
-Рендер: render.sh"""
+"""Серия сторис «Тренировки и умные часы» к посту о 5 трекерах (1080x1920), стиль Miranna.
+Одна история: можно ли верить часам на тренировке. Факты — из гайда «Умные часы и кольца» (guide.pdf).
+Пустые зоны внизу — под стикеры Instagram. Рендер: render.sh"""
 import pathlib
 
 HERE = pathlib.Path(__file__).parent
 FONTS = (HERE / "fonts.css").read_text()
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#1A1B22;--sub:#55576A;--blue:#3D6AE8;--pale:#D6E2FC;--peri:#9BAEE5;--pink:#FDB8F6;--lime:#D4FF3A;--bg:#F8F7F5}
+:root{--ink:#14151C;--sub:#545766;--blue:#3D6AE8;--blue-d:#2D55CF;--pale:#D6E2FC;--pink:#FDB8F6;--lime:#D4FF3A;--bg:#F5F7FD;--soft:#EEF3FF}
 html,body{width:1080px;height:1920px}
 body{font-family:'Golos Text',sans-serif;color:var(--ink);background:var(--bg);position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
-.slab{position:absolute;left:0;top:0;width:1080px;height:1060px;background:var(--pale);clip-path:polygon(0 0,88% 0,94% 78%,0 100%);border-radius:0 0 60px 0}
+body.dark{background:var(--ink);color:#fff}
 .pad{position:absolute;left:84px;right:84px;top:250px}
-.k{display:inline-block;font-weight:600;font-size:32px;color:var(--blue);background:#fff;border-radius:999px;padding:12px 26px}
-h1{margin-top:34px;font-weight:800;font-size:84px;line-height:1.04;letter-spacing:-.03em}
+.brand{display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:21px;letter-spacing:.24em;font-weight:500;color:var(--blue)}
+.dark .brand{color:var(--lime)}
+.brand img{width:46px;height:46px;border-radius:13px}
+h1{margin-top:40px;font-weight:800;font-size:80px;line-height:1.03;letter-spacing:-.03em}
 h1 em{font-style:normal;color:var(--blue)}
-.sub{margin-top:34px;font-size:40px;line-height:1.3;font-weight:500;color:#2C2E3A}
-.sub b{font-weight:800}
-.tiles{position:absolute;display:flex;gap:22px}
-.tiles img{width:150px;height:150px;border-radius:30px;display:block}
-.card{background:#fff;border-radius:36px;padding:38px 42px;font-size:36px;line-height:1.32;box-shadow:0 18px 40px rgba(26,27,34,.06)}
-.card b{font-weight:800}
-.row{display:flex;align-items:center;gap:28px;background:#fff;border-radius:32px;padding:20px 30px 20px 20px;margin-top:20px}
-.row img{width:120px;height:120px;border-radius:24px;flex:none}
-.row div{font-size:31px;line-height:1.28}
-.row b{font-weight:800}
-.hint{font-size:28px;color:var(--sub);font-weight:500}
+.dark h1 em{color:var(--lime)}
+.sub{margin-top:30px;font-size:37px;line-height:1.32;font-weight:500;color:#2A2C38}
+.dark .sub{color:#C9CCDA}
+.sub b{font-weight:800;color:var(--ink)}
+.dark .sub b{color:#fff}
+.tile{position:absolute;border-radius:30px}
+.dev{background:#fff;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:20px 14px 18px}
+.dev img{max-width:88%;max-height:68%;object-fit:contain;margin:auto}
+.dev span{font-size:24px;font-weight:700;color:var(--ink);text-align:center;line-height:1.15}
+.row5{position:absolute;left:84px;right:84px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.row5 .dev{height:200px}
+.card{display:flex;gap:30px;align-items:center;background:#fff;border-radius:36px;padding:28px 34px 28px 28px}
+.card .ph{flex:none;width:220px;height:220px;border-radius:28px;background:var(--soft);display:grid;place-items:center}
+.card .ph img{max-width:82%;max-height:82%;object-fit:contain}
+.card .t{font-size:33px;line-height:1.3}
+.card .t b{display:block;font-size:36px;font-weight:800;margin-bottom:8px}
+.lbl{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.14em;font-weight:500;background:var(--lime);color:var(--ink);padding:8px 16px;border-radius:999px;margin-bottom:12px}
 """
+LOGO = '<div class="brand"><img src="logo.png"><span>MIRANNA · ХОЛОДНЫЙ ДУШ</span></div>'
+DEV = {"apple": "Apple Watch", "galaxy": "Galaxy Watch", "oura": "кольцо Oura", "whoop": "браслет Whoop", "fitbit": "браслет Fitbit"}
 
 
-def page(body, extra=""):
-    return f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}{extra}</style></head><body>{body}</body></html>"
+def page(body, dark=False):
+    return f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body class='{'dark' if dark else ''}'>{body}</body></html>"
 
 
-def img(k):
-    return f"img/{k}.png"
+def row5(top):
+    cells = "".join(f'<div class="dev"><img src="cut/{k}.png"><span>{v}</span></div>' for k, v in DEV.items())
+    return f'<div class="row5" style="top:{top}px">{cells}</div>'
+
+
+def card(k, title, text, tag=""):
+    tg = f'<span class="lbl">{tag}</span>' if tag else ""
+    return f'<div class="card"><div class="ph"><img src="cut/{k}.png"></div><div class="t">{tg}<b>{title}</b>{text}</div></div>'
 
 
 S = {}
-ALL = "".join(f'<img src="{img(k)}">' for k in ("apple", "oura", "whoop", "galaxy", "fitbit"))
 
-ALL_W = ALL.replace("<img ", "<img style='outline:4px solid #fff;outline-offset:-2px' ")
-
-# Одна боль — «трекер правда видит мой цикл?» — и история в 7 сторис.
-
-# 1 — крючок + опрос
+# 1 — крючок: экран тренировки + опрос
 S[1] = page(f"""
-<div class="slab"></div>
+<div class="tile" style="right:-40px;top:300px;width:150px;height:150px;background:var(--blue);transform:rotate(14deg)"></div>
 <div class="pad">
-  <span class="k">вопрос дня</span>
-  <h1>Трекер показывает <em>фазу вашего цикла.</em></h1>
-  <div class="sub" style="font-size:52px;font-weight:700;margin-top:40px">А откуда он её знает?</div>
+  {LOGO}
+  <h1>Тренировка закончилась. <em>Часы говорят:</em></h1>
+  <div style="margin-top:44px;width:600px;background:#000;border:3px solid #2C2F42;border-radius:70px;padding:44px 50px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:24px;letter-spacing:.14em;color:#8A8EA0">АКТИВНЫЕ КАЛОРИИ</div>
+    <div style="margin-top:10px;font-family:'Unbounded',sans-serif;font-weight:800;font-size:120px;color:var(--lime);letter-spacing:-.03em">650<span style="font-size:44px;color:#fff"> ккал</span></div>
+  </div>
+  <div class="sub" style="font-size:44px;font-weight:700;color:#fff">Можно ли этому верить?</div>
 </div>
-<div class="tiles" style="left:84px;top:1080px">{ALL}</div>
-""")
+""", dark=True)
 
-# 2 — разгадка
+# 2 — калории
 S[2] = page(f"""
-<div class="slab"></div>
 <div class="pad">
-  <span class="k">ответ</span>
-  <h1>Чаще всего — <em>из ваших же дат</em></h1>
-  <div class="sub">Apple Watch, Galaxy Watch и Fitbit измеряют температуру и ведут календарь. Но фазу цикла они определяют <b>по датам, которые вы вводите сами</b>, а не по данным тела.</div>
+  {LOGO}
+  <h1>Калории — <em>самая ненадёжная</em> цифра на запястье</h1>
+  <div class="sub">По независимым исследованиям, браслет Fitbit систематически <b>завышает или занижает</b> «сожжённые калории».</div>
 </div>
-<div class="tiles" style="left:84px;top:1180px"><img src="{img('apple')}"><img src="{img('galaxy')}"><img src="{img('fitbit')}"></div>
+<div style="position:absolute;left:84px;right:84px;top:1060px">
+  {card("fitbit", "Если худеете", "не планируйте еду по этой цифре: она может разойтись с реальностью в любую сторону.")}
+</div>
 """)
 
-# 3 — почему это важно
+# 3 — силовые
 S[3] = page(f"""
-<div class="slab"></div>
 <div class="pad">
-  <span class="k">почему это важно</span>
-  <h1>Тело живёт <em>не по календарю</em></h1>
-  <div class="sub">Стресс, перелёт, болезнь, перемены после 40 — цикл сдвигается. Прогноз по прошлым датам этого не увидит и спокойно покажет «фазу», которая уже не совпадает с реальностью.</div>
+  {LOGO}
+  <h1>На силовой <em>ещё сложнее</em></h1>
+  <div class="sub">Штанга, гантели, интервалы — то, где ошибаются даже дорогие устройства.</div>
+</div>
+<div style="position:absolute;left:84px;right:84px;top:820px;display:flex;flex-direction:column;gap:22px">
+  {card("oura", "Кольцо Oura", "плохо считает силовые и активный спорт. Его сильная сторона — сон.")}
+  {card("whoop", "Браслет Whoop", "точность падает на силовых и интенсивных тренировках.")}
 </div>
 """)
 
 # 4 — викторина
 S[4] = page(f"""
-<div class="slab"></div>
+<div class="tile" style="left:-50px;top:1500px;width:200px;height:200px;background:var(--blue);transform:rotate(18deg)"></div>
 <div class="pad">
-  <span class="k">угадаете?</span>
-  <h1>Только один из пяти <em>видит цикл по телу.</em> Какой?</h1>
+  {LOGO}
+  <h1>Чьи часы на тренировке <em>ближе всего к медицинскому</em> оборудованию?</h1>
 </div>
-<div class="tiles" style="left:84px;top:1010px">{ALL}</div>
-""")
+<div style="position:absolute;left:84px;right:84px;top:900px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+  <div class="dev" style="height:430px"><img src="cut/apple.png"><span style="font-size:32px">Apple Watch</span></div>
+  <div class="dev" style="height:430px"><img src="cut/galaxy.png"><span style="font-size:32px">Galaxy Watch</span></div>
+</div>
+""", dark=True)
 
 # 5 — ответ
 S[5] = page(f"""
-<div class="slab" style="height:1000px"></div>
 <div class="pad">
-  <span class="k">правильный ответ</span>
-  <h1><em>Oura Ring</em></h1>
-  <div class="sub">Единственное из пяти устройств, у которого научно подтверждено: оно видит фазы цикла <b>по температуре кожи и ночному пульсу</b>.</div>
+  {LOGO}
+  <h1><em>Galaxy Watch</em> — но с оговоркой</h1>
+  <div class="sub">По пульсу, ЭКГ и составу тела точность близка к клинике. Но исследование небольшое: <b>28 участников</b>, половина — женщины.</div>
 </div>
-<div style="position:absolute;left:84px;right:84px;top:1080px">
-  <div class="row"><img src="{img('oura')}"><div>Oura — фазы цикла по данным тела</div></div>
-  <div class="row"><img src="{img('whoop')}"><div>Whoop сам предупреждает: данные по циклу — <b>не для контрацепции и не для планирования беременности</b></div></div>
+<div style="position:absolute;left:84px;right:84px;top:1000px;display:flex;flex-direction:column;gap:22px">
+  {card("galaxy", "Galaxy Watch", "точно на тренировке, но держит меньше суток.", "ОТВЕТ")}
+  {card("apple", "Apple Watch", "тренировки считает хорошо, есть ЭКГ. Пульс — с разбросом до 7 ударов в минуту.")}
 </div>
 """)
 
-# 6 — поворот: цикл — лишь один вопрос
+# 6 — что выбрать для спорта
 S[6] = page(f"""
-<div class="slab"></div>
 <div class="pad">
-  <span class="k">но это не всё</span>
-  <h1>Лучший для цикла — <em>не значит лучший</em> во всём</h1>
-  <div class="sub">Тот же Oura плохо считает силовые, и у него обязательная подписка. Каждый трекер силён в своём — выбирать стоит под свою задачу.</div>
+  {LOGO}
+  <h1>Так что надеть <em>в зал?</em></h1>
+  <div class="sub">Не «лучшее в мире», а то, что подходит вашей задаче.</div>
 </div>
-<div class="tiles" style="left:84px;top:1180px">{ALL}</div>
+<div style="position:absolute;left:84px;right:84px;top:820px;display:flex;flex-direction:column;gap:22px">
+  {card("apple", "Тренировки и ЭКГ", "Apple Watch на iPhone или Galaxy Watch на Android")}
+  {card("whoop", "Нагрузка и восстановление", "браслет Whoop — но на силовых он ошибается")}
+  {card("oura", "Сон и цикл, а не зал", "кольцо Oura")}
+</div>
+<div style="position:absolute;left:84px;right:84px;top:1690px;font-size:26px;color:var(--sub)">Ни одно из этих устройств не медицинский прибор: они показывают тренды, а не ставят диагноз.</div>
 """)
 
 # 7 — призыв
 S[7] = page(f"""
-<div style="position:absolute;inset:0;background:#7A9BFF"></div>
-<div style="position:absolute;left:-80px;top:1180px;width:1300px;height:900px;background:var(--blue);border-radius:120px;transform:rotate(-8deg)"></div>
+<div style="position:absolute;inset:0;background:var(--blue)"></div>
+<div class="tile" style="right:-30px;top:280px;width:170px;height:170px;background:var(--lime);transform:rotate(14deg)"></div>
+<div class="tile" style="right:150px;top:250px;width:66px;height:66px;background:var(--pink);transform:rotate(-10deg)"></div>
 <div class="pad" style="color:#fff">
-  <h1 style="font-size:74px">Мы разобрали <span style="color:var(--lime)">5 популярных трекеров</span></h1>
-  <div style="margin-top:34px;font-size:38px;line-height:1.35;font-weight:500">По независимым исследованиям и отзывам тех, кто носил их больше года: что меряют точно, сколько стоят с подписками и какой выбрать под вашу цель.</div>
-  <div style="margin-top:40px;font-size:40px;font-weight:800">Разбор — бесплатно в нашем Telegram-сообществе «Холодный душ»</div>
+  <div class="brand" style="color:#fff"><img src="logo.png"><span>MIRANNA · ХОЛОДНЫЙ ДУШ</span></div>
+  <h1 style="color:#fff">Мы разобрали <span style="color:var(--lime)">5 популярных</span> умных часов, колец и браслетов</h1>
+  <div class="sub" style="color:#E6ECFF">По независимым исследованиям и отзывам тех, кто носил их больше года: что меряют точно, сколько стоят с подписками и что выбрать под вашу цель.</div>
+  <div style="margin-top:34px;font-size:40px;font-weight:800">Разбор — бесплатно в нашем Telegram-сообществе «Холодный душ»</div>
 </div>
-<div class="tiles" style="left:84px;top:1290px">{ALL_W}</div>
+{row5(1330)}
 """)
 
 for i, html in S.items():
