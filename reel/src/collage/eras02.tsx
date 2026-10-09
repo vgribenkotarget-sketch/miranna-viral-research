@@ -3,19 +3,21 @@ import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion
 import { loadFont } from "@remotion/fonts";
 import { ArtBox, Captions, CREAM, Cut, Defs, INK, Phrase, Ransom, SAFE, Stamp, Strip } from "./kit";
 import { Her, Props, useF } from "./eras";
-import { Drop, Girl, Head, POSE } from "./girl";
+import { Drop, Girl, POSE } from "./girl";
 
 /*
  * Reel 02 — "how millennials looked for their «ресурс»", 2008 → 2024.
  * Same puppet and cut-paper language as the series, but its own look: a
  * planner page (spiral, dot grid, washi tape) in a different pastel per
  * year instead of newsprint, and its own letter colours and board. Every
- * year is checked: «Секрет» RU edition 2008 (Эксмо); «Ешь, молись, люби»
- * RU premiere 7 Oct 2010; hygge in Collins' top-10 words of 2016; fidget
- * spinner sales peak May 2017; Goop jade-egg settlement Sep 2018 ($145,000;
- * sold to «intensify femininity»); dopamine fasting viral Oct–Nov 2019;
- * pandemic baking 2020; burnout in ICD-11 (occupational phenomenon) from
- * 1 Jan 2022; «bed rotting» on TikTok 2023; nervous-system regulation /
+ * year is checked: «Секрет» RU edition 2008 (Эксмо), Симорон's «красные
+ * трусы на люстре» from the same years; «Ешь, молись, люби» RU premiere
+ * 7 Oct 2010; hygge in Collins' top-10 words of 2016; paid Instagram
+ * «марафоны желаний» 2017–2018 (reviews on otzovik); Goop jade-egg
+ * settlement Sep 2018 ($145,000; sold to «intensify femininity»); dopamine
+ * fasting viral Oct–Nov 2019; pandemic baking 2020; Human Design called a
+ * «модное учение» by Dec 2020 (woman.ru), placed at 2021; burnout in ICD-11
+ * (occupational phenomenon) from 1 Jan 2022; nervous-system regulation /
  * somatic shaking on TikTok 2024.
  */
 
@@ -217,9 +219,32 @@ const WISHES: { at: number; x: number; y: number; r: number; el: React.ReactNode
   },
 ];
 
+/** A three-arm chandelier with red knickers hung on one arm (Симорон). */
+const Chandelier: React.FC<{ frame: number }> = ({ frame }) => {
+  const sw = Math.sin(frame / 6) * 7;
+  return (
+    <>
+      <line x1={800} x2={800} y1={300} y2={560} stroke="#5a5a62" strokeWidth={8} />
+      <Cut d="M 600 600 Q 800 670 1000 600 L 1000 622 Q 800 694 600 622 Z" fill="url(#gold)" edge={6} />
+      <Cut d="M 760 540 L 840 540 L 826 630 L 774 630 Z" fill="url(#gold)" edge={6} />
+      {[600, 800, 1000].map((x) => (
+        <g key={x}>
+          <Cut d={`M ${x - 34} 610 L ${x + 34} 610 L ${x + 22} 546 L ${x - 22} 546 Z`} fill="url(#paperW)" edge={5} />
+          <circle cx={x} cy={536} r={14} fill="#FFE9A8" />
+        </g>
+      ))}
+      <g transform={`translate(990 618) rotate(${10 + sw}) scale(1.7)`}>
+        <Cut d="M -50 0 L 50 0 L 46 30 Q 18 36 10 76 L -10 76 Q -18 36 -46 30 Z" fill="url(#red)" edge={5} />
+        <rect x={-50} y={0} width={100} height={11} fill="#9E1F24" />
+      </g>
+    </>
+  );
+};
+
 export const R2008: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
   const f = useF(len, warp);
+  const lamp = frame >= f(0.67);
   return (
     <Scene02
       year={2008}
@@ -228,9 +253,11 @@ export const R2008: React.FC<Props> = ({ len, warp }) => {
       issue="2008 · закон притяжения"
       headline="визуализировать каждый день!!"
       phrases={[
-        { at: f(0.03), lines: ["«СЕКРЕТ»"] },
-        { at: f(0.2), lines: ["ВИЗУАЛИЗИРУЙ —", "И СБУДЕТСЯ"] },
-        { at: f(0.56), lines: ["КАРТА ЖЕЛАНИЙ", "НА ХОЛОДИЛЬНИКЕ"] },
+        { at: f(0.02), lines: ["«СЕКРЕТ»"] },
+        { at: f(0.135), lines: ["ВИЗУАЛИЗИРУЙ —", "И СБУДЕТСЯ"] },
+        { at: f(0.375), lines: ["КАРТА ЖЕЛАНИЙ", "НА ХОЛОДИЛЬНИКЕ"] },
+        { at: f(0.67), lines: ["И КРАСНЫЕ ТРУСЫ", "НА ЛЮСТРЕ"] },
+        { at: f(0.86), lines: ["НА ВСЯКИЙ", "СЛУЧАЙ"] },
       ]}
     >
       <defs>
@@ -239,24 +266,27 @@ export const R2008: React.FC<Props> = ({ len, warp }) => {
           <circle cx="5.5" cy="5.5" r="2.2" fill="#7FB0D6" />
         </pattern>
       </defs>
-      <Drop at={f(0.1)} dx={-460} dy={0} dr={-8} seed="fridge" cx={270} cy={1040}>
+      <Drop at={f(0.065)} dx={-460} dy={0} dr={-8} seed="fridge" cx={270} cy={1040}>
         <Fridge />
       </Drop>
       {WISHES.map((w, i) => (
-        <Drop key={i} at={f(w.at)} dy={-420} dr={w.r * 3} seed={`w${i}`} cx={w.x} cy={w.y}>
+        <Drop key={i} at={f(w.at * 0.665)} dy={-420} dr={w.r * 3} seed={`w${i}`} cx={w.x} cy={w.y}>
           <g transform={`translate(${w.x} ${w.y}) rotate(${w.r})`}>
             {w.el}
             <circle cx={0} cy={-46} r={11} fill={RED} stroke={CREAM} strokeWidth={4} />
           </g>
         </Drop>
       ))}
+      <Drop at={f(0.68)} dy={-560} dr={4} seed="lamp" cx={800} cy={600}>
+        <Chandelier frame={frame} />
+      </Drop>
       <Her
         x={770}
-        pose={frame >= f(0.3) ? POSE.raise : POSE.stand}
+        pose={frame >= f(0.2) && !lamp ? POSE.raise : POSE.stand}
         outfit={{ top: "url(#pink)", bottom: "url(#jeans)", shoe: "#F4EFE4" }}
-        look={-7}
-        mood={frame >= f(0.56) ? "happy" : "smile"}
-        handR={frame >= f(0.3) ? <Cut d="M -40 -70 L 40 -70 L 40 10 L -40 10 Z" fill="url(#gold)" edge={6} /> : null}
+        look={lamp ? 6 : -7}
+        mood={lamp ? (frame >= f(0.86) ? "skeptic" : "wide") : frame >= f(0.375) ? "happy" : "smile"}
+        handR={frame >= f(0.2) && !lamp ? <Cut d="M -40 -70 L 40 -70 L 40 10 L -40 10 Z" fill="url(#gold)" edge={6} /> : null}
       />
     </Scene02>
   );
@@ -457,66 +487,110 @@ export const R2016: React.FC<Props> = ({ len, warp }) => {
 
 /* ---------------------------------------------------------------- 2017 */
 
-/** A three-lobed fidget spinner, drawn round (0,0), turned by `a` degrees. */
-const Spinner: React.FC<{ a: number; s?: number }> = ({ a, s: k = 1 }) => (
-  <g transform={`scale(${k}) rotate(${a})`}>
-    {[0, 120, 240].map((r) => (
-      <g key={r} transform={`rotate(${r})`}>
-        <Cut d="M -26 -10 L 26 -10 L 30 -70 Q 0 -110 -30 -70 Z" fill="url(#lilac)" edge={5} />
-        <circle cx={0} cy={-78} r={20} fill="#5a5a62" stroke={CREAM} strokeWidth={4} />
-      </g>
+/** The marathon notebook: a header, the day and wishes written in. */
+const Notebook: React.FC<{ day: number; lines: number }> = ({ day, lines }) => (
+  <g transform="rotate(-4 275 870)">
+    <Cut d="M 80 660 L 470 660 L 470 1080 L 80 1080 Z" fill="url(#paperW)" />
+    <rect x={80} y={660} width={390} height={56} fill="#6E4FA6" />
+    <text x={275} y={698} textAnchor="middle" fontFamily="Golos" fontWeight={800} fontSize={28} fill={CREAM}>
+      МАРАФОН ЖЕЛАНИЙ
+    </text>
+    {[0, 1, 2, 3, 4].map((i) => (
+      <line key={i} x1={104} x2={446} y1={830 + i * 56} y2={830 + i * 56} stroke="#B9C6DA" strokeWidth={3} />
     ))}
-    <circle r={26} fill="url(#mustard)" stroke={CREAM} strokeWidth={5} />
+    <text x={110} y={774} fontFamily={HAND} fontSize={44} fill="#5A3D8F">
+      день {day}
+    </text>
+    {["хочу машину", "хочу в Париж", "хочу любви"].slice(0, lines).map((t, i) => (
+      <text key={t} x={112} y={822 + i * 56} fontFamily={HAND} fontSize={40} fill={INK}>
+        {i + 1}. {t}
+      </text>
+    ))}
   </g>
 );
 
-const Meeting: React.FC = () => (
-  <>
-    <Cut d="M 80 680 L 470 680 L 470 980 L 80 980 Z" fill="url(#paperW)" />
-    <text x={275} y={736} textAnchor="middle" fontFamily="PTSerif" fontWeight={700} fontSize={36} fill={INK}>
-      СОВЕЩАНИЕ 14:00
+/** The marathon chat: reports going in. */
+const ChatPhone: React.FC<{ n: number }> = ({ n }) => (
+  <g transform="rotate(5 275 870)">
+    <Cut d="M 130 640 Q 130 620 150 620 L 400 620 Q 420 620 420 640 L 420 1100 Q 420 1120 400 1120 L 150 1120 Q 130 1120 130 1100 Z" fill="#1A1A1A" />
+    <rect x={148} y={646} width={254} height={450} fill="#EFE9F7" />
+    <rect x={148} y={646} width={254} height={54} fill="#6E4FA6" />
+    <text x={275} y={682} textAnchor="middle" fontFamily="Golos" fontWeight={800} fontSize={24} fill={CREAM}>
+      ЧАТ МАРАФОНА
     </text>
-    {[0, 1, 2, 3].map((i) => (
-      <rect key={i} x={130 + i * 80} y={940 - (i + 1) * 40 - (i % 2) * 30} width={50} height={(i + 1) * 40 + (i % 2) * 30} fill={["#B9A6DD", "#F4B69C", "#9ED9C2", "#E7C65A"][i]} />
+    {["день 7: готово", "спасибо, Вселенная", "отчёт сдан"].slice(0, n).map((t, i) => (
+      <g key={t}>
+        <rect x={162} y={730 + i * 110} width={228} height={74} rx={18} fill={i % 2 ? "#FBF7EE" : "#C9F0D6"} />
+        <text x={174} y={776 + i * 110} fontFamily={HAND} fontSize={i === 1 ? 22 : 28} fill={INK}>
+          {t}
+        </text>
+        <path d={`M ${356} ${790 + i * 110} l 8 8 l 16 -18`} stroke="#2E8C5A" strokeWidth={5} fill="none" strokeLinecap="round" />
+      </g>
     ))}
-    <line x1={110} x2={450} y1={942} y2={942} stroke={INK} strokeWidth={4} />
-  </>
+  </g>
 );
+
+const Star: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <Cut d="M 0 -40 L 11 -12 L 40 -12 L 17 6 L 26 36 L 0 18 L -26 36 L -17 6 L -40 -12 L -11 -12 Z" fill="url(#gold)" edge={5} />
+  </g>
+);
+
+const STARS = [
+  [600, 640, 0.9],
+  [960, 600, 1.1],
+  [1000, 820, 0.7],
+  [560, 860, 0.6],
+  [870, 500, 0.8],
+];
 
 export const R2017: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
   const f = useF(len, warp);
-  const spin = frame >= f(0.2) ? (frame - f(0.2)) * 37 : 0;
+  const writing = frame >= f(0.28) && frame < f(0.56);
+  const thanking = frame >= f(0.56) && frame < f(0.77);
+  const chat = frame >= f(0.77);
+  const day = Math.min(9, 1 + Math.max(0, Math.floor((frame - f(0.1)) / 14)));
+  const lines = frame >= f(0.48) ? 3 : frame >= f(0.4) ? 2 : frame >= f(0.32) ? 1 : 0;
+  const pen = <Cut d="M -6 -80 L 6 -80 L 6 6 L 0 20 L -6 6 Z" fill="url(#lilac)" edge={4} />;
+  const phone = <rect x={-22} y={-74} width={44} height={78} rx={8} fill="#1A1A1A" stroke={CREAM} strokeWidth={4} />;
   return (
     <Scene02
       year={2017}
       tint="#CFE8DA"
-      title="антистресс"
-      issue="май 2017 · все крутят"
-      headline="купить ещё один, светящийся"
+      title="марафон"
+      issue="2017 · поток открыт"
+      headline="сдать отчёт до 23:59"
       phrases={[
-        { at: f(0.03), lines: ["СПИННЕР"] },
-        { at: f(0.26), lines: ["КРУТИМ ОТ СТРЕССА"] },
-        { at: f(0.6), lines: ["ПРЯМО", "НА СОВЕЩАНИИ"] },
+        { at: f(0.02), lines: ["МАРАФОН ЖЕЛАНИЙ"] },
+        { at: f(0.2), lines: ["ПЛАТИМ —"] },
+        { at: f(0.28), lines: ["И КАЖДЫЙ ДЕНЬ", "ПИШЕМ ЖЕЛАНИЯ"] },
+        { at: f(0.56), lines: ["БЛАГОДАРИМ", "ВСЕЛЕННУЮ"] },
+        { at: f(0.77), lines: ["И ОТЧИТЫВАЕМСЯ", "В ЧАТЕ"] },
       ]}
+      html={<Stamp text="ОПЛАЧЕНО" at={f(0.2)} top={1130} left={90} rot={-7} size={58} />}
     >
-      <Drop at={f(0.08)} dy={-500} dr={30} seed="spin17" cx={275} cy={1230}>
-        <g transform="translate(275 1230)">
-          <Spinner a={spin} s={1.6} />
-        </g>
+      <Drop at={f(0.08)} dx={-460} dy={0} dr={-10} seed="note17" cx={275} cy={870} until={f(0.77)}>
+        <Notebook day={day} lines={lines} />
       </Drop>
-      {frame >= f(0.58) && (
-        <Drop at={f(0.58)} dx={-460} dy={0} dr={-10} seed="meet" cx={275} cy={830}>
-          <Meeting />
+      {chat && (
+        <Drop at={f(0.77)} dx={-460} dy={0} dr={-10} seed="chat17" cx={275} cy={870}>
+          <ChatPhone n={Math.min(3, 1 + Math.floor((frame - f(0.77)) / 14))} />
         </Drop>
       )}
+      {frame >= f(0.56) &&
+        STARS.map(([x, y, s], i) => (
+          <Drop key={i} at={f(0.57 + i * 0.03)} dy={-400} dr={40} seed={`st${i}`} cx={x} cy={y}>
+            <Star x={x} y={y} s={s} />
+          </Drop>
+        ))}
       <Her
         x={770}
-        pose={frame >= f(0.26) ? POSE.hold : POSE.stand}
+        pose={thanking ? POSE.shrug : writing || chat ? POSE.hold : POSE.stand}
         outfit={{ top: "url(#beige)", bottom: "url(#black)", shoe: "#1A1A1A" }}
-        look={frame >= f(0.26) ? 6 : -7}
-        mood={frame >= f(0.6) ? "skeptic" : "smile"}
-        handR={frame >= f(0.26) ? <Spinner a={spin * 1.3} s={0.6} /> : null}
+        look={thanking ? 0 : -7}
+        mood={thanking ? "happy" : "smile"}
+        handR={writing ? pen : chat ? phone : null}
       />
     </Scene02>
   );
@@ -861,44 +935,73 @@ export const R2024: React.FC<Props> = ({ len, warp }) => {
   );
 };
 
-/* ---------------------------------------------------------------- 2023 */
+/* ---------------------------------------------------------------- 2021 */
 
-export const R2023: React.FC<Props> = ({ len, warp }) => {
+/** A Human Design bodygraph: nine centres, defined ones coloured. The
+ * sacral is left white — that is what makes a «проектор». */
+const Bodygraph: React.FC<{ on: number }> = ({ on }) => {
+  const C: [string, string][] = [
+    ["M 275 690 L 315 744 L 235 744 Z", "#E7C65A"], // head
+    ["M 235 762 L 315 762 L 275 816 Z", "#9ED9C2"], // ajna
+    ["M 245 840 L 305 840 L 305 900 L 245 900 Z", "#F4B69C"], // throat
+    ["M 275 922 L 317 964 L 275 1006 L 233 964 Z", "#E7C65A"], // G
+    ["M 140 1020 L 196 1060 L 140 1100 Z", "#B9A6DD"], // spleen
+    ["M 410 1020 L 354 1060 L 410 1100 Z", "#FBF7EE"], // solar plexus
+    ["M 330 990 L 372 1000 L 346 1030 Z", "#FBF7EE"], // ego
+    ["M 245 1040 L 305 1040 L 305 1100 L 245 1100 Z", "#FBF7EE"], // sacral
+    ["M 245 1126 L 305 1126 L 305 1186 L 245 1186 Z", "#C8322B"], // root
+  ];
+  return (
+    <>
+      <Cut d="M 90 650 L 460 650 L 460 1220 L 90 1220 Z" fill="url(#paperW)" />
+      <path d="M 275 744 L 275 762 M 275 816 L 275 840 M 275 900 L 275 922 M 196 1060 L 275 1006 M 168 1040 L 245 880 M 275 1006 L 275 1040 M 275 1100 L 275 1126 M 168 1090 L 245 1150" stroke="#8F8676" strokeWidth={6} fill="none" />
+      {C.map(([d, c], i) => (
+        <path key={i} d={d} fill={i < on ? c : "#FBF7EE"} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      ))}
+    </>
+  );
+};
+
+const Hourglass: React.FC<{ step: number }> = ({ step }) => (
+  <g transform={`rotate(${step % 2 ? -4 : 4}) scale(1.5)`}>
+    <rect x={-34} y={-96} width={68} height={10} fill="url(#wood)" />
+    <rect x={-34} y={0} width={68} height={10} fill="url(#wood)" />
+    <path d="M -26 -86 L 26 -86 L 4 -46 L 26 0 L -26 0 L -4 -46 Z" fill="#E6F2F8" stroke={INK} strokeWidth={3} />
+    <path d="M -16 -76 L 16 -76 L 4 -52 L -4 -52 Z" fill="#E7C65A" />
+    <path d="M -18 0 L 0 -16 L 18 0 Z" fill="#E7C65A" />
+  </g>
+);
+
+export const R2021: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
   const f = useF(len, warp);
-  const glow = Math.floor(frame / 6) % 2;
+  const on = Math.max(0, Math.min(9, Math.floor((frame - f(0.08)) / 3)));
+  const waiting = frame >= f(0.63);
   return (
     <Scene02
-      year={2023}
+      year={2021}
       tint="#F2D3DE"
-      title="выходные"
-      issue="лето 2023 · тренды"
-      headline="план: лежать. выполнено"
+      title="самопознание"
+      issue="2021 · узнай свой тип"
+      headline="мне нельзя инициировать, извините"
       phrases={[
-        { at: f(0.03), lines: ["ВЕСЬ ВЫХОДНОЙ", "ЛЕЖИМ В КРОВАТИ"] },
-        { at: f(0.5), lines: ["ТЕПЕРЬ ЭТО", "«БЕД-РОТТИНГ»"] },
+        { at: f(0.02), lines: ["ДИЗАЙН ЧЕЛОВЕКА"] },
+        { at: f(0.27), lines: ["УЗНАЛИ, ЧТО МЫ —", "ПРОЕКТОРЫ"] },
+        { at: f(0.63), lines: ["ТЕПЕРЬ ЖДЁМ", "ПРИГЛАШЕНИЯ"] },
       ]}
-      html={<Stamp text="BED ROTTING" at={f(0.56)} top={760} left={300} rot={-8} size={50} />}
+      html={<Stamp text="ПРОЕКТОР" at={f(0.3)} top={1150} left={110} rot={-8} size={58} />}
     >
-      {/* bed */}
-      <Cut d="M 90 1180 L 140 1180 L 140 1480 L 90 1480 Z" fill="url(#wood)" />
-      <Cut d="M 140 1300 L 990 1300 L 990 1440 L 140 1440 Z" fill="url(#wood)" />
-      <Cut d="M 150 1230 Q 150 1200 190 1200 L 330 1200 Q 360 1200 360 1240 L 360 1300 L 150 1300 Z" fill="url(#paperW)" />
-      {/* the heroine, lying on her side: head on the pillow */}
-      <g transform="translate(262 1196) rotate(-72) scale(0.62) translate(-770 -842)">
-        <Head look={0} mood={frame >= f(0.5) ? "tired" : "smile"} />
-      </g>
-      {/* blanket over the rest */}
-      <Cut d="M 330 1220 Q 520 1150 760 1200 Q 960 1210 980 1300 L 340 1310 Z" fill="url(#lilac)" />
-      {/* phone glow and snacks */}
-      <rect x={350} y={1150} width={46} height={80} rx={8} fill="#1A1A1A" transform="rotate(-20 373 1190)" />
-      <rect x={356} y={1158} width={34} height={60} fill={glow ? "#9FE2FF" : "#CFF0FF"} transform="rotate(-20 373 1190)" />
-      <Drop at={f(0.3)} dy={-500} dr={14} seed="chips" cx={820} cy={1150}>
-        <Cut d="M 760 1060 L 880 1060 L 870 1220 L 770 1220 Z" fill="url(#gold)" />
-        <text x={820} y={1150} textAnchor="middle" fontFamily="RubikMono" fontSize={26} fill={RED}>
-          ЧИПСЫ
-        </text>
+      <Drop at={f(0.06)} dx={-460} dy={0} dr={-10} seed="bg21" cx={275} cy={930}>
+        <Bodygraph on={on} />
       </Drop>
+      <Her
+        x={770}
+        pose={waiting ? POSE.hold : POSE.stand}
+        outfit={{ top: "url(#coral)", bottom: "url(#jeans)", shoe: "#F4EFE4" }}
+        look={waiting ? 6 : -7}
+        mood={waiting ? "skeptic" : frame >= f(0.27) ? "wide" : "smile"}
+        handR={waiting ? <Hourglass step={Math.floor(frame / 8)} /> : null}
+      />
     </Scene02>
   );
 };

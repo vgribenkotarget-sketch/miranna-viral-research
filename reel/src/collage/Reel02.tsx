@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Captions, CREAM, Cut, LetterPalette } from "./kit";
 import { BOARD, BoardBox, boardPt, Cam, camAt, FULL, Hook, Key, makeBoard, STOP_R } from "./Map";
-import { Final02, PALETTE_02, Planner, R2008, R2010, R2016, R2017, R2018, R2019, R2020, R2022, R2023, R2024 } from "./eras02";
+import { Final02, PALETTE_02, Planner, R2008, R2010, R2016, R2017, R2018, R2019, R2020, R2021, R2022, R2024 } from "./eras02";
 
 /*
  * Reel 02 — "how millennials looked for their «ресурс»", 2008 → 2024.
@@ -13,7 +13,7 @@ import { Final02, PALETTE_02, Planner, R2008, R2010, R2016, R2017, R2018, R2019,
  * «Холодный душ». Scene lengths from reels/r2v2-voice.txt at 3.9 syll/s.
  */
 
-const YEARS = [2008, 2010, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024];
+const YEARS = [2008, 2010, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2024];
 
 const icon = (year: number): React.ReactNode => {
   switch (year) {
@@ -41,13 +41,12 @@ const icon = (year: number): React.ReactNode => {
           <Cut d="M 0 -46 Q 14 -26 0 -14 Q -14 -26 0 -46 Z" fill="url(#glow)" edge={4} />
         </>
       );
-    case 2017: // spinner
+    case 2017: // marathon notebook with a star
       return (
         <>
-          {[0, 120, 240].map((r) => (
-            <circle key={r} cx={0} cy={-26} r={16} fill="#6E4FA6" transform={`rotate(${r})`} />
-          ))}
-          <circle r={14} fill="#E7C65A" />
+          <Cut d="M -34 -44 L 34 -44 L 34 44 L -34 44 Z" fill="url(#paperW)" edge={5} />
+          <rect x={-34} y={-44} width={68} height={18} fill="#6E4FA6" />
+          <path d="M 0 -14 L 7 2 L 24 2 L 10 12 L 15 30 L 0 20 L -15 30 L -10 12 L -24 2 L -7 2 Z" fill="#E7C65A" stroke="#2B251D" strokeWidth={3} />
         </>
       );
     case 2018: // jade egg
@@ -70,12 +69,12 @@ const icon = (year: number): React.ReactNode => {
           <rect x={-18} y={24} width={36} height={12} fill="#C8322B" />
         </>
       );
-    case 2023: // bed
+    case 2021: // bodygraph
       return (
         <>
-          <Cut d="M -46 10 L 46 10 L 46 30 L -46 30 Z" fill="url(#wood)" edge={4} />
-          <Cut d="M -40 -16 L 40 -16 L 40 12 L -40 12 Z" fill="url(#lilac)" edge={4} />
-          <circle cx={-26} cy={-20} r={12} fill="url(#skin)" />
+          <path d="M 0 -48 L 20 -22 L -20 -22 Z" fill="#E7C65A" stroke="#2B251D" strokeWidth={3} />
+          <path d="M 0 -12 L 20 8 L 0 28 L -20 8 Z" fill="#F4B69C" stroke="#2B251D" strokeWidth={3} />
+          <rect x={-14} y={32} width={28} height={18} fill="#C8322B" stroke="#2B251D" strokeWidth={3} />
         </>
       );
     case 2024: // hum waves
@@ -102,8 +101,8 @@ const HOOK = 176;
 const ZOOM = 18;
 const GAP = 16;
 /** Frames per year, from the syllable count of its voice line. */
-const LENS = [234, 244, 188, 167, 359, 311, 223, 223, 203, 190];
-const ERAS: React.FC<{ len: number }>[] = [R2008, R2010, R2016, R2017, R2018, R2019, R2020, R2022, R2023, R2024];
+const LENS = [352, 244, 188, 303, 359, 311, 223, 218, 223, 190];
+const ERAS: React.FC<{ len: number }>[] = [R2008, R2010, R2016, R2017, R2018, R2019, R2020, R2021, R2022, R2024];
 
 const START: number[] = [];
 LENS.forEach((len, i) => START.push(i === 0 ? HOOK + ZOOM : START[i - 1] + LENS[i - 1] + GAP));
