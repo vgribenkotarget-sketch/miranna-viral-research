@@ -38,88 +38,75 @@ def img(k):
 
 
 S = {}
+ALL = "".join(f'<img src="{img(k)}">' for k in ("apple", "oura", "whoop", "galaxy", "fitbit"))
+
+# Одна боль — «трекер правда видит мой цикл?» — и история в 7 сторис.
 
 # 1 — крючок + опрос
 S[1] = page(f"""
 <div class="slab"></div>
 <div class="pad">
-  <span class="k">трекеры · честно</span>
-  <h1>Носите трекер, но <em>не уверены,</em> можно ли ему верить?</h1>
-  <div class="sub">Сон, стресс, цикл, калории — какие цифры правда что-то значат, а какие нет.</div>
+  <span class="k">вопрос дня</span>
+  <h1>Трекер показывает <em>фазу вашего цикла.</em></h1>
+  <div class="sub" style="font-size:52px;font-weight:700;margin-top:40px">А откуда он её знает?</div>
 </div>
-<div class="tiles" style="left:84px;top:1080px">
-  <img src="{img('apple')}"><img src="{img('oura')}"><img src="{img('whoop')}"><img src="{img('galaxy')}"><img src="{img('fitbit')}">
-</div>
+<div class="tiles" style="left:84px;top:1080px">{ALL}</div>
 """)
 
-# 2 — сон и стресс расходятся с самочувствием
+# 2 — разгадка
 S[2] = page(f"""
 <div class="slab"></div>
 <div class="pad">
-  <span class="k">знакомо?</span>
-  <h1>Кольцо пишет: <em>«стресс высокий».</em> А вы спокойны</h1>
-  <div class="sub">Это одна из самых частых жалоб тех, кто носит Oura больше года: оценка стресса <b>часто расходится</b> с тем, что чувствуешь.</div>
+  <span class="k">ответ</span>
+  <h1>Чаще всего — <em>из ваших же дат</em></h1>
+  <div class="sub">Apple Watch, Galaxy Watch и Fitbit измеряют температуру и ведут календарь. Но фазу цикла они определяют <b>по датам, которые вы вводите сами</b>, а не по данным тела.</div>
 </div>
-<div style="position:absolute;left:84px;right:84px;top:1150px" class="card">
-  В разборе — <b>что каждое устройство меряет точно, а где ошибается</b>. По независимым исследованиям, а не по рекламе.
-</div>
+<div class="tiles" style="left:84px;top:1180px"><img src="{img('apple')}"><img src="{img('galaxy')}"><img src="{img('fitbit')}"></div>
 """)
 
-# 3 — цикл, викторина
+# 3 — почему это важно
 S[3] = page(f"""
 <div class="slab"></div>
 <div class="pad">
-  <span class="k">тест на 5 секунд</span>
-  <h1>Сколько из 5 трекеров <em>видят ваш цикл</em> по данным тела?</h1>
-  <div class="sub">А не по датам, которые вы ввели в календарь сами.</div>
-</div>
-<div class="tiles" style="left:84px;top:1060px">
-  <img src="{img('apple')}"><img src="{img('oura')}"><img src="{img('whoop')}"><img src="{img('galaxy')}"><img src="{img('fitbit')}">
+  <span class="k">почему это важно</span>
+  <h1>Тело живёт <em>не по календарю</em></h1>
+  <div class="sub">Стресс, перелёт, болезнь, перемены после 40 — цикл сдвигается. Прогноз по прошлым датам этого не увидит и спокойно покажет «фазу», которая уже не совпадает с реальностью.</div>
 </div>
 """)
 
-# 4 — подписки
+# 4 — викторина
 S[4] = page(f"""
-<div class="slab" style="height:900px"></div>
-<div class="pad">
-  <span class="k">о чём молчит ценник</span>
-  <h1>Купили браслет — <em>а платить</em> только начинаете</h1>
-</div>
-<div style="position:absolute;left:84px;right:84px;top:860px">
-  <div class="row"><img src="{img('whoop')}"><div><b>Whoop</b> — браслет $0, но подписка $200–360 в год</div></div>
-  <div class="row"><img src="{img('oura')}"><div><b>Oura</b> — кольцо $349–499 и подписка $6 в месяц, без неё — только основные показатели</div></div>
-  <div class="row"><img src="{img('fitbit')}"><div><b>Fitbit</b> — часть функций за $10 в месяц</div></div>
-  <div class="hint" style="margin-top:22px">Цены ориентировочные, 2026. В России подписки Oura и Whoop оплачиваются только зарубежной картой.</div>
-</div>
-""")
-
-# 5 — силовые и калории
-S[5] = page(f"""
 <div class="slab"></div>
 <div class="pad">
-  <span class="k">для тех, кто в зале</span>
-  <h1>Час силовой, а трекер <em>почти не заметил</em></h1>
-  <div class="sub"><b>Oura</b> плохо считает силовые и активный спорт, <b>Whoop</b> ошибается на интенсивных тренировках. А «сожжённые калории» у <b>Fitbit</b> систематически врут — не опирайтесь на них, если худеете.</div>
+  <span class="k">угадаете?</span>
+  <h1>Только один из пяти <em>видит цикл по телу.</em> Какой?</h1>
 </div>
-<div class="tiles" style="left:84px;top:1170px">
-  <img src="{img('oura')}"><img src="{img('whoop')}"><img src="{img('fitbit')}">
+<div class="tiles" style="left:84px;top:1010px">{ALL}</div>
+""")
+
+# 5 — ответ
+S[5] = page(f"""
+<div class="slab" style="height:1000px"></div>
+<div class="pad">
+  <span class="k">правильный ответ</span>
+  <h1><em>Oura Ring</em></h1>
+  <div class="sub">Единственное из пяти устройств, у которого научно подтверждено: оно видит фазы цикла <b>по температуре кожи и ночному пульсу</b>.</div>
+</div>
+<div style="position:absolute;left:84px;right:84px;top:1080px">
+  <div class="row"><img src="{img('oura')}"><div>Oura — фазы цикла по данным тела</div></div>
+  <div class="row"><img src="{img('whoop')}"><div>Whoop сам предупреждает: данные по циклу — <b>не для контрацепции и не для планирования беременности</b></div></div>
 </div>
 """)
 
-# 6 — купила и бросила → выбор под цель
+# 6 — поворот: цикл — лишь один вопрос
 S[6] = page(f"""
-<div class="slab" style="height:820px"></div>
+<div class="slab"></div>
 <div class="pad">
-  <span class="k">купила и бросила</span>
-  <h1>Через год трекер <em>лежит в ящике?</em></h1>
-  <div class="sub">Обычно не потому, что он плохой, а потому, что выбран не под вашу задачу.</div>
+  <span class="k">но это не всё</span>
+  <h1>Лучший для цикла — <em>не значит лучший</em> во всём</h1>
+  <div class="sub">Тот же Oura плохо считает силовые, и у него обязательная подписка. Каждый трекер силён в своём — выбирать стоит под свою задачу.</div>
 </div>
-<div style="position:absolute;left:84px;right:84px;top:900px">
-  <div class="row"><img src="{img('oura')}"><div><b>Цикл, сон, восстановление</b> — Oura Ring</div></div>
-  <div class="row"><img src="{img('apple')}"><div><b>Спорт и восстановление</b> — Whoop или Apple Watch</div></div>
-  <div class="row"><img src="{img('galaxy')}"><div><b>Всё в одном</b> — Apple Watch на iPhone, Galaxy Watch на Android</div></div>
-  <div class="row"><img src="{img('fitbit')}"><div><b>Минимальный бюджет</b> — Fitbit, но без веры в калории</div></div>
-</div>
+<div class="tiles" style="left:84px;top:1180px">{ALL}</div>
 """)
 
 # 7 — призыв
@@ -127,16 +114,11 @@ S[7] = page(f"""
 <div style="position:absolute;inset:0;background:#7A9BFF"></div>
 <div style="position:absolute;left:-80px;top:1180px;width:1300px;height:900px;background:var(--blue);border-radius:120px;transform:rotate(-8deg)"></div>
 <div class="pad" style="color:#fff">
-  <h1 style="font-size:76px">Полный разбор — <span style="color:var(--lime)">бесплатно</span> в «Холодном душе»</h1>
-  <div style="margin-top:40px;font-size:36px;line-height:1.5;font-weight:500">
-    ● сравнительная таблица всех пяти<br>
-    ● что каждое меряет точно, а где ошибается<br>
-    ● цены с учётом подписок<br>
-    ● какой трекер под какую цель<br>
-    ● ссылки на все исследования
-  </div>
+  <h1 style="font-size:74px">Мы разобрали <span style="color:var(--lime)">5 популярных трекеров</span></h1>
+  <div style="margin-top:34px;font-size:38px;line-height:1.35;font-weight:500">По независимым исследованиям и отзывам тех, кто носил их больше года: что меряют точно, сколько стоят с подписками и какой выбрать под вашу цель.</div>
+  <div style="margin-top:40px;font-size:40px;font-weight:800">Разбор — бесплатно в нашем Telegram-сообществе «Холодный душ»</div>
 </div>
-<div style="position:absolute;left:84px;top:1260px;color:#fff;font-size:34px;font-weight:600">Ссылка — по кнопке ниже 👇</div>
+<div class="tiles" style="left:84px;top:1290px">{ALL.replace("<img ", "<img style=\"outline:4px solid #fff;outline-offset:-1px\" ")}</div>
 """)
 
 for i, html in S.items():
