@@ -40,6 +40,8 @@ def img(k):
 S = {}
 ALL = "".join(f'<img src="{img(k)}">' for k in ("apple", "oura", "whoop", "galaxy", "fitbit"))
 
+ALL_W = ALL.replace("<img ", "<img style='outline:4px solid #fff;outline-offset:-2px' ")
+
 # Одна боль — «трекер правда видит мой цикл?» — и история в 7 сторис.
 
 # 1 — крючок + опрос
@@ -118,7 +120,7 @@ S[7] = page(f"""
   <div style="margin-top:34px;font-size:38px;line-height:1.35;font-weight:500">По независимым исследованиям и отзывам тех, кто носил их больше года: что меряют точно, сколько стоят с подписками и какой выбрать под вашу цель.</div>
   <div style="margin-top:40px;font-size:40px;font-weight:800">Разбор — бесплатно в нашем Telegram-сообществе «Холодный душ»</div>
 </div>
-<div class="tiles" style="left:84px;top:1290px">{ALL.replace("<img ", "<img style=\"outline:4px solid #fff;outline-offset:-1px\" ")}</div>
+<div class="tiles" style="left:84px;top:1290px">{ALL_W}</div>
 """)
 
 for i, html in S.items():
