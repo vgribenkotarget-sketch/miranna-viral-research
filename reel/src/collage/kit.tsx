@@ -1,4 +1,4 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { loadFont } from "@remotion/fonts";
 import { Img, random, staticFile, useCurrentFrame } from "remotion";
 
@@ -304,7 +304,11 @@ const Grain: React.FC = () => {
 
 /* ---------------------------------------------------------- ransom note */
 
-const LETTER_STYLES = [
+export type LetterStyle = { bg: string; fg: string };
+/** Reels can swap the cut-letter colours to set themselves apart within the series. */
+export const LetterPalette = createContext<LetterStyle[] | null>(null);
+
+const LETTER_STYLES: LetterStyle[] = [
   { bg: "#F2C230", fg: "#1A1A1A" },
   { bg: "#C8322B", fg: "#F4EFE4" },
   { bg: "#2B4C9B", fg: "#F4EFE4" },
@@ -344,6 +348,7 @@ export const Ransom: React.FC<{
   style?: React.CSSProperties;
 }> = ({ lines, at, rate = 2, size, seed, style }) => {
   const frame = useCurrentFrame();
+  const palette = useContext(LetterPalette) ?? LETTER_STYLES;
   let n = 0;
   return (
     <div style={{ position: "absolute", display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.12, ...style }}>
@@ -355,7 +360,7 @@ export const Ransom: React.FC<{
             const landed = at + i * rate;
             if (frame < landed) return <div key={ci} style={{ visibility: "hidden", width: size * 0.7 }} />;
             const k = `${seed}-${i}`;
-            const st = LETTER_STYLES[Math.floor(random(`${k}c`) * LETTER_STYLES.length)];
+            const st = palette[Math.floor(random(`${k}c`) * palette.length)];
             const ft = LETTER_FONTS[Math.floor(random(`${k}f`) * LETTER_FONTS.length)];
             const sz = size * ft.scale * (0.86 + random(`${k}s`) * 0.24);
             const rot = (random(`${k}r`) * 2 - 1) * 7;

@@ -177,12 +177,16 @@ const Token: React.FC<{ x: number; y: number; lift: number }> = ({ x, y, lift })
 /* ---- the whole board as one page ------------------------------------- */
 
 /** A board for any list of years: stops spread evenly along the route. */
-export const makeBoard = (years: number[], icon: IconFn) => {
+export type BoardLook = { sheet: [string, string]; route: string; cells: string[] };
+const LOOK01: BoardLook = { sheet: ["#9CC6E4", "#7FB0D6"], route: "#2B4C9B", cells: CELL_COLORS };
+
+export const makeBoard = (years: number[], icon: IconFn, look: BoardLook = LOOK01) => {
   const stopS = years.map((_, i) => (i * LENGTH) / (years.length - 1));
   const stops = stopS.map(at);
   const cells = Array.from({ length: Math.floor(LENGTH / CELL_STEP) + 1 }, (_, i) => i * CELL_STEP)
     .filter((s) => stopS.every((ss) => Math.abs(ss - s) > STOP_R + 26))
-    .map((s, i) => ({ s, ...at(s), color: CELL_COLORS[i % CELL_COLORS.length] }));
+    .map((s, i) => ({ s, ...at(s), color: look.cells[i % look.cells.length] }));
+  const sky = `sky-${look.sheet[0].slice(1)}`;
   const before = (i: number) => cells.filter((c) => c.s < stopS[i]).length;
 
   /** Frame-driven reveal: cells lay down one per frame from `from`. */
@@ -198,20 +202,20 @@ export const makeBoard = (years: number[], icon: IconFn) => {
       <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
         <Defs />
         <defs>
-          <pattern id="sky" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="11" height="11" fill="#9CC6E4" />
-            <circle cx="5.5" cy="5.5" r="2.2" fill="#7FB0D6" />
+          <pattern id={sky} width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="11" height="11" fill={look.sheet[0]} />
+            <circle cx="5.5" cy="5.5" r="2.2" fill={look.sheet[1]} />
           </pattern>
         </defs>
         {/* The board sheet, torn out of a kids' magazine and pasted on the news page. */}
         <g transform={`rotate(-1.2 540 1210) translate(${wob("sheet", s, 1)} 0)`}>
           <Cut
             d="M 34 590 L 180 604 L 330 586 L 520 600 L 700 588 L 880 602 L 1046 592 L 1052 1830 L 860 1818 L 640 1834 L 420 1820 L 220 1836 L 28 1824 Z"
-            fill="url(#sky)"
+            fill={`url(#${sky})`}
             edge={12}
           />
         </g>
-        <path d={route} stroke="#2B4C9B" strokeWidth={72} fill="none" strokeLinejoin="round" opacity={0.28} />
+        <path d={route} stroke={look.route} strokeWidth={72} fill="none" strokeLinejoin="round" opacity={0.28} />
         {cells.map((c, i) =>
           i < laid ? (
             <g key={i} transform={`translate(${c.x} ${c.y}) rotate(${c.a + wob(`c${i}`, 0, 5)})`}>

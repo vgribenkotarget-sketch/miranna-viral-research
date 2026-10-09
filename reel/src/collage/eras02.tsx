@@ -1,23 +1,142 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { CREAM, Cut, Defs, INK, Newsprint, PAPER, Ransom, Stamp, Strip } from "./kit";
-import { Her, Props, Scene, useF } from "./eras";
-import { Drop, Girl, POSE } from "./girl";
+import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
+import { loadFont } from "@remotion/fonts";
+import { ArtBox, Captions, CREAM, Cut, Defs, INK, Phrase, Ransom, SAFE, Stamp, Strip } from "./kit";
+import { Her, Props, useF } from "./eras";
+import { Drop, Girl, Head, POSE } from "./girl";
 
 /*
- * Reel 02 — "how millennials looked for their «ресурс»", 2008 → 2026.
- * Same page language as reel 01: one newspaper page per year, heroine and
- * props as paper cut-outs, the voice line as ransom captions. Every year
- * is checked: «Секрет» RU edition 2008 (Эксмо); «Ешь, молись, люби» RU
- * premiere 7 Oct 2010; «Hygge» RU edition Jan 2017 / Collins top-10 2016;
- * «Тонкое искусство пофигизма» RU 2017 (Альпина); Goop jade-egg settlement
- * Sep 2018 ($145,000; the egg was sold to «intensify femininity»);
- * dopamine fasting went viral Oct–Nov 2019; pandemic baking 2020; burnout
- * in ICD-11 (occupational phenomenon) from 1 Jan 2022; nervous-system
- * regulation / somatic shaking on TikTok 2024; dopamine menu summer 2024.
+ * Reel 02 — "how millennials looked for their «ресурс»", 2008 → 2024.
+ * Same puppet and cut-paper language as the series, but its own look: a
+ * planner page (spiral, dot grid, washi tape) in a different pastel per
+ * year instead of newsprint, and its own letter colours and board. Every
+ * year is checked: «Секрет» RU edition 2008 (Эксмо); «Ешь, молись, люби»
+ * RU premiere 7 Oct 2010; hygge in Collins' top-10 words of 2016; fidget
+ * spinner sales peak May 2017; Goop jade-egg settlement Sep 2018 ($145,000;
+ * sold to «intensify femininity»); dopamine fasting viral Oct–Nov 2019;
+ * pandemic baking 2020; burnout in ICD-11 (occupational phenomenon) from
+ * 1 Jan 2022; «bed rotting» on TikTok 2023; nervous-system regulation /
+ * somatic shaking on TikTok 2024.
  */
 
 const RED = "#C8322B";
+
+loadFont({ family: "Pangolin", url: staticFile("fonts/pangolin-cyr.woff2"), unicodeRange: "U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116" });
+loadFont({ family: "Pangolin", url: staticFile("fonts/pangolin-latin.woff2") });
+const HAND = "Pangolin, sans-serif";
+
+/** Letter colours for this reel: lilac, plum, peach, teal, mustard, mint. */
+export const PALETTE_02 = [
+  { bg: "#B9A6DD", fg: "#2B1E46" },
+  { bg: "#6E4FA6", fg: "#F7F1FF" },
+  { bg: "#F4B69C", fg: "#3A1F14" },
+  { bg: "#2E6F6A", fg: "#F4EFE4" },
+  { bg: "#FBF7EE", fg: "#5A3D8F" },
+  { bg: "#E7C65A", fg: "#2B251D" },
+  { bg: "#9ED9C2", fg: "#1F3B33" },
+];
+
+const TAPES = ["#E8B4B8", "#9ED9C2", "#E7C65A", "#B9A6DD", "#F4B69C"];
+
+/** A planner page: spiral binding, dot grid, margin line, washi tape, a
+ * handwritten section title and a note at the bottom. */
+export const Planner: React.FC<{ tint: string; seed: string; title?: string; date?: string; note?: string }> = ({ tint, seed, title, date, note }) => {
+  const r = (k: string) => random(`${seed}-${k}`);
+  const tape = (k: string, x: number, y: number, rot: number, w = 230) => (
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: y,
+        width: w,
+        height: 58,
+        transform: `rotate(${rot}deg)`,
+        background: TAPES[Math.floor(r(k) * TAPES.length)],
+        opacity: 0.78,
+        backgroundImage: "repeating-linear-gradient(45deg, rgba(255,255,255,0.35) 0 10px, transparent 10px 20px)",
+        clipPath: "polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%)",
+      }}
+    />
+  );
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: tint }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: "radial-gradient(rgba(43,37,29,0.22) 1.7px, transparent 2.2px)",
+          backgroundSize: "38px 38px",
+          backgroundPosition: "12px 18px",
+        }}
+      />
+      <div style={{ position: "absolute", top: 0, bottom: 0, left: 132, width: 4, background: "rgba(214,85,94,0.45)" }} />
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        {Array.from({ length: 29 }, (_, i) => (
+          <g key={i} transform={`translate(0 ${70 + i * 64})`}>
+            <circle cx={58} cy={0} r={13} fill="rgba(43,37,29,0.55)" />
+            <path d="M -10 -14 Q 40 -30 62 -2" stroke="#9A968E" strokeWidth={9} fill="none" strokeLinecap="round" />
+          </g>
+        ))}
+        {/* margin doodles */}
+        {Array.from({ length: 5 }, (_, i) => {
+          const x = 900 + r(`dx${i}`) * 120;
+          const y = 300 + i * 300 + r(`dy${i}`) * 120;
+          const k = Math.floor(r(`dk${i}`) * 3);
+          return k === 0 ? (
+            <path key={i} d={`M ${x} ${y - 18} L ${x + 6} ${y - 4} L ${x + 21} ${y - 4} L ${x + 9} ${y + 6} L ${x + 14} ${y + 21} L ${x} ${y + 12} L ${x - 14} ${y + 21} L ${x - 9} ${y + 6} L ${x - 21} ${y - 4} L ${x - 6} ${y - 4} Z`} fill="none" stroke="rgba(43,37,29,0.35)" strokeWidth={3} />
+          ) : k === 1 ? (
+            <path key={i} d={`M ${x} ${y + 16} C ${x - 30} ${y - 6} ${x - 16} ${y - 26} ${x} ${y - 10} C ${x + 16} ${y - 26} ${x + 30} ${y - 6} ${x} ${y + 16} Z`} fill="none" stroke="rgba(43,37,29,0.35)" strokeWidth={3} />
+          ) : (
+            <path key={i} d={`M ${x - 26} ${y} q 13 -16 26 0 t 26 0`} fill="none" stroke="rgba(43,37,29,0.35)" strokeWidth={3} />
+          );
+        })}
+      </svg>
+      {tape("t1", 160, 34, -6)}
+      {tape("t2", 820, 60, 8, 200)}
+      {tape("t3", 760, 1810, -4)}
+      {title && (
+        <div style={{ position: "absolute", top: 70, left: 170, fontFamily: HAND, fontSize: 92, color: "rgba(43,37,29,0.78)", transform: "rotate(-2deg)" }}>
+          <span style={{ background: "linear-gradient(transparent 58%, rgba(231,198,90,0.7) 58%)", padding: "0 10px" }}>{title}</span>
+        </div>
+      )}
+      {date && (
+        <div style={{ position: "absolute", top: 196, left: 180, fontFamily: HAND, fontSize: 34, color: "rgba(43,37,29,0.55)" }}>{date}</div>
+      )}
+      {note && (
+        <div style={{ position: "absolute", top: 1560, left: 180, right: 80, fontFamily: HAND, fontSize: 46, color: "rgba(43,37,29,0.6)", transform: "rotate(-1.5deg)" }}>
+          {note}
+        </div>
+      )}
+      <Img src={staticFile("grainA0.png")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.6 }} />
+    </div>
+  );
+};
+
+/** One year as a planner page: the year in cut letters, the heroine and
+ * props in the middle, the voice line as cut-letter captions. */
+const Scene02: React.FC<{
+  year: number;
+  tint: string;
+  title: string;
+  issue: string;
+  headline: string;
+  phrases: Phrase[];
+  children: React.ReactNode;
+  html?: React.ReactNode;
+}> = ({ year, tint, title, issue, headline, phrases, children, html }) => (
+  <AbsoluteFill style={{ background: tint }}>
+    <Planner tint={tint} seed={`pl${year}`} title={title} date={issue} note={headline} />
+    <Ransom lines={[String(year)]} at={3} rate={2} size={SAFE.yearSize} seed={`y${year}`} style={{ top: SAFE.yearTop, left: 0, right: 0 }} />
+    <ArtBox>
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <Defs />
+        {children}
+      </svg>
+      {html}
+    </ArtBox>
+    <Captions phrases={phrases} seed={`c${year}`} />
+  </AbsoluteFill>
+);
 
 /* ---------------------------------------------------------------- 2008 */
 
@@ -102,11 +221,12 @@ export const R2008: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
   const f = useF(len, warp);
   return (
-    <Scene
+    <Scene02
       year={2008}
-      title="ДУША"
-      issue="№ 11 · 2008 · психология"
-      headline="ЗАКОН ПРИТЯЖЕНИЯ: КАК ЭТО РАБОТАЕТ"
+      tint="#F6E7B8"
+      title="душа"
+      issue="2008 · закон притяжения"
+      headline="визуализировать каждый день!!"
       phrases={[
         { at: f(0.03), lines: ["«СЕКРЕТ»"] },
         { at: f(0.2), lines: ["ВИЗУАЛИЗИРУЙ —", "И СБУДЕТСЯ"] },
@@ -138,7 +258,7 @@ export const R2008: React.FC<Props> = ({ len, warp }) => {
         mood={frame >= f(0.56) ? "happy" : "smile"}
         handR={frame >= f(0.3) ? <Cut d="M -40 -70 L 40 -70 L 40 10 L -40 10 Z" fill="url(#gold)" edge={6} /> : null}
       />
-    </Scene>
+    </Scene02>
   );
 };
 
@@ -184,49 +304,67 @@ const Palm: React.FC = () => (
   </>
 );
 
-const Book: React.FC<{ lines: string[]; fill: string; w?: number; h?: number; ink?: string }> = ({ lines, fill, w = 150, h = 210, ink = CREAM }) => (
+const Elektrichka: React.FC = () => (
+  <g transform="rotate(4 275 1010)">
+    <Cut d="M 70 930 L 480 930 L 480 1090 L 70 1090 Z" fill="url(#paperW)" />
+    <rect x={70} y={930} width={410} height={44} fill="#2E6F6A" />
+    <text x={275} y={962} textAnchor="middle" fontFamily="Golos" fontWeight={800} fontSize={26} fill={CREAM}>
+      ПРИГОРОДНЫЙ БИЛЕТ
+    </text>
+    <text x={275} y={1040} textAnchor="middle" fontFamily="PTSerif" fontWeight={700} fontSize={46} fill={INK}>
+      ДО ДАЧИ
+    </text>
+    <text x={275} y={1074} textAnchor="middle" fontFamily="PTSerif" fontWeight={700} fontSize={24} fill="#6a5f4e">
+      туда и обратно
+    </text>
+  </g>
+);
+
+const Bucket: React.FC = () => (
   <>
-    <Cut d={`M ${-w / 2} ${-h} L ${w / 2} ${-h} L ${w / 2} 0 L ${-w / 2} 0 Z`} fill={fill} edge={6} />
-    <rect x={-w / 2 + 6} y={-h + 4} width={10} height={h - 8} fill="rgba(0,0,0,0.18)" />
-    {lines.map((l, i) => (
-      <text key={i} x={6} y={-h + 50 + i * (h / (lines.length + 1))} textAnchor="middle" fontFamily="PTSerif" fontWeight={700} fontSize={Math.min(30, (w - 26) / (l.length * 0.55))} fill={ink}>
-        {l}
-      </text>
-    ))}
+    <path d="M -46 -90 Q 0 -150 46 -90" stroke="#5a5a62" strokeWidth={8} fill="none" />
+    <Cut d="M -56 -90 L 56 -90 L 44 30 L -44 30 Z" fill="url(#blue)" edge={6} />
+    <rect x={-50} y={-70} width={100} height={14} fill="rgba(255,255,255,0.4)" />
   </>
 );
 
 export const R2010: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
   const f = useF(len, warp);
-  const book = frame >= f(0.66);
+  const dacha = frame >= f(0.66);
   return (
-    <Scene
+    <Scene02
       year={2010}
-      title="КИНО"
-      issue="№ 40 · октябрь 2010 · премьеры"
-      headline="ФИЛЬМ, КОТОРЫЙ МЕНЯЕТ ЖИЗНЬ"
+      tint="#F7D2BF"
+      title="кино"
+      issue="7 октября 2010 · премьера"
+      headline="найти себя. срочно."
       phrases={[
         { at: f(0.03), lines: ["«ЕШЬ, МОЛИСЬ,", "ЛЮБИ»"] },
         { at: f(0.24), lines: ["ЧТОБЫ НАЙТИ СЕБЯ,", "НАДО ЛЕТЕТЬ НА БАЛИ"] },
-        { at: f(0.64), lines: ["ИЛИ ХОТЯ БЫ", "КУПИТЬ КНИГУ"] },
+        { at: f(0.66), lines: ["ЕДЕМ НА ДАЧУ"] },
       ]}
     >
       <Drop at={f(0.24)} dx={-460} dy={0} dr={-14} seed="ticket" cx={275} cy={790}>
-        <Ticket cancelled={frame >= f(0.66)} />
+        <Ticket cancelled={dacha} />
       </Drop>
-      <Drop at={f(0.32)} dy={460} dr={10} seed="palm" cx={300} cy={1300}>
-        <Palm />
+      {!dacha && (
+        <Drop at={f(0.32)} dy={460} dr={10} seed="palm" cx={300} cy={1300}>
+          <Palm />
+        </Drop>
+      )}
+      <Drop at={f(0.68)} dy={-460} dr={-12} seed="elek" cx={275} cy={1010}>
+        <Elektrichka />
       </Drop>
       <Her
         x={770}
-        pose={book ? POSE.hold : POSE.stand}
+        pose={dacha ? POSE.hold : POSE.stand}
         outfit={{ top: "url(#coral)", bottom: "url(#beige)", shoe: "#F4EFE4" }}
-        look={book ? 6 : -7}
-        mood={book ? "smile" : "wide"}
-        handR={book ? <Book lines={["ЕШЬ", "МОЛИСЬ", "ЛЮБИ"]} fill="url(#red)" /> : null}
+        look={dacha ? 6 : -7}
+        mood={dacha ? "skeptic" : "wide"}
+        handR={dacha ? <Bucket /> : null}
       />
-    </Scene>
+    </Scene02>
   );
 };
 
@@ -274,11 +412,12 @@ export const R2016: React.FC<Props> = ({ len, warp }) => {
   const f = useF(len, warp);
   const step = Math.floor(frame / 4);
   return (
-    <Scene
+    <Scene02
       year={2016}
-      title="УЮТ"
-      issue="№ 48 · 2016 · стиль жизни"
-      headline="ДАТСКИЙ СЕКРЕТ СЧАСТЬЯ"
+      tint="#F3DCD3"
+      title="уют"
+      issue="зима 2016"
+      headline="купить свечи. и ещё свечи"
       phrases={[
         { at: f(0.03), lines: ["ХЮГГЕ"] },
         { at: f(0.2), lines: ["ПЛЕД, СВЕЧИ,", "КАКАО —"] },
@@ -312,63 +451,74 @@ export const R2016: React.FC<Props> = ({ len, warp }) => {
         over={frame >= f(0.24) ? <Plaid /> : null}
         handR={frame >= f(0.4) ? <Mug step={step} /> : null}
       />
-    </Scene>
+    </Scene02>
   );
 };
 
 /* ---------------------------------------------------------------- 2017 */
 
-const TODO = ["отчёт", "спортзал", "позвонить маме", "разобрать шкаф"];
-
-const List: React.FC<{ crossed: number }> = ({ crossed }) => (
-  <g transform="rotate(4 270 1250)">
-    <Cut d="M 80 1060 L 460 1060 L 460 1440 L 80 1440 Z" fill="url(#paperW)" />
-    <text x={110} y={1116} fontFamily="PTSerif" fontWeight={700} fontSize={40} fill={INK}>
-      ДЕЛА:
-    </text>
-    {TODO.map((t, i) => (
-      <g key={t}>
-        <text x={110} y={1180 + i * 64} fontFamily="PTSerif" fontWeight={700} fontSize={36} fill="#2B4C9B">
-          {t}
-        </text>
-        {i < crossed && <path d={`M 100 ${1168 + i * 64} L 440 ${1164 + i * 64}`} stroke={RED} strokeWidth={8} strokeLinecap="round" />}
+/** A three-lobed fidget spinner, drawn round (0,0), turned by `a` degrees. */
+const Spinner: React.FC<{ a: number; s?: number }> = ({ a, s: k = 1 }) => (
+  <g transform={`scale(${k}) rotate(${a})`}>
+    {[0, 120, 240].map((r) => (
+      <g key={r} transform={`rotate(${r})`}>
+        <Cut d="M -26 -10 L 26 -10 L 30 -70 Q 0 -110 -30 -70 Z" fill="url(#lilac)" edge={5} />
+        <circle cx={0} cy={-78} r={20} fill="#5a5a62" stroke={CREAM} strokeWidth={4} />
       </g>
     ))}
+    <circle r={26} fill="url(#mustard)" stroke={CREAM} strokeWidth={5} />
   </g>
+);
+
+const Meeting: React.FC = () => (
+  <>
+    <Cut d="M 80 680 L 470 680 L 470 980 L 80 980 Z" fill="url(#paperW)" />
+    <text x={275} y={736} textAnchor="middle" fontFamily="PTSerif" fontWeight={700} fontSize={36} fill={INK}>
+      СОВЕЩАНИЕ 14:00
+    </text>
+    {[0, 1, 2, 3].map((i) => (
+      <rect key={i} x={130 + i * 80} y={940 - (i + 1) * 40 - (i % 2) * 30} width={50} height={(i + 1) * 40 + (i % 2) * 30} fill={["#B9A6DD", "#F4B69C", "#9ED9C2", "#E7C65A"][i]} />
+    ))}
+    <line x1={110} x2={450} y1={942} y2={942} stroke={INK} strokeWidth={4} />
+  </>
 );
 
 export const R2017: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
   const f = useF(len, warp);
-  const crossed = [0.4, 0.46, 0.52, 0.58].filter((x) => frame >= f(x)).length;
+  const spin = frame >= f(0.2) ? (frame - f(0.2)) * 37 : 0;
   return (
-    <Scene
+    <Scene02
       year={2017}
-      title="КНИГИ"
-      issue="2017 · бестселлеры · психология"
-      headline="КНИГА, КОТОРУЮ ЧИТАЮТ ВСЕ"
+      tint="#CFE8DA"
+      title="антистресс"
+      issue="май 2017 · все крутят"
+      headline="купить ещё один, светящийся"
       phrases={[
-        { at: f(0.03), lines: ["«ТОНКОЕ ИСКУССТВО", "ПОФИГИЗМА»"] },
-        { at: f(0.36), lines: ["РЕСУРС — ЭТО", "НА ВСЁ ЗАБИТЬ"] },
-        { at: f(0.72), lines: ["СТРОГО ПО КНИГЕ"] },
+        { at: f(0.03), lines: ["СПИННЕР"] },
+        { at: f(0.26), lines: ["КРУТИМ ОТ СТРЕССА"] },
+        { at: f(0.6), lines: ["ПРЯМО", "НА СОВЕЩАНИИ"] },
       ]}
     >
-      <Drop at={f(0.08)} dx={-460} dy={0} dr={-12} seed="book17" cx={270} cy={900}>
-        <g transform="translate(270 1010) rotate(-6)">
-          <Book lines={["ТОНКОЕ", "ИСКУССТВО", "ПОФИГИЗМА"]} fill="url(#orange)" w={300} h={360} ink={INK} />
+      <Drop at={f(0.08)} dy={-500} dr={30} seed="spin17" cx={275} cy={1230}>
+        <g transform="translate(275 1230)">
+          <Spinner a={spin} s={1.6} />
         </g>
       </Drop>
-      <Drop at={f(0.34)} dx={-460} dy={60} dr={-10} seed="list" cx={270} cy={1250}>
-        <List crossed={crossed} />
-      </Drop>
+      {frame >= f(0.58) && (
+        <Drop at={f(0.58)} dx={-460} dy={0} dr={-10} seed="meet" cx={275} cy={830}>
+          <Meeting />
+        </Drop>
+      )}
       <Her
         x={770}
-        pose={frame >= f(0.36) ? POSE.shrug : POSE.stand}
-        outfit={{ top: "url(#black)", bottom: "url(#jeans)", shoe: "#F4EFE4" }}
-        look={-7}
-        mood={frame >= f(0.72) ? "happy" : frame >= f(0.36) ? "skeptic" : "smile"}
+        pose={frame >= f(0.26) ? POSE.hold : POSE.stand}
+        outfit={{ top: "url(#beige)", bottom: "url(#black)", shoe: "#1A1A1A" }}
+        look={frame >= f(0.26) ? 6 : -7}
+        mood={frame >= f(0.6) ? "skeptic" : "smile"}
+        handR={frame >= f(0.26) ? <Spinner a={spin * 1.3} s={0.6} /> : null}
       />
-    </Scene>
+    </Scene02>
   );
 };
 
@@ -386,11 +536,12 @@ export const R2018: React.FC<Props> = ({ len, warp }) => {
   const f = useF(len, warp);
   const inHand = frame >= f(0.3);
   return (
-    <Scene
+    <Scene02
       year={2018}
-      title="ЗВЁЗДЫ"
-      issue="сентябрь 2018 · светская хроника"
-      headline="ГВИНЕТ ПЭЛТРОУ И НЕФРИТОВОЕ ЯЙЦО"
+      tint="#D9E4C7"
+      title="звёзды"
+      issue="сентябрь 2018 · новости"
+      headline="это вообще законно?"
       phrases={[
         { at: f(0.03), lines: ["НЕФРИТОВОЕ ЯЙЦО", "ОТ ГВИНЕТ ПЭЛТРОУ"] },
         { at: f(0.3), lines: ["ОБЕЩАЛИ «УСИЛИТЬ", "ЖЕНСТВЕННОСТЬ»"] },
@@ -433,7 +584,7 @@ export const R2018: React.FC<Props> = ({ len, warp }) => {
         mood={frame >= f(0.58) ? "wide" : inHand ? "skeptic" : "smile"}
         handR={inHand ? <JadeEgg x={0} y={-60} s={1.4} /> : null}
       />
-    </Scene>
+    </Scene02>
   );
 };
 
@@ -459,11 +610,12 @@ export const R2019: React.FC<Props> = ({ len, warp }) => {
   const f = useF(len, warp);
   const offs = [0.3, 0.4, 0.5].map((x) => frame >= f(x));
   return (
-    <Scene
+    <Scene02
       year={2019}
-      title="ТРЕНДЫ"
-      issue="ноябрь 2019 · кремниевая долина"
-      headline="ДЕТОКС ОТ УДОВОЛЬСТВИЙ"
+      tint="#DCD3EE"
+      title="тренды"
+      issue="ноябрь 2019"
+      headline="не трогать телефон до вечера"
       phrases={[
         { at: f(0.03), lines: ["ДОФАМИНОВОЕ", "ГОЛОДАНИЕ"] },
         { at: f(0.28), lines: ["БЕЗ ТЕЛЕФОНА,", "МУЗЫКИ И РАЗГОВОРОВ"] },
@@ -498,7 +650,7 @@ export const R2019: React.FC<Props> = ({ len, warp }) => {
         look={0}
         mood={frame >= f(0.66) ? "tired" : frame >= f(0.3) ? "sad" : "smile"}
       />
-    </Scene>
+    </Scene02>
   );
 };
 
@@ -542,11 +694,12 @@ export const R2020: React.FC<Props> = ({ len, warp }) => {
   const f = useF(len, warp);
   const step = Math.floor(frame / 4);
   return (
-    <Scene
+    <Scene02
       year={2020}
-      title="ДОМА"
-      issue="апрель 2020 · самоизоляция"
-      headline="ЧЕМ ЗАНЯТЬСЯ НА КАРАНТИНЕ"
+      tint="#D3E3F0"
+      title="дома"
+      issue="апрель 2020"
+      headline="испанский, хлеб, растяжка, книга..."
       phrases={[
         { at: f(0.03), lines: ["КАРАНТИН"] },
         { at: f(0.2), lines: ["ВЫУЧИМ ИСПАНСКИЙ,", "ИСПЕЧЁМ ХЛЕБ"] },
@@ -570,7 +723,7 @@ export const R2020: React.FC<Props> = ({ len, warp }) => {
         look={-7}
         mood={frame >= f(0.62) ? "tired" : "smile"}
       />
-    </Scene>
+    </Scene02>
   );
 };
 
@@ -611,11 +764,12 @@ export const R2022: React.FC<Props> = ({ len, warp }) => {
   const f = useF(len, warp);
   const bars = Math.max(1, 4 - [0.2, 0.32, 0.44].filter((x) => frame >= f(x)).length);
   return (
-    <Scene
+    <Scene02
       year={2022}
-      title="РАБОТА"
-      issue="январь 2022 · ВОЗ · карьера"
-      headline="ВЫГОРАНИЕ ПРИЗНАНО ОФИЦИАЛЬНО"
+      tint="#E4DED4"
+      title="работа"
+      issue="январь 2022"
+      headline="отдохнуть (когда-нибудь)"
       phrases={[
         { at: f(0.03), lines: ["ВЫГОРАНИЕ", "ВОШЛО В МКБ-11"] },
         { at: f(0.56), lines: ["РЕСУРСА НЕТ —", "ОФИЦИАЛЬНО"] },
@@ -635,7 +789,7 @@ export const R2022: React.FC<Props> = ({ len, warp }) => {
         look={-6}
         mood={frame >= f(0.4) ? "tired" : "sad"}
       />
-    </Scene>
+    </Scene02>
   );
 };
 
@@ -678,11 +832,12 @@ export const R2024: React.FC<Props> = ({ len, warp }) => {
   const breathing = frame >= f(0.8);
   const pose = shaking ? (Math.floor(frame / 3) % 2 ? POSE.shake1 : POSE.shake2) : breathing ? POSE.raise : POSE.stand;
   return (
-    <Scene
+    <Scene02
       year={2024}
-      title="ЛЕНТА"
-      issue="2024 · тренды · видео"
-      headline="ПЕРЕЗАГРУЗИ НЕРВНУЮ СИСТЕМУ"
+      tint="#CDE7E5"
+      title="лента"
+      issue="2024"
+      headline="сохранить видео про вагусный нерв"
       phrases={[
         { at: f(0.03), lines: ["РЕГУЛИРУЕМ", "НЕРВНУЮ СИСТЕМУ"] },
         { at: f(0.4), lines: ["ТРЯСЁМСЯ,"] },
@@ -702,34 +857,49 @@ export const R2024: React.FC<Props> = ({ len, warp }) => {
       </Drop>
       {humming && <Hum step={Math.floor(frame / 4)} />}
       <Her x={770} pose={pose} outfit={{ top: "url(#mint)", bottom: "url(#black)", shoe: "#F4EFE4" }} look={0} mood={humming ? "chew" : shaking ? "wide" : "smile"} />
-    </Scene>
+    </Scene02>
   );
 };
 
-/* ---------------------------------------------------------------- 2026 */
+/* ---------------------------------------------------------------- 2023 */
 
-export const R2026: React.FC<Props> = ({ len, warp }) => {
+export const R2023: React.FC<Props> = ({ len, warp }) => {
+  const frame = useCurrentFrame();
   const f = useF(len, warp);
+  const glow = Math.floor(frame / 6) % 2;
   return (
-    <Scene
-      year={2026}
-      title="СЕГОДНЯ"
-      issue="2026 · лента · рекомендации"
-      headline="ЭКСПЕРТЫ ИЗ ИНТЕРНЕТА СОВЕТУЮТ"
+    <Scene02
+      year={2023}
+      tint="#F2D3DE"
+      title="выходные"
+      issue="лето 2023 · тренды"
+      headline="план: лежать. выполнено"
       phrases={[
-        { at: f(0.03), lines: ["И ВОТ МЫ ЗДЕСЬ"] },
-        { at: f(0.2), lines: ["И НОВЫЕ СЛОВА:"] },
+        { at: f(0.03), lines: ["ВЕСЬ ВЫХОДНОЙ", "ЛЕЖИМ В КРОВАТИ"] },
+        { at: f(0.5), lines: ["ТЕПЕРЬ ЭТО", "«БЕД-РОТТИНГ»"] },
       ]}
-      html={
-        <>
-          <Strip text="ВАГУСНЫЙ НЕРВ" at={f(0.36)} top={660} rot={-5} size={64} bg="#F2C230" />
-          <Strip text="ДОФАМИНОВОЕ МЕНЮ" at={f(0.54)} top={1040} rot={4} size={60} bg="#E8B4B8" />
-          <Strip text="РЕСУРС ЗА 21 ДЕНЬ" at={f(0.74)} top={1330} rot={-3} size={60} bg="#9ED9C2" />
-        </>
-      }
+      html={<Stamp text="BED ROTTING" at={f(0.56)} top={760} left={300} rot={-8} size={50} />}
     >
-      <Her x={540} pose={POSE.stand} outfit={{ top: "url(#lilac)", bottom: "url(#lilac)", shoe: "#F4EFE4" }} mood="tired" />
-    </Scene>
+      {/* bed */}
+      <Cut d="M 90 1180 L 140 1180 L 140 1480 L 90 1480 Z" fill="url(#wood)" />
+      <Cut d="M 140 1300 L 990 1300 L 990 1440 L 140 1440 Z" fill="url(#wood)" />
+      <Cut d="M 150 1230 Q 150 1200 190 1200 L 330 1200 Q 360 1200 360 1240 L 360 1300 L 150 1300 Z" fill="url(#paperW)" />
+      {/* the heroine, lying on her side: head on the pillow */}
+      <g transform="translate(262 1196) rotate(-72) scale(0.62) translate(-770 -842)">
+        <Head look={0} mood={frame >= f(0.5) ? "tired" : "smile"} />
+      </g>
+      {/* blanket over the rest */}
+      <Cut d="M 330 1220 Q 520 1150 760 1200 Q 960 1210 980 1300 L 340 1310 Z" fill="url(#lilac)" />
+      {/* phone glow and snacks */}
+      <rect x={350} y={1150} width={46} height={80} rx={8} fill="#1A1A1A" transform="rotate(-20 373 1190)" />
+      <rect x={356} y={1158} width={34} height={60} fill={glow ? "#9FE2FF" : "#CFF0FF"} transform="rotate(-20 373 1190)" />
+      <Drop at={f(0.3)} dy={-500} dr={14} seed="chips" cx={820} cy={1150}>
+        <Cut d="M 760 1060 L 880 1060 L 870 1220 L 770 1220 Z" fill="url(#gold)" />
+        <text x={820} y={1150} textAnchor="middle" fontFamily="RubikMono" fontSize={26} fill={RED}>
+          ЧИПСЫ
+        </text>
+      </Drop>
+    </Scene02>
   );
 };
 
@@ -754,22 +924,26 @@ export const Final02: React.FC<Props> = ({ len, warp }) => {
   const frame = useCurrentFrame();
   const f = useF(len, warp);
   return (
-    <AbsoluteFill style={{ background: PAPER }}>
-      <Newsprint seed="final02" />
+    <AbsoluteFill>
+      <Planner tint="#D7EAF2" seed="final02" />
       <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
         <Defs />
-        <Cut d="M 50 180 L 1030 196 L 1040 1500 L 40 1486 Z" fill="url(#paperW)" edge={12} />
-        <Drop at={f(0.5)} dy={500} dr={6} seed="fin2" cx={540} cy={1440}>
+        <Drop at={f(0.42)} dy={500} dr={6} seed="fin2" cx={540} cy={1440}>
           <Girl x={540} foot={1450} scale={0.42} pose={POSE.raise} outfit={{ top: "url(#tee)", bottom: "url(#jeans)", shoe: "#F4EFE4" }} mood="wide" />
           <Shower frame={frame} cx={545} />
         </Drop>
       </svg>
-      <Strip text="СООБЩЕСТВО" at={2} top={250} rot={-2} size={44} bg="#1A1A1A" fg={CREAM} />
-      <Ransom lines={["«ХОЛОДНЫЙ", "ДУШ»"]} at={8} rate={1.5} size={100} seed="hd" style={{ top: 330, left: 0, right: 0 }} />
-      <Strip text="РАЗБИРАЕМ ТРЕНДЫ WELLNESS:" at={f(0.12)} top={590} rot={-1.5} size={44} />
-      <Strip text="ЧТО ПОДТВЕРЖДЕНО НАУКОЙ," at={f(0.26)} top={672} rot={1} size={44} bg="#F2C230" />
-      <Strip text="А ЧТО — МАРКЕТИНГ" at={f(0.42)} top={754} rot={-1} size={44} bg="#E8B4B8" />
-      <Strip text="ВСТУПАЙТЕ — ССЫЛКА В ПРОФИЛЕ" at={f(0.66)} top={848} rot={1.5} size={40} bg="#2B4C9B" fg={CREAM} />
+      <Strip text="ХОТИТЕ РАЗБИРАТЬСЯ," at={f(0.02)} top={260} rot={-1.5} size={46} />
+      <Strip text="ЧТО РАБОТАЕТ ПО НАУКЕ?" at={f(0.1)} top={350} rot={1} size={46} bg="#E7C65A" />
+      <Strip text="ПРИХОДИТЕ В" at={f(0.24)} top={460} rot={-1} size={40} bg="#2E6F6A" fg={CREAM} />
+      <Ransom lines={["«ХОЛОДНЫЙ ДУШ»"]} at={f(0.3)} rate={1.2} size={72} seed="hd" style={{ top: 540, left: 0, right: 0 }} />
+      {frame >= f(0.56) && (
+        <div style={{ position: "absolute", top: 660, left: 120, right: 120, textAlign: "center", fontFamily: HAND, fontSize: 46, lineHeight: 1.2, color: "rgba(43,37,29,0.8)" }}>
+          там мы разбираем wellness-тренды
+          <br />
+          по исследованиям
+        </div>
+      )}
     </AbsoluteFill>
   );
 };

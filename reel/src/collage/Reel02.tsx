@@ -1,19 +1,19 @@
 import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
-import { CREAM, Cut, INK, Newsprint, PAPER, Ransom } from "./kit";
+import { Captions, CREAM, Cut, LetterPalette } from "./kit";
 import { BOARD, BoardBox, boardPt, Cam, camAt, FULL, Hook, Key, makeBoard, STOP_R } from "./Map";
-import { Final02, R2008, R2010, R2016, R2017, R2018, R2019, R2020, R2022, R2024, R2026 } from "./eras02";
+import { Final02, PALETTE_02, Planner, R2008, R2010, R2016, R2017, R2018, R2019, R2020, R2022, R2023, R2024 } from "./eras02";
 
 /*
- * Reel 02 — "how millennials looked for their «ресурс»", 2008 → 2026.
- * Same machine as reel 01: hook over the board game, the token hops from
- * year to year, the camera irises into each year's newspaper page.
- * Silent cut: scene lengths come from the voice script (reels/r2-voice.txt)
- * at 3.9 syllables/s plus sentence pauses, so the voice can be recorded
- * to picture afterwards.
+ * Reel 02 — "how millennials looked for their «ресурс»", 2008 → 2024.
+ * Same machine as reel 01 (hook over the board game, token hops, iris into
+ * each year), with its own look: lilac board, planner pages, own letter
+ * colours. Ends without a verdict: we tried all of it too and don't know
+ * what worked — tell us in the comments — and a quiet invitation to
+ * «Холодный душ». Scene lengths from reels/r2v2-voice.txt at 3.9 syll/s.
  */
 
-const YEARS = [2008, 2010, 2016, 2017, 2018, 2019, 2020, 2022, 2024, 2026];
+const YEARS = [2008, 2010, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024];
 
 const icon = (year: number): React.ReactNode => {
   switch (year) {
@@ -41,12 +41,13 @@ const icon = (year: number): React.ReactNode => {
           <Cut d="M 0 -46 Q 14 -26 0 -14 Q -14 -26 0 -46 Z" fill="url(#glow)" edge={4} />
         </>
       );
-    case 2017: // orange book
+    case 2017: // spinner
       return (
         <>
-          <Cut d="M -32 -44 L 32 -44 L 32 44 L -32 44 Z" fill="url(#orange)" edge={5} />
-          <rect x={-22} y={-14} width={46} height={8} fill={INK} />
-          <rect x={-22} y={2} width={36} height={8} fill={INK} />
+          {[0, 120, 240].map((r) => (
+            <circle key={r} cx={0} cy={-26} r={16} fill="#6E4FA6" transform={`rotate(${r})`} />
+          ))}
+          <circle r={14} fill="#E7C65A" />
         </>
       );
     case 2018: // jade egg
@@ -69,6 +70,14 @@ const icon = (year: number): React.ReactNode => {
           <rect x={-18} y={24} width={36} height={12} fill="#C8322B" />
         </>
       );
+    case 2023: // bed
+      return (
+        <>
+          <Cut d="M -46 10 L 46 10 L 46 30 L -46 30 Z" fill="url(#wood)" edge={4} />
+          <Cut d="M -40 -16 L 40 -16 L 40 12 L -40 12 Z" fill="url(#lilac)" edge={4} />
+          <circle cx={-26} cy={-20} r={12} fill="url(#skin)" />
+        </>
+      );
     case 2024: // hum waves
       return (
         <path d="M -44 0 q 11 -24 22 0 t 22 0 t 22 0 t 22 0" stroke="#2B4C9B" strokeWidth={10} fill="none" strokeLinecap="round" />
@@ -82,22 +91,26 @@ const icon = (year: number): React.ReactNode => {
   }
 };
 
-const B = makeBoard(YEARS, icon);
+const B = makeBoard(YEARS, icon, {
+  sheet: ["#CDBEE8", "#B8A5DD"],
+  route: "#5A3D8F",
+  cells: ["#FBF7EE", "#E7C65A", "#9ED9C2", "#FBF7EE", "#F4B69C", "#B9A6DD", "#2E6F6A"],
+});
 
 const Z = 3.5;
 const HOOK = 176;
 const ZOOM = 18;
 const GAP = 16;
 /** Frames per year, from the syllable count of its voice line. */
-const LENS = [234, 275, 188, 234, 359, 311, 223, 223, 190, 288];
-const ERAS: React.FC<{ len: number }>[] = [R2008, R2010, R2016, R2017, R2018, R2019, R2020, R2022, R2024, R2026];
+const LENS = [234, 244, 188, 167, 359, 311, 223, 223, 203, 190];
+const ERAS: React.FC<{ len: number }>[] = [R2008, R2010, R2016, R2017, R2018, R2019, R2020, R2022, R2023, R2024];
 
 const START: number[] = [];
 LENS.forEach((len, i) => START.push(i === 0 ? HOOK + ZOOM : START[i - 1] + LENS[i - 1] + GAP));
 const OUT = START[9] + LENS[9];
-const OUTRO = 174;
+const OUTRO = 465;
 const FINAL = OUT + OUTRO;
-const FINAL_LEN = 380;
+const FINAL_LEN = 395;
 export const REEL02 = FINAL + FINAL_LEN;
 
 const on = (i: number): Cam => {
@@ -150,11 +163,12 @@ export const Reel02: React.FC = () => {
   const edge = Array.from({ length: 28 }, (_, i) => `${(i / 27) * 100}% ${((i * 37) % 11) * 0.28 + (i % 2) * 0.6}%`).join(", ");
 
   return (
-    <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
+    <LetterPalette.Provider value={PALETTE_02}>
+    <AbsoluteFill style={{ background: "#F1EADD", overflow: "hidden" }}>
       {showMap && (
         <>
           <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(540px, 960px) scale(${cam.z}) translate(${-cam.x}px, ${-cam.y}px)` }}>
-            <Newsprint seed="map02" />
+            <Planner tint="#F1EADD" seed="map02" />
             <BoardBox>
               <B.Board from={-12} token={token} />
               <B.YearLabels from={-12} />
@@ -169,9 +183,18 @@ export const Reel02: React.FC = () => {
           )}
           {frame >= OUT && (
             <>
-              <Ransom lines={["18 ЛЕТ —"]} at={OUT + 16} rate={1.5} size={110} seed="o1" style={{ top: 268, left: 0, right: 0 }} />
-              <Ransom lines={["ТЕ ЖЕ ОБЕЩАНИЯ"]} at={OUT + 44} rate={1} size={70} seed="o2" style={{ top: 420, left: 0, right: 0 }} />
-              <Ransom lines={["НОВЫМИ СЛОВАМИ"]} at={OUT + 84} rate={1} size={70} seed="o3" style={{ top: 548, left: 0, right: 0 }} />
+              <Captions
+                seed="out02"
+                top={250}
+                max={84}
+                phrases={[
+                  { at: OUT + 16, lines: ["ПРОШЛО 18 ЛЕТ"] },
+                  { at: OUT + 80, lines: ["ЧЕСТНО? МЫ НЕ ЗНАЕМ,", "ЧТО ИЗ ЭТОГО СРАБОТАЛО"] },
+                  { at: OUT + 220, lines: ["МЫ САМИ ВСЁ ЭТО", "ПРОБОВАЛИ"] },
+                  { at: OUT + 310, lines: ["А ЧТО СРАБОТАЛО", "У ВАС?"] },
+                  { at: OUT + 380, lines: ["НАПИШИТЕ", "В КОММЕНТАРИЯХ"] },
+                ]}
+              />
             </>
           )}
         </>
@@ -191,6 +214,7 @@ export const Reel02: React.FC = () => {
         </AbsoluteFill>
       )}
     </AbsoluteFill>
+    </LetterPalette.Provider>
   );
 };
 
