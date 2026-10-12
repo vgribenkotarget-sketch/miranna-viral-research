@@ -1,0 +1,341 @@
+FEMALE HEALTH MARKERS TO TRACK 
+Category
+Metric
+Frequency
+Optimal / Target Range
+Notes
+Cardiovascular
+Blood Pressure
+(home avg)
+Weekly
+<120/<80 (ideal); 115/75-
+ishoften cited as “optimal”
+Use a validated cuff; take
+2 readings AM/PM for 3–
+7 days and average
+Cardiovascular
+Resting HR
+Weekly
+~50–70 bpm (lower isn’t
+always better)
+Trend matters;
+illness/overreaching
+raises it
+Cardiovascular
+ApoB
+2–4x/yr
+Low risk: <90
+mg/dL; higher risk:
+<70; very high risk: <55
+Use your risk bucket
+(family history, Lp(a),
+CAC, etc.)
+Cardiovascular
+LDL-C
+1–4x/yr
+“Optimal” is risk-
+dependent; many aim <100
+mg/dL, lower if higher-risk
+ApoB is usually the better
+primary target
+Cardiovascular
+Non-HDL-C
+1–4x/yr
+<130 mg/dL (general);
+lower if higher-risk
+Useful if ApoB isn’t
+available
+Cardiovascular
+Triglycerides
+1–4x/yr
+<100
+mg/dL (nice); <150standard
+High TG often = insulin
+resistance/alcohol/sleep
+Cardiovascular
+HDL-C
+1–4x/yr
+≥50 mg/dL
+women(contextual)
+Very high HDL isn’t
+always protective—
+context matters
+Cardiovascular
+Lp(a) (one-
+time)
+Once
+<30 mg/dL (often
+considered favorable); ≥50
+mg/dLcommonly treated as
+elevated
+Units vary (mg/dL vs
+nmol/L) — interpret with
+your lab report
+Metabolic
+HbA1c
+2–4x/yr
+~4.8–5.2% (tight
+normal); <5.4% generally
+excellent
+Aim for stable glucose,
+not hypoglycemia
+Metabolic
+Fasting
+glucose
+2–4x/yr
+~75–90 mg/dL
+Single value can be
+stress/sleep-sensitive
+Metabolic
+Fasting insulin
+2–4x/yr
+~2–6 µIU/mL (lower-
+normal)
+Interpret with glucose;
+avoid “lower at all costs”
+if under-eating
+Metabolic
+HOMA-
+IR (calc)
+2–4x/yr
+<1.0 excellent; <1.5 good
+HOMA-IR = (glucose
+mg/dL × insulin)/405
+Metabolic
+ALT
+1–2x/yr
+~10–25 U/L (lower-normal)
+High-normal can still
+signal fatty liver in IR
+context
+Metabolic
+GGT
+1–2x/yr
+Low-normal (often <20
+U/L)
+Sensitive to alcohol,
+oxidative stress,
+cholestasis
+FEMALE HEALTH MARKERS TO TRACK
+1
+Category
+Metric
+Frequency
+Optimal / Target Range
+Notes
+Inflammation
+hs-CRP
+1–4x/yr
+<1.0 mg/L (optimal); 1–
+3moderate; >3 higher
+Don’t measure
+during/after infection or
+hard training week
+Body Comp
+Waist:height
+ratio
+Monthly
+<0.50 (target); <0.45 often
+“optimal”
+One of the best simple
+visceral fat proxies
+Body Comp
+Waist
+circumference
+Monthly
+Women often aim <32–35
+independing on frame/risk
+Use trends; prioritize if
+rising over time
+Body Comp
+DXA: visceral
+fat / trunk fat
+1–2x/yr
+Lower and trending down if
+elevated
+DXA brands report this
+differently; trend is key
+Muscle/Bone
+DXA Bone
+density (T-
+score)
+q1–2 yrs
+≥ -1.0 (normal); goal:
+maintain/improve
+Z-score is often more
+relevant pre-menopause
+Muscle/Bone
+Grip strength
+Quarterly
+Women: ≥25 kg good; ≥30
+kgstrong (varies by
+age/size)
+Best used as your trend
+marker
+Fitness
+VO₂max
+2x/yr
+Women: >35
+mL/kg/mingood; >40 very
+good; >45excellent
+Age-adjust matters a lot;
+focus on percentile vs
+“one number”
+Fitness
+Zone 2 pace at
+fixed HR
+Weekly/Monthly
+Faster pace / higher power
+at same HR over time
+Pick a HR (e.g., 130–150
+depending on you) and
+standardize conditions
+Recovery
+HRV trend
+Weekly
+Upward/steady trend;
+avoid chasing a single
+number
+Compare to your
+personal baseline only
+Recovery
+Training
+readiness /
+soreness /
+sleep
+disruption
+Weekly
+Low soreness, stable
+sleep, stable performance
+Early warning for
+overreaching/undereating
+Nutrient /
+Energy
+Ferritin
+1–2x/yr
+Women often feel
+best ~40–100
+ng/mL (contextual)
+Too low → fatigue/hair
+loss; too high can be
+inflammatory/iron
+overload—needs context
+Nutrient /
+Neuro
+B12
+1x/yr
+Many aim >500 pg/mL with
+normal MMA
+B12 alone can look “fine”
+while MMA is high
+Nutrient /
+Neuro
+MMA
+1x/yr
+Normal / low (lab-specific)
+Best “functional B12”
+marker
+Endocrine
+TSH
+1x/yr
+Common “optimal” window
+cited: ~0.8–2.0
+mIU/L(individual)
+Needs free T4 (± free T3)
++ symptoms
+Endocrine
+Free T4
+1x/yr
+Mid–upper half of
+range(contextual)
+Interpret with TSH and
+symptoms
+FEMALE HEALTH MARKERS TO TRACK
+2
+Category
+Metric
+Frequency
+Optimal / Target Range
+Notes
+Mental Health
+PHQ-9
+Monthly/Quarterly
+0–4 minimal
+If rising, act early (sleep,
+support, clinician)
+Mental Health
+GAD-7
+Monthly/Quarterly
+0–4 minimal
+If rising, act early
+Brain (optional)
+Homocysteine
+1–2x/yr
+Often cited “optimal”: 6
+µmol/L
+Not perfect, but
+actionable (B vitamins,
+thyroid/kidney context)
+Brain (optional)
+25(OH)
+Vitamin D
+1–2x/yr
+Common “optimal”
+window: ~50-80 ng/mL
+Avoid megadosing; retest
+after changes
+Mitochondria
+(optional)
+Mitome /
+mito.me
+score(s)
+2–4x/yr
+Improve vs baseline /
+move toward “optimal
+band” given by the test
+Use their internal
+reference ranges; treat as
+a trend marker
+Mitochondria
+(optional)
+Lactate ±
+pyruvate
+(fasting)
+As needed
+Normal (lab-specific); ratio
+interpreted clinically
+Best for investigating
+symptoms/plateaus, not
+routine “optimization”
+Mitochondria
+(optional)
+Acylcarnitines
+/ carnitine
+profile
+As needed
+Normal (lab-specific)
+Useful if suspected fatty-
+acid oxidation issues
+Mitochondria
+(optional)
+Urine organic
+acids (TCA
+intermediates)
+As needed
+Pattern-based, not one
+“optimal”
+Interpret with
+diet/exercise timing;
+indirect
+Lipids / Brain
+(optional)
+Omega-3
+Index (RBC
+EPA+DHA)
+1–2x/yr
+Often-cited target: 8–12%
+Great “mitochondria
+adjacent” membrane
+marker
+FEMALE HEALTH MARKERS TO TRACK
+3
