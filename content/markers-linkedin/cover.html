@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Female Health Markers</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>You don't need all 38</title>
 <link rel="stylesheet" href="fonts.css"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--ink:#14151C;--sub:#545766;--line:#E3E5EE;--blue:#3D6AE8;--blue-d:#2D55CF;--pale:#D6E2FC;--pink:#FDB8F6;--lime:#D4FF3A;--bg:#F5F7FD}
@@ -6,44 +6,47 @@ html,body{width:1200px;height:1500px}
 body{font-family:'Golos Text',sans-serif;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
 .top{position:absolute;left:72px;right:72px;top:64px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:21px;letter-spacing:.2em;color:var(--blue)}
 .top .l{display:flex;align-items:center;gap:14px}.top img{width:48px;height:48px;border-radius:13px}
-.free{background:var(--lime);color:var(--ink);border-radius:999px;padding:10px 20px;letter-spacing:.12em;font-weight:500}
-h1{position:absolute;left:72px;right:72px;top:150px;font-weight:800;font-size:76px;line-height:1.02;letter-spacing:-.03em}
+.free{background:var(--ink);color:var(--lime);border-radius:999px;padding:10px 20px;letter-spacing:.12em}
+h1{position:absolute;left:72px;right:72px;top:150px;font-weight:800;font-size:82px;line-height:1.02;letter-spacing:-.035em}
+h1 s{text-decoration:none;position:relative;color:#A3A8BA}
+h1 s:after{content:'';position:absolute;left:-6px;right:-6px;top:46%;height:8px;background:var(--blue);border-radius:6px;transform:rotate(-2deg)}
 h1 em{font-style:normal;color:var(--blue)}
-.lead{position:absolute;left:72px;right:72px;top:330px;font-size:30px;line-height:1.35;color:var(--sub);font-weight:500}
+.lead{position:absolute;left:72px;right:72px;top:345px;font-size:31px;line-height:1.35;color:var(--sub);font-weight:500}
 .lead b{color:var(--ink)}
-.doc{position:absolute;left:56px;right:56px;top:440px;bottom:200px;background:#fff;border:2px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(20,21,28,.08)}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.16em}
-.dh span:last-child{color:var(--lime)}
-table{width:100%;border-collapse:collapse}
-th{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:17px;letter-spacing:.12em;text-align:left;color:#8A8EA0;padding:18px 20px 14px;border-bottom:2px solid var(--line)}
-th.n{background:#F7FFD9;color:#5A6400}
-td{padding:17px 20px;border-bottom:1px solid var(--line);font-size:22px;line-height:1.3;vertical-align:top}
-td.m{font-weight:700;width:27%}
-td.m small{display:block;margin-top:4px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
-td.f{width:18%;color:var(--blue-d);font-weight:600;white-space:nowrap}
-td.n{background:#F7FFD9;color:#2A2C38}
-.fade{position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(255,255,255,0),#fff 75%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px;font-weight:700;font-size:24px;color:var(--blue)}
-.cta{position:absolute;left:56px;right:56px;bottom:64px;height:110px;background:var(--blue);border-radius:30px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;color:#fff}
-.cta b{font-size:32px;font-weight:800}.cta span{display:block;margin-top:4px;font-size:22px;color:#E6ECFF}
-.cta .u{font-family:'JetBrains Mono',monospace;font-size:22px;background:#fff;color:var(--blue);border-radius:999px;padding:12px 22px}
+.home{position:absolute;left:72px;right:72px;top:470px;background:var(--lime);border-radius:32px;padding:34px 38px}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.14em;border-radius:999px;padding:8px 16px;background:var(--ink);color:var(--lime)}
+.home h2{margin-top:16px;font-weight:800;font-size:44px;letter-spacing:-.02em}
+.items{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.it{background:#fff;border-radius:22px;padding:20px 22px;display:flex;gap:16px;align-items:center}
+.ic{flex:none;width:58px;height:58px;border-radius:16px;background:#F3FFC4;display:grid;place-items:center}
+.it b{display:block;font-size:26px;font-weight:800;line-height:1.15}
+.it span{display:block;margin-top:2px;font-size:21px;color:var(--sub)}
+.row{position:absolute;left:72px;right:72px;top:925px;display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.c{border-radius:30px;padding:30px 32px;background:#fff;border:2px solid var(--line)}
+.c .tag{background:var(--pale);color:var(--blue-d)}
+.c h3{margin-top:16px;font-weight:800;font-size:31px;line-height:1.15}
+.c p{margin-top:10px;font-size:23px;line-height:1.35;color:var(--sub)}
+.c.pk .tag{background:var(--pink);color:var(--ink)}
+.cta{position:absolute;left:72px;right:72px;bottom:96px;height:118px;background:var(--blue);border-radius:30px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;color:#fff}
+.cta b{font-size:31px;font-weight:800}.cta span{display:block;margin-top:4px;font-size:22px;color:#E6ECFF}
+.cta .u{font-family:'JetBrains Mono',monospace;font-size:21px;background:#fff;color:var(--blue);border-radius:999px;padding:12px 22px}
 </style></head><body>
 <div class="top"><div class="l"><img src="logo.png"><span>MIRANNA · COLD SHOWER</span></div><span class="free">FREE TABLE</span></div>
-<h1>Female Health Markers: <em>what to track</em></h1>
-<div class="lead"><b>38 markers in one table</b> — how often to check each one and what to watch for.</div>
-<div class="doc">
-  <div class="dh"><span>FEMALE HEALTH MARKERS TO TRACK</span><span>38 MARKERS</span></div>
-  <table>
-    <tr><th>MARKER</th><th>HOW OFTEN</th><th class="n">NOTES · WHAT TO WATCH FOR</th></tr>
-    <tr><td class="m">Blood pressure<small>Cardiovascular</small></td><td class="f">Weekly</td><td class="n">Take 2 readings AM/PM for 3–7 days and average</td></tr>
-    <tr><td class="m">Resting heart rate<small>Cardiovascular</small></td><td class="f">Weekly</td><td class="n">Trend matters; illness or overreaching raises it</td></tr>
-    <tr><td class="m">Fasting glucose<small>Metabolic</small></td><td class="f">2–4× a year</td><td class="n">A single value can be stress- or sleep-sensitive</td></tr>
-    <tr><td class="m">hs-CRP<small>Inflammation</small></td><td class="f">1–4× a year</td><td class="n">Don't measure during or after an infection or a hard training week</td></tr>
-    <tr><td class="m">Grip strength<small>Muscle / bone</small></td><td class="f">Quarterly</td><td class="n">Best used as your trend marker</td></tr>
-    <tr><td class="m">HRV<small>Recovery</small></td><td class="f">Weekly</td><td class="n">Compare to your personal baseline only</td></tr>
-    <tr><td class="m">Waist : height<small>Body composition</small></td><td class="f">Monthly</td><td class="n">One of the best simple visceral fat proxies</td></tr>
-    <tr><td class="m">VO₂max<small>Fitness</small></td><td class="f">2× a year</td><td class="n">Age-adjust matters a lot; focus on percentile</td></tr>
-  </table>
-  <div class="fade">+ ApoB, ferritin, thyroid, vitamin D and more — 38 in total</div>
+<h1><s>38 markers</s> to track?<br><em>You don't need all of them.</em></h1>
+<div class="lead">Our table of 38 female health markers is <b>a map, not a checklist</b>: it helps you pick what matters for you.</div>
+<div class="home">
+  <span class="tag">START AT HOME · NO NEEDLE</span>
+  <h2>Some you can check yourself</h2>
+  <div class="items">
+    <div class="it"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14151C" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8" width="19" height="8" rx="2"/><path d="M6.5 8v3M10 8v2M13.5 8v3M17 8v2"/></svg></div><div><b>Waist-to-height</b><span>a tape measure</span></div></div>
+    <div class="it"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14151C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div><div><b>Resting heart rate</b><span>in the morning</span></div></div>
+    <div class="it"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14151C" stroke-width="2" stroke-linecap="round"><rect x="4" y="9" width="11" height="9" rx="2"/><path d="M15 13h3a2 2 0 0 0 0-4h-1M8 9V6h3v3"/></svg></div><div><b>Blood pressure</b><span>a home cuff</span></div></div>
+    <div class="it"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14151C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6a2 2 0 0 1 4 0v4M11 9a2 2 0 0 1 4 0v2M15 10a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l2 2"/></svg></div><div><b>Grip strength</b><span>a hand dynamometer</span></div></div>
+  </div>
 </div>
-<div class="cta"><div><b>Read the full table — free</b><span>in our Telegram community Cold Shower</span></div><div class="u">t.me/miranna_longevity</div></div>
+<div class="row">
+  <div class="c"><span class="tag">WORTH KNOWING</span><h3>VO₂max, DXA scan, grip strength</h3><p>Fitness, bone density and fat-to-muscle ratio.</p></div>
+  <div class="c pk"><span class="tag">WITH YOUR DOCTOR</span><h3>Blood tests</h3><p>Pick them and read them together — no rush.</p></div>
+</div>
+<div class="cta"><div><b>The full table — free</b><span>how often to check each marker and what to watch for</span></div><div class="u">t.me/miranna_longevity</div></div>
 </body></html>

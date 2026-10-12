@@ -1,29 +1,28 @@
-# LinkedIn: Female Health Markers — «One number is a snapshot, not a verdict»
+# LinkedIn: Female Health Markers — «You don't need all 38»
 
 Картинка: `linkedin-cover.png` (1200×1500).
 
 ---
 
-The most useful column in our new table of 38 female health markers isn't "optimal range."
+We just put 38 female health markers into one table.
 
-It's "notes."
+Please don't try to track all 38.
 
-Because the hardest moment with a lab result is the one right after it lands in your app, before you've spoken to anyone. One number flagged, and a whole evening of searching.
+That's not a disclaimer. It's the whole point. The table is a map, not a checklist: for each marker it shows how often it's worth checking and what to watch for, so you can pick what matters for you.
 
-The notes column is written for exactly that moment:
+A calmer way to start:
 
-🔹 Fasting glucose: a single value can be stress- or sleep-sensitive
-🔹 hs-CRP: don't measure during or after an infection, or after a hard training week
-🔹 Resting heart rate: illness or overtraining raises it
-🔹 HRV and grip strength: compare to your own baseline only
+🏠 Some need no lab at all: waist-to-height ratio with a tape measure, resting heart rate in the morning, blood pressure with a home cuff, grip strength.
+⭐ Three we think are well worth knowing: VO₂max, a DXA scan (bone density and fat-to-muscle ratio) and grip strength.
+🩺 Blood tests: pick them and read them together with a good doctor. No rush.
 
-One reading is a snapshot. A trend is information. And what it means is a conversation with your doctor, not with a search engine.
+And when a number does come back, the notes column helps you not to panic. A single fasting glucose reading can be stress- or sleep-sensitive. HRV only means something against your own baseline. Watch the trend, not one reading, and compare yourself only with yourself.
 
-To be clear about what this table isn't: a to-do list. You don't need to test all 38. Some "optimal" ranges in it reflect individual experts' views, not clinical norms.
+Some "optimal" ranges in the table reflect individual experts' views, not clinical norms.
 
-The full table, with how often to check each marker and what to watch for, is free in our Cold Shower community 👇
+The full table is free in our Cold Shower community 👇
 https://t.me/miranna_longevity
 
-Has a single lab number ever ruined your evening?
+Which of these do you already know about yourself?
 
-#WomensHealth #Longevity #HealthAnxiety #PreventiveHealth #Miranna
+#WomensHealth #Longevity #PreventiveHealth #Miranna
