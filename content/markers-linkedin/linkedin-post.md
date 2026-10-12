@@ -1,34 +1,29 @@
-# LinkedIn: Female Health Markers — угол «квартальный отчёт о здоровье»
+# LinkedIn: Female Health Markers — «One number is a snapshot, not a verdict»
 
 Картинка: `linkedin-cover.png` (1200×1500).
 
 ---
 
-You'd never judge your company by one day's revenue.
+The most useful column in our new table of 38 female health markers isn't "optimal range."
 
-So why judge your health by one blood test a year?
+It's "notes."
 
-Most of us run our work on dashboards: weekly numbers, quarterly reviews, trends over time. Then we treat our own bodies like a pass/fail exam once a year: "normal," done, see you next time.
+Because the hardest moment with a lab result is the one right after it lands in your app, before you've spoken to anyone. One number flagged, and a whole evening of searching.
 
-We built the opposite: one table of 38 female health markers, each with how often to check it and what to watch for.
+The notes column is written for exactly that moment:
 
-📊 Weekly: blood pressure, resting heart rate, HRV trend
-📊 Quarterly: grip strength
-📊 2–4× a year: ApoB, HbA1c
-📊 Once in a lifetime: Lp(a)
+🔹 Fasting glucose: a single value can be stress- or sleep-sensitive
+🔹 hs-CRP: don't measure during or after an infection, or after a hard training week
+🔹 Resting heart rate: illness or overtraining raises it
+🔹 HRV and grip strength: compare to your own baseline only
 
-Three rules borrowed from any good dashboard:
-🔹 Read the trend, not a single data point
-🔹 Benchmark against yourself, not against someone else
-🔹 Review the numbers with an expert, which here means your doctor
+One reading is a snapshot. A trend is information. And what it means is a conversation with your doctor, not with a search engine.
 
-And one rule that's ours: this isn't a to-do list. There's no need to rush out and test all 38. A few markers don't even need a needle: grip strength, VO₂max, and a DXA scan for bone density and muscle-to-fat ratio. Blood tests and what they mean are a conversation for you and your doctor.
+To be clear about what this table isn't: a to-do list. You don't need to test all 38. Some "optimal" ranges in it reflect individual experts' views, not clinical norms.
 
-A note on honesty: some "optimal" ranges in the table reflect individual experts' views, not clinical norms.
-
-The full table is free in our Cold Shower community 👇
+The full table, with how often to check each marker and what to watch for, is free in our Cold Shower community 👇
 https://t.me/miranna_longevity
 
-What's the one health number you actually track?
+Has a single lab number ever ruined your evening?
 
-#WomensHealth #Longevity #PreventiveHealth #HealthData #Miranna
+#WomensHealth #Longevity #HealthAnxiety #PreventiveHealth #Miranna

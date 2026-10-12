@@ -1,48 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Health dashboard</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Notes column</title>
 <link rel="stylesheet" href="fonts.css"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--ink:#14151C;--sub:#545766;--line:#E3E5EE;--blue:#3D6AE8;--pale:#D6E2FC;--pink:#FDB8F6;--lime:#D4FF3A;--bg:#F5F7FD}
 html,body{width:1200px;height:1500px}
 body{font-family:'Golos Text',sans-serif;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
-.wrap{position:absolute;inset:84px 84px 72px}
-.top{display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.22em;color:var(--blue)}
-.top .l{display:flex;align-items:center;gap:14px}.top img{width:50px;height:50px;border-radius:14px}
-.q{background:var(--ink);color:var(--lime);border-radius:999px;padding:10px 20px;letter-spacing:.14em}
-h1{margin-top:56px;font-weight:800;font-size:84px;line-height:1.02;letter-spacing:-.035em}
+.wrap{position:absolute;inset:84px 84px 80px}
+.top{display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.22em;color:var(--blue)}
+.top img{width:50px;height:50px;border-radius:14px}
+h1{margin-top:56px;font-weight:800;font-size:88px;line-height:1.02;letter-spacing:-.035em}
 h1 em{font-style:normal;color:var(--blue)}
-.lead{margin-top:24px;font-size:32px;line-height:1.35;color:var(--sub);font-weight:500;max-width:920px}
-.grid{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.t{background:#fff;border:2px solid var(--line);border-radius:28px;padding:26px 26px 22px;height:290px;display:flex;flex-direction:column}
-.t.d{background:var(--ink);border-color:var(--ink);color:#fff}
-.t.b{background:var(--blue);border-color:var(--blue);color:#fff}
-.t .n{font-weight:800;font-size:29px;line-height:1.1}
-.t .f{margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.t.d .f{color:var(--lime)}.t.b .f{color:#E6ECFF}
-.t svg{margin-top:auto;width:100%;height:84px}
-.foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid var(--line);border-radius:30px;padding:26px 30px}
-.foot b{font-size:32px;font-weight:800}.foot span{display:block;margin-top:6px;font-size:22px;color:var(--sub)}
-.pill{background:var(--lime);border-radius:999px;padding:16px 26px;font-weight:800;font-size:24px}
-.tile{position:absolute;border-radius:24px}
+.paper{position:absolute;left:84px;right:140px;top:470px;height:500px;background:#fff;border:2px solid var(--line);border-radius:30px;padding:36px 40px}
+.ph{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.14em;color:#A3A8BA;display:grid;grid-template-columns:2fr 1fr 1fr;padding-bottom:18px;border-bottom:2px solid var(--line)}
+.ln{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;padding:26px 0;border-bottom:2px solid var(--line)}
+.bar{height:20px;border-radius:10px;background:#E9ECF5}
+.flag{justify-self:start;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:22px;background:var(--pink);border-radius:10px;padding:6px 14px}
+.note{position:absolute;right:84px;top:760px;width:600px;background:var(--lime);border-radius:20px;padding:40px 44px 44px;transform:rotate(-3deg);box-shadow:0 26px 60px rgba(20,21,28,.18)}
+.note .t{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.16em;color:#3B4210}
+.note p{margin-top:20px;font-size:31px;line-height:1.3;font-weight:600}
+.note p+p{margin-top:16px}
+.foot{position:absolute;left:84px;right:84px;bottom:80px;font-size:28px;color:var(--sub);line-height:1.35}
+.foot b{color:var(--ink)}
 </style></head><body>
-<div class="tile" style="right:-30px;top:200px;width:120px;height:120px;background:var(--pink);transform:rotate(14deg)"></div>
 <div class="wrap">
-  <div class="top"><div class="l"><img src="logo.png"><span>MIRANNA</span></div><span class="q">Q4 · HEALTH REVIEW</span></div>
-  <h1>Your health deserves <em>a dashboard,</em> not a pass/fail exam</h1>
-  <div class="lead">38 female health markers in one table: how often to check each one and what to watch for.</div>
-  <div class="grid">
-    <div class="t"><div class="n">Blood pressure</div><div class="f">weekly</div>
-      <svg viewBox="0 0 300 84" fill="none"><path d="M4 50 C40 40 60 58 95 46 S150 30 190 42 S250 36 296 32" stroke="#3D6AE8" stroke-width="5" stroke-linecap="round"/></svg></div>
-    <div class="t"><div class="n">Resting heart rate</div><div class="f">weekly</div>
-      <svg viewBox="0 0 300 84" fill="none"><path d="M4 30 C40 38 70 26 100 40 S160 48 200 44 S260 56 296 54" stroke="#3D6AE8" stroke-width="5" stroke-linecap="round"/></svg></div>
-    <div class="t d"><div class="n">Grip strength</div><div class="f">quarterly</div>
-      <svg viewBox="0 0 300 84" fill="none"><path d="M4 70 L80 60 L160 48 L230 36 L296 22" stroke="#D4FF3A" stroke-width="5" stroke-linecap="round"/><circle cx="296" cy="22" r="8" fill="#D4FF3A"/></svg></div>
-    <div class="t"><div class="n">ApoB</div><div class="f">2–4× a year</div>
-      <svg viewBox="0 0 300 84" fill="none"><g fill="#D6E2FC"><rect x="10" y="30" width="54" height="54" rx="10"/><rect x="84" y="36" width="54" height="48" rx="10"/><rect x="158" y="42" width="54" height="42" rx="10"/></g><rect x="232" y="46" width="54" height="38" rx="10" fill="#3D6AE8"/></svg></div>
-    <div class="t b"><div class="n">VO₂max</div><div class="f">2× a year</div>
-      <svg viewBox="0 0 300 84" fill="none"><rect x="40" y="38" width="80" height="46" rx="12" fill="#ffffff55"/><rect x="180" y="20" width="80" height="64" rx="12" fill="#D4FF3A"/></svg></div>
-    <div class="t"><div class="n">Lp(a)</div><div class="f">once</div>
-      <svg viewBox="0 0 300 84" fill="none"><circle cx="40" cy="48" r="22" fill="#FDB8F6"/><path d="M76 48 H290" stroke="#E3E5EE" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/></svg></div>
-  </div>
-  <div class="foot"><div><b>Trend over a single reading</b><span>Compare with yourself · review with your doctor</span></div><div class="pill">Free in Cold Shower ↗</div></div>
+  <div class="top"><img src="logo.png"><span>MIRANNA · COLD SHOWER</span></div>
+  <h1>One number is <em>a snapshot,</em> not a verdict</h1>
 </div>
+<div class="paper">
+  <div class="ph"><span>MARKER</span><span>RESULT</span><span>FLAG</span></div>
+  <div class="ln"><div class="bar" style="width:70%"></div><div class="bar" style="width:55%"></div><span></span></div>
+  <div class="ln"><div class="bar" style="width:82%"></div><div class="bar" style="width:45%"></div><span class="flag">H</span></div>
+  <div class="ln"><div class="bar" style="width:60%"></div><div class="bar" style="width:50%"></div><span></span></div>
+</div>
+<div class="note">
+  <div class="t">NOTES · FROM OUR TABLE</div>
+  <p>Single value can be stress- or sleep-sensitive.</p>
+  <p>Don't measure after an infection or a hard training week.</p>
+  <p>Compare to your own baseline only.</p>
+</div>
+<div class="foot"><b>38 female health markers</b> with how often to check them and what to watch for. Free in our community.</div>
 </body></html>
