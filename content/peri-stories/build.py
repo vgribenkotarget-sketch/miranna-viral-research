@@ -66,22 +66,37 @@ def chat(text, me=False):
 A, B = {}, {}
 
 # ───────── Серия A: «Я больше не чувствую себя как раньше»
-A[1] = page(f"""
-<div class="tile" style="right:-40px;top:1480px;width:200px;height:200px;background:var(--blue);transform:rotate(14deg)"></div>
-<div class="tile" style="right:190px;top:1430px;width:70px;height:70px;background:var(--pink);transform:rotate(-10deg)"></div>
+def scene(time, title, text, q, cls=""):
+    tc = "var(--lime)" if cls == "dark" else "var(--blue)"
+    return page(f"""
 <div class="pad">
   {LOGO}
-  <h1>«Я больше <em>не чувствую себя</em> как раньше»</h1>
-  <div class="sub">Сплю — и не высыпаюсь. Тревожусь без повода. Забываю слова посреди фразы. Знакомо?</div>
+  <div style="margin-top:120px;font-family:'Unbounded',sans-serif;font-weight:800;font-size:200px;line-height:1;letter-spacing:-.04em;color:{tc}">{time}</div>
+  <h1 style="margin-top:56px">{title}</h1>
+  <div class="sub">{text}</div>
 </div>
-""", "dark")
+<div style="position:absolute;left:84px;right:84px;top:1270px;font-size:44px;font-weight:800;text-align:center">{q}</div>
+""", cls)
 
-A[2] = page(f"""
+
+A[1] = scene("03:47", "Опять не сплю.",
+    "Легла без сил, а теперь лежу и прокручиваю завтрашний день. Сердце колотится — без всякой причины.",
+    "Было такое на этой неделе?", "dark")
+
+A[2] = scene("11:20", "Забыла слово <em>посреди фразы.</em>",
+    "Простое, которое знаешь всю жизнь. Делаешь паузу, улыбаешься и надеешься, что никто не заметил.",
+    "Насколько знакомо?")
+
+A[3] = scene("19:40", "Сорвалась <em>из-за ерунды.</em>",
+    "А через полчаса плачешь над рекламой и не понимаешь, что с тобой происходит.",
+    "Это про вас?")
+
+A[4] = page(f"""
 <div class="pad">
   {LOGO}
-  <h1>Что обычно <em>говорим себе</em></h1>
+  <h1>И каждый раз <em>находим объяснение</em></h1>
 </div>
-<div class="col" style="position:absolute;left:84px;right:84px;top:640px;gap:22px">
+<div class="col" style="position:absolute;left:84px;right:84px;top:700px;gap:22px">
   {chat("Просто устала, работа")}
   {chat("Это стресс, пройдёт после отпуска")}
   {chat("Наверное, выгорание")}
@@ -89,41 +104,17 @@ A[2] = page(f"""
 </div>
 """)
 
-A[3] = page(f"""
-<div class="pad">
-  {LOGO}
-  <h1>А вот что <em>часто упускают</em></h1>
-  <div class="sub">Перименопауза — переход к менопаузе — чаще всего начинается в <b>40–45 лет</b>, а иногда и раньше. Длится в среднем около <b>4 лет</b>, а бывает и до 10.</div>
-</div>
-<div style="position:absolute;left:84px;right:84px;top:1050px;background:var(--lime);border-radius:36px;padding:40px 44px">
-  <div style="font-size:44px;font-weight:800;line-height:1.15">И первые изменения бывают не в цикле</div>
-  <div style="margin-top:14px;font-size:32px;line-height:1.3">Сон, тревожность, настроение, концентрация могут меняться, пока цикл ещё кажется обычным.</div>
-</div>
-""")
-
-A[4] = page(f"""
-<div class="pad">
-  {LOGO}
-  <h1>Значит, всё <em>из-за гормонов?</em></h1>
-  <div class="sub" style="font-size:48px;font-weight:800;color:var(--ink)">Не обязательно.</div>
-  <div class="sub">Похожую картину дают и другие причины, которые важно не пропустить:</div>
-</div>
-<div class="col" style="position:absolute;left:84px;right:84px;top:1000px">
-  {card("щитовидная железа", "Усталость, тревожность, проблемы со сном")}
-  {card("дефицит железа, анемия", "Слабость, рассеянность, «нет сил»")}
-  {card("тревога и депрессия", "Сон, настроение, концентрация")}
-</div>
-""")
-
 A[5] = page(f"""
 <div class="pad">
   {LOGO}
-  <h1>Один симптом — <em>ещё не диагноз</em></h1>
-  <div class="sub">В 35–45 нельзя автоматически списывать всё на гормоны. И нельзя отмахиваться: «рано, это нервы».</div>
+  <h1>А если это <em>не только усталость?</em></h1>
+  <div class="sub">Перименопауза — переход к менопаузе — чаще начинается в <b>40–45 лет</b>, иногда раньше, и длится в среднем около <b>4 лет</b>. Первые изменения бывают не в цикле, а в сне, настроении, памяти.</div>
 </div>
-<div class="col" style="position:absolute;left:84px;right:84px;top:950px">
-  {card("что помогает врачу", "Не один анализ, а картина: что изменилось, когда началось, как меняется со временем.")}
-  {card("что можно сделать уже сейчас", "Записывать: цикл, сон, настроение, приливы, энергию. Хотя бы пару недель.", True)}
+<div class="col" style="position:absolute;left:84px;right:84px;top:1080px">
+  <div style="background:var(--lime);border-radius:36px;padding:38px 42px">
+    <div style="font-size:42px;font-weight:800;line-height:1.15">Но ставить себе диагноз самой не стоит</div>
+    <div style="margin-top:14px;font-size:32px;line-height:1.3">Похожую картину дают щитовидная железа, дефицит железа, тревога и депрессия. Разобраться помогает врач.</div>
+  </div>
 </div>
 """)
 
@@ -132,8 +123,9 @@ A[6] = page(f"""
   {LOGO}
   <h1>Что из этого <em>изменилось у вас</em> за последний год?</h1>
 </div>
-<div class="col" style="position:absolute;left:84px;right:84px;top:760px;gap:18px">
+<div class="col" style="position:absolute;left:84px;right:84px;top:720px;gap:18px">
   {card("1", "Сон")}{card("2", "Настроение и тревожность")}{card("3", "Цикл")}{card("4", "Память и концентрация")}{card("5", "Энергия")}
+  {card("совет", "Запишите свой список. С ним проще говорить с врачом, чем с «как-то мне не так».", True)}
 </div>
 """)
 
@@ -152,7 +144,8 @@ A[7] = page(f"""
 B[1] = page(f"""
 <div class="pad">
   {LOGO}
-  <h1>Гормональная терапия в менопаузе. <em>Первая мысль?</em></h1>
+  <h1>Врач говорит: «Можно рассмотреть <em>гормональную терапию</em>»</h1>
+  <div class="sub">А у вас в голове:</div>
 </div>
 <div class="col" style="position:absolute;left:84px;right:84px;top:820px;gap:20px">
   {chat("Гормоны = рак")}
@@ -160,6 +153,7 @@ B[1] = page(f"""
   {chat("От них толстеют")}
   {chat("Мне ещё рано об этом думать")}
 </div>
+<div style="position:absolute;left:84px;right:84px;top:1360px;font-size:44px;font-weight:800;text-align:center">Что бы вы почувствовали?</div>
 """, "dark")
 
 B[2] = page(f"""
