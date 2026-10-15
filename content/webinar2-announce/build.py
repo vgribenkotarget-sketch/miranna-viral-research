@@ -74,26 +74,28 @@ C2 = page("""
 body{background:#14151C;color:#fff}
 h2{margin-top:70px;font-weight:800;font-size:66px;line-height:1.04;letter-spacing:-.03em}
 h2 em{font-style:normal;color:var(--lime)}
-.rows{margin-top:50px;display:flex;flex-direction:column;gap:20px}
-.row{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:30px;background:#1F2130;border:1px solid #2C2F42;border-radius:32px;padding:30px 36px}
-.row .num{font-size:84px;color:var(--lime);white-space:nowrap}
+.rows{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:215px 1fr;align-items:center;gap:26px;background:#1F2130;border:1px solid #2C2F42;border-radius:28px;padding:22px 30px}
+.tg{margin-top:10px;font-size:20px;font-weight:600;color:var(--lime)}
+.row .num{font-size:66px;color:var(--lime);white-space:nowrap}
 .row .num small{font-size:40px}
-.row p{font-size:26px;line-height:1.38;color:#D9DBE5}
+.row p{font-size:23px;line-height:1.36;color:#D9DBE5}
 .row p b{color:#fff;font-weight:700}
-.end{margin-top:36px;font-size:33px;line-height:1.3;font-weight:700}
+.end{margin-top:28px;font-size:30px;line-height:1.3;font-weight:700}
 .end span{color:var(--peri);font-weight:500}
 .src{margin-top:auto;font-size:16px;line-height:1.4;color:#7D8094}
 """, f"""
 <div class="pad">
 {brand(2, "var(--peri)", "#fff")}
-<h2>Три факта, которые<br><em>меняют разговор</em></h2>
+<h2 style="font-size:56px">Что важно знать о перименопаузе <em>до того, как она началась</em></h2>
 <div class="rows">
- <div class="row"><div class="num">7,4<small style="display:block;font-size:30px;margin-top:6px">года</small></div><p>Столько в среднем длятся приливы у женщин с частыми симптомами. <b>Не «пара месяцев — перетерпите»,</b> а период, к которому лучше подойти с планом</p></div>
- <div class="row"><div class="num">0</div><p><b>Единого анализа «на перименопаузу» нет.</b> После 45 её определяют по симптомам и циклу, а АМГ и эстрадиол для этого не рекомендуют</p></div>
- <div class="row"><div class="num">2025</div><p>FDA убрало с препаратов МГТ <b>«чёрную рамку»</b> о раке груди, сердце и деменции: прежнее предупреждение признали преувеличенным. Решение по-прежнему принимают индивидуально, с врачом</p></div>
+<div class="row"><div class="num">7,4<small style="display:block;font-size:24px;margin-top:6px">года</small></div><div><p>Столько в среднем длятся приливы у женщин с частыми симптомами. <b>Не «пара месяцев — перетерпите»,</b> а этап, к которому лучше подойти с планом</p><div class="tg">→ На встрече: что можно делать заранее</div></div></div>
+<div class="row"><div class="num">×2<small style="display:block;font-size:24px;margin-top:6px"></small></div><div><p>Почти вдвое чаще <b>впервые появляется депрессия</b> на входе в перименопаузу — даже у тех, у кого её никогда не было. Это не «характер испортился»</p><div class="tg">→ На встрече: что стоит за изменениями самочувствия</div></div></div>
+<div class="row"><div class="num">10%<small style="display:block;font-size:24px;margin-top:6px">костной массы</small></div><div><p>До стольких женщина может потерять <b>за первые 5 лет после менопаузы.</b> Заботиться о костях и мышцах проще заранее, а не потом</p><div class="tg">→ На встрече: что делать уже сейчас, в 35+</div></div></div>
+<div class="row"><div class="num">10<small style="display:block;font-size:24px;margin-top:6px">лет</small></div><div><p>«Окно» для МГТ: у здоровых женщин до 60 лет или в первые 10 лет после менопаузы <b>польза при симптомах обычно выше рисков.</b> Важно, когда начать разговор с врачом</p><div class="tg">→ На встрече: когда рассматривать МГТ</div></div></div>
 </div>
-<div class="end">Перименопауза — не «просто возраст».<br><span>Это этап, к которому можно подготовиться.</span></div>
-<div class="src">Источники: Avis et al., SWAN, JAMA Internal Medicine 2015 (1 449 женщин с частыми приливами); NICE NG23 «Menopause»; FDA / HHS, ноябрь 2025 — изменение маркировки МГТ.</div>
+<div class="end">Как с этим быть — разберёт врач-гинеколог<br><span>29 октября на встрече Биохакинг-клуба.</span></div>
+<div class="src">Источники: Avis et al., SWAN, JAMA Intern Med 2015; Cohen et al., Harvard Study of Moods and Cycles, Arch Gen Psychiatry 2006 (риск с 9,5% до 16,6%); NIH NIAMS; позиция The Menopause Society по гормональной терапии, 2022.</div>
 </div>
 """)
 
@@ -114,7 +116,7 @@ h2 em{font-style:normal;color:var(--blue)}
 """, f"""
 <div class="pad">
 {brand(3)}
-<h2>Что разберёт<br><em>Валерия</em></h2>
+<h2>Что разберёт<br><em>врач на встрече</em></h2>
 <div class="list">
  <div class="it"><div class="n">01</div><p><b>Что делать уже сейчас, даже если ничего не беспокоит:</b> мышцы, кости, самочувствие. И правда ли, что после 35 всё неизбежно меняется к худшему</p></div>
  <div class="it"><div class="n">02</div><p><b>Что может стоять за изменениями:</b> нерегулярный цикл, сон, приливы, необычные кровотечения — на конкретных сценариях</p></div>
@@ -122,7 +124,7 @@ h2 em{font-style:normal;color:var(--blue)}
  <div class="it"><div class="n">04</div><p><b>МГТ без мифов:</b> когда её обсуждать с врачом, системная терапия и местное лечение, «гормоны вызывают рак?», «а тромбозы?», альтернативы и ограничения</p></div>
  <div class="it"><div class="n">05</div><p><b>Как подготовиться к приёму:</b> что записать о цикле и самочувствии и какие вопросы задать</p></div>
 </div>
-<div class="qa"><div class="ic">{ICON['chat']}</div><p>20 минут — на ваши вопросы. Валерия ответит в эфире</p></div>
+<div class="qa"><div class="ic">{ICON['chat']}</div><p>20 минут — на ваши вопросы. Врач ответит в эфире</p></div>
 </div>
 """)
 
@@ -157,14 +159,14 @@ h2 em{font-style:normal;color:var(--lime)}
 # 5 — speaker -------------------------------------------------------------
 C5 = page("""
 body{background:var(--plum);color:#fff}
-.photo{position:absolute;right:-230px;top:40px;height:740px}
-.shade{position:absolute;inset:0 0 auto 0;height:800px;background:linear-gradient(90deg,var(--plum) 38%,rgba(46,31,61,0) 62%),linear-gradient(0deg,var(--plum) 6%,rgba(46,31,61,0) 30%)}
+.photo{position:absolute;right:-200px;top:40px;height:600px}
+.shade{position:absolute;inset:0 0 auto 0;height:640px;background:linear-gradient(90deg,var(--plum) 38%,rgba(46,31,61,0) 62%),linear-gradient(0deg,var(--plum) 6%,rgba(46,31,61,0) 30%)}
 .lbl{margin-top:70px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:24px;padding:12px 24px}
 .name{margin-top:28px;font-weight:800;font-size:66px;line-height:.98;letter-spacing:-.03em}
 .role{margin-top:16px;font-size:32px;color:#DCCFF0;font-weight:500}
-.card{margin-top:auto;background:#fff;color:var(--ink);border-radius:34px;padding:34px 40px}
-.card ul{list-style:none;display:flex;flex-direction:column;gap:15px}
-.card li{position:relative;padding-left:30px;font-size:25px;line-height:1.36;color:#2A2C38}
+.card{margin-top:auto;background:#fff;color:var(--ink);border-radius:32px;padding:28px 36px}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.card li{position:relative;padding-left:28px;font-size:21.5px;line-height:1.32;color:#2A2C38}
 .card li:before{content:'';position:absolute;left:0;top:12px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
 .card li b{color:var(--ink);font-weight:700}
 .quote{margin-top:22px;display:flex;gap:18px;align-items:center;border:2px solid rgba(212,255,58,.6);border-radius:26px;padding:20px 26px;font-size:24px;line-height:1.35;font-weight:600}
@@ -177,12 +179,15 @@ body{background:var(--plum);color:#fff}
 <div class="name">Валерия<br>Метальникова</div>
 <div class="role">Врач-гинеколог</div>
 <div class="card"><ul>
- <li><b>Клиника доказательной медицины «Наше время»</b>, Москва</li>
- <li><b>Работала в роддоме ГКБ № 52</b> и в отделении гинекологии Флагманского центра Первой градской больницы им. Пирогова</li>
- <li><b>5 лет в медицинском просвещении</b>, автор блога «Врач маминой подруги»</li>
- <li><b>Проект «Гинеколог и Я»:</b> открытые лекции и материалы для студентов-медиков, молодых врачей и всех, кому интересно женское здоровье</li>
+ <li><b>Врач-гинеколог клиники доказательной медицины</b> «Наше время», Москва</li>
+ <li><b>РНИМУ им. Пирогова,</b> ординатура по акушерству и гинекологии и подготовка по УЗИ-диагностике</li>
+ <li><b>Клинический опыт:</b> роддом ГКБ № 52 и отделение гинекологии Флагманского центра экстренной помощи Первой градской больницы им. Пирогова</li>
+ <li><b>5 лет объясняет женское здоровье простыми словами</b> в блоге «Врач маминой подруги»</li>
+ <li><b>Проект «Гинеколог и Я»:</b> открытые лекции и материалы для студентов-медиков и молодых врачей на основе российских и зарубежных научных данных</li>
+ <li><b>Подход — доказательная медицина и диалог:</b> учитывает не только рекомендации, но и ваши ценности, образ жизни и предпочтения</li>
 </ul></div>
-<div class="quote"><i>💡</i>Доказательная медицина плюс диалог: учитывает не только рекомендации, но и ваши ценности, образ жизни и предпочтения</div>
+<div class="quote"><i>💡</i>Её цель — сделать гинекологию понятнее, доступнее и бережнее, чтобы о своём здоровье можно было говорить без стыда и страха</div>
+</div>
 </div>
 """)
 
