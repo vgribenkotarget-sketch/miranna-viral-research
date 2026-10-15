@@ -32,7 +32,7 @@
 🗓 29 октября, 18:30 МСК
 💻 Онлайн: 40 минут лекции + 20 минут ваших вопросов
 💳 990 ₽, запись — всем, кто оплатил
-👉 Регистрация на club.miranna.io — ссылка в шапке профиля
+👉 Регистрация: https://club.miranna.io/?utm_source=instagram&utm_medium=post&utm_campaign=webinar02_perimenopause&utm_content=announce
 
 Встреча образовательная и не заменяет приём врача.
 
