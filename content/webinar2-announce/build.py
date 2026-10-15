@@ -85,36 +85,52 @@ h2 em{font-style:normal;color:var(--lime)}
 .src{margin-top:auto;font-size:17px;line-height:1.4;color:#7D8094}
 """
 C2 = page(FCSS + """
-.stack{flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;margin:24px 0}
-.stack .f{margin-top:0;padding:40px 40px 42px}
-.stack .f p{margin-top:22px;line-height:1.42}
-.stack .f .tg{margin-top:26px}
+.big{margin-top:auto;font-family:'Unbounded',sans-serif;font-weight:800;font-size:300px;line-height:.9;letter-spacing:-.05em;color:var(--lime)}
+.who2{margin-top:14px;font-size:52px;font-weight:800;letter-spacing:-.02em}
+.txt{margin-top:26px;font-size:34px;line-height:1.42;color:#D9DBE5;width:900px}
+.txt b{color:#fff}
+.bars{margin-top:46px;display:flex;flex-direction:column;gap:18px}
+.bar{display:grid;grid-template-columns:170px 1fr 110px;align-items:center;gap:22px;font-size:26px;color:#C9CDE0}
+.bar .t{height:26px;border-radius:13px;background:#2C2F42;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:13px;background:var(--lime)}
+.bar b{font-family:'Unbounded',sans-serif;font-size:30px;color:#fff;text-align:right}
+.src{margin-top:auto}
 """, f"""
 <div class="pad">
 {brand(2, "var(--peri)", "#fff")}
 <h2>Что важно знать о перименопаузе <em>до того, как она началась</em></h2>
-<div class="stack">
-<div class="f"><div class="num">55%<small>женщин 30–35 лет</small></div><p>отмечают у себя менопаузоподобные симптомы средней или сильной выраженности: тревогу, раздражительность, проблемы со сном. <b>В 36–40 лет — уже 64%</b></p><div class="tg">На встрече: что может стоять за изменениями самочувствия</div></div>
-<div class="f"><div class="num">×2<small></small></div><p>Почти вдвое чаще <b>впервые появляется депрессия</b> на входе в перименопаузу — даже у тех, у кого её никогда не было. Это не «характер испортился»</p><div class="tg">На встрече: почему это не «просто нервы»</div></div>
+<div class="big">55%</div>
+<div class="who2">женщин 30–35 лет</div>
+<div class="txt">отмечают у себя менопаузоподобные симптомы средней или сильной выраженности: тревогу, раздражительность, проблемы со сном. <b>В 36–40 лет&nbsp;— уже&nbsp;64%.</b></div>
+<div class="bars">
+ <div class="bar"><span>30–35 лет</span><div class="t"><i style="width:55%"></i></div><b>55%</b></div>
+ <div class="bar"><span>36–40 лет</span><div class="t"><i style="width:64%"></i></div><b>64%</b></div>
 </div>
-<div class="src">Источники: UVA Health и Flo, npj Women's Health (около 4 400 женщин 30+, самооценка по шкале менопаузальных симптомов); Cohen et al., Harvard Study of Moods and Cycles, Arch Gen Psychiatry 2006.</div>
+<div class="src" style="margin-top:56px">Источник: UVA Health и Flo, npj Women's Health — около 4 400 женщин 30+, самооценка по шкале менопаузальных симптомов.</div>
 </div>
 """)
 C2b = page(FCSS + """
-.f{margin-top:22px;padding:24px 34px}
-.f .num{font-size:92px}
-.f p{font-size:27px}
-.cta{margin-top:28px;background:var(--lime);color:var(--ink);border-radius:34px;padding:30px 36px}
-.cta b{display:block;font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
-.cta span{display:block;margin-top:12px;font-size:28px;font-weight:600}
+.list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;margin:20px 0 30px}
+.r{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:30px;background:#1F2130;border:1px solid #2C2F42;border-radius:32px;padding:34px 36px}
+.r .num{font-size:72px;color:var(--lime);white-space:nowrap}
+.r p{font-size:30px;line-height:1.32;color:#D9DBE5}
+.r p b{color:#fff}
+.cta{background:var(--lime);color:var(--ink);border-radius:34px;padding:32px 36px;display:flex;align-items:center;gap:26px}
+.cta b{display:block;font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.cta span{display:block;margin-top:12px;font-size:26px;font-weight:600}
+.cta .arr{flex:none;width:96px;height:96px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.src{margin-top:22px}
 """, f"""
 <div class="pad">
 {brand(3, "var(--peri)", "#fff")}
-<h2>И ещё два факта, <em>которые стоит знать заранее</em></h2>
-<div class="f"><div class="num">10%<small>костной массы</small></div><p><b>Заботиться о костях и мышцах стоит уже сейчас:</b> в первые 5 лет после менопаузы женщина может потерять до десятой части костной массы</p><div class="tg">На встрече: что делать уже сейчас, в 35+</div></div>
-<div class="f"><div class="num">10<small>лет</small></div><p>Время решает. У здоровых женщин с симптомами польза МГТ обычно выше рисков, если начать <b>до 60 лет или в первые 10 лет после менопаузы.</b> Поэтому говорить с врачом лучше заранее</p><div class="tg">На встрече: когда рассматривать МГТ</div></div>
-<div class="cta"><b>Как с этим быть — разберёт врач‑гинеколог</b><span>29 октября · онлайн-встреча нашего Биохакинг-клуба</span></div>
-<div class="src">Источники: NIH NIAMS; позиция The Menopause Society по гормональной терапии, 2022.</div>
+<h2>И ещё три факта, <em>которые стоит знать заранее</em></h2>
+<div class="list">
+ <div class="r"><div class="num">×2</div><p>чаще <b>впервые появляется депрессия</b> на входе в перименопаузу</p></div>
+ <div class="r"><div class="num">до 10%</div><p>костной массы можно потерять <b>за 5 лет после менопаузы</b></p></div>
+ <div class="r"><div class="num">10 лет</div><p>после менопаузы — <b>«окно»</b>, когда польза МГТ обычно выше рисков</p></div>
+</div>
+<div class="cta"><div><b>Как с этим быть, что делать уже сейчас и когда говорить о МГТ — разберёт врач‑гинеколог</b><span>29 октября · листайте дальше</span></div><div class="arr"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#D4FF3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+<div class="src">Источники: Cohen et al., Arch Gen Psychiatry 2006; NIH NIAMS; позиция The Menopause Society по гормональной терапии, 2022.</div>
 </div>
 """)
 
