@@ -107,8 +107,8 @@ C2 = page(FCSS + """
 """)
 C2b = page(FCSS + """
 .list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;margin:20px 0 30px}
-.r{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:26px;background:#1F2130;border:1px solid #2C2F42;border-radius:32px;padding:32px 34px}
-.r .num{font-size:68px;color:var(--lime);white-space:nowrap}
+.r{display:grid;grid-template-columns:350px 1fr;align-items:center;gap:26px;background:#1F2130;border:1px solid #2C2F42;border-radius:32px;padding:32px 34px}
+.r .num{font-size:62px;color:var(--lime);white-space:nowrap}
 .r p{font-size:35px;line-height:1.28;color:#D9DBE5}
 .r p b{color:#fff}
 .cta{background:var(--lime);color:var(--ink);border-radius:34px;padding:32px 36px;display:flex;align-items:center;gap:26px}
@@ -121,7 +121,7 @@ C2b = page(FCSS + """
 {brand(3, "var(--peri)", "#fff")}
 <h2>И ещё три факта, <em>которые стоит знать заранее</em></h2>
 <div class="list">
- <div class="r"><div class="num">×2</div><p>чаще <b>впервые появляется депрессия</b> на входе в перименопаузу</p></div>
+ <div class="r"><div class="num">в 2 раза</div><p>чаще <b>впервые появляется депрессия</b> на входе в перименопаузу</p></div>
  <div class="r"><div class="num">до 10%</div><p>костной массы можно потерять <b>за 5 лет после менопаузы</b></p></div>
  <div class="r"><div class="num">10 лет</div><p>после менопаузы — <b>«окно»</b>, когда польза МГТ обычно выше рисков</p></div>
 </div>
