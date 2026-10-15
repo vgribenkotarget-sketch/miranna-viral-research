@@ -257,3 +257,85 @@ h2{margin-top:30px;font-weight:800;font-size:92px;line-height:1.02;letter-spacin
 for i, html in enumerate([C1, C2, C2b, C3, C4, C5, C6], 1):
     (HERE / f"card-{i}.html").write_text(html)
 print("ok")
+
+# ── варианты карточки спикера --------------------------------------------
+BIO = '''<ul class="bio">
+ <li><b>Гинеколог клиники доказательной медицины</b> «Наше время», Москва</li>
+ <li><b>Опыт:</b> роддом ГКБ № 52 и экстренная гинекология Первой градской больницы</li>
+ <li><b>5 лет в просвещении,</b> блог «Врач маминой подруги»</li>
+ <li><b>Учит врачей</b> в проекте «Гинеколог и Я»</li>
+ <li><b>Доказательная медицина и диалог</b> — с учётом ваших ценностей и образа жизни</li>
+</ul>'''
+BIOCSS = """
+.bio{list-style:none;display:flex;flex-direction:column;gap:14px}
+.bio li{position:relative;padding-left:30px;font-size:29px;line-height:1.27}
+.bio li:before{content:'';position:absolute;left:0;top:13px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.bio li b{font-weight:700}
+"""
+# A — editorial: фото на всю ширину сверху, белая панель снизу
+VA = page(BIOCSS + """
+body{background:#fff}
+.hero{position:absolute;left:0;top:0;width:1080px;height:640px;background:url(ph1-wide.jpg) center 12%/cover;filter:brightness(1.05) saturate(1.08)}
+.brandw{position:absolute;left:72px;right:72px;top:64px}
+.panel{position:absolute;left:0;right:0;top:600px;bottom:0;background:#fff;border-radius:44px 44px 0 0;padding:44px 72px 56px;display:flex;flex-direction:column}
+.lbl{position:absolute;left:72px;top:-28px;background:var(--lime);color:var(--ink);font-size:28px;font-weight:700;padding:13px 26px;border-radius:999px}
+.name{font-weight:800;font-size:66px;line-height:1;letter-spacing:-.03em}
+.role{margin-top:10px;font-size:34px;color:var(--blue);font-weight:600}
+.bio{margin-top:26px}
+.bio li{color:#2A2C38}
+.q{margin-top:auto;font-size:28px;font-weight:600;color:var(--sub)}
+""", f"""
+<div class="hero"></div>
+<div class="brandw">{brand(6, "#fff", "#fff")}</div>
+<div class="panel"><span class="lbl">Ведёт встречу</span>
+<div class="name">Валерия Метальникова</div><div class="role">Врач-гинеколог</div>
+{BIO}
+<div class="q">💡 Делает гинекологию понятнее и бережнее — без стыда и страха</div>
+</div>
+""")
+# B — синий фон, фото в рамке-карточке
+VB = page(BIOCSS + """
+body{background:var(--blue);color:#fff}
+.frame{position:absolute;right:72px;top:150px;width:400px;height:520px;border-radius:200px 200px 32px 32px;overflow:hidden;border:8px solid #fff;transform:rotate(3deg);box-shadow:0 30px 60px rgba(20,21,28,.25)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:center 8%;filter:brightness(1.05) saturate(1.08)}
+.lbl{margin-top:60px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:28px;padding:13px 26px}
+.name{margin-top:26px;font-weight:800;font-size:70px;line-height:.98;letter-spacing:-.03em;width:520px}
+.role{margin-top:16px;font-size:36px;color:var(--lime);font-weight:600}
+.card{margin-top:auto;background:#fff;color:var(--ink);border-radius:32px;padding:32px 36px}
+.bio li{color:#2A2C38}
+.q{margin-top:20px;font-size:28px;font-weight:600;color:#E3E9FF}
+.t1{position:absolute;right:430px;top:600px;width:64px;height:64px;border-radius:18px;background:var(--lime);transform:rotate(14deg)}
+""", f"""
+<div class="frame"><img src="ph1-top.jpg"></div><div class="t1"></div>
+<div class="pad">
+{brand(6, "#fff", "var(--lime)")}
+<span class="pill lbl">Ведёт встречу</span>
+<div class="name">Валерия Метальникова</div><div class="role">Врач-гинеколог</div>
+<div class="card">{BIO}</div>
+<div class="q">💡 Делает гинекологию понятнее и бережнее — без стыда и страха</div>
+</div>
+""")
+# C — вертикальный сплит: фото слева во всю высоту, текст справа
+VC = page(BIOCSS + """
+body{background:#F7F6F3}
+.side{position:absolute;left:0;top:0;bottom:0;width:430px;background:url(photo-1.jpg) 38% 0/auto 1450px no-repeat;filter:brightness(1.05) saturate(1.08)}
+.right{position:absolute;left:480px;right:64px;top:64px;bottom:64px;display:flex;flex-direction:column}
+.right .brand{font-size:18px;letter-spacing:.14em}
+.lbl{margin-top:56px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:26px;padding:12px 24px}
+.name{margin-top:24px;font-weight:800;font-size:60px;line-height:1;letter-spacing:-.03em}
+.role{margin-top:12px;font-size:32px;color:var(--blue);font-weight:600}
+.bio{margin-top:34px;gap:20px}
+.bio li{font-size:28px;color:#2A2C38}
+.q{margin-top:auto;background:var(--blue);color:#fff;border-radius:26px;padding:22px 26px;font-size:27px;line-height:1.3;font-weight:600}
+""", f"""
+<div class="side"></div>
+<div class="right">
+{brand(6)}
+<span class="pill lbl">Ведёт встречу</span>
+<div class="name">Валерия<br>Метальникова</div><div class="role">Врач-гинеколог</div>
+{BIO}
+<div class="q">💡 Делает гинекологию понятнее и бережнее — без стыда и страха</div>
+</div>
+""")
+for k, html in {"a": VA, "b": VB, "c": VC}.items():
+    (HERE / f"speaker-{k}.html").write_text(html)
