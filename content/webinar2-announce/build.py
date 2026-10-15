@@ -189,23 +189,25 @@ h2 em{font-style:normal;color:var(--lime)}
 
 # 5 — speaker -------------------------------------------------------------
 C5 = page("""
-body{background:var(--plum);color:#fff}
-.photo{position:absolute;right:-170px;top:60px;height:1000px;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 74%);mask-image:linear-gradient(180deg,#000 52%,transparent 74%)}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--plum) 36%,rgba(46,31,61,0) 62%)}
-.lbl{margin-top:60px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:28px;padding:13px 26px}
+body{background:linear-gradient(170deg,#F7F3EE 0%,#EFEAF8 55%,#E2E8FB 100%);color:var(--ink)}
+.arch{position:absolute;right:-60px;top:150px;width:520px;height:750px;border-radius:260px 260px 0 0;background:var(--blue)}
+.phbox{position:absolute;right:0;top:0;width:620px;height:900px;overflow:hidden}
+.photo{position:absolute;right:-150px;top:110px;height:1000px;filter:brightness(1.07) saturate(1.12) contrast(1.03)}
+.t1{position:absolute;right:470px;top:200px;width:62px;height:62px;border-radius:18px;background:var(--lime);transform:rotate(14deg)}
+.lbl{margin-top:60px;align-self:flex-start;background:var(--blue);color:#fff;font-size:28px;padding:13px 26px}
 .name{margin-top:26px;font-weight:800;font-size:74px;line-height:.98;letter-spacing:-.03em}
-.role{margin-top:16px;font-size:38px;color:#DCCFF0;font-weight:500}
-.card{margin-top:auto;background:#fff;color:var(--ink);border-radius:32px;padding:28px 36px}
+.role{margin-top:16px;font-size:38px;color:var(--blue);font-weight:600}
+.card{position:relative;margin-top:auto;background:#fff;color:var(--ink);border-radius:32px;padding:30px 36px;box-shadow:0 20px 50px rgba(20,21,28,.14)}
 .card ul{list-style:none;display:flex;flex-direction:column;gap:16px}
 .card li{position:relative;padding-left:32px;font-size:30px;line-height:1.28;color:#2A2C38}
 .card li:before{content:'';position:absolute;left:0;top:14px;width:13px;height:13px;border-radius:50%;background:var(--blue)}
 .card li b{color:var(--ink);font-weight:700}
-.quote{margin-top:22px;display:flex;gap:18px;align-items:center;border:2px solid rgba(212,255,58,.6);border-radius:26px;padding:22px 28px;font-size:29px;line-height:1.3;font-weight:600}
+.quote{position:relative;margin-top:20px;display:flex;gap:18px;align-items:center;background:var(--ink);color:#fff;border-radius:26px;padding:22px 28px;font-size:29px;line-height:1.3;font-weight:600}
 .quote i{font-style:normal;font-size:34px}
 """, f"""
-<img class="photo" src="cut-1.png"><div class="shade"></div>
+<div class="arch"></div><div class="phbox"><img class="photo" src="cut-1.png"></div><div class="t1"></div>
 <div class="pad">
-{brand(6, "#DCCFF0", "#fff")}
+{brand(6)}
 <span class="pill lbl">Ведёт встречу</span>
 <div class="name">Валерия<br>Метальникова</div>
 <div class="role">Врач-гинеколог</div>
