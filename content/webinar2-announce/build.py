@@ -88,19 +88,26 @@ C2 = page(FCSS, f"""
 <div class="pad">
 {brand(2, "var(--peri)", "#fff")}
 <h2>Что важно знать о перименопаузе <em>до того, как она началась</em></h2>
-<div class="f"><div class="num">7,4<small>года</small></div><p>Столько в среднем длятся приливы у женщин с частыми симптомами. <b>Не «пара месяцев — перетерпите»,</b> а этап, к которому лучше подойти с планом</p><div class="tg">На встрече: что можно делать заранее</div></div>
 <div class="f"><div class="num">×2<small></small></div><p>Почти вдвое чаще <b>впервые появляется депрессия</b> на входе в перименопаузу — даже у тех, у кого её никогда не было. Это не «характер испортился»</p><div class="tg">На встрече: что стоит за изменениями самочувствия</div></div>
-<div class="src">Источники: Avis et al., SWAN, JAMA Internal Medicine 2015; Cohen et al., Harvard Study of Moods and Cycles, Arch Gen Psychiatry 2006 (риск с 9,5% до 16,6%).</div>
+<div class="f"><div class="num">10%<small>костной массы</small></div><p><b>Заботиться о костях и мышцах стоит уже сейчас:</b> в первые 5 лет после менопаузы женщина может потерять до десятой части костной массы</p><div class="tg">На встрече: что делать уже сейчас, в 35+</div></div>
+<div class="src">Источники: Cohen et al., Harvard Study of Moods and Cycles, Arch Gen Psychiatry 2006 (риск с 9,5% до 16,6%); NIH NIAMS.</div>
 </div>
 """)
-C2b = page(FCSS, f"""
+C2b = page(FCSS + """
+.f{margin-top:22px;padding:24px 34px}
+.f .num{font-size:92px}
+.f p{font-size:27px}
+.cta{margin-top:28px;background:var(--lime);color:var(--ink);border-radius:34px;padding:30px 36px}
+.cta b{display:block;font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.cta span{display:block;margin-top:12px;font-size:28px;font-weight:600}
+""", f"""
 <div class="pad">
 {brand(3, "var(--peri)", "#fff")}
 <h2>И ещё два факта, <em>которые стоит знать заранее</em></h2>
-<div class="f"><div class="num">10%<small>костной массы</small></div><p>До стольких женщина может потерять <b>за первые 5 лет после менопаузы.</b> Заботиться о костях и мышцах проще заранее, а не потом</p><div class="tg">На встрече: что делать уже сейчас, в 35+</div></div>
-<div class="f"><div class="num">10<small>лет</small></div><p>«Окно» для МГТ: у здоровых женщин до 60 лет или в первые 10 лет после менопаузы <b>польза при симптомах обычно выше рисков.</b> Важно, когда начать разговор с врачом</p><div class="tg">На встрече: когда рассматривать МГТ</div></div>
-<div class="end">Как с этим быть — разберёт врач-гинеколог<br><span>29 октября на встрече Биохакинг-клуба.</span></div>
-<div class="src">Источники: NIH NIAMS; позиция The Menopause Society по гормональной терапии, 2022.</div>
+<div class="f"><div class="num">10<small>лет</small></div><p>Время решает. У здоровых женщин с симптомами польза МГТ обычно выше рисков, если начать <b>до 60 лет или в первые 10 лет после менопаузы.</b> Поэтому говорить с врачом лучше заранее</p><div class="tg">На встрече: когда рассматривать МГТ</div></div>
+<div class="f"><div class="num">7,4<small>года</small></div><p>Столько в среднем длятся приливы у женщин с частыми симптомами. <b>Не «пара месяцев — перетерпите»,</b> а этап, к которому лучше подойти с планом</p><div class="tg">На встрече: что можно делать заранее</div></div>
+<div class="cta"><b>Как с этим быть — разберёт врач‑гинеколог</b><span>29 октября · онлайн-встреча нашего Биохакинг-клуба</span></div>
+<div class="src">Источники: позиция The Menopause Society по гормональной терапии, 2022; Avis et al., SWAN, JAMA Intern Med 2015.</div>
 </div>
 """)
 
