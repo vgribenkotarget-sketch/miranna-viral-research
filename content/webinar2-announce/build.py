@@ -85,9 +85,10 @@ h2 em{font-style:normal;color:var(--lime)}
 .src{margin-top:auto;font-size:19px;line-height:1.4;color:#7D8094}
 """
 C2 = page(FCSS + """
-.big{margin-top:auto;font-family:'Unbounded',sans-serif;font-weight:800;font-size:280px;line-height:.9;letter-spacing:-.05em;color:var(--lime)}
-.who2{margin-top:14px;font-size:60px;font-weight:800;letter-spacing:-.02em}
-.txt{margin-top:26px;font-size:39px;line-height:1.38;color:#D9DBE5;width:936px}
+.big{margin-top:auto;font-family:'Unbounded',sans-serif;font-weight:800;font-size:320px;line-height:.9;letter-spacing:-.05em;color:var(--lime)}
+.who2{margin-top:10px;font-size:72px;font-weight:800;letter-spacing:-.02em}
+.txt{margin-top:34px;font-size:42px;line-height:1.36;color:#D9DBE5;width:936px}
+.txtend{margin-bottom:auto}
 .txt b{color:#fff}
 .bars{margin-top:46px;display:flex;flex-direction:column;gap:18px}
 .bar{display:grid;grid-template-columns:200px 1fr 130px;align-items:center;gap:22px;font-size:31px;color:#C9CDE0}
@@ -98,15 +99,10 @@ C2 = page(FCSS + """
 """, f"""
 <div class="pad">
 {brand(2, "var(--peri)", "#fff")}
-<h2>Что важно знать о перименопаузе <em>до того, как она началась</em></h2>
 <div class="big">55%</div>
 <div class="who2">женщин 30–35 лет</div>
-<div class="txt">отмечают у себя менопаузоподобные симптомы средней или сильной выраженности: тревогу, раздражительность, проблемы со сном. <b style="white-space:nowrap">В 36–40 лет — уже 64%.</b></div>
-<div class="bars">
- <div class="bar"><span>30–35 лет</span><div class="t"><i style="width:55%"></i></div><b>55%</b></div>
- <div class="bar"><span>36–40 лет</span><div class="t"><i style="width:64%"></i></div><b>64%</b></div>
-</div>
-<div class="src" style="margin-top:56px">Источник: UVA Health и Flo, npj Women's Health — около 4 400 женщин 30+, самооценка по шкале менопаузальных симптомов.</div>
+<div class="txt txtend">отмечают у себя менопаузоподобные симптомы средней или сильной выраженности: тревогу, раздражительность, проблемы со сном. <b style="white-space:nowrap">В 36–40 лет — уже 64%.</b></div>
+<div class="src">Источник: UVA Health и Flo, npj Women's Health — около 4 400 женщин 30+, самооценка по шкале менопаузальных симптомов.</div>
 </div>
 """)
 C2b = page(FCSS + """
@@ -194,8 +190,8 @@ h2 em{font-style:normal;color:var(--lime)}
 # 5 — speaker -------------------------------------------------------------
 C5 = page("""
 body{background:var(--plum);color:#fff}
-.photo{position:absolute;right:-210px;top:70px;height:1050px}
-.shade{position:absolute;inset:0 0 auto 0;height:700px;background:linear-gradient(90deg,var(--plum) 38%,rgba(46,31,61,0) 62%),linear-gradient(0deg,var(--plum) 6%,rgba(46,31,61,0) 30%)}
+.photo{position:absolute;right:-170px;top:60px;height:1000px;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 74%);mask-image:linear-gradient(180deg,#000 52%,transparent 74%)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--plum) 36%,rgba(46,31,61,0) 62%)}
 .lbl{margin-top:60px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:28px;padding:13px 26px}
 .name{margin-top:26px;font-weight:800;font-size:74px;line-height:.98;letter-spacing:-.03em}
 .role{margin-top:16px;font-size:38px;color:#DCCFF0;font-weight:500}
