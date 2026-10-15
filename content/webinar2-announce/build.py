@@ -22,7 +22,7 @@ def page(css, body, cls=""):
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{FONTS}{BASE}{css}</style></head><body class="{cls}">{body}</body></html>"""
 
 def brand(n, color="var(--blue)", sep="var(--ink)"):
-    return f"""<div class="brand" style="color:{color}"><div class="l"><img src="logo.png"><span>MIRANNA <b style="color:{sep};font-weight:500">·</b> БИОХАКИНГ-КЛУБ</span></div><span style="opacity:.7">{n}/6</span></div>"""
+    return f"""<div class="brand" style="color:{color}"><div class="l"><img src="logo.png"><span>MIRANNA <b style="color:{sep};font-weight:500">·</b> БИОХАКИНГ-КЛУБ</span></div><span style="opacity:.7">{n}/7</span></div>"""
 
 ICON = {
  "search": '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14151C" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
@@ -36,27 +36,27 @@ ICON = {
 
 # 1 — cover ---------------------------------------------------------------
 C1 = page("""
-body{background:linear-gradient(165deg,#E8E3FB 0%,#EEF1FB 48%,#F7F6F3 100%)}
-.tag{margin-top:60px;background:var(--blue);color:#fff;font-size:24px;padding:14px 26px}
+body{background:linear-gradient(170deg,#F7F6F3 0%,#ECEAF9 50%,#DCE3FB 100%)}
+.tag{margin-top:50px;background:var(--blue);color:#fff;font-size:23px;padding:13px 24px}
 .tag i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:block}
-h1{margin-top:30px;font-weight:800;font-size:92px;line-height:.98;letter-spacing:-.035em;color:var(--ink)}
+h1{margin-top:26px;font-weight:800;font-size:86px;line-height:.98;letter-spacing:-.035em;color:var(--ink)}
 h1 em{font-style:normal;color:var(--blue)}
-.sub{margin-top:24px;font-size:32px;line-height:1.28;font-weight:500;width:470px;color:#2A2C38}
-.cap{position:absolute;right:-60px;top:560px;width:540px;height:900px;border-radius:270px;overflow:hidden;background:var(--blue);box-shadow:0 30px 80px rgba(20,21,28,.18)}
-.cap img{position:absolute;left:-190px;top:40px;height:920px}
-.t1{position:absolute;right:450px;top:640px;width:84px;height:84px;border-radius:24px;background:var(--lime);transform:rotate(12deg)}
-.t2{position:absolute;right:40px;top:500px;width:54px;height:54px;border-radius:18px;background:var(--pink);transform:rotate(-10deg)}
-.left{position:absolute;left:72px;bottom:72px;width:460px}
-.date{display:flex;align-items:center;gap:18px;background:#fff;border-radius:26px;padding:20px 24px;box-shadow:0 10px 30px rgba(61,106,232,.12)}
+.sub{margin-top:20px;font-size:31px;line-height:1.28;font-weight:500;color:#2A2C38}
+.blob{position:absolute;right:-90px;bottom:-60px;width:640px;height:760px;border-radius:320px 320px 0 0;background:var(--blue)}
+.ph{position:absolute;right:-40px;bottom:0;height:760px}
+.left{position:absolute;left:72px;bottom:72px;width:430px;display:flex;flex-direction:column;gap:22px}
+.date{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 14px 34px rgba(20,21,28,.10)}
 .date b{display:block;font-size:31px;font-weight:800}
-.date span{font-size:21px;color:var(--sub);font-weight:500}
-.date .ic{width:60px;height:60px;flex:none;border-radius:18px;background:var(--lime);display:grid;place-items:center}
-.who{margin-top:36px}
-.who b{display:block;font-size:40px;font-weight:800;letter-spacing:-.015em;line-height:1.05}
-.who span{display:block;margin-top:10px;font-size:23px;line-height:1.35;color:var(--sub)}
-.who span strong{color:var(--ink);font-weight:700}
+.date span{font-size:20px;color:var(--sub);font-weight:500}
+.date .ic{width:58px;height:58px;flex:none;border-radius:16px;background:var(--lime);display:grid;place-items:center}
+.who b{display:block;font-size:40px;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.who span{display:block;margin-top:12px;font-size:23px;line-height:1.35;color:var(--sub)}
+.who span strong{color:var(--blue);font-weight:700}
+.t1{position:absolute;right:520px;top:640px;width:74px;height:74px;border-radius:22px;background:var(--lime);transform:rotate(14deg)}
+.t2{position:absolute;right:70px;top:560px;width:48px;height:48px;border-radius:15px;background:var(--pink);transform:rotate(-12deg)}
 """, f"""
-<div class="cap"><img src="metalnikova-cut.png"></div><div class="t1"></div><div class="t2"></div>
+<div class="blob"></div><img class="ph" src="cut-2.png">
+<div class="t1"></div><div class="t2"></div>
 <div class="pad">
 {brand(1)}
 <span class="pill tag" style="align-self:flex-start"><i></i>Онлайн-встреча с врачом · Вебинар 02</span>
@@ -64,38 +64,43 @@ h1 em{font-style:normal;color:var(--blue)}
 <div class="sub">Что делать заранее и когда рассматривать МГТ</div>
 </div>
 <div class="left">
-<div class="date"><div class="ic">{ICON['cal']}</div><div><b>29 октября, 18:30</b><span>по Москве · онлайн</span></div></div>
 <div class="who"><b>Валерия<br>Метальникова</b><span><strong>Врач-гинеколог</strong> клиники доказательной медицины «Наше время», Москва</span></div>
+<div class="date"><div class="ic">{ICON['cal']}</div><div><b>29 октября, 18:30</b><span>по Москве · онлайн</span></div></div>
 </div>
 """)
 
-# 2 — facts ---------------------------------------------------------------
-C2 = page("""
+# 2–3 — facts ------------------------------------------------------------
+FCSS = """
 body{background:#14151C;color:#fff}
-h2{margin-top:70px;font-weight:800;font-size:66px;line-height:1.04;letter-spacing:-.03em}
+h2{margin-top:60px;font-weight:800;font-size:54px;line-height:1.04;letter-spacing:-.03em}
 h2 em{font-style:normal;color:var(--lime)}
-.rows{margin-top:36px;display:flex;flex-direction:column;gap:14px}
-.row{display:grid;grid-template-columns:215px 1fr;align-items:center;gap:26px;background:#1F2130;border:1px solid #2C2F42;border-radius:28px;padding:22px 30px}
-.tg{margin-top:10px;font-size:20px;font-weight:600;color:var(--lime)}
-.row .num{font-size:66px;color:var(--lime);white-space:nowrap}
-.row .num small{font-size:40px}
-.row p{font-size:23px;line-height:1.36;color:#D9DBE5}
-.row p b{color:#fff;font-weight:700}
-.end{margin-top:28px;font-size:30px;line-height:1.3;font-weight:700}
+.f{margin-top:28px;background:#1F2130;border:1px solid #2C2F42;border-radius:34px;padding:28px 36px}
+.f .num{font-size:112px;color:var(--lime);white-space:nowrap}
+.f .num small{font-family:'Golos Text',sans-serif;font-size:40px;font-weight:700;color:#C9CDE0;letter-spacing:0;margin-left:14px}
+.f p{margin-top:14px;font-size:29px;line-height:1.36;color:#D9DBE5}
+.f p b{color:#fff;font-weight:700}
+.f .tg{margin-top:20px;display:inline-block;font-size:24px;font-weight:700;color:var(--ink);background:var(--lime);border-radius:999px;padding:10px 20px}
+.end{margin-top:24px;font-size:29px;line-height:1.3;font-weight:700}
 .end span{color:var(--peri);font-weight:500}
-.src{margin-top:auto;font-size:16px;line-height:1.4;color:#7D8094}
-""", f"""
+.src{margin-top:auto;font-size:17px;line-height:1.4;color:#7D8094}
+"""
+C2 = page(FCSS, f"""
 <div class="pad">
 {brand(2, "var(--peri)", "#fff")}
-<h2 style="font-size:56px">Что важно знать о перименопаузе <em>до того, как она началась</em></h2>
-<div class="rows">
-<div class="row"><div class="num">7,4<small style="display:block;font-size:24px;margin-top:6px">года</small></div><div><p>Столько в среднем длятся приливы у женщин с частыми симптомами. <b>Не «пара месяцев — перетерпите»,</b> а этап, к которому лучше подойти с планом</p><div class="tg">→ На встрече: что можно делать заранее</div></div></div>
-<div class="row"><div class="num">×2<small style="display:block;font-size:24px;margin-top:6px"></small></div><div><p>Почти вдвое чаще <b>впервые появляется депрессия</b> на входе в перименопаузу — даже у тех, у кого её никогда не было. Это не «характер испортился»</p><div class="tg">→ На встрече: что стоит за изменениями самочувствия</div></div></div>
-<div class="row"><div class="num">10%<small style="display:block;font-size:24px;margin-top:6px">костной массы</small></div><div><p>До стольких женщина может потерять <b>за первые 5 лет после менопаузы.</b> Заботиться о костях и мышцах проще заранее, а не потом</p><div class="tg">→ На встрече: что делать уже сейчас, в 35+</div></div></div>
-<div class="row"><div class="num">10<small style="display:block;font-size:24px;margin-top:6px">лет</small></div><div><p>«Окно» для МГТ: у здоровых женщин до 60 лет или в первые 10 лет после менопаузы <b>польза при симптомах обычно выше рисков.</b> Важно, когда начать разговор с врачом</p><div class="tg">→ На встрече: когда рассматривать МГТ</div></div></div>
+<h2>Что важно знать о перименопаузе <em>до того, как она началась</em></h2>
+<div class="f"><div class="num">7,4<small>года</small></div><p>Столько в среднем длятся приливы у женщин с частыми симптомами. <b>Не «пара месяцев — перетерпите»,</b> а этап, к которому лучше подойти с планом</p><div class="tg">На встрече: что можно делать заранее</div></div>
+<div class="f"><div class="num">×2<small></small></div><p>Почти вдвое чаще <b>впервые появляется депрессия</b> на входе в перименопаузу — даже у тех, у кого её никогда не было. Это не «характер испортился»</p><div class="tg">На встрече: что стоит за изменениями самочувствия</div></div>
+<div class="src">Источники: Avis et al., SWAN, JAMA Internal Medicine 2015; Cohen et al., Harvard Study of Moods and Cycles, Arch Gen Psychiatry 2006 (риск с 9,5% до 16,6%).</div>
 </div>
+""")
+C2b = page(FCSS, f"""
+<div class="pad">
+{brand(3, "var(--peri)", "#fff")}
+<h2>И ещё два факта, <em>которые стоит знать заранее</em></h2>
+<div class="f"><div class="num">10%<small>костной массы</small></div><p>До стольких женщина может потерять <b>за первые 5 лет после менопаузы.</b> Заботиться о костях и мышцах проще заранее, а не потом</p><div class="tg">На встрече: что делать уже сейчас, в 35+</div></div>
+<div class="f"><div class="num">10<small>лет</small></div><p>«Окно» для МГТ: у здоровых женщин до 60 лет или в первые 10 лет после менопаузы <b>польза при симптомах обычно выше рисков.</b> Важно, когда начать разговор с врачом</p><div class="tg">На встрече: когда рассматривать МГТ</div></div>
 <div class="end">Как с этим быть — разберёт врач-гинеколог<br><span>29 октября на встрече Биохакинг-клуба.</span></div>
-<div class="src">Источники: Avis et al., SWAN, JAMA Intern Med 2015; Cohen et al., Harvard Study of Moods and Cycles, Arch Gen Psychiatry 2006 (риск с 9,5% до 16,6%); NIH NIAMS; позиция The Menopause Society по гормональной терапии, 2022.</div>
+<div class="src">Источники: NIH NIAMS; позиция The Menopause Society по гормональной терапии, 2022.</div>
 </div>
 """)
 
@@ -115,7 +120,7 @@ h2 em{font-style:normal;color:var(--blue)}
 .qa p{font-size:27px;line-height:1.32;font-weight:600}
 """, f"""
 <div class="pad">
-{brand(3)}
+{brand(4)}
 <h2>Что разберёт<br><em>врач на встрече</em></h2>
 <div class="list">
  <div class="it"><div class="n">01</div><p><b>Что делать уже сейчас, даже если ничего не беспокоит:</b> мышцы, кости, самочувствие. И правда ли, что после 35 всё неизбежно меняется к худшему</p></div>
@@ -143,7 +148,7 @@ h2 em{font-style:normal;color:var(--lime)}
 .keep{margin-top:auto;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:27px;font-weight:700;padding:20px 32px;border-radius:999px}
 """, f"""
 <div class="pad">
-{brand(4, "#fff", "var(--lime)")}
+{brand(5, "#fff", "var(--lime)")}
 <h2>С чем<br><em>уйдёте</em></h2>
 <div class="lead">Без запугивания и без «после 35 всем нужны гормоны». Вы заберёте <b>понятный план</b> и вопросы, с которыми не страшно идти к врачу.</div>
 <div class="grid">
@@ -159,10 +164,10 @@ h2 em{font-style:normal;color:var(--lime)}
 # 5 — speaker -------------------------------------------------------------
 C5 = page("""
 body{background:var(--plum);color:#fff}
-.photo{position:absolute;right:-200px;top:40px;height:600px}
-.shade{position:absolute;inset:0 0 auto 0;height:640px;background:linear-gradient(90deg,var(--plum) 38%,rgba(46,31,61,0) 62%),linear-gradient(0deg,var(--plum) 6%,rgba(46,31,61,0) 30%)}
+.photo{position:absolute;right:-190px;top:60px;height:1150px}
+.shade{position:absolute;inset:0 0 auto 0;height:700px;background:linear-gradient(90deg,var(--plum) 38%,rgba(46,31,61,0) 62%),linear-gradient(0deg,var(--plum) 6%,rgba(46,31,61,0) 30%)}
 .lbl{margin-top:70px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:24px;padding:12px 24px}
-.name{margin-top:28px;font-weight:800;font-size:66px;line-height:.98;letter-spacing:-.03em}
+.name{margin-top:28px;font-weight:800;font-size:60px;line-height:.98;letter-spacing:-.03em}
 .role{margin-top:16px;font-size:32px;color:#DCCFF0;font-weight:500}
 .card{margin-top:auto;background:#fff;color:var(--ink);border-radius:32px;padding:28px 36px}
 .card ul{list-style:none;display:flex;flex-direction:column;gap:11px}
@@ -172,9 +177,9 @@ body{background:var(--plum);color:#fff}
 .quote{margin-top:22px;display:flex;gap:18px;align-items:center;border:2px solid rgba(212,255,58,.6);border-radius:26px;padding:20px 26px;font-size:24px;line-height:1.35;font-weight:600}
 .quote i{font-style:normal;font-size:34px}
 """, f"""
-<img class="photo" src="metalnikova-cut.png"><div class="shade"></div>
+<img class="photo" src="cut-1.png"><div class="shade"></div>
 <div class="pad">
-{brand(5, "#DCCFF0", "#fff")}
+{brand(6, "#DCCFF0", "#fff")}
 <span class="pill lbl">Ведёт встречу</span>
 <div class="name">Валерия<br>Метальникова</div>
 <div class="role">Врач-гинеколог</div>
@@ -210,7 +215,7 @@ h2{margin-top:34px;font-weight:800;font-size:80px;line-height:1.02;letter-spacin
 """, f"""
 <div class="deco"></div>
 <div class="pad">
-{brand(6, "#fff", "var(--lime)")}
+{brand(7, "#fff", "var(--lime)")}
 <span class="pill lbl">Как попасть</span>
 <h2>Регистрация<br>на сайте</h2>
 <div class="url">club.miranna.io</div>
@@ -223,6 +228,6 @@ h2{margin-top:34px;font-weight:800;font-size:80px;line-height:1.02;letter-spacin
 </div>
 """)
 
-for i, html in enumerate([C1, C2, C3, C4, C5, C6], 1):
+for i, html in enumerate([C1, C2, C2b, C3, C4, C5, C6], 1):
     (HERE / f"card-{i}.html").write_text(html)
 print("ok")
