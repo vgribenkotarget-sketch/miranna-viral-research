@@ -254,10 +254,6 @@ h2{margin-top:30px;font-weight:800;font-size:92px;line-height:1.02;letter-spacin
 </div>
 """)
 
-for i, html in enumerate([C1, C2, C2b, C3, C4, C5, C6], 1):
-    (HERE / f"card-{i}.html").write_text(html)
-print("ok")
-
 # ── варианты карточки спикера --------------------------------------------
 BIO = '''<ul class="bio">
  <li><b>Гинеколог клиники доказательной медицины</b> «Наше время», Москва</li>
@@ -286,7 +282,7 @@ body{background:#fff}
 .q{margin-top:auto;font-size:28px;font-weight:600;color:var(--sub)}
 """, f"""
 <div class="hero"></div>
-<div class="brandw">{brand(6, "#fff", "#fff")}</div>
+<div class="brandw"><div class="brand" style="color:#fff"><div class="l"><img src="logo.png"><span>MIRANNA</span></div><span style="opacity:.8">6/7</span></div></div>
 <div class="panel"><span class="lbl">Ведёт встречу</span>
 <div class="name">Валерия Метальникова</div><div class="role">Врач-гинеколог</div>
 {BIO}
@@ -337,5 +333,7 @@ body{background:#F7F6F3}
 <div class="q">💡 Делает гинекологию понятнее и бережнее — без стыда и страха</div>
 </div>
 """)
-for k, html in {"a": VA, "b": VB, "c": VC}.items():
-    (HERE / f"speaker-{k}.html").write_text(html)
+for i, html in enumerate([C1, C2, C2b, C3, C4, VA, C6], 1):
+    (HERE / f"card-{i}.html").write_text(html)
+print("ok")
+
