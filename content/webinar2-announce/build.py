@@ -10,9 +10,9 @@ BASE = """
 html,body{width:1080px;height:1350px}
 body{font-family:'Golos Text',sans-serif;color:var(--ink);position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
 .pad{position:absolute;inset:72px 72px 64px 72px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.22em;font-weight:500}
+.brand{display:flex;align-items:center;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.2em;font-weight:500}
 .brand .l{display:flex;align-items:center;gap:14px}
-.brand img{width:44px;height:44px;border-radius:12px}
+.brand img{width:52px;height:52px;border-radius:12px}
 .pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font-weight:600}
 .num{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.03em;line-height:.95}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:19px}
@@ -37,23 +37,23 @@ ICON = {
 # 1 — cover ---------------------------------------------------------------
 C1 = page("""
 body{background:linear-gradient(170deg,#F7F6F3 0%,#ECEAF9 50%,#DCE3FB 100%)}
-.tag{margin-top:50px;background:var(--blue);color:#fff;font-size:23px;padding:13px 24px}
+.tag{margin-top:46px;background:var(--blue);color:#fff;font-size:27px;padding:14px 26px}
 .tag i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:block}
-h1{margin-top:26px;font-weight:800;font-size:86px;line-height:.98;letter-spacing:-.035em;color:var(--ink)}
+h1{margin-top:26px;font-weight:800;font-size:98px;line-height:.98;letter-spacing:-.035em;color:var(--ink)}
 h1 em{font-style:normal;color:var(--blue)}
-.sub{margin-top:20px;font-size:31px;line-height:1.28;font-weight:500;color:#2A2C38}
+.sub{margin-top:22px;width:600px;font-size:37px;line-height:1.28;font-weight:500;color:#2A2C38}
 .blob{position:absolute;right:-90px;bottom:-60px;width:640px;height:760px;border-radius:320px 320px 0 0;background:var(--blue)}
-.ph{position:absolute;right:-40px;bottom:0;height:760px}
+.ph{position:absolute;right:-60px;bottom:0;height:740px}
 .left{position:absolute;left:72px;bottom:72px;width:430px;display:flex;flex-direction:column;gap:22px}
 .date{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 14px 34px rgba(20,21,28,.10)}
-.date b{display:block;font-size:31px;font-weight:800}
-.date span{font-size:20px;color:var(--sub);font-weight:500}
+.date b{display:block;font-size:37px;font-weight:800}
+.date span{font-size:25px;color:var(--sub);font-weight:500}
 .date .ic{width:58px;height:58px;flex:none;border-radius:16px;background:var(--lime);display:grid;place-items:center}
-.who b{display:block;font-size:40px;font-weight:800;line-height:1.02;letter-spacing:-.02em}
-.who span{display:block;margin-top:12px;font-size:23px;line-height:1.35;color:var(--sub)}
+.who b{display:block;font-size:50px;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.who span{display:block;margin-top:12px;font-size:28px;line-height:1.35;color:var(--sub)}
 .who span strong{color:var(--blue);font-weight:700}
-.t1{position:absolute;right:520px;top:640px;width:74px;height:74px;border-radius:22px;background:var(--lime);transform:rotate(14deg)}
-.t2{position:absolute;right:70px;top:560px;width:48px;height:48px;border-radius:15px;background:var(--pink);transform:rotate(-12deg)}
+.t1{position:absolute;right:540px;top:760px;width:74px;height:74px;border-radius:22px;background:var(--lime);transform:rotate(14deg)}
+.t2{position:absolute;right:50px;top:640px;width:48px;height:48px;border-radius:15px;background:var(--pink);transform:rotate(-12deg)}
 """, f"""
 <div class="blob"></div><img class="ph" src="cut-2.png">
 <div class="t1"></div><div class="t2"></div>
@@ -72,7 +72,7 @@ h1 em{font-style:normal;color:var(--blue)}
 # 2–3 — facts ------------------------------------------------------------
 FCSS = """
 body{background:#14151C;color:#fff}
-h2{margin-top:60px;font-weight:800;font-size:54px;line-height:1.04;letter-spacing:-.03em}
+h2{margin-top:56px;font-weight:800;font-size:62px;line-height:1.04;letter-spacing:-.03em}
 h2 em{font-style:normal;color:var(--lime)}
 .f{margin-top:28px;background:#1F2130;border:1px solid #2C2F42;border-radius:34px;padding:28px 36px}
 .f .num{font-size:112px;color:var(--lime);white-space:nowrap}
@@ -82,18 +82,18 @@ h2 em{font-style:normal;color:var(--lime)}
 .f .tg{margin-top:20px;display:inline-block;font-size:24px;font-weight:700;color:var(--ink);background:var(--lime);border-radius:999px;padding:10px 20px}
 .end{margin-top:24px;font-size:29px;line-height:1.3;font-weight:700}
 .end span{color:var(--peri);font-weight:500}
-.src{margin-top:auto;font-size:17px;line-height:1.4;color:#7D8094}
+.src{margin-top:auto;font-size:19px;line-height:1.4;color:#7D8094}
 """
 C2 = page(FCSS + """
-.big{margin-top:auto;font-family:'Unbounded',sans-serif;font-weight:800;font-size:300px;line-height:.9;letter-spacing:-.05em;color:var(--lime)}
-.who2{margin-top:14px;font-size:52px;font-weight:800;letter-spacing:-.02em}
-.txt{margin-top:26px;font-size:34px;line-height:1.42;color:#D9DBE5;width:900px}
+.big{margin-top:auto;font-family:'Unbounded',sans-serif;font-weight:800;font-size:280px;line-height:.9;letter-spacing:-.05em;color:var(--lime)}
+.who2{margin-top:14px;font-size:60px;font-weight:800;letter-spacing:-.02em}
+.txt{margin-top:26px;font-size:39px;line-height:1.38;color:#D9DBE5;width:936px}
 .txt b{color:#fff}
 .bars{margin-top:46px;display:flex;flex-direction:column;gap:18px}
-.bar{display:grid;grid-template-columns:170px 1fr 110px;align-items:center;gap:22px;font-size:26px;color:#C9CDE0}
+.bar{display:grid;grid-template-columns:200px 1fr 130px;align-items:center;gap:22px;font-size:31px;color:#C9CDE0}
 .bar .t{height:26px;border-radius:13px;background:#2C2F42;overflow:hidden}
 .bar .t i{display:block;height:100%;border-radius:13px;background:var(--lime)}
-.bar b{font-family:'Unbounded',sans-serif;font-size:30px;color:#fff;text-align:right}
+.bar b{font-family:'Unbounded',sans-serif;font-size:36px;color:#fff;text-align:right}
 .src{margin-top:auto}
 """, f"""
 <div class="pad">
@@ -101,7 +101,7 @@ C2 = page(FCSS + """
 <h2>Что важно знать о перименопаузе <em>до того, как она началась</em></h2>
 <div class="big">55%</div>
 <div class="who2">женщин 30–35 лет</div>
-<div class="txt">отмечают у себя менопаузоподобные симптомы средней или сильной выраженности: тревогу, раздражительность, проблемы со сном. <b>В 36–40 лет&nbsp;— уже&nbsp;64%.</b></div>
+<div class="txt">отмечают у себя менопаузоподобные симптомы средней или сильной выраженности: тревогу, раздражительность, проблемы со сном. <b style="white-space:nowrap">В 36–40 лет — уже 64%.</b></div>
 <div class="bars">
  <div class="bar"><span>30–35 лет</span><div class="t"><i style="width:55%"></i></div><b>55%</b></div>
  <div class="bar"><span>36–40 лет</span><div class="t"><i style="width:64%"></i></div><b>64%</b></div>
@@ -111,13 +111,13 @@ C2 = page(FCSS + """
 """)
 C2b = page(FCSS + """
 .list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;margin:20px 0 30px}
-.r{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:30px;background:#1F2130;border:1px solid #2C2F42;border-radius:32px;padding:34px 36px}
-.r .num{font-size:72px;color:var(--lime);white-space:nowrap}
-.r p{font-size:30px;line-height:1.32;color:#D9DBE5}
+.r{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:26px;background:#1F2130;border:1px solid #2C2F42;border-radius:32px;padding:32px 34px}
+.r .num{font-size:68px;color:var(--lime);white-space:nowrap}
+.r p{font-size:35px;line-height:1.28;color:#D9DBE5}
 .r p b{color:#fff}
 .cta{background:var(--lime);color:var(--ink);border-radius:34px;padding:32px 36px;display:flex;align-items:center;gap:26px}
-.cta b{display:block;font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
-.cta span{display:block;margin-top:12px;font-size:26px;font-weight:600}
+.cta b{display:block;font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.cta span{display:block;margin-top:12px;font-size:30px;font-weight:600}
 .cta .arr{flex:none;width:96px;height:96px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .src{margin-top:22px}
 """, f"""
@@ -137,27 +137,27 @@ C2b = page(FCSS + """
 # 3 — program -------------------------------------------------------------
 C3 = page("""
 body{background:linear-gradient(170deg,#EEF2FD 0%,#F7F6F3 60%)}
-h2{margin-top:66px;font-weight:800;font-size:72px;line-height:1;letter-spacing:-.03em}
+h2{margin-top:60px;font-weight:800;font-size:84px;line-height:1;letter-spacing:-.03em}
 h2 em{font-style:normal;color:var(--blue)}
 .list{margin-top:36px;display:flex;flex-direction:column}
-.it{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:21px 0;border-top:2px solid var(--line)}
+.it{display:grid;grid-template-columns:84px 1fr;gap:20px;padding:30px 0;border-top:2px solid var(--line)}
 .it:last-child{border-bottom:2px solid var(--line)}
-.it .n{font-family:'Unbounded',sans-serif;font-weight:700;font-size:28px;color:var(--blue);padding-top:4px}
-.it p{font-size:26px;line-height:1.34;color:#2A2C38}
+.it .n{font-family:'Unbounded',sans-serif;font-weight:700;font-size:36px;color:var(--blue);padding-top:4px}
+.it p{font-size:36px;line-height:1.28;color:#2A2C38}
 .it p b{color:var(--ink);font-weight:700}
 .qa{margin-top:auto;display:flex;align-items:center;gap:22px;background:var(--blue);color:#fff;border-radius:30px;padding:24px 32px}
 .qa .ic{width:66px;height:66px;flex:none;border-radius:20px;background:var(--lime);display:grid;place-items:center}
-.qa p{font-size:27px;line-height:1.32;font-weight:600}
+.qa p{font-size:33px;line-height:1.32;font-weight:600}
 """, f"""
 <div class="pad">
 {brand(4)}
 <h2>Что разберёт<br><em>врач на встрече</em></h2>
 <div class="list">
- <div class="it"><div class="n">01</div><p><b>Что делать уже сейчас, даже если ничего не беспокоит:</b> мышцы, кости, самочувствие. И правда ли, что после 35 всё неизбежно меняется к худшему</p></div>
- <div class="it"><div class="n">02</div><p><b>Что может стоять за изменениями:</b> нерегулярный цикл, сон, приливы, необычные кровотечения — на конкретных сценариях</p></div>
- <div class="it"><div class="n">03</div><p><b>Какие обследования правда помогают:</b> почему нет универсального списка анализов и что может и чего не может показать АМГ</p></div>
- <div class="it"><div class="n">04</div><p><b>МГТ без мифов:</b> когда её обсуждать с врачом, системная терапия и местное лечение, «гормоны вызывают рак?», «а тромбозы?», альтернативы и ограничения</p></div>
- <div class="it"><div class="n">05</div><p><b>Как подготовиться к приёму:</b> что записать о цикле и самочувствии и какие вопросы задать</p></div>
+ <div class="it"><div class="n">01</div><p><b>Что делать уже сейчас,</b> даже если ничего не беспокоит: мышцы, кости, самочувствие</p></div>
+ <div class="it"><div class="n">02</div><p><b>Что стоит за изменениями</b> цикла, сна, приливами и необычными кровотечениями</p></div>
+ <div class="it"><div class="n">03</div><p><b>Какие обследования правда помогают</b> и что может (и не может) показать АМГ</p></div>
+ <div class="it"><div class="n">04</div><p><b>МГТ без мифов:</b> «рак?», «тромбозы?», кому подходит, альтернативы и ограничения</p></div>
+ <div class="it"><div class="n">05</div><p><b>Как подготовиться к приёму</b> и какие вопросы задать врачу</p></div>
 </div>
 <div class="qa"><div class="ic">{ICON['chat']}</div><p>20 минут — на ваши вопросы. Врач ответит в эфире</p></div>
 </div>
@@ -166,26 +166,26 @@ h2 em{font-style:normal;color:var(--blue)}
 # 4 — takeaways -----------------------------------------------------------
 C4 = page("""
 body{background:var(--blue);color:#fff}
-h2{margin-top:70px;font-weight:800;font-size:82px;line-height:.98;letter-spacing:-.035em}
+h2{margin-top:60px;font-weight:800;font-size:92px;line-height:.98;letter-spacing:-.035em}
 h2 em{font-style:normal;color:var(--lime)}
-.lead{margin-top:26px;font-size:30px;line-height:1.38;color:#E3E9FF;width:880px}
+.lead{margin-top:24px;font-size:35px;line-height:1.34;color:#E3E9FF;width:920px}
 .lead b{color:var(--lime);font-weight:700}
-.grid{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .c{background:#fff;color:var(--ink);border-radius:30px;padding:30px 30px 32px}
 .c .ic{width:62px;height:62px;border-radius:18px;background:var(--lime);display:grid;place-items:center;margin-bottom:20px}
-.c b{display:block;font-size:29px;font-weight:800;margin-bottom:10px;letter-spacing:-.01em}
-.c p{font-size:23px;line-height:1.38;color:var(--sub)}
-.keep{margin-top:auto;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:27px;font-weight:700;padding:20px 32px;border-radius:999px}
+.c b{display:block;font-size:37px;line-height:1.12;font-weight:800;margin-bottom:10px;letter-spacing:-.01em}
+.c p{font-size:30px;line-height:1.3;color:var(--sub)}
+.keep{margin-top:auto;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:31px;font-weight:700;padding:20px 32px;border-radius:999px}
 """, f"""
 <div class="pad">
 {brand(5, "#fff", "var(--lime)")}
 <h2>С чем<br><em>уйдёте</em></h2>
-<div class="lead">Без запугивания и без «после 35 всем нужны гормоны». Вы заберёте <b>понятный план</b> и вопросы, с которыми не страшно идти к врачу.</div>
+<div class="lead">Без запугивания и без «после 35 всем нужны гормоны». Только <b>понятный план.</b></div>
 <div class="grid">
- <div class="c"><div class="ic">{ICON['steps']}</div><b>Шаг на эту неделю</b><p>Одно посильное действие для здоровья, которое можно начать сразу после встречи</p></div>
- <div class="c"><div class="ic">{ICON['chat']}</div><b>Вопросы для врача</b><p>Что обсудить на приёме, какие обследования обоснованы и что уточнить, если думаете о МГТ</p></div>
- <div class="c"><div class="ic">{ICON['search']}</div><b>Когда не откладывать</b><p>Какие изменения требуют оценки врача и что не стоит списывать на возраст или гормоны</p></div>
- <div class="c"><div class="ic">{ICON['check']}</div><b>Дневник цикла и симптомов</b><p>Чтобы заметить изменения и прийти на консультацию подготовленной — без самодиагностики</p></div>
+ <div class="c"><div class="ic">{ICON['steps']}</div><b>Шаг на эту неделю</b><p>Одно посильное действие, которое можно начать сразу</p></div>
+ <div class="c"><div class="ic">{ICON['chat']}</div><b>Вопросы для врача</b><p>Что обсудить на приёме и что уточнить про МГТ</p></div>
+ <div class="c"><div class="ic">{ICON['search']}</div><b>Когда не откладывать</b><p>Какие изменения не стоит списывать на возраст</p></div>
+ <div class="c"><div class="ic">{ICON['check']}</div><b>Дневник цикла и симптомов</b><p>Чтобы прийти на приём подготовленной</p></div>
 </div>
 <div class="keep">★ Всё это остаётся у вас после встречи</div>
 </div>
@@ -194,17 +194,17 @@ h2 em{font-style:normal;color:var(--lime)}
 # 5 — speaker -------------------------------------------------------------
 C5 = page("""
 body{background:var(--plum);color:#fff}
-.photo{position:absolute;right:-190px;top:60px;height:1150px}
+.photo{position:absolute;right:-210px;top:70px;height:1050px}
 .shade{position:absolute;inset:0 0 auto 0;height:700px;background:linear-gradient(90deg,var(--plum) 38%,rgba(46,31,61,0) 62%),linear-gradient(0deg,var(--plum) 6%,rgba(46,31,61,0) 30%)}
-.lbl{margin-top:70px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:24px;padding:12px 24px}
-.name{margin-top:28px;font-weight:800;font-size:60px;line-height:.98;letter-spacing:-.03em}
-.role{margin-top:16px;font-size:32px;color:#DCCFF0;font-weight:500}
+.lbl{margin-top:60px;align-self:flex-start;background:var(--lime);color:var(--ink);font-size:28px;padding:13px 26px}
+.name{margin-top:26px;font-weight:800;font-size:74px;line-height:.98;letter-spacing:-.03em}
+.role{margin-top:16px;font-size:38px;color:#DCCFF0;font-weight:500}
 .card{margin-top:auto;background:#fff;color:var(--ink);border-radius:32px;padding:28px 36px}
-.card ul{list-style:none;display:flex;flex-direction:column;gap:11px}
-.card li{position:relative;padding-left:28px;font-size:21.5px;line-height:1.32;color:#2A2C38}
-.card li:before{content:'';position:absolute;left:0;top:12px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:16px}
+.card li{position:relative;padding-left:32px;font-size:30px;line-height:1.28;color:#2A2C38}
+.card li:before{content:'';position:absolute;left:0;top:14px;width:13px;height:13px;border-radius:50%;background:var(--blue)}
 .card li b{color:var(--ink);font-weight:700}
-.quote{margin-top:22px;display:flex;gap:18px;align-items:center;border:2px solid rgba(212,255,58,.6);border-radius:26px;padding:20px 26px;font-size:24px;line-height:1.35;font-weight:600}
+.quote{margin-top:22px;display:flex;gap:18px;align-items:center;border:2px solid rgba(212,255,58,.6);border-radius:26px;padding:22px 28px;font-size:29px;line-height:1.3;font-weight:600}
 .quote i{font-style:normal;font-size:34px}
 """, f"""
 <img class="photo" src="cut-1.png"><div class="shade"></div>
@@ -214,14 +214,13 @@ body{background:var(--plum);color:#fff}
 <div class="name">Валерия<br>Метальникова</div>
 <div class="role">Врач-гинеколог</div>
 <div class="card"><ul>
- <li><b>Врач-гинеколог клиники доказательной медицины</b> «Наше время», Москва</li>
- <li><b>РНИМУ им. Пирогова,</b> ординатура по акушерству и гинекологии и подготовка по УЗИ-диагностике</li>
- <li><b>Клинический опыт:</b> роддом ГКБ № 52 и отделение гинекологии Флагманского центра экстренной помощи Первой градской больницы им. Пирогова</li>
- <li><b>5 лет объясняет женское здоровье простыми словами</b> в блоге «Врач маминой подруги»</li>
- <li><b>Проект «Гинеколог и Я»:</b> открытые лекции и материалы для студентов-медиков и молодых врачей на основе российских и зарубежных научных данных</li>
- <li><b>Подход — доказательная медицина и диалог:</b> учитывает не только рекомендации, но и ваши ценности, образ жизни и предпочтения</li>
+ <li><b>Гинеколог клиники доказательной медицины</b> «Наше время», Москва</li>
+ <li><b>Опыт:</b> роддом ГКБ № 52 и экстренная гинекология Первой градской больницы</li>
+ <li><b>5 лет в просвещении,</b> блог «Врач маминой подруги»</li>
+ <li><b>Учит врачей</b> в проекте «Гинеколог и Я»</li>
+ <li><b>Доказательная медицина и диалог</b> — с учётом ваших ценностей и образа жизни</li>
 </ul></div>
-<div class="quote"><i>💡</i>Её цель — сделать гинекологию понятнее, доступнее и бережнее, чтобы о своём здоровье можно было говорить без стыда и страха</div>
+<div class="quote"><i>💡</i>Делает гинекологию понятнее и бережнее — без стыда и страха</div>
 </div>
 </div>
 """)
@@ -229,18 +228,18 @@ body{background:var(--plum);color:#fff}
 # 6 — registration --------------------------------------------------------
 C6 = page("""
 body{background:var(--blue);color:#fff}
-.lbl{margin-top:70px;align-self:flex-start;background:#fff;color:var(--blue);font-size:24px;padding:12px 24px}
-h2{margin-top:34px;font-weight:800;font-size:80px;line-height:1.02;letter-spacing:-.03em}
-.url{margin-top:26px;align-self:flex-start;background:var(--lime);color:var(--ink);font-family:'Unbounded',sans-serif;font-weight:800;font-size:68px;letter-spacing:-.02em;padding:22px 40px 26px;border-radius:999px;transform:rotate(-2deg)}
-.info{margin-top:60px;display:flex;flex-direction:column;gap:16px;width:760px}
+.lbl{margin-top:60px;align-self:flex-start;background:#fff;color:var(--blue);font-size:28px;padding:13px 26px}
+h2{margin-top:30px;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-.03em}
+.url{margin-top:26px;align-self:flex-start;background:var(--lime);color:var(--ink);font-family:'Unbounded',sans-serif;font-weight:800;font-size:76px;letter-spacing:-.02em;padding:22px 42px 28px;border-radius:999px;transform:rotate(-2deg)}
+.info{margin-top:56px;display:flex;flex-direction:column;gap:18px;width:900px}
 .i{display:flex;align-items:center;gap:22px;background:#fff;color:var(--ink);border-radius:26px;padding:18px 26px}
 .i .ic{width:66px;height:66px;flex:none;border-radius:20px;background:var(--pale);display:grid;place-items:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:28px;color:var(--ink)}
-.i b{font-size:30px;font-weight:800}
-.i span{display:block;font-size:22px;color:var(--sub);margin-top:2px}
+.i b{font-size:36px;font-weight:800}
+.i span{display:block;font-size:27px;color:var(--sub);margin-top:2px}
 .bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
-.wait{font-weight:800;font-size:64px;letter-spacing:-.02em}
+.wait{font-weight:800;font-size:76px;letter-spacing:-.02em}
 .wait em{font-style:normal;color:var(--lime)}
-.lim{font-size:22px;color:#DCE4FF;text-align:right;line-height:1.35}
+.lim{font-size:27px;color:#DCE4FF;text-align:right;line-height:1.35}
 .deco{position:absolute;right:-90px;top:600px;width:420px;height:420px;border-radius:120px;background:rgba(255,255,255,.08);transform:rotate(18deg)}
 """, f"""
 <div class="deco"></div>
