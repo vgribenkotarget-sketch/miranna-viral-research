@@ -221,8 +221,7 @@ h2{margin-top:34px;font-weight:800;font-size:80px;line-height:1.02;letter-spacin
 <div class="url">club.miranna.io</div>
 <div class="info">
  <div class="i"><div class="ic">{ICON['cal']}</div><div><b>29 октября, 18:30 по Москве</b><span>Вебинар 02 Биохакинг-клуба Miranna</span></div></div>
- <div class="i"><div class="ic">{ICON['cam']}</div><div><b>Онлайн, 1 час</b><span>40 минут лекции и 20 минут ответов на вопросы</span></div></div>
- <div class="i"><div class="ic">₽</div><div><b>990 ₽</b><span>Запись пришлём всем, кто оплатил</span></div></div>
+ <div class="i"><div class="ic">{ICON['cam']}</div><div><b>Онлайн, 1 час</b><span>40 минут лекции и 20 минут ответов на вопросы · запись пришлём</span></div></div>
 </div>
 <div class="bottom"><div class="wait">Ждём <em>вас!</em></div><div class="lim">Ссылка —<br>в шапке профиля</div></div>
 </div>
