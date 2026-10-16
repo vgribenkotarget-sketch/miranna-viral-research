@@ -271,7 +271,7 @@ BIOCSS = """
 # A — editorial: фото на всю ширину сверху, белая панель снизу
 VA = page(BIOCSS + """
 body{background:#fff}
-.hero{position:absolute;left:0;top:0;width:1080px;height:640px;background:url(ph1-wide.jpg) center 12%/cover;filter:brightness(1.05) saturate(1.08)}
+.hero{position:absolute;left:0;top:0;width:1080px;height:640px;background:url(ph1-wide-w.jpg) center 12%/cover;filter:brightness(1.05) saturate(1.08)}
 .brandw{position:absolute;left:72px;right:72px;top:64px}
 .panel{position:absolute;left:0;right:0;top:600px;bottom:0;background:#fff;border-radius:44px 44px 0 0;padding:44px 72px 56px;display:flex;flex-direction:column}
 .lbl{position:absolute;left:72px;top:-28px;background:var(--lime);color:var(--ink);font-size:28px;font-weight:700;padding:13px 26px;border-radius:999px}
