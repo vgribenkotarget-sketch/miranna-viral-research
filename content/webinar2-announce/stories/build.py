@@ -30,32 +30,17 @@ def page(body, cls=""):
     return f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body class='{cls}'>{body}</body></html>"
 
 S = {}
-# 1 — узнавание + стикер-слайдер
+# 2 — квиз
 S[1] = page(f"""
 <div class="pad">{LOGO}
-<h1>Сколько из этого <em>про вас?</em></h1>
-</div>
-<div class="col" style="position:absolute;left:80px;right:80px;top:640px">
- <div class="row"><i>✓</i>Сплю, но не высыпаюсь</div>
- <div class="row"><i>✓</i>Тревога без повода</div>
- <div class="row"><i>✓</i>Срываюсь на близких</div>
- <div class="row"><i>✓</i>Забываю слова посреди фразы</div>
- <div class="row"><i>✓</i>Анализы в норме, а сил нет</div>
-</div>
-<div class="hint" style="top:1420px">↓ отметьте на шкале</div>
-""", "dark")
-
-# 2 — квиз
-S[2] = page(f"""
-<div class="pad">{LOGO}
-<h1>Угадаете? <em>Сколько женщин</em> сразу понимают, что это перименопауза?</h1>
-<div class="sub">А не стресс, выгорание или «просто устала».</div>
+<h1>Как думаете, <em>сколько женщин</em> по своим симптомам сразу понимают, что у них перименопауза?</h1>
+<div class="sub">А не списывают всё на стресс, выгорание или «просто устала».</div>
 </div>
 <div class="hint" style="top:1500px">↓ выберите ответ</div>
 """, "soft")
 
 # 3 — ответ
-S[3] = page(f"""
+S[2] = page(f"""
 <div class="pad">{LOGO}
 <div class="sub" style="margin-top:70px;font-size:48px;font-weight:700;color:#fff">Ответ:</div>
 <div class="num" style="font-size:320px;margin-top:20px">14%</div>
@@ -65,7 +50,7 @@ S[3] = page(f"""
 """, "dark")
 
 # 4 — это не про 50+
-S[4] = page(f"""
+S[3] = page(f"""
 <div class="pad">{LOGO}
 <h1>Это не про <em>«после 50»</em></h1>
 </div>
@@ -78,7 +63,7 @@ S[4] = page(f"""
 """, "soft")
 
 # 5 — встреча с врачом + ссылка
-S[5] = page(f"""
+S[4] = page(f"""
 <div style="position:absolute;right:-110px;bottom:0;width:640px;height:1060px;border-radius:320px 320px 0 0;background:#fff;opacity:.12"></div>
 <img src="cut-2w.png" style="position:absolute;right:-200px;bottom:0;height:1060px">
 <div class="pad">{LOGO}
@@ -93,7 +78,7 @@ S[5] = page(f"""
 """, "blue")
 
 # 6 — что разберём
-S[6] = page(f"""
+S[5] = page(f"""
 <div class="pad">{LOGO}
 <h1>Что <em>разберём</em></h1>
 </div>
@@ -107,7 +92,7 @@ S[6] = page(f"""
 """, "soft")
 
 # 7 — с чем уйдёте + ссылка
-S[7] = page(f"""
+S[6] = page(f"""
 <div class="pad">{LOGO}
 <h1>С чем <em>уйдёте</em></h1>
 </div>
@@ -122,7 +107,7 @@ S[7] = page(f"""
 """, "blue")
 
 # 8 — вопрос врачу
-S[8] = page(f"""
+S[7] = page(f"""
 <div class="pad">{LOGO}
 <h1>Какой вопрос <em>задали бы врачу?</em></h1>
 <div class="sub">Про цикл, сон, анализы, МГТ — пишите. Самые частые Валерия разберёт на встрече.</div>
