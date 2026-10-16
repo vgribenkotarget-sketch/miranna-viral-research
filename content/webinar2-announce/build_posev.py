@@ -31,7 +31,7 @@ S1 = page(COMMON + """
 .cta .d span{display:block;font-size:24px;font-weight:500;color:#B9BCCB;margin-top:4px}
 .cta .u{background:var(--lime);color:var(--ink);font-family:'Unbounded',sans-serif;font-weight:800;font-size:34px;padding:18px 28px;border-radius:999px}
 """, f"""
-<div class="blob" style="bottom:90px;height:700px"></div><img class="ph" src="cut-2.png" style="bottom:150px;height:640px">
+<div class="blob" style="bottom:90px;height:700px"></div><img class="ph" src="cut-2w.png" style="bottom:150px;height:640px">
 <div class="pad" style="bottom:150px">
 {mark()}
 <span class="tag"><i></i>Онлайн-встреча с врачом-гинекологом</span>
@@ -60,7 +60,7 @@ D1 = page(COMMON + """
 .who span strong{color:var(--blue);font-weight:700}
 .swipe{position:absolute;right:56px;top:72px}
 """, f"""
-<div class="blob"></div><img class="ph" src="cut-2.png">
+<div class="blob"></div><img class="ph" src="cut-2w.png">
 <div class="pad">
 {mark(1, 2)}
 <span class="tag"><i></i>Онлайн-встреча с врачом-гинекологом</span>
