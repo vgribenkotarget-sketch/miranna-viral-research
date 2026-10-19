@@ -126,7 +126,7 @@ S = {}
 S[1] = pg(f"""
 <div class="pad">{LOGO}
 <span class="pill">новое исследование · октябрь 2026</span>
-<h1 style="font-size:100px">Учёные 25 лет следили за анализами <em>женщин</em></h1>
+<h1 style="font-size:100px">Учёные изучили анализы женщин <em>за 25 лет</em></h1>
 <div class="sub">И нашли то, что меняет взгляд на менопаузу. Угадаете 3 цифры из исследования?</div>
 </div>
 <div class="art" style="top:1080px">{TUBES}</div>
