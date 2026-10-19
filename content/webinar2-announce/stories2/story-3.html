@@ -37,19 +37,30 @@ h1 em{font-style:normal;color:var(--blue)} .dark h1 em,.blue h1 em{color:var(--l
 .col{display:flex;flex-direction:column;gap:20px}
 .num{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--lime)}
 
-.pill{display:inline-block;margin-top:56px;font-family:'JetBrains Mono',monospace;font-size:26px;letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:700}
-.n{font-family:'Unbounded',sans-serif;font-weight:800;font-size:40px;opacity:.55;margin-top:40px}
-.st{margin-top:24px;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-.035em}
-.ans{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:start;background:#fff;color:var(--ink);border-radius:30px;padding:24px 28px}
-.ans b{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:800;border-radius:16px;padding:10px 0;text-align:center}
+.pill{display:inline-block;margin-top:48px;font-family:'JetBrains Mono',monospace;font-size:26px;letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:700}
+.n{font-family:'Unbounded',sans-serif;font-weight:800;font-size:40px;opacity:.55;margin-top:34px}
+.st{margin-top:20px;font-weight:800;font-size:86px;line-height:1.03;letter-spacing:-.035em}
+.ans{display:grid;grid-template-columns:76px 170px 1fr;gap:18px;align-items:center;background:#fff;color:var(--ink);border-radius:30px;padding:20px 24px}
+.ans .ic2{width:76px;height:76px;border-radius:20px;background:var(--bg);display:grid;place-items:center}
+.ans b{font-family:'Unbounded',sans-serif;font-size:24px;font-weight:800;border-radius:14px;padding:10px 0;text-align:center}
 .ans b.m{background:var(--pink)} .ans b.p{background:var(--lime)}
-.ans p{font-size:33px;line-height:1.28}
+.ans p{font-size:30px;line-height:1.26}
 .ans p i{font-style:normal;font-weight:800}
+.art{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.btns{display:flex;gap:24px;justify-content:center}
+.btns div{width:250px;height:250px;border-radius:60px;display:grid;place-items:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:44px}
+body.lime{background:var(--lime)}
+body.pinkbg{background:#FBE3F8}
 </style></head><body class='blue'>
 <div class="pad"><div class="brand"><img src="logo.png"><span>MIRANNA · БИОХАКИНГ-КЛУБ</span></div>
-<span class="pill">правда или миф?</span>
+<span class="pill" style="">правда или миф?</span>
 <div class="n">2/5</div>
 <div class="st">Пока цикл регулярный, перименопаузы нет</div>
 </div>
-<div class="hint" style="top:1420px;color:#fff;opacity:1">↓ ваш ответ</div>
+<div class="art" style="top:860px"><svg width="560" height="560" viewBox="0 0 280 280" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round">
+<circle cx="140" cy="140" r="110" stroke-dasharray="2 22" stroke-width="14"/>
+<circle cx="140" cy="140" r="78" fill="#fff" stroke="none"/>
+<text x="140" y="132" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="34" fill="#3D6AE8" stroke="none">28</text>
+<text x="140" y="168" text-anchor="middle" font-family="Golos Text" font-weight="700" font-size="20" fill="#14151C" stroke="none">дней · как часы</text>
+<circle cx="140" cy="30" r="16" fill="#D4FF3A" stroke="none"/></svg></div>
 </body></html>
