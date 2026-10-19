@@ -9,7 +9,7 @@ https://femalefounderspace.com/real-founder-stories-what-it-really-takes-to-buil
 
 Here's a number I keep coming back to.
 
-6% of women entrepreneurs are running a high-potential startup: innovative, selling abroad or planning to hire. At the established-business stage, that rate drops to 0.1%.
+Worldwide, 6% of women are starting a high-potential business: innovative, selling abroad or planning to hire. Only 0.1% of women run one that has made it to the established stage.
 
 That's from the new GEM Women's Entrepreneurship Report, published this month. 150,799 adults, 48 economies.
 
@@ -37,7 +37,7 @@ If you've ever thought about quitting your business, what kept you going? Tell m
 ## Источник цифр
 GEM 2025/2026 Women's Entrepreneurship Report: How Metrics Shape the Narrative, 8 Oct 2026.
 https://www.gemconsortium.org/reports/womens-entrepreneurship
-- 6.0% vs 0.1%: high-potential activity у женщин на стадии стартапа vs established business (стр. 8)
+- 6.0% vs 0.1%: доля взрослых женщин, которые запускают high-potential бизнес, и доля тех, у кого такой бизнес дошёл до стадии established (стр. 8, 15–16)
 - разрыв в навыках / видении возможностей / страхе неудачи у high-potential: 3–5 п.п. против 8–16 п.п. в целом (стр. 8)
 - 55% чаще уходят из бизнеса по семейным или личным причинам, 20% vs 13% (стр. 49)
 - инвестируют примерно на треть меньше капитала (стр. 8)
