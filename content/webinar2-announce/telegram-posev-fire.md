@@ -1,7 +1,7 @@
 # Посев: «Огонь» (t.me/fire_krasnodar), вебинар 02
 
 Ссылка «Регистрация здесь»:
-https://club.miranna.io/?utm_source=tg_posev_fire_krasnodar&utm_medium=tg_posev_fire_krasnodar&utm_campaign=tg_posev_fire_krasnodar
+https://club.miranna.io/perimenopauza-posle-35?utm_source=tg_posev_fire_krasnodar&utm_medium=tg_posev_fire_krasnodar&utm_campaign=tg_posev_fire_krasnodar
 Ссылка «здесь» (сообщество): https://t.me/holoddush
 Картинка: single-1.png
 
