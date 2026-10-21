@@ -1,0 +1,14 @@
+import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+const require = createRequire(import.meta.url);
+const { chromium } = require(path.join(execFileSync('npm', ['root', '-g']).toString().trim(), 'playwright'));
+const file = process.argv[2], out = process.argv[3];
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell' });
+const p = await b.newPage({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 3 });
+await p.route(/^https?:/, r => r.abort());
+await p.goto('file://' + file, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
+await p.waitForTimeout(1500);
+await p.screenshot({ path: out });
+console.log(await p.evaluate(() => (document.querySelector('h1') || {}).innerText));
+await b.close();
