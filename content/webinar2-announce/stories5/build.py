@@ -78,6 +78,11 @@ S[1] = page(f"""
  <span class="chip" style="background:var(--ink);color:#fff">🎁 идея подарка</span>
  <h1 style="margin-top:40px;font-size:86px">Подарите <span style="position:relative;display:inline-block">маме{circle(250, 120, PINK, 9, style="left:-16px;top:-12px;width:calc(100% + 32px)")}</span> час с врачом‑гинекологом</h1>
  <div class="serif" style="font-size:56px;margin-top:26px;color:var(--blue)">доказательной медицины</div>
+ <div class="card" style="margin-top:44px;display:flex;gap:24px;align-items:center;padding:28px 32px;transform:rotate(-1.5deg)">
+  <img src="logo.png" style="flex:none;width:84px;height:84px;border-radius:22px">
+  <div><div style="font-weight:800;font-size:36px">Встреча № 02 Биохакинг‑клуба Miranna</div>
+  <div style="font-size:29px;margin-top:6px;color:#545766">Одна тема, один врач и ваши вопросы в прямом эфире</div></div>
+ </div>
 </div>
 <div class="abs sticker" style="left:150px;top:1080px;animation:wob 2.4s ease-in-out infinite">{GIFT}</div>
 {TAG}
@@ -116,11 +121,11 @@ PL = "".join(
 S[3] = page(f"""
 {LOGO}
 <div class="abs" style="left:80px;right:80px;top:330px">
- <h1 style="font-size:80px">Из‑за этих страхов многие <span style="color:var(--lime)">так и терпят</span></h1>
+ <h1 style="font-size:96px">Разберём <span style="color:var(--lime)">эти мифы</span></h1>
 </div>
 {PL}
 <div class="abs" style="left:80px;right:80px;top:1585px;display:flex;align-items:center;gap:22px">
- <span class="hand" style="font-size:66px;color:var(--lime);animation:blink 1.6s ease-in-out 2.6s infinite">врач разберёт каждый честно</span>
+ <span class="hand" style="font-size:66px;color:var(--lime);animation:blink 1.6s ease-in-out 2.6s infinite">честно и по исследованиям</span>
 </div>
 """, "dark")
 
