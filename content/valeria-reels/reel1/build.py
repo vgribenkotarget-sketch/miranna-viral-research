@@ -1,10 +1,11 @@
 """Рилс 1 Валерии: «Может ли в этом возрасте начаться перименопауза?» (реакции по возрасту).
-Структура и звук по референсу DeedG47Nlpb: смена возраста на каждой склейке (сетка референса ~0.633 с),
-внутри группы одна и та же реакция разными дублями (нет → 50/50 → да), в финале Валерия говорит сама.
-Исходник IMG_8974.MOV. Запуск: python3 build.py <IMG_8974.MOV> <ref.mp4> <ffmpeg>"""
+Структура по референсу DeedG47Nlpb: на каждый возраст склейка, внутри группы повторяется ОДИН и тот же
+короткий кусок реакции (нет → 50/50 → да), на каждую склейку жёсткий «бум» (синтезирован, пока нет нужного звука).
+В финале Валерия говорит сама. Исходник IMG_8974.MOV. Запуск: python3 build.py <IMG_8974.MOV> <ffmpeg>"""
 import sys, subprocess, pathlib
 from PIL import Image, ImageDraw, ImageFont
-SRC, REF, FF = sys.argv[1:4]
+SRC, FF = sys.argv[1:3]
+import numpy as np, wave
 D = pathlib.Path(__file__).parent; O = D / "ov"; O.mkdir(exist_ok=True)
 F = lambda w, s: ImageFont.truetype(f"/root/.fonts/GolosText-{w}.ttf", s)
 W, H = 1080, 1920
@@ -33,12 +34,12 @@ def overlay(label=None, sub=None):
         f = F(800, 52); centered(d, wrap(d, sub, f, 900), f, 1250, 64, stroke=4)
     return im
 
-# сетка склеек из референса (кадры 19/19/19/20...), с
-CUTS = [0, .633, 1.267, 1.9, 2.533, 3.2, 3.867, 4.533, 5.2, 5.867, 6.533, 7.2, 7.867]
-# (подпись, начало дубля в исходнике): нет — скепсис, руки скрещены; 50/50 — «ну такое» рукой; да — разводит руками
-TAKES = [("25 лет", 0.3), ("26 лет", 1.3), ("27 лет", 2.3), ("28 лет", 3.4),
-         ("30 лет", 6.6), ("31 год", 8.3), ("32 года", 10.3), ("33 года", 12.5),
-         ("35 лет", 19.2), ("37 лет", 20.4), ("40 лет", 21.6), ("42 года", 22.7)]
+CLIP = 0.6   # длина куска реакции = шаг склейки
+NO, MID, YES = 3.6, 10.6, 21.95   # один и тот же кусок на всю группу
+TAKES = [("25 лет", NO), ("26 лет", NO), ("27 лет", NO), ("28 лет", NO),
+         ("30 лет", MID), ("31 год", MID), ("32 года", MID), ("33 года", MID),
+         ("35 лет", YES), ("37 лет", YES), ("40 лет", YES), ("42 года", YES)]
+CUTS = [i * CLIP for i in range(len(TAKES) + 1)]
 SPEECH = 27.0   # дальше Валерия говорит в камеру до ~34.9
 SUBS = [("29 октября я разберу, что нужно знать до начала перименопаузы", SPEECH, 33.1),
         ("Ссылка в шапке профиля", 33.1, 35.0)]
@@ -55,12 +56,25 @@ for i, (lab, ss, dur) in enumerate(segs):
 for j, (txt, a0, a1) in enumerate(SUBS):
     p = O / f"s{j}.png"; overlay(sub=txt).save(p); add(len(segs) + j, a0, a1 - a0, p)
 k = len(labels); T0 = CUTS[-1]
-inputs += ["-i", REF, "-ss", str(SPEECH), "-t", str(SUBS[-1][2] - SPEECH), "-i", SRC]
+# «бум» на каждую склейку: 808-удар (свип 150→42 Гц) + щелчок + перегруз
+SR = 44100
+def boom():
+    t = np.arange(int(SR * 0.55)) / SR
+    f = 42 + 108 * np.exp(-t * 28); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) * np.exp(-t * 6.5) + 0.5 * np.random.default_rng(1).standard_normal(len(t)) * np.exp(-t * 90)
+    return np.tanh(2.6 * x) * 0.9
+total = T0 + SUBS[-1][2] - SPEECH
+track = np.zeros(int(SR * total) + SR); bm = boom()
+for c in CUTS[:-1] + [T0]:
+    i = int(c * SR); track[i:i + len(bm)] += bm
+track = np.clip(track, -1, 1); wp = O / "booms.wav"
+with wave.open(str(wp), "wb") as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((track * 32000).astype(np.int16).tobytes())
+inputs += ["-i", str(wp), "-ss", str(SPEECH), "-t", str(SUBS[-1][2] - SPEECH), "-i", SRC]
 filt.append("".join(labels) + f"concat=n={k}:v=1:a=0[out]")
-# звук референса целиком на реакциях, под речью приглушён и затухает; голос Валерии поверх
-filt.append(f"[{2*k}:a]volume='if(lt(t,{T0}),1,0.12)':eval=frame,afade=t=out:st=11.0:d=1.19[m]")
+filt.append(f"[{2*k}:a]volume=0.9[m]")
 filt.append(f"[{2*k+1}:a]asetpts=PTS-STARTPTS,highpass=f=80,acompressor=threshold=0.1:ratio=4:attack=5:release=80:makeup=4,volume=1.6,adelay={int(T0*1000)}:all=1[vo]")
-filt.append("[m][vo]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[aout]")
+filt.append("[m][vo]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.95[aout]")
 cmd = [FF, "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[out]", "-map", "[aout]",
        "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
        str(D / "reel1-reactions.mp4")]
