@@ -1,7 +1,7 @@
 """Рилс 2 Валерии: «Я тут подумала…» — заметка iPhone по референсу Dd3lgUcO9K6.
-Сверху видео (IMG_8977, печатает сбоку), ниже текст печатается с курсором, одно автоисправление,
-заметка прокручивается вверх по мере набора. Звук — оригинальное аудио референса, продлён по его же
-музыкальной фразе (6.32 с). Запуск: python3 build.py <IMG_8977.MOV> <ref.mp4> <ffmpeg>"""
+Окно с видео (IMG_8977, печатает сбоку) закреплено сверху, текст печатается с курсором и уезжает под окно,
+одно автоисправление. Звук берётся из любого видео/аудио (первые TOTAL с, затухание в конце).
+Запуск: python3 build.py <IMG_8977.MOV> <аудио-источник> <ffmpeg>"""
 import sys, subprocess, pathlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -20,13 +20,13 @@ BODY = ("…что хотела бы сказать каждой женщине 
         "а не разбираться с симптомами, когда уже тяжело.\n\n"
         "Даже если пока ничего не беспокоит, приходите 29 октября, поговорим. Знать заранее значит позаботиться о себе вовремя.")
 TYPO = ("дедлайны", "дедлацны")          # набирается с опечаткой, всплывает «дедлайны ×», исправляется
-TOTAL, T_START, T_END = 36.0, 0.8, 31.5  # набор с T_START до T_END, дальше пауза с мигающим курсором
+TOTAL, T_START, T_END = 33.5, 0.8, 29.0  # набор с T_START до T_END, дальше пауза с мигающим курсором
 
 # ── раскладка
 FT, FB, FD = F(800, 56), F(500, 40), F(500, 30)
 X0, MAXW, LH = 145, 830, 54
-PANEL = (20, 290, 1060, 1253)
-Y_DATE, Y_TITLE, Y_BODY = 1285, 1361, 1445
+PANEL = (20, 280, 1060, 1040)
+Y_DATE, Y_TITLE, Y_BODY = 1072, 1148, 1232
 VIEW_BOTTOM = 1690
 
 dd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
@@ -89,6 +89,8 @@ def ui_bottom():
     d.rounded_rectangle((945, y - 22, 1001, y + 22), radius=8, outline=g, width=4); d.ellipse((960, y - 12, 986, y + 14), outline=g, width=4)
     return im
 TOP, BOT = ui_top(), ui_bottom()
+COVER = Image.new("RGBA", (W, PANEL[3] + 60), BG + (255,)); _d = ImageDraw.Draw(COVER)
+for y in range(60): _d.line([(0, PANEL[3] + y), (W, PANEL[3] + y)], fill=BG + (int(255 * (1 - y / 60)),))
 pw, ph = PANEL[2] - PANEL[0], PANEL[3] - PANEL[1]
 mask = Image.new("L", (pw, ph), 0); ImageDraw.Draw(mask).rounded_rectangle((14, 14, pw - 14, ph - 14), radius=40, fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(9))
@@ -112,7 +114,6 @@ for n in range(int(TOTAL * FPS)):
     scroll += (target - scroll) * 0.18                       # плавная прокрутка, как в «Заметках»
     o = -round(scroll)
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
-    im.paste(frame, (PANEL[0], PANEL[1] + o), mask)
     d.rounded_rectangle((145, Y_DATE + o, 440, Y_DATE + 52 + o), radius=26, fill=(232, 227, 224))
     d.text((165, Y_DATE + 9 + o), "22 октября, 19:34", font=FD, fill=GREY)
     d.text((X0, Y_TITLE + o), title, font=FT, fill=INK)
@@ -128,15 +129,15 @@ for n in range(int(TOTAL * FPS)):
     typing_now = any(abs(a - tt) < 0.25 for a, _, _ in events)
     if typing_now or (tt * 1.9) % 2 < 1.1:
         d.rectangle((cur[0] + 3, cur[1] + o + 4, cur[0] + 7, cur[1] + o + ch + 2), fill=GOLD)
+    im.paste(COVER, (0, 0), COVER)                              # фон над текстом + плавный край под окном
+    im.paste(frame, (PANEL[0], PANEL[1]), mask)                 # окно с видео закреплено
     im.paste(TOP, (0, 0)); im.paste(BOT, (0, H - 240), BOT)
     enc.stdin.write(im.tobytes())
 enc.stdin.close(); enc.wait(); vid.wait()
 
-# ── звук: оригинал референса до 25.9 с, дальше та же музыка с отступом на 2 фразы (2×6.32 с), затухание
-LOOP = 2 * 6.32; CUT = 25.9
-filt = (f"[1:a]atrim=0:{CUT},asetpts=PTS-STARTPTS[a1];[1:a]atrim={CUT - LOOP - 0.05}:{CUT - LOOP + TOTAL - CUT + 1},asetpts=PTS-STARTPTS[a2];"
-        f"[a1][a2]acrossfade=d=0.05[a];[a]atrim=0:{TOTAL},afade=t=out:st={TOTAL - 1.5}:d=1.5[aout]")
-subprocess.run([FF, "-loglevel", "error", "-y", "-i", str(D / "_video.mp4"), "-i", REF, "-filter_complex", filt,
+# ── звук: первые TOTAL с источника, затухание 1.5 с в конце
+subprocess.run([FF, "-loglevel", "error", "-y", "-i", str(D / "_video.mp4"), "-i", REF, "-filter_complex",
+                f"[1:a]atrim=0:{TOTAL},asetpts=PTS-STARTPTS,afade=t=out:st={TOTAL - 1.5}:d=1.5[aout]",
                 "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                 str(D / "reel2-note.mp4")], check=True)
-(D / "_video.mp4").unlink(); print("ok")
+print("ok")
