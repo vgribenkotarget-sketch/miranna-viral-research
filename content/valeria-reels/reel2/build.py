@@ -1,5 +1,6 @@
 """Рилс 2 Валерии: «Я тут подумала…» — заметка iPhone по референсу Dd3lgUcO9K6.
-Окно с видео (IMG_8977, печатает сбоку) закреплено сверху, текст печатается с курсором и уезжает под окно,
+Верхняя половина экрана — только видео (IMG_8977, печатает сбоку), нижняя — заметка: текст печатается
+с курсором и уезжает под видео,
 одно автоисправление. Звук берётся из любого видео/аудио (первые TOTAL с, затухание в конце).
 Запуск: python3 build.py <IMG_8977.MOV> <аудио-источник> <ffmpeg>"""
 import sys, subprocess, pathlib
@@ -25,8 +26,8 @@ TOTAL, T_START, T_END = 33.5, 0.8, 29.0  # набор с T_START до T_END, д�
 # ── раскладка
 FT, FB, FD = F(800, 56), F(500, 40), F(500, 30)
 X0, MAXW, LH = 145, 830, 54
-PANEL = (20, 280, 1060, 1040)
-Y_DATE, Y_TITLE, Y_BODY = 1072, 1148, 1232
+PANEL = (0, 0, 1080, 950)   # верхняя половина экрана — только видео
+Y_DATE, Y_TITLE, Y_BODY = 990, 1066, 1150
 VIEW_BOTTOM = 1690
 
 dd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
@@ -92,11 +93,10 @@ TOP, BOT = ui_top(), ui_bottom()
 COVER = Image.new("RGBA", (W, PANEL[3] + 60), BG + (255,)); _d = ImageDraw.Draw(COVER)
 for y in range(60): _d.line([(0, PANEL[3] + y), (W, PANEL[3] + y)], fill=BG + (int(255 * (1 - y / 60)),))
 pw, ph = PANEL[2] - PANEL[0], PANEL[3] - PANEL[1]
-mask = Image.new("L", (pw, ph), 0); ImageDraw.Draw(mask).rounded_rectangle((14, 14, pw - 14, ph - 14), radius=40, fill=255)
-mask = mask.filter(ImageFilter.GaussianBlur(9))
+mask = Image.new("L", (pw, ph), 255)
 
 # ── кадры видео: портрет 1080x1920, кадр «лицо + руки на клавиатуре», 22 с, дальше по кругу
-CROP = (0, 190, 1080, 190 + round(1080 * ph / pw))
+CROP = (0, 260, 1080, 260 + round(1080 * ph / pw))
 vid = subprocess.Popen([FF, "-loglevel", "error", "-stream_loop", "-1", "-i", SRC, "-t", str(TOTAL),
                         "-vf", f"fps={FPS},scale=1080:1920,crop={CROP[2]-CROP[0]}:{CROP[3]-CROP[1]}:0:{CROP[1]},scale={pw}:{ph},eq=saturation=0.85",
                         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -131,7 +131,7 @@ for n in range(int(TOTAL * FPS)):
         d.rectangle((cur[0] + 3, cur[1] + o + 4, cur[0] + 7, cur[1] + o + ch + 2), fill=GOLD)
     im.paste(COVER, (0, 0), COVER)                              # фон над текстом + плавный край под окном
     im.paste(frame, (PANEL[0], PANEL[1]), mask)                 # окно с видео закреплено
-    im.paste(TOP, (0, 0)); im.paste(BOT, (0, H - 240), BOT)
+    im.paste(BOT, (0, H - 240), BOT)
     enc.stdin.write(im.tobytes())
 enc.stdin.close(); enc.wait(); vid.wait()
 
