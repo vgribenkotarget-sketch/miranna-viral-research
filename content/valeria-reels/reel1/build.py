@@ -2,11 +2,12 @@
 Структура по референсу DeedG47Nlpb: на каждый возраст склейка, внутри группы повторяется ОДИН и тот же
 кусок реакции (нет → 50/50 → да). Склейки стоят ровно в долю бита 100 BPM (0.6 с = 18 кадров),
 на каждую — удар (808 + клэп), под всем синтезированный бит; в финале Валерия говорит сама, бит тихо под голосом.
-Исходник IMG_8974.MOV. Запуск: python3 build.py <IMG_8974.MOV> <ffmpeg>"""
+Исходники IMG_8974.MOV (нет, 50/50, финал) и IMG_8978.MOV («да»: улыбка и два больших пальца).
+Запуск: python3 build.py <IMG_8974.MOV> <IMG_8978.MOV> <ffmpeg>"""
 import sys, subprocess, pathlib, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-SRC, FF = sys.argv[1:3]
+SRC, SRC_YES, FF = sys.argv[1:4]
 D = pathlib.Path(__file__).parent; O = D / "ov"; O.mkdir(exist_ok=True)
 F = lambda w, s: ImageFont.truetype(f"/root/.fonts/GolosText-{w}.ttf", s)
 W, H, FPS = 1080, 1920, 30
@@ -36,7 +37,7 @@ def overlay(label=None, sub=None):
     return im
 
 BEAT = 0.6; NF = round(BEAT * FPS)   # 18 кадров на возраст
-NO, MID, YES = 3.6, 10.6, 25.75      # нет: хмурится и отмахивается; 50/50: качает ладонью; да: кивок с закрытыми глазами
+NO, MID, YES = (0, 3.6), (0, 10.6), (1, 5.2)   # (исходник, с): хмурится и отмахивается; качает ладонью; улыбка + два пальца вверх
 TAKES = [("25 лет", NO), ("26 лет", NO), ("27 лет", NO), ("28 лет", NO),
          ("30 лет", MID), ("31 год", MID), ("32 года", MID), ("33 года", MID),
          ("35 лет", YES), ("37 лет", YES), ("40 лет", YES), ("42 года", YES)]
@@ -47,18 +48,19 @@ T0 = len(TAKES) * BEAT
 TOTAL = T0 + SUBS[-1][2] - SPEECH
 
 # ── видео: один вход, нарезка по кадрам (у исходника с iPhone плавающий fps, -ss/-t давали 15 кадров вместо 18)
-segs = [(lab, round(ss * FPS), NF) for lab, ss in TAKES] + [(txt, round(a * FPS), round((b - a) * FPS)) for txt, a, b in SUBS]
-filt = [f"[0:v]fps={FPS},scale={W}:{H},setsar=1,split={len(segs)}" + "".join(f"[s{i}]" for i in range(len(segs)))]
-inputs = ["-i", SRC]
-for i, (txt, f0, n) in enumerate(segs):
+segs = [(lab, src, round(ss * FPS), NF) for lab, (src, ss) in TAKES] + [(txt, 0, round(a * FPS), round((b - a) * FPS)) for txt, a, b in SUBS]
+nsrc = [sum(1 for sg in segs if sg[1] == k) for k in (0, 1)]
+filt = [f"[{k}:v]fps={FPS},scale={W}:{H},setsar=1,split={nsrc[k]}" + "".join(f"[s{i}]" for i, sg in enumerate(segs) if sg[1] == k) for k in (0, 1)]
+inputs = ["-i", SRC, "-i", SRC_YES]
+for i, (txt, _, f0, n) in enumerate(segs):
     filt.append(f"[s{i}]trim=start_frame={f0}:end_frame={f0 + n},setpts=PTS-STARTPTS[t{i}]")
 filt.append("".join(f"[t{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[c0]")
 # подписи накладываются на уже склеенную дорожку по номерам кадров, тайминг склеек не трогают
 start = 0
-for i, (txt, f0, n) in enumerate(segs):
+for i, (txt, _, f0, n) in enumerate(segs):
     p = O / f"o{i}.png"; (overlay(label=txt) if i < len(TAKES) else overlay(sub=txt)).save(p)
     inputs += ["-i", str(p)]
-    filt.append(f"[c{i}][{i + 1}:v]overlay=0:0:enable='between(n,{start},{start + n - 1})'[c{i + 1}]")
+    filt.append(f"[c{i}][{i + 2}:v]overlay=0:0:enable='between(n,{start},{start + n - 1})'[c{i + 1}]")
     start += n
 filt.append(f"[c{len(segs)}]format=yuv420p[out]")
 
@@ -113,7 +115,7 @@ wp = O / "beat.wav"
 with wave.open(str(wp), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32000).astype(np.int16).tobytes())
 
-n = len(segs) + 1
+n = len(segs) + 2
 inputs += ["-i", str(wp), "-ss", str(SPEECH), "-t", str(SUBS[-1][2] - SPEECH), "-i", SRC]
 filt.append(f"[{n}:a]volume=0.85[m]")
 filt.append(f"[{n + 1}:a]asetpts=PTS-STARTPTS,highpass=f=80,acompressor=threshold=0.1:ratio=4:attack=5:release=80:makeup=4,volume=1.7,adelay={int(T0 * 1000)}:all=1[vo]")
