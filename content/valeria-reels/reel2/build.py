@@ -140,4 +140,4 @@ subprocess.run([FF, "-loglevel", "error", "-y", "-i", str(D / "_video.mp4"), "-i
                 f"[1:a]atrim=0:{TOTAL},asetpts=PTS-STARTPTS,afade=t=out:st={TOTAL - 1.5}:d=1.5[aout]",
                 "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                 str(D / "reel2-note.mp4")], check=True)
-print("ok")
+(D / "_video.mp4").unlink(); print("ok")
