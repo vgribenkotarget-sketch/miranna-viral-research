@@ -1,6 +1,6 @@
 """Прогрев к вебинару 03 (желание в паре), выход 1: тема, без анонса. 1080x1920, система stories5.
-Источники: PRESIDE (Shifren et al., 2008, 31 581 женщина); модель Басон (2000);
-Harris, Gormezano, van Anders, Archives of Sexual Behavior, 2022 (677 + 396 женщин с детьми, корреляция).
+Экспертная база — книга из Miranna Brain: Karen Gurney, «Mind The Gap» (2020): данные Natsal-3 (с. 38–39),
+«желание — не влечение», «адекватные триггеры», «нормы нет» (с. 47–48), «мозг как круговая диаграмма» (с. 168–170).
 Слайд 1 анимирован; мемы — memes.py, иллюстрация слайда 5 — illo-bed.png (Higgsfield) (render.mjs -> mp4).
 Верх 230px и низ 340px оставлены под интерфейс и стикеры Instagram."""
 import pathlib
@@ -74,21 +74,21 @@ S[1] = page(f"""
 <div class="hand abs" style="left:720px;top:1420px;font-size:52px;color:#545766">голосуйте ↓</div>
 """, "soft")
 
-# 2 — 4 из 10 и 1 из 10
+# 2 — Natsal-3 из книги Герни
 def dots(n_on, color):
     return "".join(f'<i style="display:inline-block;width:62px;height:62px;border-radius:50%;margin:0 8px;background:{color if k < n_on else "rgba(255,255,255,.14)"}"></i>' for k in range(10))
 S[2] = page(f"""
 {LOGO}
 <div class="abs" style="left:80px;right:80px;top:330px">
- <div style="font-family:Unbounded;font-weight:800;font-size:150px;line-height:.95;color:var(--lime);letter-spacing:-.03em">4 из 10</div>
- <div class="sub" style="color:#fff;margin-top:16px">женщин отмечают у себя низкое желание</div>
- <div style="margin-top:30px">{dots(4, LIME)}</div>
- <div style="font-family:Unbounded;font-weight:800;font-size:150px;line-height:.95;color:var(--pink);letter-spacing:-.03em;margin-top:90px">1 из 10</div>
- <div class="sub" style="color:#fff;margin-top:16px">переживает из-за этого</div>
- <div style="margin-top:30px">{dots(1, PINK)}</div>
+ <div style="font-family:Unbounded;font-weight:800;font-size:150px;line-height:.95;color:var(--lime);letter-spacing:-.03em">1 из 3</div>
+ <div class="sub" style="color:#fff;margin-top:16px">женщин хотя бы 3 месяца в году не чувствуют интереса к сексу</div>
+ <div style="margin-top:30px">{dots(3, LIME)}</div>
+ <div style="font-family:Unbounded;font-weight:800;font-size:150px;line-height:.95;color:var(--pink);letter-spacing:-.03em;margin-top:80px">29%</div>
+ <div class="sub" style="color:#fff;margin-top:16px">из тех, у кого есть такие сложности, они вызывают стресс</div>
+ <div style="margin-top:30px">{dots(3, PINK)}</div>
 </div>
-<div class="hand abs" style="left:80px;right:80px;top:1340px;font-size:58px;line-height:1.08;color:#fff">низкое желание — не всегда проблема. Проблема — когда из-за него плохо</div>
-<div class="abs" style="left:80px;top:1530px;font-size:24px;color:rgba(255,255,255,.55)">Исследование PRESIDE, больше 31 000 женщин, 2008</div>
+<div class="hand abs" style="left:80px;right:80px;top:1370px;font-size:56px;line-height:1.08;color:#fff">низкое желание — не диагноз. Проблема — когда из-за него плохо</div>
+<div class="abs" style="left:80px;right:80px;top:1520px;font-size:23px;line-height:1.3;color:rgba(255,255,255,.55)">Британское исследование Natsal, 15 000 человек. Из книги Карен Герни «Mind The Gap»</div>
 """, "dark")
 
 # 3 — отвечающее желание: мем Drake
@@ -100,7 +100,7 @@ S[3] = page(f"""
 <div class="abs" style="left:160px;top:590px;width:760px;background:#fff;padding:16px;box-shadow:0 22px 40px rgba(0,0,0,.28);transform:rotate(1.5deg)">
  <img src="meme-drake.jpg" style="display:block;width:728px"></div>
 <div class="abs card" style="left:80px;right:80px;top:1400px;padding:26px 32px;color:var(--ink)">
- <div style="font-size:33px;line-height:1.3;font-weight:600">Врач Розмари Басон описала это в 2000 году: желание часто появляется <span class="mark">уже в процессе</span>, а не до него. Это вариант нормы.</div>
+ <div style="font-size:31px;line-height:1.3;font-weight:600">Психолог-сексолог Карен Герни («Mind The Gap»): желание — не влечение, которое обязано включаться само. Ему нужны <span class="mark">«адекватные триггеры»</span> и подходящий контекст. А нормы, как часто «надо» хотеть, в сексологии нет.</div>
 </div>
 """, "blue")
 
@@ -125,7 +125,11 @@ S[5] = page(f"""
  <img src="illo-bed.png" style="position:absolute;left:0;top:-150px;width:960px"></div>
 <div class="abs" style="left:80px;right:80px;top:1350px">
  <h1 style="font-size:64px">Сложно хотеть, когда в&nbsp;голове список из&nbsp;40&nbsp;дел</h1>
- <div style="font-size:30px;line-height:1.3;font-weight:600;margin-top:18px">Исследование 2022 года, больше 1 000 мам: чем больше домашних дел на женщине, тем ниже её желание к партнёру. Он начинает восприниматься как ещё один, о ком нужно заботиться.</div>
+ <div style="display:flex;gap:26px;align-items:center;margin-top:18px">
+  <svg width="150" height="150" viewBox="0 0 42 42" style="flex:none"><circle r="16" cx="21" cy="21" fill="#fff" stroke="#14151C" stroke-width="1.6"/>
+   <circle r="8" cx="21" cy="21" fill="none" stroke="#FDB8F6" stroke-width="16" stroke-dasharray="40 50.3" transform="rotate(-90 21 21)"/>
+   <circle r="8" cx="21" cy="21" fill="none" stroke="#3D6AE8" stroke-width="16" stroke-dasharray="10 50.3" stroke-dashoffset="-40" transform="rotate(-90 21 21)"/></svg>
+  <div style="font-size:29px;line-height:1.3;font-weight:600">Сексолог Карен Герни сравнивает внимание с круговой диаграммой: чем больше в ней «а молоко купили?» и «завтра рано вставать», тем <span style="color:var(--blue)">меньше места</span> для желания.</div></div>
 </div>
 """, "lime")
 
