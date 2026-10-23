@@ -22,7 +22,7 @@ sz = 300
 while ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength("Мероприятие", font=ImageFont.truetype(str(D / "MarckScript.ttf"), sz)) > 1180: sz -= 4
 SCRIPT = ImageFont.truetype(str(D / "MarckScript.ttf"), sz)
 center("Мероприятие", SCRIPT, 50, PURPLE, stroke=4)
-center("онлайн-встреча с врачом о перименопаузе", G(500, 54), 340, INK)
+center("в Биохакинг-клубе Miranna: встреча с врачом о перименопаузе", G(500, 46), 345, INK)
 
 # Валерия: вырезка без белой обводки, ч/б
 cut = Image.open(D.parent / "stories5/cut-2w.png").convert("RGBA")
