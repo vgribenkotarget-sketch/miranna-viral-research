@@ -8,7 +8,7 @@
 Ссылка «Регистрация»:
 https://club.miranna.io/perimenopauza-posle-35?utm_source=tg_posev_noborders&utm_medium=tg_posev_noborders&utm_campaign=tg_posev_noborders
 Ссылка «Холодный душ»: https://t.me/holoddush
-Картинка: single-1.png
+Картинка: noborders-img/noborders.png (в стиле канала; 1080 — noborders-1080.png)
 
 ---
 
