@@ -1,7 +1,7 @@
 """Прогрев к вебинару 03 (желание в паре), выход 1: тема, без анонса. 1080x1920, система stories5.
 Источники: PRESIDE (Shifren et al., 2008, 31 581 женщина); модель Басон (2000);
 Harris, Gormezano, van Anders, Archives of Sexual Behavior, 2022 (677 + 396 женщин с детьми, корреляция).
-Слайды 1 и 5 анимированы (render.mjs -> mp4).
+Слайд 1 анимирован; мемы — memes.py, иллюстрация слайда 5 — illo-bed.png (Higgsfield) (render.mjs -> mp4).
 Верх 230px и низ 340px оставлены под интерфейс и стикеры Instagram."""
 import pathlib
 HERE = pathlib.Path(__file__).parent
@@ -60,16 +60,18 @@ HEARTBAT = f"""<svg width="420" height="300" viewBox="0 0 210 150" fill="none" s
 <path d="M118 108c-30-20-46-34-46-52 0-12 9-20 20-20 10 0 18 7 26 16 8-9 16-16 26-16 11 0 20 8 20 20 0 18-16 32-46 52z" fill="{PINK}"/>
 </svg>"""
 S = {}
-# 1 — хук
+# 1 — хук: мем «Две кнопки»
 S[1] = page(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:340px">
+<div class="abs" style="left:80px;right:80px;top:330px">
  <span class="chip" style="background:var(--ink);color:#fff">💬 поговорим честно</span>
- <h1 style="margin-top:40px;font-size:96px">Любите, но&nbsp;секса <span style="position:relative;display:inline-block">не&nbsp;хочется?{squiggle(470, PINK, "left:0;bottom:-26px;width:100%")}</span></h1>
+ <h1 style="margin-top:30px;font-size:92px">Знакомо?</h1>
 </div>
-<div class="abs sticker" style="left:330px;top:860px;transform:rotate(-6deg);animation:wob 2.6s ease-in-out infinite">{HEARTBAT}</div>
-<div class="hand abs" style="left:110px;top:1210px;font-size:66px;line-height:1.05;color:var(--blue);transform:rotate(-3deg)">спойлер: с вами всё в порядке</div>
-<div class="hand abs" style="left:600px;top:1360px;font-size:52px;color:#545766;transform:rotate(3deg)">голосуйте ↓</div>
+<div class="abs" style="left:110px;top:560px;width:560px;background:#fff;padding:18px;box-shadow:0 22px 40px rgba(20,21,28,.22);--r:rotate(-2deg);transform:rotate(-2deg);animation:wob 3.2s ease-in-out infinite">
+ <img src="meme-twobuttons.jpg" style="display:block;width:524px"></div>
+<div class="tape" style="left:300px;top:542px;transform:rotate(-6deg)"></div>
+<div class="hand abs" style="left:700px;top:900px;width:320px;font-size:58px;line-height:1.02;color:var(--blue);transform:rotate(-4deg)">спойлер: с вами всё в порядке</div>
+<div class="hand abs" style="left:720px;top:1420px;font-size:52px;color:#545766">голосуйте ↓</div>
 """, "soft")
 
 # 2 — 4 из 10 и 1 из 10
@@ -89,25 +91,16 @@ S[2] = page(f"""
 <div class="abs" style="left:80px;top:1530px;font-size:24px;color:rgba(255,255,255,.55)">Исследование PRESIDE, больше 31 000 женщин, 2008</div>
 """, "dark")
 
-# 3 — отвечающее желание
-def flow(label, a, b, bg, fg):
-    return (f'<div style="margin-top:26px"><div class="hand" style="font-size:52px;color:{fg}">{label}</div>'
-            f'<div style="display:flex;align-items:center;gap:22px;margin-top:10px">'
-            f'<div class="pl" style="position:static;background:{bg};color:{INK};box-shadow:none">{a}</div>'
-            f'<div style="font-size:70px;font-weight:800;color:#fff">→</div>'
-            f'<div class="pl" style="position:static;background:#fff;color:{INK};box-shadow:none">{b}</div></div></div>')
+# 3 — отвечающее желание: мем Drake
 S[3] = page(f"""
 {LOGO}
 <div class="abs" style="left:80px;right:80px;top:330px">
- <h1 style="font-size:84px">В кино желание вспыхивает само</h1>
- <div class="sub" style="margin-top:24px;color:#fff">А у многих женщин оно устроено иначе</div>
+ <h1 style="font-size:76px">Как устроено желание у многих женщин</h1>
 </div>
-<div class="abs" style="left:80px;right:80px;top:760px">
- {flow("как в кино:", "желание", "близость", PALE, "#fff")}
- {flow("как часто бывает в жизни:", "близость", "желание", LIME, "var(--lime)")}
-</div>
-<div class="abs card" style="left:80px;right:80px;top:1230px;padding:30px 36px;color:var(--ink)">
- <div style="font-size:37px;line-height:1.3;font-weight:600">Врач и исследовательница Розмари Басон описала это ещё в 2000 году: желание может появляться <span class="mark">уже в процессе</span> — от прикосновений, тепла, расслабления. И это вариант нормы.</div>
+<div class="abs" style="left:160px;top:590px;width:760px;background:#fff;padding:16px;box-shadow:0 22px 40px rgba(0,0,0,.28);transform:rotate(1.5deg)">
+ <img src="meme-drake.jpg" style="display:block;width:728px"></div>
+<div class="abs card" style="left:80px;right:80px;top:1400px;padding:26px 32px;color:var(--ink)">
+ <div style="font-size:33px;line-height:1.3;font-weight:600">Врач Розмари Басон описала это в 2000 году: желание часто появляется <span class="mark">уже в процессе</span>, а не до него. Это вариант нормы.</div>
 </div>
 """, "blue")
 
@@ -125,24 +118,14 @@ S[4] = page(f"""
 <div class="hand abs" style="left:520px;top:1330px;font-size:52px;color:#545766">опрос здесь ↓</div>
 """, "cream")
 
-# 5 — ментальная нагрузка
-TODO = ["купить молоко", "записать ребёнка к врачу", "подарок свекрови", "оплатить кружок", "что на ужин?", "носки на зиму", "позвонить маме"]
-TD = "".join(
-    f'<div style="display:flex;gap:18px;align-items:center;font-size:34px;font-weight:600;animation:pop .45s cubic-bezier(.3,1.4,.5,1) {0.3 + i * 0.3:.2f}s both;--r:rotate(0deg)">'
-    f'<span style="flex:none;width:38px;height:38px;border-radius:10px;border:4px solid {INK}"></span>{t}</div>' for i, t in enumerate(TODO))
+# 5 — ментальная нагрузка: зарисовка
 S[5] = page(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:330px">
- <h1 style="font-size:82px">Сложно хотеть, когда в&nbsp;голове список из&nbsp;40&nbsp;дел</h1>
-</div>
-<div class="abs card" style="left:120px;width:600px;top:720px;transform:rotate(-2deg);display:flex;flex-direction:column;gap:14px;padding:30px 34px">
- <div class="hand" style="font-size:48px;color:var(--blue)">не забыть:</div>{TD}
-</div>
-<div class="abs sticker" style="left:740px;top:820px;width:230px;height:230px;border-radius:50%;background:{PINK};display:grid;place-items:center;transform:rotate(8deg)">
- <div style="text-align:center;font-weight:800;font-size:34px;line-height:1.1">и ещё<br>33 пункта</div></div>
-<div class="abs" style="left:80px;right:80px;top:1290px">
- <div style="font-size:36px;line-height:1.3;font-weight:600">В исследовании 2022 года (больше 1 000 мам) чем больше домашних дел было на женщине, тем ниже было её желание к партнёру. Она начинала видеть в нём ещё одного, о ком нужно заботиться.</div>
- <div class="hand" style="font-size:50px;margin-top:16px">это про роли, а не про лень</div>
+<div class="abs" style="left:60px;right:60px;top:320px;height:1000px;border-radius:40px;overflow:hidden;box-shadow:0 18px 40px rgba(20,21,28,.18)">
+ <img src="illo-bed.png" style="position:absolute;left:0;top:-150px;width:960px"></div>
+<div class="abs" style="left:80px;right:80px;top:1350px">
+ <h1 style="font-size:64px">Сложно хотеть, когда в&nbsp;голове список из&nbsp;40&nbsp;дел</h1>
+ <div style="font-size:30px;line-height:1.3;font-weight:600;margin-top:18px">Исследование 2022 года, больше 1 000 мам: чем больше домашних дел на женщине, тем ниже её желание к партнёру. Он начинает восприниматься как ещё один, о ком нужно заботиться.</div>
 </div>
 """, "lime")
 

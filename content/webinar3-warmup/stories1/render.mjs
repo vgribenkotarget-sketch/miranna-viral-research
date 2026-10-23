@@ -1,4 +1,4 @@
-// node render.mjs — PNG для всех слайдов, MP4 для анимированных (1 и 5).
+// node render.mjs — PNG для всех слайдов, MP4 для анимированных (1).
 // Запуск: FFMPEG=<путь к ffmpeg> node render.mjs (playwright берётся из глобальных пакетов npm)
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -11,7 +11,7 @@ const { chromium } = require(path.join(root, 'playwright'));
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const FFMPEG = process.env.FFMPEG;
 const SLIDES = [1, 2, 3, 4, 5, 6];
-const VIDEO = { 1: 5, 5: 5 };   // слайд: длительность, с
+const VIDEO = { 1: 5 };   // слайд: длительность, с
 const FPS = 30;
 
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell' });
