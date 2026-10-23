@@ -82,5 +82,23 @@ S[2] = page(f"""
 <div class="tape" style="left:445px;top:302px;transform:rotate(-5deg)"></div>
 """, "cream")
 
+# 3 — анонс спикера-сексолога + место под опрос
+BUBBLES = f"""<svg width="420" height="300" viewBox="0 0 210 150" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M18 22h104a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14H58l-24 20v-20H18A14 14 0 0 1 4 76V36a14 14 0 0 1 14-14z" fill="{PINK}"/>
+<path d="M150 56h42a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14h-8v18l-20-18h-14a14 14 0 0 1-14-14V70" fill="{LIME}"/>
+<circle cx="44" cy="56" r="6" fill="{INK}"/><circle cx="70" cy="56" r="6" fill="{INK}"/><circle cx="96" cy="56" r="6" fill="{INK}"/>
+</svg>"""
+S[3] = page(f"""
+{LOGO}
+<div class="abs" style="left:80px;right:80px;top:340px">
+ <div class="hand" style="font-size:64px;color:var(--lime)">и ещё новость</div>
+ <h1 style="font-size:100px;margin-top:12px;color:#fff">Третья встреча будет с&nbsp;<span style="color:var(--pink)">сексологом</span></h1>
+</div>
+<div class="abs sticker" style="left:560px;top:820px;transform:rotate(6deg)">{BUBBLES}</div>
+<div class="abs" style="left:80px;top:1180px">
+ <div style="font-family:Unbounded;font-weight:800;font-size:84px;color:#fff">Что думаете?</div>
+</div>
+""", "blue")
+
 for i, h in S.items():
     (HERE / f"story-{i}.html").write_text(h)
