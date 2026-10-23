@@ -64,7 +64,7 @@ S[1] = page(f"""
 <div class="abs" style="left:80px;right:80px;top:330px">
  <span class="chip" style="background:var(--ink);color:#fff">🎉 новости клуба</span>
  <h1 style="margin-top:36px;font-size:90px">Ура, третья встреча клуба готова!</h1>
- <div class="sub" style="margin-top:26px">Тема деликатная, поэтому начнём рассказывать о ней постепенно</div>
+ <div class="sub" style="margin-top:26px">Тема деликатная )</div>
 </div>
 <div class="abs card" style="left:80px;right:80px;top:900px;padding:40px 44px;transform:rotate(-1.5deg)">
  <div class="hand" style="font-size:60px;color:var(--blue);line-height:1">о чём попросим вас</div>
@@ -80,7 +80,6 @@ S[2] = page(f"""
 <div class="abs" style="left:190px;top:320px;width:700px;background:#fff;padding:18px;box-shadow:0 22px 40px rgba(20,21,28,.22);transform:rotate(-1.5deg)">
  <img src="meme-twobuttons-2.jpg" style="display:block;width:664px"></div>
 <div class="tape" style="left:445px;top:302px;transform:rotate(-5deg)"></div>
-<div class="hand abs" style="left:120px;top:1500px;font-size:56px;color:var(--blue);transform:rotate(-2deg)">какую кнопку жмёте вы? ↓</div>
 """, "cream")
 
 for i, h in S.items():
