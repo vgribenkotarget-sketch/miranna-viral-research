@@ -1,6 +1,7 @@
 """Прогрев к вебинару 03 (желание в паре), выход 1: тема, без анонса. 1080x1920, система stories5.
 Экспертная база — книга из Miranna Brain: Karen Gurney, «Mind The Gap» (2020): данные Natsal-3 (с. 38–39),
 «желание — не влечение», «адекватные триггеры», «нормы нет» (с. 47–48), «мозг как круговая диаграмма» (с. 168–170).
+Слайд 6: саммари Miranna по книге Sherry A. Ross, «She-ology» — «мозг — самый мощный сексуальный орган», «близость может меняться, а не исчезать».
 Слайд 1 анимирован; мемы — memes.py, иллюстрация слайда 5 — illo-bed.png (Higgsfield) (render.mjs -> mp4).
 Верх 230px и низ 340px оставлены под интерфейс и стикеры Instagram."""
 import pathlib
@@ -133,19 +134,22 @@ S[5] = page(f"""
 </div>
 """, "lime")
 
-# 6 — вопрос + тизер
+# 6 — вопрос + цитата из She-ology + тизер
 S[6] = page(f"""
 {LOGO}
 <div class="abs" style="left:80px;right:80px;top:330px">
- <h1 style="font-size:88px">Желанию нужны условия, а&nbsp;не&nbsp;сила воли</h1>
- <div class="sub" style="margin-top:26px">Если желания стало меньше, это не значит, что с вами или с отношениями что-то не так</div>
+ <h1 style="font-size:80px">Желанию нужны условия, а&nbsp;не&nbsp;сила воли</h1>
 </div>
-<div class="abs card" style="left:80px;right:80px;top:900px;padding:34px 40px;transform:rotate(-1.5deg)">
- <div style="font-size:42px;font-weight:800">Что больше всего мешает хотеть?</div>
- <div style="font-size:30px;color:#545766;margin-top:10px">усталость, обиды, тело после родов, «нет сил на разговор»… напишите, прочитаем каждый ответ</div>
+<div class="abs" style="left:80px;right:80px;top:600px;background:var(--ink);color:#fff;border-radius:34px;padding:34px 38px;transform:rotate(-1.5deg)">
+ <div class="serif" style="font-size:44px;line-height:1.25">«Самый мощный сексуальный орган — мозг. А близость с годами может меняться, а не исчезать»</div>
+ <div style="font-size:26px;color:rgba(255,255,255,.7);margin-top:14px">д-р Шерри Росс, гинеколог, книга «She-ology»</div>
 </div>
-{arrow(BLUE, "left:780px;top:1110px;transform:rotate(40deg)")}
-<div class="hand abs" style="left:90px;top:1440px;font-size:58px;color:var(--blue);transform:rotate(-2deg)">скоро разберём это со специалистом 👀</div>
+<div class="abs card" style="left:80px;right:80px;top:960px;padding:30px 36px;transform:rotate(1deg)">
+ <div style="font-size:40px;font-weight:800">Что больше всего мешает хотеть?</div>
+ <div style="font-size:28px;color:#545766;margin-top:8px">усталость, обиды, тело после родов, «нет сил на разговор»… прочитаем каждый ответ</div>
+</div>
+{arrow(BLUE, "left:800px;top:1140px;transform:rotate(40deg)")}
+<div class="hand abs" style="left:90px;top:1460px;font-size:56px;color:var(--blue);transform:rotate(-2deg)">скоро разберём это со специалистом 👀</div>
 """, "pinkbg")
 
 for i, h in S.items():
