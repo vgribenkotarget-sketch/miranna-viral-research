@@ -27,7 +27,7 @@ plate(im, "согласиться, перетерпеть и сохранить 
 plate(im, "отказать, а потом оправдываться и чувствовать вину", 590, 165, 30, 250, 12)
 im = im.crop((0, 0, 900, 1320))
 f = F(800, 44); d = ImageDraw.Draw(im)
-top = "Я в 23:40: измотанная, уставшая, в голове сто мыслей, затроганная"
+top = "Я в 23:40: измотанная, уставшая, в голове сто мыслей, затроганная. Партнёр намекает на секс:"
 lines = wrap(d, top, f, 820); h = int(len(lines) * 54 + 50)
 out = Image.new("RGB", (900, 1320 + h), "white"); out.paste(im.convert("RGB"), (0, h)); d = ImageDraw.Draw(out)
 for i, l in enumerate(lines): d.text((40, 26 + i * 54), l, font=f, fill="#14151C")
