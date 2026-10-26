@@ -52,52 +52,9 @@ def arrow(color, style="", flip=False):
 
 
 
-BUBBLES = f"""<svg width="420" height="300" viewBox="0 0 210 150" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<path d="M18 22h104a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14H58l-24 20v-20H18A14 14 0 0 1 4 76V36a14 14 0 0 1 14-14z" fill="{PINK}"/>
-<path d="M150 56h42a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14h-8v18l-20-18h-14a14 14 0 0 1-14-14V70" fill="{LIME}"/>
-<circle cx="44" cy="56" r="6" fill="{INK}"/><circle cx="70" cy="56" r="6" fill="{INK}"/><circle cx="96" cy="56" r="6" fill="{INK}"/>
-</svg>"""
 S = {}
-# 1 — вход в серию
+# 1 — удовольствие: понятная подача
 S[1] = page(f"""
-{LOGO}
-<div class="abs" style="left:80px;right:80px;top:340px">
- <span class="chip" style="background:var(--ink);color:#fff">💬 тема недели</span>
- <h1 style="margin-top:36px;font-size:88px">Желание в паре: говорим честно</h1>
- <div class="sub" style="margin-top:26px">В ноябре в Биохакинг-клубе Miranna встреча с сексологом. А пока разбираем то, о чём обычно молчат</div>
-</div>
-<div class="abs sticker" style="left:330px;top:960px;transform:rotate(-6deg)">{BUBBLES}</div>
-<div class="hand abs" style="left:110px;top:1380px;font-size:58px;color:var(--blue);transform:rotate(-2deg)">листайте, будет узнаваемо →</div>
-""", "soft")
-
-# 2 — почему сексолог
-S[2] = page(f"""
-{LOGO}
-<div class="abs" style="left:80px;right:80px;top:340px">
- <div class="hand" style="font-size:62px;color:var(--blue)">почему именно сексолог?</div>
- <h1 style="font-size:84px;margin-top:10px">Потому что желание — это не только гормоны</h1>
-</div>
-<div class="abs card" style="left:80px;right:80px;top:820px;padding:36px 40px;transform:rotate(-1deg)">
- <div style="font-size:36px;line-height:1.35;font-weight:500">Психолог-сексолог Карен Герни («Mind The Gap») пишет: желание — не влечение, которое просто «есть» или «нет». Оно зависит от <span class="mark">усталости, отношений, привычных сценариев</span> и от того, сколько места в голове занимают дела.</div>
-</div>
-<div class="abs" style="left:80px;right:80px;top:1300px;display:flex;flex-wrap:wrap;gap:16px">
- <span class="chip" style="background:var(--pink)">усталость</span><span class="chip" style="background:var(--lime)">обиды</span>
- <span class="chip" style="background:#fff">тело после родов</span><span class="chip" style="background:var(--pale)">«надо» вместо «хочу»</span>
-</div>
-""", "cream")
-
-# 3 — зарисовка «объятия без продолжения»
-S[3] = page(f"""
-{LOGO}
-<div class="abs" style="left:60px;right:60px;top:320px;height:1000px;border-radius:40px;overflow:hidden;box-shadow:0 18px 40px rgba(20,21,28,.18)">
- <img src="illo-hug.png" style="position:absolute;left:0;top:-120px;width:960px"></div>
-<div class="abs" style="left:80px;right:80px;top:1360px">
- <h1 style="font-size:66px">Когда избегаешь даже объятий: вдруг он решит, что это намёк</h1>
-</div>
-""", "pinkbg")
-
-# 4 — удовольствие: понятная подача
-S[4] = page(f"""
 {LOGO}
 <div class="abs" style="left:80px;right:80px;top:330px">
  <h1 style="font-size:76px;color:#fff">Почему женщинам в паре сложнее получать удовольствие?</h1>
@@ -107,31 +64,31 @@ S[4] = page(f"""
  <div style="font-family:Unbounded;font-weight:800;font-size:120px;line-height:1">95%</div><div style="font-size:34px;font-weight:700;margin-top:10px">мужчин</div></div>
 <div class="abs" style="left:570px;top:820px;width:430px;background:var(--pink);color:var(--ink);border-radius:36px;padding:34px 30px;text-align:center">
  <div style="font-family:Unbounded;font-weight:800;font-size:120px;line-height:1">65%</div><div style="font-size:34px;font-weight:700;margin-top:10px">женщин</div></div>
-<div class="abs" style="left:80px;right:80px;top:1130px;font-size:36px;line-height:1.35;color:#fff;font-weight:500">При этом наедине с собой почти все женщины, как и мужчины, легко доходят до оргазма. Значит, дело не в «сложном» теле, а <b style="color:var(--lime)">в том, как устроен секс в паре</b>. И это можно менять.</div>
+<div class="abs" style="left:80px;right:80px;top:1130px;font-size:36px;line-height:1.35;color:#fff;font-weight:500">При этом наедине с собой почти все женщины, как и мужчины, легко доходят до оргазма.</div>
 <div class="abs" style="left:80px;right:80px;top:1500px;font-size:23px;color:rgba(255,255,255,.55)">Данные исследований из книги психолога-сексолога Карен Герни «Mind The Gap»</div>
 """, "dark")
 
-# 5 — какая история ваша (опрос добавит SMM)
-S[5] = page(f"""
+# 2 — сон и желание
+S[2] = page(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:340px">
- <div class="hand" style="font-size:62px;color:var(--blue)">честно-честно</div>
- <h1 style="font-size:100px;margin-top:10px">Какая история ваша?</h1>
+<div class="abs" style="left:80px;right:80px;top:330px">
+ <h1 style="font-size:76px;color:#fff">Как сон связан с желанием?</h1>
 </div>
-<div class="abs pl" style="left:90px;top:760px;background:var(--pink);transform:rotate(-3deg)">желания почти нет</div>
-<div class="abs pl" style="left:330px;top:900px;background:var(--lime);transform:rotate(2deg)">удовольствия мало</div>
-<div class="abs pl" style="left:130px;top:1040px;background:#fff;transform:rotate(-1deg)">не получается об этом поговорить</div>
-""", "soft")
+<div class="abs" style="left:80px;right:80px;top:640px;background:var(--lime);color:var(--ink);border-radius:36px;padding:40px 36px;text-align:center">
+ <div style="font-family:Unbounded;font-weight:800;font-size:150px;line-height:1">+14%</div>
+ <div style="font-size:36px;font-weight:700;margin-top:14px;line-height:1.25">к шансам на секс на следующий день</div></div>
+<div class="abs" style="left:80px;right:80px;top:1010px;font-size:38px;line-height:1.35;color:#fff;font-weight:500">Столько даёт каждый дополнительный час сна. Так показало исследование, в котором 171 женщина две недели отмечала свой сон и близость.</div>
+<div class="abs" style="left:80px;right:80px;top:1500px;font-size:23px;color:rgba(255,255,255,.55)">Kalmbach et al., Journal of Sexual Medicine, 2015. Приводится в книге Карен Герни «Mind The Gap»</div>
+""", "dark")
 
-# 6 — вопрос сексологу + тизер
-S[6] = page(f"""
+# 3 — вопрос сексологу
+S[3] = page(f"""
 {LOGO}
 <div class="abs" style="left:80px;right:80px;top:340px">
- <h1 style="font-size:88px">Что бы вы спросили у&nbsp;сексолога?</h1>
- <div class="sub" style="margin-top:24px">Соберём ваши вопросы и разберём самые частые на встрече. Имена не публикуем</div>
+ <h1 style="font-size:96px">Задайте вопрос сексологу</h1>
+ <div class="sub" style="margin-top:24px">Соберём ваши вопросы и разберём их на встрече клуба в ноябре</div>
 </div>
-{arrow(BLUE, "left:760px;top:900px;transform:rotate(40deg)")}
-<div class="hand abs" style="left:90px;top:1460px;font-size:56px;color:var(--blue);transform:rotate(-2deg)">скоро расскажем, кто она и когда встреча 👀</div>
+{arrow(BLUE, "left:760px;top:820px;transform:rotate(40deg)")}
 """, "lime")
 
 for i, h in S.items():

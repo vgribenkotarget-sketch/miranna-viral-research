@@ -10,7 +10,7 @@ const { chromium } = require(path.join(root, 'playwright'));
 
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const FFMPEG = process.env.FFMPEG;
-const SLIDES = [1, 2, 3, 4, 5, 6];
+const SLIDES = [1, 2, 3];
 const VIDEO = {};   // слайд: длительность, с
 const FPS = 30;
 
