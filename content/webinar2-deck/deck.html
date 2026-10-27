@@ -184,6 +184,20 @@ h2.stmt{font-size:44px;line-height:1.15}
 /* печать: не дробить сетки и карточки на фрагменты */
 .s *{break-inside:avoid;break-before:avoid;break-after:avoid}
 .c13 .card{font-size:16px;padding:20px 24px}
+/* v3: цифры в соседних карточках на одной линии */
+.metric{justify-content:flex-start}
+.g2-hero .metric:not(.hero){justify-content:flex-start}
+/* пара 5–6 */
+.pairs h2{font:800 44px var(--f-num);color:var(--blue);letter-spacing:-.01em}
+.bare{flex:none}.bare img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+/* слайд 9 */
+.lead9{font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.syms{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.sym{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:600}
+.sym::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--blue);flex:none}
+.srcrow{display:flex;gap:12px;align-items:center;opacity:.9}
+.lead9{font-size:32px}.syms{gap:16px;margin-top:14px}.sym{font-size:23px}
+.s .metric.hero{justify-content:center}
 </style></head><body><section class="s dark cover">
 <div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div>
 <div class="kick2">ОНЛАЙН-ВСТРЕЧА №02 · 29 ОКТЯБРЯ</div>
@@ -213,12 +227,8 @@ h2.stmt{font-size:44px;line-height:1.15}
 <div class="center"><div class="fig" style="width:800px;height:449px;padding:14px"><img src="img/s04-0-crop.png"></div></div>
 <div class="card tbl"><div class="tr"><span>Европа</span><b>50,54</b><i>(50,04-51,05)</i></div><div class="tr"><span>США</span><b>49,11</b><i>(48,78-49,43)</i></div><div class="tr"><span>Латинская Америка</span><b>47,42</b><i>(45,88-48,60)</i></div><div class="tr"><span>Африка</span><b>48,38</b><i>(48,12-48,65)</i></div><div class="tr"><span>Ближний Восток</span><b>47,37</b><i>(46,91-47,87)</i></div><div class="tr"><span>Азия</span><b>48,75</b><i>(48,08-49,42)</i></div><div class="tr"><span>Океания</span><b>51,25</b><i>(49,75-52,76)</i></div></div>
 </div></div><div class="num">04</div></section>
-<section class="s notitle"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="body"><div class="cols" style="grid-template-columns:1fr 360px">
-<div class="center"><div class="fig" style="width:653px;height:590px;padding:14px"><img src="img/s05-0.png"></div></div>
-<div class="word blue"><span>НОРМА</span></div>
-</div></div><div class="num">05</div></section>
-<section class="s dark full"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="body"><div class="coaster"><img src="img/s06-0.jpg"></div>
-<div class="sect" style="right:70px;top:150px;text-align:right">ПЕРИМЕНОПАУЗА</div></div><div class="num">06</div></section>
+<section class="s pairs"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>НОРМА</h2><div class="body"><div class="center fillc pair"><div class="bare" style="width:579px;height:520px;padding:0px"><img src="img/s05-0.png"></div></div></div><div class="num">05</div></section>
+<section class="s pairs"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>ПЕРИМЕНОПАУЗА</h2><div class="body"><div class="center fillc pair"><div class="bare" style="width:997px;height:520px;padding:0px"><img src="img/s06-0.jpg"></div></div></div><div class="num">06</div></section>
 <section class="s blueb full"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="body"><div class="quote">«Перименопауза начинается в среднем в <span class="m">40–45 лет</span> и длится <span class="m">4–8 лет</span>»</div></div><div class="num">07</div></section>
 <section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>НЕ ПРОСТО ПЕРЕХОД!</h2><div class="body"><div class="cols" style="grid-template-columns:1fr 440px">
 <div class="center"><div class="fig" style="width:700px;height:375px;padding:14px"><img src="img/s08-2.png"></div></div>
@@ -226,14 +236,14 @@ h2.stmt{font-size:44px;line-height:1.15}
 <div class="card"><div class="dt">На первом плане</div><div class="chips"><span class="chip">когнитивные симптомы</span><span class="chip">туман в голове</span><span class="chip">головокружение</span><span class="chip">головная боль</span><span class="chip">тревога, депрессия</span><span class="chip">усталость</span></div></div>
 <div class="fig" style="width:440px;height:187px;padding:14px"><img src="img/s08-3-crop.png"></div>
 </div></div></div><div class="num">08</div></section>
-<section class="s notitle"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="body"><div class="cols" style="grid-template-columns:1fr 440px">
+<section class="s notitle"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="body"><div class="cols" style="grid-template-columns:minmax(0,1fr) 470px">
 <div class="stack">
-<div class="row" style="gap:16px;align-items:center"><div class="fig" style="width:487px;height:200px;padding:14px"><img src="img/s09-1-crop.png"></div><div class="fig" style="width:150px;height:150px;padding:10px"><img src="img/s09-0.png"></div></div>
-<p class="lead">Опрос <span class="m">2406 женщин</span> в период менопаузального перехода выявил следующие симптомы, вызывающие наибольшее беспокойство у женщин</p>
-<div class="chips"><span class="chip">усталость</span><span class="chip">чувство подавленности</span><span class="chip">беспокойство, раздражительность</span><span class="chip">трудности с концентрацией внимания</span><span class="chip">“туман в голове”</span></div>
+<p class="lead9">Опрос <span class="m">2406 женщин</span> в период менопаузального перехода выявил следующие симптомы, вызывающие наибольшее беспокойство у женщин</p>
+<div class="syms"><div class="sym">усталость</div><div class="sym">чувство подавленности</div><div class="sym">беспокойство, раздражительность</div><div class="sym">трудности с концентрацией внимания</div><div class="sym">“туман в голове”</div></div>
 </div>
 <div class="card metric blue hero"><div class="mnum">63%</div><div class="mtxt"><b>63% опрошенных женщин заявили, что они не чувствуют себя прежними</b> половину времени или больше за последние 3 месяца</div></div>
-</div></div><div class="num">09</div></section>
+</div>
+<div class="srcrow"><div class="fig" style="width:230px;height:96px;padding:8px"><img src="img/s09-1-crop.png"></div><div class="fig" style="width:96px;height:96px;padding:6px"><img src="img/s09-0.png"></div></div></div><div class="num">09</div></section>
 <section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>LifeStance Health</h2><div class="body"><div class="g5"><div class="card metric "><div class="mnum">74%</div><div class="mtxt"><span class="g gd">—</span><span class="t">74% испытывали симптомы в течение шести месяцев и дольше, прежде чем заподозрили перименопаузу или менопаузу;</span></div></div><div class="card metric "><div class="mnum">49%</div><div class="mtxt"><span class="g gd">—</span><span class="t">49% считали, что у них обычная тревожность;</span></div></div><div class="card metric "><div class="mnum">39%</div><div class="mtxt"><span class="g gd">—</span><span class="t">39% воспринимали симптомы как отдельную депрессию;</span></div></div><div class="card metric "><div class="mnum">49%</div><div class="mtxt"><span class="g gd">—</span><span class="t">49% не ожидали, что такие проявления могут продолжаться несколько лет;</span></div></div><div class="card metric "><div class="mnum">36%</div><div class="mtxt"><span class="g gd">—</span><span class="t">36% были удивлены тем, что симптомы перименопаузы могут маскироваться под самостоятельное психическое расстройство.</span></div></div></div></div><div class="num">10</div></section>
 <section class="s blueb full"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="body"><div class="sect big" style="left:70px;top:230px;width:900px">Что делать, если  пока ничего не беспокоит</div>
 <div class="dot lime" style="left:1040px;top:420px;width:120px;height:120px;transform:rotate(-14deg)"></div>

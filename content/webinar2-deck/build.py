@@ -164,15 +164,11 @@ S[4] = slide(4, f'''<div class="cols" style="grid-template-columns:1fr 330px">
 <div class="card tbl">{rows}</div>
 </div>''', title=P(4, 7, strip_bold=True))
 
-# 5 — норма
-S[5] = slide(5, f'''<div class="cols" style="grid-template-columns:1fr 360px">
-<div class="center">{fig('img/s05-0.png', 790, 590)}</div>
-<div class="word blue"><span>{P(5,0, strip_bold=True)}</span></div>
-</div>''', theme='notitle')
-
-# 6 — перименопауза (американские горки)
-S[6] = slide(6, f'''<div class="coaster"><img src="img/s06-0.jpg"></div>
-<div class="sect" style="right:70px;top:150px;text-align:right">{P(6,0, strip_bold=True)}</div>''', theme='dark full')
+# 5, 6 — пара «норма → перименопауза»: заголовок на одном месте, картинка по центру
+S[5] = slide(5, '<div class="center fillc pair">' + fig('img/s05-0.png', 760, 520, cls='bare', pad=0) + '</div>',
+             title=P(5, 0, strip_bold=True), theme='pairs')
+S[6] = slide(6, '<div class="center fillc pair">' + fig('img/s06-0.jpg', 1000, 520, cls='bare', pad=0) + '</div>',
+             title=P(6, 0, strip_bold=True), theme='pairs')
 
 # 7 — цитата
 S[7] = slide(7, f'''<div class="quote">{P(7,0, mark=[r'40–45 лет', r'4–8 лет'])}</div>''', theme='blueb full')
@@ -186,16 +182,16 @@ S[8] = slide(8, f'''<div class="cols" style="grid-template-columns:1fr 440px">
 {fig('img/s08-3-crop.png', 440, 200)}
 </div></div>''', title=P(8, 0, strip_bold=True))
 
-# 9 — опрос 2406 женщин
-chips9 = ''.join(f'<span class="chip">{P(9,k)}</span>' for k in range(1, 6))
-S[9] = slide(9, f'''<div class="cols" style="grid-template-columns:1fr 440px">
+# 9 — опрос: сначала что за опрос, потом симптомы, потом вывод 63%, источник (статья + QR на неё) внизу мелко
+chips9 = ''.join(f'<div class="sym">{P(9,k)}</div>' for k in range(1, 6))
+S[9] = slide(9, f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 470px">
 <div class="stack">
-<div class="row" style="gap:16px;align-items:center">{fig('img/s09-1-crop.png', 490, 200)}{fig('img/s09-0.png', 150, 150, pad=10)}</div>
-<p class="lead">{P(9,0, mark=[r'2406 женщин'])}</p>
-<div class="chips">{chips9}</div>
+<p class="lead9">{P(9,0, mark=[r'2406 женщин'])}</p>
+<div class="syms">{chips9}</div>
 </div>
-<div class="card metric blue hero"><div class="mnum">63%</div><div class="mtxt">{P(9,6)}</div></div>
-</div>''', theme='notitle')
+<div class="card metric blue hero">{'<div class="mnum">63%</div>'}<div class="mtxt">{P(9,6)}</div></div>
+</div>
+<div class="srcrow">{fig('img/s09-1-crop.png', 300, 96, pad=8)}{fig('img/s09-0.png', 96, 96, pad=6)}</div>''', theme='notitle')
 
 # 10 — LifeStance Health: пять метрик в ряд
 c10 = ''.join(metric(10, k, re.search(r'\d+%', text(10, k)).group(0)) for k in range(1, 6))
