@@ -14,10 +14,10 @@ FLAG = {
 HABITS = [
     ('red', 'Rinsing with water right after brushing',
      'Water washes away the fluoride from your toothpaste. Spit out the excess and skip the rinse.', 'NHS'),
-    ('red', '“It’s Zero, so it’s fine for my teeth”',
-     'Sugar-free cola is still acidic. Removing sugar doesn’t remove the risk of acid erosion.', 'ADA'),
-    ('green', 'A glass of plain water after cola',
-     'Rinse with water instead of scrubbing harder. Even better: have the cola with a meal, not sipped all afternoon.', 'ADA'),
+    ('red', 'Skipping the water rinse after Zero cola',
+     'No sugar doesn’t mean no acid. Zero cola can still erode enamel, so a glass of plain water after it applies too.', 'ADA'),
+    ('green', 'Having cola with a meal, through a straw',
+     'Less sipping means less acid contact. A straw placed behind your front teeth may reduce contact with them.', 'ADA'),
     ('red', 'Sipping lemon water all day',
      'How often and how long acid touches your teeth matters. Same for juice, sports drinks and vinegar drinks.', 'ADA'),
     ('red', 'Whitening with lemon, vinegar or charcoal',
@@ -102,8 +102,8 @@ for k, (v, habit, why, src) in enumerate(HABITS, 2):
 
 # 10 — счёт + призыв
 final = page(N, f'''{chrome(N, swipe=False)}
-<div style="position:absolute;left:80px;right:80px;top:180px">
-  <h1 style="font-size:96px;line-height:1.05">Count your<br><span style="color:#E5484D">red flags</span></h1>
+<div style="position:absolute;left:80px;right:80px;top:150px">
+  <h1 style="font-size:88px;line-height:1.05">Count your<br><span style="color:#E5484D">red flags</span></h1>
   <div class="tier"><b>0</b><span>Your enamel says thank you</span></div>
   <div class="tier"><b>1–2</b><span>Easy fixes, starting tonight</span></div>
   <div class="tier"><b>3+</b><span>The full protocol is for you</span></div>
@@ -113,12 +113,12 @@ final = page(N, f'''{chrome(N, swipe=False)}
     <div class="tg">✈ The guide is in our Cold Shower community on Telegram · link in bio</div>
   </div>
 </div>''', '''
-.tier{display:flex;align-items:center;gap:30px;background:#fff;border-radius:24px;padding:24px 34px;margin-top:20px;font-size:38px;box-shadow:0 10px 30px rgba(20,21,28,.05)}
+.tier{display:flex;align-items:center;gap:30px;background:#fff;border-radius:24px;padding:18px 34px;margin-top:16px;font-size:36px;box-shadow:0 10px 30px rgba(20,21,28,.05)}
 .tier b{font:700 48px 'Unbounded',sans-serif;color:#E5484D;width:150px}
-.cta{margin-top:44px;background:var(--blue);color:#fff;border-radius:36px;padding:44px 48px}
-.ct1{font-size:50px;font-weight:800;line-height:1.15}
+.cta{margin-top:34px;background:var(--blue);color:#fff;border-radius:36px;padding:38px 44px}
+.ct1{font-size:46px;font-weight:800;line-height:1.15}
 .ct2{font-size:30px;margin-top:16px;opacity:.9}
-.tg{display:inline-block;margin-top:30px;background:#fff;color:var(--blue);border-radius:999px;padding:18px 30px;font-size:28px;font-weight:700}
+.tg{display:inline-block;margin-top:24px;background:#fff;color:var(--blue);border-radius:999px;padding:18px 30px;font-size:28px;font-weight:700}
 ''')
 (D / f'slide-{N:02d}.html').write_text(final)
 print('slides', N)
