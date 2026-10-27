@@ -1,5 +1,6 @@
 """Схема «срез бедра» к МРТ на слайде 15 (молодая / пожилая) -> thigh.svg.
-Подписи «жир», «мышцы», «кость» стоят между срезами, стрелки ведут к обоим."""
+Подписи «жир», «мышцы», «кость» стоят между срезами, стрелки ведут к обоим.
+С возрастом: мышц меньше, жир прорастает в мышцы, корковый слой кости тоньше и пористее, костномозговой канал шире."""
 import pathlib, math, random
 P = pathlib.Path(__file__).parent
 
@@ -14,7 +15,15 @@ def cross(cx, cy, R, fat, marbled):
             x, y = cx + r * math.cos(a), cy + r * math.sin(a)
             s += (f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{random.uniform(5, 11):.0f}" ry="{random.uniform(3, 6):.0f}" '
                   f'fill="#F7E3C9" transform="rotate({random.uniform(0, 180):.0f} {x:.0f} {y:.0f})"/>')
-    s += f'<circle cx="{cx}" cy="{cy}" r="18" fill="#fff" stroke="#14151C" stroke-width="3"/><circle cx="{cx}" cy="{cy}" r="7" fill="#F3E6A8"/>'
+    # кость: молодая — толстый плотный корковый слой и узкий костный мозг;
+    # пожилая — тонкий пористый корковый слой, полость костного мозга шире
+    if not marbled:
+        s += f'<circle cx="{cx}" cy="{cy}" r="27" fill="#fff" stroke="#14151C" stroke-width="3"/><circle cx="{cx}" cy="{cy}" r="10" fill="#F3E6A8"/>'
+    else:
+        s += f'<circle cx="{cx}" cy="{cy}" r="27" fill="#fff" stroke="#14151C" stroke-width="3"/><circle cx="{cx}" cy="{cy}" r="19" fill="#F3E6A8"/>'
+        for k in range(12):   # поры в корковом слое
+            a = k * 6.283 / 12 + .3
+            s += f'<circle cx="{cx + 23 * math.cos(a):.1f}" cy="{cy + 23 * math.sin(a):.1f}" r="2.4" fill="#9C8B5E"/>'
     return s
 
 
@@ -34,7 +43,7 @@ lab += arrow(314, 46, L + 82, CY - 82) + arrow(386, 46, Rx - 62, CY - 66)
 # мышцы
 lab += arrow(296, 140, L + 62, CY + 6) + arrow(404, 140, Rx - 46, CY + 6)
 # кость
-lab += arrow(304, 230, L + 22, CY + 12) + arrow(396, 230, Rx - 22, CY + 12)
+lab += arrow(304, 230, L + 24, CY + 16) + arrow(396, 230, Rx - 24, CY + 16)
 labels = ('<g font-size="24" font-weight="800" fill="#14151C" text-anchor="middle">'
           '<text x="350" y="54">жир</text><text x="350" y="148">мышцы</text><text x="350" y="240">кость</text></g>')
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" font-family="Golos Text, sans-serif">
