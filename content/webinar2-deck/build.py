@@ -1,4 +1,4 @@
-"""(python3.12+) Дека вебинара 02 (Перименопауза, В. Метальникова) в стиле Miranna -> deck.html (+ render.mjs -> PDF).
+"""Дека вебинара 02 (Перименопауза, В. Метальникова) в стиле Miranna -> deck.html (+ render.mjs -> PDF).
 
 Текст спикера берётся из src.json как есть; правятся только опечатки из FIX.
 P(n, k) — k-й непустой абзац слайда n. Каждый использованный абзац записывается
@@ -83,27 +83,48 @@ def P(n, k, mark=(), big=None, glyph=True, strip_bold=False):
     return h
 
 
-def img(name, cls='fig', style=''):
-    return f'<div class="{cls}" style="{style}"><img src="{name}"></div>'
+from PIL import Image
+
+PAD = 14   # внутренний отступ карточки с картинкой
+
+
+def fig(name, w, h, cls='fig', pad=PAD):
+    """Карточка, подогнанная под пропорции картинки и вписанная в рамку w×h (без пустых полей)."""
+    if name.endswith('.svg'):
+        m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', (D / name).read_text())
+        iw, ih = float(m.group(1)), float(m.group(2))
+    else:
+        iw, ih = Image.open(D / name).size
+    k = min((w - 2 * pad) / iw, (h - 2 * pad) / ih)
+    fw, fh = round(iw * k) + 2 * pad, round(ih * k) + 2 * pad
+    return f'<div class="{cls}" style="width:{fw}px;height:{fh}px;padding:{pad}px"><img src="{name}"></div>'
+
+
+def metric(n, k, num, cls='', mark=()):
+    """Карточка-метрика: цифра отдельной строкой сверху, полный текст спикера снизу."""
+    return (f'<div class="card metric {cls}"><div class="mnum">{num}</div>'
+            f'<div class="mtxt">{P(n, k, mark=mark)}</div></div>')
 
 
 LOGO = '<img class="logo" src="logo.png">'
 KICK = '<div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div>'
 
 
-def slide(n, body, theme='', src=''):
+def slide(n, body, theme='', src='', title=''):
     foot = f'<div class="src">{src}</div>' if src else ''
-    return (f'<section class="s {theme}">{KICK}{LOGO}{body}{foot}'
+    t = f'<h2>{title}</h2>' if title else ''
+    return (f'<section class="s {theme}">{KICK}{LOGO}{t}<div class="body">{body}</div>{foot}'
             f'<div class="num">{n:02d}</div></section>')
 
 
 S = {}
 
 # 1 — обложка
+Q35 = r'35\?'
 S[1] = f'''<section class="s dark cover">
 <div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div>
 <div class="kick2">ОНЛАЙН-ВСТРЕЧА №02 · 29 ОКТЯБРЯ</div>
-<h1 class="ct">{P(1,0, mark=[r'35\?'], strip_bold=True).replace(': ', ':<br>', 1)}</h1>
+<h1 class="ct">{P(1,0, mark=[Q35], strip_bold=True).replace(': ', ':<br>', 1)}</h1>
 <div class="who"><b>Валерия Метальникова</b><br>врач-гинеколог, клиника доказательной медицины «Наше время»,<br>автор блога «Врач маминой подруги»</div>
 <div class="photo"><div class="disc"></div><img src="valeria.png"></div>
 <div class="dot lime" style="left:1012px;top:118px;transform:rotate(-12deg)"></div>
@@ -111,30 +132,26 @@ S[1] = f'''<section class="s dark cover">
 <div class="dot blue" style="left:690px;top:560px;width:40px;height:40px;transform:rotate(20deg)"></div>
 </section>'''
 
-# 2 — тренды
-pct = [r'\d+[,.]?\d*\s?%', r'\d+[–-]\d+%']
-S[2] = slide(2, f'''<h2>{P(2,0)}</h2>
-<div class="fill"><div class="grid g3">
-<div class="card stat">{P(2,1, big=r'с 12% до 22%')}</div>
-<div class="card stat">{P(2,2, big=r'80 годам')}</div>
-<div class="card stat">{P(2,3, big=r'1,2 миллиарда')}</div>
-<div class="card stat">{P(2,4, big=r'47 миллионов')}</div>
-<div class="card stat blue" style="grid-column:span 2">{P(2,5, big=r'30-40% жизни')}</div>
-</div></div>''', src=P(2, 6))
+# 2 — тренды: метрики, главная (30–40% жизни) крупно слева
+S[2] = slide(2, f'''<div class="g2-hero">
+<div class="card metric blue hero" style="grid-row:span 2"><div class="mnum">30–40%</div><div class="mtxt">{P(2,5)}</div></div>
+{metric(2,1,'12% → 22%')}
+{metric(2,2,'80 лет')}
+{metric(2,3,'1,2 млрд')}
+{metric(2,4,'47 млн')}
+</div>''', title=P(2, 0), src=P(2, 6))
 
 # 3 — определения + схема этапов (перерисована на русский)
-S[3] = slide(3, f'''<div class="row" style="gap:28px;margin-top:6px">
-<div style="width:520px">
+S[3] = slide(3, f'''<div class="cols" style="grid-template-columns:500px 1fr">
+<div class="stack">
 <p class="lead">{P(3,0)}</p>
 <div class="card def"><div class="dt">{P(3,1)}</div><p>{P(3,2)}</p></div>
 <div class="card def"><div class="dt">{P(3,3)}</div><p>{P(3,4)}</p></div>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;gap:16px">
-<div class="fig" style="height:368px"><img src="stages.svg"></div>
-<div class="fig" style="height:200px"><img src="img/s03-1.jpg"></div>
-</div></div>''')
+<div class="stack center">{fig('stages.svg', 640, 350)}{fig('img/s03-1.jpg', 640, 230)}</div>
+</div>''')
 
-# 4 — средний возраст менопаузы
+# 4 — средний возраст менопаузы: только карта (как обрезано в оригинале) + таблица
 rows = ''
 for k in range(7):
     t = text(4, k)
@@ -142,165 +159,148 @@ for k in range(7):
     m = re.match(r'(.+?) - ([\d,]+) (\(.+\))', t.strip())
     rows += (f'<div class="tr"><span>{html.escape(m.group(1))}</span><b>{m.group(2)}</b>'
              f'<i>{html.escape(m.group(3))}</i></div>')
-S[4] = slide(4, f'''<h2>{P(4,7, strip_bold=True)}</h2>
-<div class="row" style="gap:24px;margin-top:26px">
-<div class="fig" style="width:790px;height:470px"><img src="img/s04-0.png"></div>
-<div class="card tbl" style="flex:1">{rows}<div class="unit">лет · 95% ДИ в скобках</div></div>
-</div>''')
+S[4] = slide(4, f'''<div class="cols" style="grid-template-columns:1fr 330px">
+<div class="center">{fig('img/s04-0-crop.png', 800, 480)}</div>
+<div class="card tbl">{rows}</div>
+</div>''', title=P(4, 7, strip_bold=True))
 
 # 5 — норма
-S[5] = slide(5, f'''<div class="fig" style="position:absolute;left:56px;top:84px;width:760px;height:580px"><img src="img/s05-0.png"></div>
-<div class="word blue" style="left:846px;top:84px;width:378px;height:580px"><span>{P(5,0, strip_bold=True)}</span></div>''')
+S[5] = slide(5, f'''<div class="cols" style="grid-template-columns:1fr 360px">
+<div class="center">{fig('img/s05-0.png', 790, 590)}</div>
+<div class="word blue"><span>{P(5,0, strip_bold=True)}</span></div>
+</div>''', theme='notitle')
 
 # 6 — перименопауза (американские горки)
 S[6] = slide(6, f'''<div class="coaster"><img src="img/s06-0.jpg"></div>
-<div class="sect" style="right:70px;top:150px;text-align:right">{P(6,0, strip_bold=True)}</div>''', theme='dark')
+<div class="sect" style="right:70px;top:150px;text-align:right">{P(6,0, strip_bold=True)}</div>''', theme='dark full')
 
 # 7 — цитата
-S[7] = slide(7, f'''<div class="quote">{P(7,0, mark=[r'40–45 лет', r'4–8 лет'])}</div>''', theme='blueb')
+S[7] = slide(7, f'''<div class="quote">{P(7,0, mark=[r'40–45 лет', r'4–8 лет'])}</div>''', theme='blueb full')
 
 # 8 — не просто переход
 chips8 = ''.join(f'<span class="chip">{P(8,k)}</span>' for k in range(2, 8))
-S[8] = slide(8, f'''<h2>{P(8,0, strip_bold=True)}</h2>
-<div class="row" style="gap:24px;margin-top:24px">
-<div class="fig" style="width:700px;height:490px"><img src="img/s08-2.png"></div>
-<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+S[8] = slide(8, f'''<div class="cols" style="grid-template-columns:1fr 440px">
+<div class="center">{fig('img/s08-2.png', 700, 480)}</div>
+<div class="stack">
 <div class="card"><div class="dt">{P(8,1, strip_bold=True)}</div><div class="chips">{chips8}</div></div>
-<div class="fig" style="flex:1"><img src="img/s08-3.png"></div>
-</div></div>''')
+{fig('img/s08-3-crop.png', 440, 200)}
+</div></div>''', title=P(8, 0, strip_bold=True))
 
 # 9 — опрос 2406 женщин
 chips9 = ''.join(f'<span class="chip">{P(9,k)}</span>' for k in range(1, 6))
-S[9] = slide(9, f'''<div class="row" style="gap:24px;margin-top:4px">
-<div style="width:560px;display:flex;flex-direction:column;gap:16px">
-<div class="fig" style="height:300px"><img src="img/s09-1.png"></div>
-<div class="row" style="gap:16px;align-items:center">
-<div class="fig" style="width:170px;height:170px;padding:10px"><img src="img/s09-0.png"></div>
-</div>
-</div>
-<div style="flex:1">
+S[9] = slide(9, f'''<div class="cols" style="grid-template-columns:1fr 440px">
+<div class="stack">
+<div class="row" style="gap:16px;align-items:center">{fig('img/s09-1-crop.png', 490, 200)}{fig('img/s09-0.png', 150, 150, pad=10)}</div>
 <p class="lead">{P(9,0, mark=[r'2406 женщин'])}</p>
-<div class="chips" style="margin:6px 0 22px">{chips9}</div>
-<div class="card blue big63">{P(9,6, big=r'63%')}</div>
-</div></div>''')
+<div class="chips">{chips9}</div>
+</div>
+<div class="card metric blue hero"><div class="mnum">63%</div><div class="mtxt">{P(9,6)}</div></div>
+</div>''', theme='notitle')
 
-# 10 — LifeStance Health
-def stat10(k):
-    span = 3 if k > 3 else 2
-    return f'<div class="card stat" style="grid-column:span {span}">{P(10, k, big=r"\d+%")}</div>'
-c10 = [stat10(k) for k in range(1, 6)]
-S[10] = slide(10, f'''<h2>{P(10,0)}</h2>
-<div class="fill"><div class="grid g6">{''.join(c10)}</div></div>''')
+# 10 — LifeStance Health: пять метрик в ряд
+c10 = ''.join(metric(10, k, re.search(r'\d+%', text(10, k)).group(0)) for k in range(1, 6))
+S[10] = slide(10, f'<div class="g5">{c10}</div>', title=P(10, 0))
 
 # 11 — раздел
 S[11] = slide(11, f'''<div class="sect big" style="left:70px;top:230px;width:900px">{P(11,0)}</div>
 <div class="dot lime" style="left:1040px;top:420px;width:120px;height:120px;transform:rotate(-14deg)"></div>
-<div class="dot pink" style="left:960px;top:200px;width:56px;height:56px;transform:rotate(18deg)"></div>''', theme='blueb')
+<div class="dot pink" style="left:960px;top:200px;width:56px;height:56px;transform:rotate(18deg)"></div>''', theme='blueb full')
 
 # 12 — HARMONY
 def harm(k):
     h = P(12, k)
     return re.sub(r'^(<span class="g">✓</span><span class="t">)(\w)', r'\1<span class="L">\2</span>', h)
 items12 = ''.join(f'<div class="card hm">{harm(k)}</div>' for k in range(2, 9))
-S[12] = slide(12, f'''<div class="fill" style="top:70px"><p class="lead" style="width:1000px">{P(12,0, mark=[r'HARMONY'])}</p>
-<div class="dt" style="margin:4px 0 12px">{P(12,1)}</div>
-<div class="grid g4">{items12}<div class="card hmw">HARMONY</div></div></div>''')
+S[12] = slide(12, f'''<p class="lead">{P(12,0, mark=[r'HARMONY'])}</p>
+<div class="dt">{P(12,1)}</div>
+<div class="g4 grow">{items12}<div class="card hmw">HARMONY</div></div>''', theme='notitle')
 
 # 13 — питание
 items13 = ''.join(f'<div class="card li{" blue" if k == 5 else ""}">{P(13,k)}</div>' for k in range(1, 6))
-S[13] = slide(13, f'''<h2>{P(13,6, strip_bold=True)}</h2>
-<div class="fill" style="top:130px"><p class="lead" style="width:1060px">{P(13,0, mark=[r'ZOE PREDICT'])}</p>
-<div class="grid g2 f17">{items13}</div></div>''')
+S[13] = slide(13, f'''<p class="lead">{P(13,0, mark=[r'ZOE PREDICT'])}</p>
+<div class="g2 grow c13">{items13}</div>''', title=P(13, 6, strip_bold=True))
 
 # 14 — фото с конференции
-S[14] = slide(14, '<div class="photo-c" style="width:700px;height:525px"><img src="img/s14-0.jpg"></div>', theme='dark')
+S[14] = slide(14, f'<div class="center fillc">{fig("img/s14-0.jpg", 820, 600, cls="photo", pad=0)}</div>', theme='dark full')
 
 # 15 — спорт
-S[15] = slide(15, f'''<h2>{P(15,3, strip_bold=True)}</h2>
-<div class="row" style="gap:24px;margin-top:22px">
-<div class="card qt" style="width:560px"><p>{P(15,0, mark=[r'70% женщин'])}</p><p>{P(15,1, mark=[r'силовые тренировки'])}</p></div>
-<div class="fig" style="flex:1;height:470px;padding:22px"><img src="thigh.svg"></div>
-</div>''')
+S[15] = slide(15, f'''<div class="cols" style="grid-template-columns:1fr 1fr">
+<div class="card qt"><p>{P(15,0, mark=[r'70% женщин'])}</p><p>{P(15,1, mark=[r'силовые тренировки'])}</p></div>
+<div class="center">{fig('thigh.svg', 560, 470, pad=24)}</div>
+</div>''', title=P(15, 3, strip_bold=True))
 
 # 16 — силовые
-S[16] = slide(16, f'''<div class="s16"><h2 class="stmt">{P(16,0, mark=[r'профилактика инфаркта в 60'])}</h2>
-<div class="row" style="gap:24px;margin-top:60px">
-<div class="card stat" style="flex:1.3">{P(16,1, big=r'3–8%')}</div>
-<div class="card stat blue" style="flex:1">{P(16,2, big=r'6–7%')}</div>
-</div></div>''', src=P(16, 3))
+S[16] = slide(16, f'''<h2 class="stmt">{P(16,0, mark=[r'профилактика инфаркта в 60'])}</h2>
+<div class="g2 grow">{metric(16,1,'3–8%')}{metric(16,2,'6–7%','blue')}</div>''', theme='notitle', src=P(16, 3))
 
 # 17 — факты
-S[17] = slide(17, f'''<h2>{P(17,0)}</h2>
-<div class="fill"><div class="row" style="gap:24px">
-<div class="card stat lime xl" style="flex:1">{P(17,1, mark=[r'44%', r'117 000 женщин'])}</div>
-<div class="card stat xl2" style="flex:1.25">{P(17,2, mark=[r'Каждая третья женщина'])}</div>
-</div></div>''')
+S[17] = slide(17, f'''<div class="g2 grow" style="grid-template-columns:1fr 1.2fr">
+{metric(17,1,'44%','lime xl', mark=[r'117 000 женщин'])}
+<div class="card textc"><div>{P(17,2, mark=[r'Каждая третья женщина'])}</div></div>
+</div>''', title=P(17, 0))
 
 # 18 — память
 items18 = ''.join(f'<div class="li2">{P(18,k)}</div>' for k in range(0, 4))
-S[18] = slide(18, f'''<h2>{P(18,4, strip_bold=True)}</h2>
-<div class="row" style="gap:24px;margin-top:22px">
-<div style="width:620px">
-<div class="card stat blue" style="margin-bottom:18px">{P(18,5, big=r'около 40%')}</div>
-<div class="card">{items18}</div>
-</div>
-<div class="photo-c" style="position:static;flex:1;height:420px;transform:none"><img src="img/s18-1.jpg"></div>
-</div>''')
+S[18] = slide(18, f'''<div class="cols" style="grid-template-columns:1fr 1fr">
+<div class="stack">{metric(18,5,'40%','blue row')}<div class="card">{items18}</div></div>
+<div class="center">{fig('img/s18-1.jpg', 560, 480, cls='photo', pad=0)}</div>
+</div>''', title=P(18, 4, strip_bold=True))
 
 # 19 — факторы риска деменции
 items19 = ''.join(f'<div class="card chipc">{P(19,k)}</div>' for k in range(2, 14))
-S[19] = slide(19, f'''<h2>{P(19,0, big=r'12')}</h2>
-<div class="dt" style="margin:8px 0 18px">{P(19,1)}</div>
-<div class="grid g4 f17">{items19}</div>''', src=P(19, 14))
+S[19] = slide(19, f'''<div class="dt">{P(19,1)}</div>
+<div class="g4 grow">{items19}</div>''', title=P(19, 0, mark=[r'^12']), src=P(19, 14))
 
 # 20 — сон
 items20 = ''.join(f'<div class="card li sm">{P(20,k, mark=[r"«[^»]+»"])}</div>' for k in range(3, 7))
-S[20] = slide(20, f'''<h2>{P(20,8, strip_bold=True)}</h2>
-<div class="row" style="gap:20px;margin-top:16px">
-<div class="card stat blue" style="width:470px">{P(20,0, big=r'40–60%')}</div>
-<div class="card" style="flex:1"><p class="sm2">{P(20,1)}</p></div>
+S[20] = slide(20, f'''<div class="g2" style="grid-template-columns:1fr 1fr">
+{metric(20,0,'40–60%','blue compact')}
+<div class="card textc sm2"><div>{P(20,1)}</div></div>
 </div>
-<div class="dt" style="margin:16px 0 10px">{P(20,2)}</div>
-<div class="grid g4">{items20}</div>''', src=P(20, 7))
+<div class="dt">{P(20,2)}</div>
+<div class="g4 grow">{items20}</div>''', title=P(20, 8, strip_bold=True), src=P(20, 7))
 
 # 21 — лечение нарушений сна
 items21 = ''.join(f'<div class="li2">{P(21,k)}</div>' for k in range(1, 7))
-S[21] = slide(21, f'''<h2>{P(21,0)}</h2>
-<div class="row" style="gap:24px;margin-top:20px">
-<div class="card" style="width:790px">{items21}</div>
-<div class="photo-c" style="position:static;flex:1;height:520px;transform:none"><img src="img/s21-1.jpg"></div>
-</div>''')
+S[21] = slide(21, f'''<div class="cols" style="grid-template-columns:1fr 360px">
+<div class="card">{items21}</div>
+<div class="center">{fig('img/s21-1.jpg', 360, 500, cls='photo', pad=0)}</div>
+</div>''', title=P(21, 0))
 
 # 22 — три кейса
 cases = ''.join(f'<div class="case"><span class="n">{i}</span>{P(22,k)}</div>' for i, k in enumerate((1, 2, 3), 1))
-S[22] = slide(22, f'''<div class="sect" style="left:70px;top:110px">{P(22,0)}</div>
-<div class="cases">{cases}</div>''', theme='dark')
+S[22] = slide(22, f'''<div class="sect" style="left:56px;top:120px">{P(22,0)}</div>
+<div class="cases">{cases}</div>''', theme='dark full')
 
 # 23 — «Кто хочет стать миллионером»
 opts = ''.join(f'<div class="opt">{P(23,k)}</div>' for k in range(4))
-S[23] = slide(23, f'''<div class="fig dk" style="position:absolute;left:70px;top:120px;width:640px;height:400px"><img src="img/s23-0.png"></div>
-<div class="opts">{opts}</div>''', theme='dark')
+S[23] = slide(23, f'''<div class="cols" style="grid-template-columns:1fr 420px;align-items:center">
+<div class="center">{fig('img/s23-0.png', 700, 460, cls='photo', pad=0)}</div>
+<div class="stack">{opts}</div>
+</div>''', theme='dark')
 
 # 24 — шкала Грина
-S[24] = slide(24, ''.join(img(f'img/s24-{i}.jpg', style=f'position:absolute;top:78px;left:{56+i*396}px;width:372px;height:590px') for i in range(3)))
+S[24] = slide(24, '<div class="g3c">' + ''.join(f'<div class="center">{fig(f"img/s24-{i}.jpg", 370, 590)}</div>' for i in range(3)) + '</div>', theme='notitle')
 
-# 25, 29 — гормональные кривые; 26 — STRAW; 39 — показания; 42 — комментарий
-S[25] = slide(25, img('img/s25-0.png', style='position:absolute;left:290px;top:74px;width:700px;height:604px'))
-S[29] = slide(29, img('img/s29-0.png', style='position:absolute;left:290px;top:74px;width:700px;height:604px'))
-S[26] = slide(26, img('img/s26-0.jpg', style='position:absolute;left:190px;top:74px;width:900px;height:604px'))
+# 25, 29 — гормональные кривые; 26 — STRAW; 39 — показания; 42 — комментарий (обрезка как в оригинале)
+for n, f in ((25, 'img/s25-0-crop.png'), (29, 'img/s29-0-crop.png'), (26, 'img/s26-0.jpg'), (39, 'img/s39-0-crop.png')):
+    S[n] = slide(n, f'<div class="center fillc">{fig(f, 1000, 590)}</div>', theme='notitle')
+S[42] = slide(42, f'<div class="center fillc">{fig("img/s42-0-crop.png", 860, 520, pad=0, cls="photo")}</div>', theme='pale notitle')
 
 # 27 — АМГ по возрасту
-S[27] = slide(27, f'''{img('img/s27-0.jpg', style='position:absolute;left:56px;top:74px;width:620px;height:604px')}
+S[27] = slide(27, f'''<div class="cols" style="grid-template-columns:1fr 480px;align-items:center">
+<div class="center">{fig('img/s27-0.jpg', 640, 590)}</div>
 <div class="card phys">
 <div class="dt">{P(27,0)}</div>
 <div class="ar"><span class="arr dn">↓</span>{P(27,1)}</div>
 <div class="ar"><span class="arr up">↑</span>{P(27,2)}</div>
-</div>''')
+</div></div>''', theme='notitle')
 
 # 28 — АМГ: анализ и УЗИ
-S[28] = slide(28, f'''<h2>{P(28,0, strip_bold=True)}</h2>
-{img('img/s28-1.jpg', style='position:absolute;left:56px;top:250px;width:700px;height:150px')}
-{img('img/s28-2.jpg', style='position:absolute;left:790px;top:150px;width:434px;height:330px')}''')
+S[28] = slide(28, f'''<div class="cols" style="grid-template-columns:1fr 440px;align-items:center">
+<div class="center">{fig('img/s28-1.jpg', 700, 200)}</div>
+<div class="center">{fig('img/s28-2.jpg', 440, 420)}</div>
+</div>''', title=P(28, 0, strip_bold=True))
 
 # 30 — АМГ и гормоны
 def hrow(k):
@@ -310,65 +310,58 @@ def hrow(k):
         h = h[:m.start()] + f'<span class="val">{m.group(0)}</span>' + h[m.end():]
     return f'<div class="hr">{h}</div>'
 rows30 = ''.join(hrow(k) for k in range(2, 8))
-S[30] = slide(30, f'''<h2>{P(30,0, strip_bold=True)}</h2>
-<div class="row" style="gap:22px;margin-top:18px">
-<div class="card" style="width:520px"><div class="dt" style="margin-bottom:10px">{P(30,1)}</div>{rows30}</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:16px;height:540px">
-<div class="fig" style="flex:1.1"><img src="img/s30-2.jpg"></div>
-<div class="fig" style="flex:1"><img src="img/s30-3.jpg"></div>
-</div></div>''')
+S[30] = slide(30, f'''<div class="cols" style="grid-template-columns:500px 1fr">
+<div class="card"><div class="dt" style="margin-bottom:10px">{P(30,1)}</div>{rows30}</div>
+<div class="stack center">{fig('img/s30-2.jpg', 640, 270)}{fig('img/s30-3.jpg', 640, 240)}</div>
+</div>''', title=P(30, 0, strip_bold=True))
 
 # 31 — красный флаг
 FLAG = '<svg viewBox="0 0 40 48" width="34" height="40"><path d="M6 4v42" stroke="#14151C" stroke-width="4" stroke-linecap="round"/><path d="M8 6h26l-7 9 7 9H8z" fill="#E5484D"/></svg>'
-S[31] = slide(31, f'''<h2 class="flag">{FLAG}{P(31,0, strip_bold=True)}</h2>
-<div class="fill"><div class="grid g2">
-<div class="card eq">{P(31,1, mark=[r'= ПНЯ'])}</div>
-<div class="card eq">{P(31,2, mark=[r'= ранняя менопауза'])}</div>
+S[31] = slide(31, f'''<div class="stack grow" style="justify-content:center"><div class="g2">
+<div class="card eq"><div>{P(31,1, mark=[r'= ПНЯ'])}</div></div>
+<div class="card eq"><div>{P(31,2, mark=[r'= ранняя менопауза'])}</div></div>
 </div>
-<div class="card warn">{P(31,3)}</div></div>''')
+<div class="card warn">{P(31,3)}</div></div>''', title=FLAG + P(31, 0, strip_bold=True), theme='flag')
 
 # 32 — важный вопрос
-S[32] = slide(32, f'''<div class="dt pinkt" style="position:absolute;left:70px;top:150px">{P(32,0, strip_bold=True)}</div>
-<div class="bigq">{P(32,1)}</div>
-{img('img/s32-2.jpg', style='position:absolute;left:760px;top:150px;width:460px;height:380px')}''')
+S[32] = slide(32, f'''<div class="cols" style="grid-template-columns:1fr 480px;align-items:center">
+<div><div class="dt">{P(32,0, strip_bold=True)}</div><div class="bigq">{P(32,1)}</div></div>
+<div class="center">{fig('img/s32-2.jpg', 480, 400)}</div>
+</div>''', theme='notitle')
 
 # 33 — три кейса с ответами
 def case33(i, k):
     h = P(33, k)
     a, b = h.split(' &gt; ', 1)
     return f'<div class="card c33"><span class="n">{i}</span><span class="q">{a}</span><span class="gt">&gt;</span><span class="ans">{b}</span></div>'
-S[33] = slide(33, f'''<h2>{P(33,0)}</h2>
-<div class="fill" style="gap:20px">{''.join(case33(i, k) for i, k in enumerate((1, 2, 3), 1))}</div>''')
+S[33] = slide(33, f'''<div class="stack grow" style="justify-content:center">{''.join(case33(i, k) for i, k in enumerate((1, 2, 3), 1))}</div>''', title=P(33, 0))
 
 # 34 — фото слайда «individualization»
-S[34] = slide(34, '<div class="photo-c" style="width:420px;height:560px"><img src="img/s34-0.jpg"></div>', theme='dark')
+S[34] = slide(34, f'<div class="center fillc">{fig("img/s34-0.jpg", 600, 590, cls="photo", pad=0)}</div>', theme='dark notitle')
 
 # 35 — почему МГТ не всегда оптимальна
-S[35] = slide(35, f'''<h2 style="width:1000px">{P(35,0)}</h2>
-<div class="fill" style="top:200px"><div class="grid g3">{''.join(f'<div class="card li tall">{P(35,k)}</div>' for k in (1, 2, 3))}</div></div>''')
+S[35] = slide(35, f'''<div class="g3c grow">{''.join(f'<div class="card li tall">{P(35,k)}</div>' for k in (1, 2, 3))}</div>''', title=P(35, 0))
 
 # 36 — подавить и заместить
-S[36] = slide(36, f'''<div class="quote q36">{P(36,0, mark=[r'«подавить и заместить»'])}</div>''', theme='blueb')
+S[36] = slide(36, f'''<div class="quote q36">{P(36,0, mark=[r'«подавить и заместить»'])}</div>''', theme='blueb full')
 
 # 37 — гормональные контрацептивы
-items37 = ''.join(f'<div class="li2 sm">{P(37,k)}</div>' for k in range(1, 11))
-S[37] = slide(37, f'''<div class="fill" style="top:70px"><p class="lead" style="width:1100px">{P(37,0, mark=[r'одна из терапий первой линии'])}</p>
-<div class="card two">{items37}</div></div>''', src=P(37, 11))
+items37 = ''.join(f'<div class="li2">{P(37,k)}</div>' for k in range(1, 11))
+S[37] = slide(37, f'''<p class="lead">{P(37,0, mark=[r'одна из терапий первой линии'])}</p>
+<div class="card two grow">{items37}</div>''', theme='notitle', src=P(37, 11))
 
 # 38 — когда нужна МГТ
-S[38] = slide(38, f'''<h2>{P(38,0, strip_bold=True)}</h2>
-<div class="card stat blue" style="position:absolute;left:56px;top:250px;width:560px">{P(38,1, big=r'через 6 месяцев')}</div>
-{img('img/s38-2.jpg', style='position:absolute;left:680px;top:74px;width:540px;height:604px')}''')
-
-S[39] = slide(39, img('img/s39-0.png', style='position:absolute;left:340px;top:74px;width:600px;height:604px'))
+S[38] = slide(38, f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 520px">
+{metric(38,1,'6 месяцев','blue hero m38')}
+<div class="center">{fig('img/s38-2.jpg', 520, 520)}</div>
+</div>''', title=P(38, 0, strip_bold=True))
 
 # 40 — виды МГТ (режимы)
 def reg(i, k):
     h = P(40, k)
     head, rest = re.split(r'(?<=\.) ', h, maxsplit=1)
     return f'<div class="card rg"><span class="n">{i}</span><div><div class="rh">{head}</div>{rest}</div></div>'
-S[40] = slide(40, f'''<h2>{P(40,0, strip_bold=True)}</h2>
-<div class="fill"><div class="grid g2">{''.join(reg(i, k) for i, k in enumerate(range(1, 5), 1))}</div></div>''')
+S[40] = slide(40, f'''<div class="g2 grow">{''.join(reg(i, k) for i, k in enumerate(range(1, 5), 1))}</div>''', title=P(40, 0, strip_bold=True))
 
 # 41 — формы МГТ
 ICONS = {
@@ -377,65 +370,62 @@ ICONS = {
     3: '<svg viewBox="0 0 48 48"><rect x="14" y="18" width="16" height="24" rx="3" fill="#D6E2FC" stroke="#14151C" stroke-width="2.5"/><rect x="18" y="10" width="8" height="8" fill="#3D6AE8" stroke="#14151C" stroke-width="2.5"/><path d="M32 12l8-3M32 15h9M32 18l8 3" stroke="#3D6AE8" stroke-width="2.5" stroke-linecap="round"/></svg>',
 }
 forms = ''.join(f'<div class="card form">{ICONS[k]}<span>{P(41,k)}</span></div>' for k in (1, 2, 3))
-S[41] = slide(41, f'''<h2>{P(41,0, strip_bold=True)}</h2>
-<div class="forms">{forms}</div>
-{img('img/s41-2.png', style='position:absolute;left:560px;top:180px;width:664px;height:380px')}''')
-
-S[42] = slide(42, img('img/s42-0.jpg', style='position:absolute;left:330px;top:84px;width:620px;height:560px'), theme='pale')
+S[41] = slide(41, f'''<div class="cols" style="grid-template-columns:380px 1fr;align-items:center">
+<div class="stack">{forms}</div>
+<div class="center">{fig('img/s41-2.png', 740, 470, cls='photo', pad=0)}</div>
+</div>''', title=P(41, 0, strip_bold=True))
 
 # 43 — МГТ и риск рака
-items43 = ''.join(f'<div class="li2 sm">{P(43,k)}</div>' for k in range(3, 7))
+items43 = ''.join(f'<div class="li2">{P(43,k)}</div>' for k in range(3, 7))
 src43 = ' '.join(P(43, k) for k in range(8, 12))
-S[43] = slide(43, f'''<h2>{P(43,0, strip_bold=True)}</h2>
-<div class="fill" style="top:140px"><p class="lead">{P(43,1, mark=[r'919 женщин'])}</p>
-<div class="row" style="gap:22px">
-<div class="card" style="width:760px"><div class="dt" style="margin-bottom:8px">{P(43,2)}</div>{items43}</div>
-<div class="card stat lime hr43" style="flex:1"><div>{P(43,7, mark=[r'HR 0,\d+'])}</div></div>
-</div></div>''', src=src43)
+S[43] = slide(43, f'''<p class="lead">{P(43,1, mark=[r'919 женщин'])}</p>
+<div class="cols grow" style="grid-template-columns:1fr 380px">
+<div class="card"><div class="dt" style="margin-bottom:6px">{P(43,2)}</div>{items43}</div>
+{metric(43,7,'0,90 · 0,87','lime hero43')}
+</div>''', title=P(43, 0, strip_bold=True), src=src43)
 
 # 44 — МГТ и риск тромбозов
-items44 = ''.join(f'<div class="card li sm">{P(44,k, big=(r"0,09%" if k == 4 else r"1055 женщин" if k == 5 else None))}</div>' for k in range(4, 10))
-S[44] = slide(44, f'''<h2>{P(44,0, strip_bold=True)}</h2>
-<div class="dt" style="margin-top:6px;color:var(--blue)">{P(44,1)}</div>
-<div class="fill" style="top:170px"><p class="lead">{P(44,3)}</p>
-<div class="grid g3 b44">{items44}</div></div>''', src=P(44, 2))
+items44 = (metric(44, 4, '0,09%', 'blue') + metric(44, 5, '1 / 1055')
+           + ''.join(f'<div class="card li">{P(44,k)}</div>' for k in range(6, 10)))
+S[44] = slide(44, f'''<div class="dt">{P(44,1)}</div>
+<p class="lead">{P(44,3)}</p>
+<div class="g44 grow">{items44}</div>''', title=P(44, 0, strip_bold=True), src=P(44, 2))
 
-S[45] = slide(45, img('img/s45-0.jpg', style='position:absolute;left:200px;top:74px;width:432px;height:604px')
-              + img('img/s45-1.jpg', style='position:absolute;left:648px;top:74px;width:432px;height:604px'))
+S[45] = slide(45, '<div class="row center fillc" style="gap:24px">' + fig('img/s45-0.jpg', 440, 590) + fig('img/s45-1.jpg', 440, 590) + '</div>', theme='notitle')
 
-S[46] = slide(46, img('img/s46-0.jpg', style='position:absolute;left:56px;top:74px;width:560px;height:300px')
-              + img('img/s46-1.jpg', style='position:absolute;left:56px;top:390px;width:560px;height:288px')
-              + img('img/s46-2.jpg', style='position:absolute;left:640px;top:74px;width:584px;height:604px'))
+S[46] = slide(46, f'''<div class="cols" style="grid-template-columns:1fr 1fr;align-items:center">
+<div class="stack center">{fig('img/s46-0.jpg', 560, 280)}{fig('img/s46-1.jpg', 560, 300)}</div>
+<div class="center">{fig('img/s46-2.jpg', 580, 590)}</div>
+</div>''', theme='notitle')
 
 # 47 — пробел в знаниях
-S[47] = slide(47, f'''<div style="position:absolute;left:56px;top:110px;width:720px;display:flex;flex-direction:column;gap:20px">
+S[47] = slide(47, f'''<div class="cols" style="grid-template-columns:1fr 420px">
+<div class="stack" style="justify-content:center">
 <div class="card li big2">{P(47,0, mark=[r'огромным дефицитом знаний'])}</div>
 <div class="card li big2">{P(47,1, mark=[r'коммерческий рынок'])}</div>
 </div>
-<div class="photo-c" style="left:820px;top:74px;width:404px;height:604px;transform:none"><img src="img/s47-0.jpg"></div>''')
+<div class="center">{fig('img/s47-0.jpg', 420, 590, cls='photo', pad=0)}</div>
+</div>''', theme='notitle')
 
 # 48 — продаём истории
-S[48] = slide(48, f'''<div style="position:absolute;left:56px;top:96px;right:56px;display:flex;flex-direction:column;gap:18px">
+S[48] = slide(48, f'''<div class="stack grow" style="justify-content:center">
 <div class="card li big2">{P(48,0, mark=[r'мы продаём истории'])}</div>
 <div class="card li big2">{P(48,1, mark=[r'«натуральных»'])}</div>
 <div class="card big2 inkc">{P(48,2)}</div>
-</div>''')
+</div>''', theme='notitle')
 
 # 49 — что делать
 items49 = ''.join(f'<div class="card todo"><span class="box"></span>{P(49,k)}</div>' for k in range(1, 7))
-S[49] = slide(49, f'''<h2>{P(49,0, strip_bold=True)}</h2>
-<div class="fill"><div class="grid g2">{items49}</div></div>
-<div class="dot lime" style="left:1150px;top:110px;width:60px;height:60px;transform:rotate(-10deg)"></div>''')
+S[49] = slide(49, f'<div class="g2 grow">{items49}</div>', title=P(49, 0, strip_bold=True))
 
 # 50 — ресурсы: ссылки вместо скриншотов
 LINKS = [('British Menopause Society', 'https://thebms.org.uk', 'thebms.org.uk'),
          ('Доктор Карина Бондаренко', 'https://karinabondarenko.ru', 'karinabondarenko.ru')]
 links = ''.join(f'<a class="card lk" href="{u}"><span class="lt">{t}</span><span class="lu">{s} ↗</span></a>' for t, u, s in LINKS)
-S[50] = slide(50, f'''<h2>{P(50,0, strip_bold=True)}</h2>
-<div class="fill" style="gap:22px;right:auto;width:780px">{links}</div>
+S[50] = slide(50, f'''<div class="stack grow" style="justify-content:center;width:780px">{links}</div>
 <div class="dot lime" style="left:1010px;top:300px;width:130px;height:130px;transform:rotate(-12deg)"></div>
 <div class="dot pink" style="left:1150px;top:220px;width:50px;height:50px;transform:rotate(14deg)"></div>
-<div class="dot blue" style="left:940px;top:470px;width:44px;height:44px;transform:rotate(20deg)"></div>''')
+<div class="dot blue" style="left:940px;top:470px;width:44px;height:44px;transform:rotate(20deg)"></div>''', title=P(50, 0, strip_bold=True))
 
 CSS = (D / 'deck.css').read_text()
 doc = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">'
