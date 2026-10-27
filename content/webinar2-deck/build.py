@@ -427,14 +427,36 @@ S[48] = slide(48, f'''<div class="stack grow" style="justify-content:center">
 items49 = ''.join(f'<div class="card todo"><span class="box"></span>{P(49,k)}</div>' for k in range(1, 7))
 S[49] = slide(49, f'<div class="g2 grow">{items49}</div>', title=P(49, 0, strip_bold=True))
 
-# 50 — ресурсы: ссылки вместо скриншотов
+# 50 — ресурсы: ссылки из оригинала + все источники, упомянутые на слайдах (номер слайда слева).
+# Где на слайде указаны только авторы/год и полных данных найти не удалось — пишем как на слайде.
 LINKS = [('British Menopause Society', 'https://thebms.org.uk', 'thebms.org.uk'),
          ('Доктор Карина Бондаренко', 'https://karinabondarenko.ru', 'karinabondarenko.ru')]
 links = ''.join(f'<a class="card lk" href="{u}"><span class="lt">{t}</span><span class="lu">{s} ↗</span></a>' for t, u, s in LINKS)
-S[50] = slide(50, f'''<div class="stack grow" style="justify-content:center;width:780px">{links}</div>
-<div class="dot lime" style="left:1010px;top:300px;width:130px;height:130px;transform:rotate(-12deg)"></div>
-<div class="dot pink" style="left:1150px;top:220px;width:50px;height:50px;transform:rotate(14deg)"></div>
-<div class="dot blue" style="left:940px;top:470px;width:44px;height:44px;transform:rotate(20deg)"></div>''', title=P(50, 0, strip_bold=True))
+REFS = [
+    ('02', 'Schneider H.P.G., Birkhäuser M. Quality of life in climacteric women. Climacteric. 2017. doi:10.1080/13697137.2017.1279599'),
+    ('04', 'Schoenaker D.A. et al. Socioeconomic position, lifestyle factors and age at natural menopause. Int J Epidemiol. 2014;43(5):1542–1562'),
+    ('08', 'Thurston R.C. et al. Menopause as a biological and psychological transition. Nat Rev Psychol. 2025;4:530–543'),
+    ('09', 'Coslov N., Richardson M.K., Woods N.F. “Not feeling like myself” in perimenopause. Menopause. 2024;31(5):390–398'),
+    ('10', 'LifeStance Health — опрос'),
+    ('13', 'Bermingham K.M. et al. Menopause is associated with postprandial metabolism, metabolic health and lifestyle: the ZOE PREDICT study. EBioMedicine. 2022;85:104303'),
+    ('14', 'Donato et al., 2006'),
+    ('15', 'Yoshiko A. et al. Three-dimensional comparison of intramuscular fat content between young and old adults. BMC Med Imaging. 2017;17:12'),
+    ('16', 'El Khoudary S.R. et al. The menopause transition and women’s health at midlife: a progress report from SWAN. Menopause. 2019;26(10):1213–1227'),
+    ('17', 'JACC, июнь 2026 — силовые тренировки и риск инфаркта, 117 000 женщин'),
+    ('19', 'Livingston G. et al. Dementia prevention, intervention, and care: 2020 report of the Lancet Commission. Lancet. 2020;396:413–446'),
+    ('20', 'Williams & Maki, 2025 — обзор о когнитивных изменениях, сне и настроении в менопаузальном переходе'),
+    ('30', 'Hariton E. et al. Anti-Müllerian hormone levels among contraceptive users. Am J Obstet Gynecol. 2021;225(5):515.e1–515.e10'),
+    ('37', 'Grandi G. et al. Contraception During Perimenopause: Practical Guidance. Int J Womens Health. 2022;14:913–929'),
+    ('43', 'Regev-Sadeh S. et al. Hormone Therapy After Oophorectomy and Breast Cancer Risk in Women With BRCA Pathogenic Variant. JAMA Netw Open. 2026;9(4):e265648'),
+    ('44', 'Berggreen J. et al. Contemporary menopausal hormone therapy and thrombotic disease. BMJ. 2026;394:e100688'),
+    ('45', 'Шляхто Е.В., Дедов И.И., Серов В.Н. и др. Российские критерии приемлемости назначения МГТ пациенткам с сердечно-сосудистыми и метаболическими заболеваниями. Согласительный документ. Проблемы эндокринологии'),
+    ('46', 'Доктор Карина Бондаренко: «В России зарегистрирован элинзанетант», karinabondarenko.ru'),
+]
+ref = lambda n, t: f'<div class="ref"><span class="rn">{n}</span><span>{html.escape(t)}</span></div>'
+refs = ''.join(f'<div class="rcol">{"".join(ref(n, t) for n, t in part)}</div>' for part in (REFS[:9], REFS[9:]))
+S[50] = slide(50, f'''<div class="lk2">{links}</div>
+<div class="dt">Источники · номер слайда слева</div>
+<div class="refs grow">{refs}</div>''', title=P(50, 0, strip_bold=True))
 
 CSS = (D / 'deck.css').read_text()
 doc = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">'
