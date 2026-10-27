@@ -1,0 +1,347 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>:root{--ink:#14151C;--blue:#3D6AE8;--pale:#D6E2FC;--pink:#FDB8F6;--lime:#D4FF3A;--bg:#F5F7FD;--mut:#6B6F80;--line:#E3E8F5}
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:'Golos Text',sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--bg);padding:84px 56px 56px;page-break-after:always;break-after:page}
+.kick{position:absolute;left:56px;top:30px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.24em;color:var(--blue)}
+.logo{position:absolute;right:56px;top:24px;width:30px;height:30px;border-radius:7px}
+.num{position:absolute;right:56px;bottom:22px;font:500 11px 'JetBrains Mono',monospace;color:var(--mut)}
+.src{position:absolute;left:56px;bottom:20px;max-width:1000px;font-size:11px;line-height:1.4;color:var(--mut);font-style:italic}
+.src b{font-weight:400}
+h2{font-weight:800;font-size:38px;line-height:1.1;letter-spacing:-.01em}
+h2.stmt{font-size:44px;width:1060px;margin-top:40px}
+.m{color:var(--blue);font-weight:700}
+.big{display:block;font:700 46px/1.05 'Unbounded',sans-serif;color:var(--blue);margin-bottom:12px;letter-spacing:-.02em}
+.row{display:flex}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(30,45,110,.06);font-size:16px;line-height:1.42}
+.card.blue{background:var(--blue);color:#fff}.card.blue .big,.card.blue .m{color:var(--lime)}
+.card.lime{background:var(--lime)}.card.lime .big,.card.lime .m{color:var(--ink)}
+.card.inkc{background:var(--ink);color:#fff}
+.stat{font-size:17px}
+.lead{font-size:20px;line-height:1.42;margin-bottom:18px;font-weight:500}
+.dt{font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.fig{background:#fff;border-radius:20px;padding:14px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(30,45,110,.06);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fig img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.fig.dk{background:#000;padding:0}
+.photo-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.photo-c img{width:100%;height:100%;object-fit:cover;display:block}
+.g{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--pale);color:var(--blue);font-size:13px;font-weight:800;margin-right:10px;vertical-align:2px;flex:none}
+.g.gl{background:var(--lime);color:var(--ink)}
+.g.gs{width:10px;height:10px;border-radius:2px;background:var(--blue);color:transparent;font-size:1px;margin-right:12px;vertical-align:1px;overflow:hidden}
+.g.gd{width:8px;height:8px;background:var(--blue);color:transparent;font-size:1px;margin-right:10px;vertical-align:2px;overflow:hidden}
+.card.blue .g{background:rgba(255,255,255,.18);color:#fff}
+.li{display:block}
+.li.sm,.sm{font-size:14.5px;line-height:1.4}
+.li.tall{font-size:18px;padding:28px}
+.li2{padding:9px 0 9px 34px;text-indent:-34px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+.li2:last-child{border-bottom:0}
+.li2.sm{font-size:14.5px;padding:7px 0 7px 34px}
+.big2{font-size:19px;line-height:1.45;padding:26px 30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--pale);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;color:var(--ink)}
+.chip .g{display:none}
+.note{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.big63{font-size:18px;line-height:1.4}.big63 .big{font-size:64px}
+/* dark / blue themes */
+.dark{background:var(--ink);color:#fff}.dark .kick{color:var(--lime)}.dark .num{color:#8a8ea0}
+.blueb{background:var(--blue);color:#fff}.blueb .kick{color:var(--lime)}.blueb .num{color:#cfdcff}
+.pale{background:var(--pale)}
+.sect{position:absolute;font:800 64px/1.05 'Unbounded',sans-serif;color:var(--lime);letter-spacing:-.02em}
+.sect.big{color:#fff;font-size:58px;line-height:1.12}
+.word{position:absolute;border-radius:24px;display:flex;align-items:center;justify-content:center}
+.word.blue{background:var(--blue)}
+.word span{font:800 54px 'Unbounded',sans-serif;color:var(--lime);letter-spacing:-.01em}
+.word b{font-weight:800}
+.coaster{position:absolute;left:0;top:200px;width:780px;height:410px}
+.coaster img{width:100%;height:100%;object-fit:contain;filter:invert(1);mix-blend-mode:lighten}
+.quote{position:absolute;left:110px;top:200px;width:1060px;font:700 50px/1.2 'Golos Text',sans-serif;color:#fff;letter-spacing:-.01em}
+.quote .m{color:var(--lime);font-weight:800}
+.quote::before{content:'';position:absolute;left:-54px;top:-70px;width:120px;height:120px;border-radius:30px;background:var(--pink);opacity:.9;transform:rotate(-12deg);z-index:-1}
+.q36{font-size:42px;line-height:1.25;top:210px}
+.q36 .g{width:44px;height:44px;font-size:24px;background:var(--lime);color:var(--ink);vertical-align:6px;margin-right:16px}
+.dot{position:absolute;width:76px;height:76px;border-radius:18px}
+.dot.lime{background:var(--lime)}.dot.pink{background:var(--pink)}.dot.blue{background:var(--blue)}
+/* cover */
+.cover .kick{top:44px}
+.kick2{position:absolute;left:56px;top:66px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.24em;color:#fff;opacity:.75}
+.ct{position:absolute;left:56px;top:190px;width:700px;font:800 60px/1.08 'Golos Text',sans-serif;letter-spacing:-.02em;color:#fff}
+.ct .m{color:var(--lime);font-weight:800}
+.who{position:absolute;left:56px;top:470px;font-size:16px;line-height:1.5;color:#c9cde0}
+.who b{color:#fff;font-size:20px;font-weight:700}
+.photo{position:absolute;left:800px;top:90px;width:430px;height:630px}
+.disc{position:absolute;left:10px;top:90px;width:410px;height:410px;border-radius:50%;background:var(--blue)}
+.photo img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:610px}
+/* specific */
+.def{margin-top:14px;padding:18px 22px}
+.def .dt{font-size:14px;margin-bottom:6px}.def p{font-size:15px}
+.def .g{display:none}
+.tbl{padding:18px 22px}
+.tr{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tr b{font:700 20px 'Unbounded',sans-serif;color:var(--blue);text-align:right}
+.tr i{grid-column:1/3;font-style:normal;font-size:12px;color:var(--mut)}
+.unit{font-size:12px;color:var(--mut);margin-top:10px}
+.hm{font-size:13.5px;line-height:1.38;padding:16px 18px}
+.hm .g{display:none}
+.hm .L{display:block;font:800 30px 'Unbounded',sans-serif;color:var(--blue);margin-bottom:4px}
+.hmw{background:var(--ink);color:var(--lime);font:800 24px 'Unbounded',sans-serif;display:flex;align-items:center;justify-content:center;letter-spacing:.04em}
+.chipc{padding:14px 16px;font-size:15px;font-weight:600}
+.sm2{font-size:15px;line-height:1.45}
+.cases{position:absolute;left:70px;top:250px;right:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case{background:#22243A;border-radius:22px;padding:28px 26px;font-size:22px;line-height:1.35;font-weight:600;color:#fff}
+.n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--lime);color:var(--ink);font:800 20px 'Unbounded',sans-serif;margin-bottom:16px;flex:none}
+.case .n{display:flex}
+.opts{position:absolute;left:750px;top:150px;width:470px;display:flex;flex-direction:column;gap:18px}
+.opt{border:2px solid var(--lime);border-radius:999px;padding:16px 28px;font:700 26px 'Golos Text',sans-serif;color:#fff;background:#22243A}
+.phys{position:absolute;left:720px;top:200px;width:500px;padding:34px 36px}
+.phys .dt{font-size:18px;margin-bottom:18px}
+.ar{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:700;padding:12px 0}
+.arr{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;font-size:28px;font-weight:800}
+.arr.dn{background:var(--pink)}.arr.up{background:var(--lime)}
+.hr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hr:last-child{border-bottom:0}
+.hr .g{display:none}
+.val{font:700 20px 'Unbounded',sans-serif;color:var(--blue);white-space:nowrap}
+.flag{display:flex;align-items:center;gap:16px;color:#E5484D}
+.eq{font-size:20px;line-height:1.45;padding:28px 30px}
+.eq .m{color:#E5484D}
+.warn{margin-top:20px;background:var(--ink);color:#fff;font-size:22px;font-weight:700;padding:26px 30px;border-left:10px solid #E5484D}
+.pinkt{color:var(--blue);font-size:18px}
+.bigq{position:absolute;left:70px;top:200px;width:640px;font:800 50px/1.15 'Golos Text',sans-serif;letter-spacing:-.01em}
+.bigq::after{content:'';display:block;width:120px;height:14px;background:var(--lime);border-radius:8px;margin-top:28px}
+.c33{display:flex;align-items:center;gap:20px;font-size:21px;padding:22px 28px}
+.c33 .n{margin:0}
+.c33 .q{flex:1;font-weight:500}
+.c33 .gt{font:800 26px 'Unbounded',sans-serif;color:var(--blue)}
+.c33 .ans{background:var(--pale);color:var(--ink);border-radius:999px;padding:10px 22px;font-weight:700;max-width:380px}
+.two{column-count:2;column-gap:40px;padding:18px 28px}
+.two .li2{break-inside:avoid}
+.rg{display:flex;gap:18px;font-size:15px;line-height:1.45;padding:22px 24px}
+.rg .n{margin:0}
+.rh{font-weight:800;font-size:16.5px;margin-bottom:6px}
+.forms{position:absolute;left:56px;top:180px;width:460px;display:flex;flex-direction:column;gap:18px}
+.form{display:flex;align-items:center;gap:20px;font-size:28px;font-weight:700;padding:18px 26px}
+.form svg{width:56px;height:56px;flex:none}
+.lk{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);padding:28px 32px;border-left:10px solid var(--blue)}
+.lt{font-size:28px;font-weight:800}
+.lu{font:500 18px 'JetBrains Mono',monospace;color:var(--blue)}
+.todo{display:flex;align-items:center;gap:18px;font-size:20px;font-weight:600;padding:22px 26px}
+.box{width:30px;height:30px;border:3px solid var(--blue);border-radius:9px;flex:none;background:var(--pale)}
+/* v2 */
+.t{min-width:0}
+.li,.li2,.chipc{display:flex;align-items:flex-start}
+.li2{text-indent:0;padding:10px 0}
+.li2.sm{padding:7px 0}
+.li .g,.li2 .g,.chipc .g{margin-top:1px}
+.fill{position:absolute;left:56px;right:56px;top:150px;bottom:64px;display:flex;flex-direction:column;justify-content:center}
+.quote::before{display:none}
+.f17 .card{font-size:17px}
+.xl{font-size:24px;line-height:1.35;padding:34px}.xl .m{font:700 40px/1.1 'Unbounded',sans-serif}
+.xl2{font-size:20px;line-height:1.45;padding:34px}
+.eq{font-size:24px;padding:34px 36px}
+.warn{font-size:26px;padding:30px 36px}
+.c33{font-size:24px;padding:28px 32px}
+.li.tall{font-size:21px;padding:32px}
+.todo{font-size:23px;padding:30px 30px}
+.case{font-size:26px;padding:36px 30px;min-height:240px}
+.cases{top:260px}
+.hm{font-size:14.5px;padding:18px 20px}
+.chipc{font-size:17px;padding:20px 18px}
+.two .li2{font-size:16.5px}
+.rg{font-size:17px;padding:28px 28px}.rh{font-size:18.5px}
+.hr43{display:flex;align-items:center;font-size:22px;line-height:1.4;padding:30px}.hr43 .m{font:700 26px 'Unbounded',sans-serif}
+.b44 .big{font-size:36px}
+.b44 .card{font-size:16px}
+.xl{font-size:24px}.xl .m{font:800 30px 'Golos Text',sans-serif}
+.hm .t{display:block}
+.qt{font-size:18px;line-height:1.5;padding:30px 32px}.qt p+p{margin-top:14px}
+.s16 .stat{font-size:20px}
+</style></head><body><section class="s dark cover">
+<div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div>
+<div class="kick2">ОНЛАЙН-ВСТРЕЧА №02 · 29 ОКТЯБРЯ</div>
+<h1 class="ct">ПЕРИМЕНОПАУЗА:<br>что нужно знать в <span class="m">35?</span></h1>
+<div class="who"><b>Валерия Метальникова</b><br>врач-гинеколог, клиника доказательной медицины «Наше время»,<br>автор блога «Врач маминой подруги»</div>
+<div class="photo"><div class="disc"></div><img src="valeria.png"></div>
+<div class="dot lime" style="left:1012px;top:118px;transform:rotate(-12deg)"></div>
+<div class="dot pink" style="left:1196px;top:410px;width:44px;height:44px;transform:rotate(14deg)"></div>
+<div class="dot blue" style="left:690px;top:560px;width:40px;height:40px;transform:rotate(20deg)"></div>
+</section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>Тренд на увеличение продолжительности и качества жизни</h2>
+<div class="fill"><div class="grid g3">
+<div class="card stat">К 2050 году доля населения старше 60 лет вырастет <span class="big">с 12% до 22%</span>  (2 миллиарда человек) по сравнению с 2015 г.</div>
+<div class="card stat">К 2050 году средняя продолжительность жизни женщины приблизится к <span class="big">80 годам</span></div>
+<div class="card stat">к 2030 году около <span class="big">1,2 миллиарда</span> человек будет находиться в периоде менопаузы</div>
+<div class="card stat"><span class="big">47 миллионов</span> женщин ежегодно вступают в менопаузу</div>
+<div class="card stat blue" style="grid-column:span 2">Период перименопаузы может длиться <span class="big">30-40% жизни</span> современной женщины</div>
+</div></div><div class="src">H. P. G. Schneider &amp; M. Birkhäuser (2017): Quality of life in climacteric women, Climacteric, DOI: 10.1080/13697137.2017.1279599</div><div class="num">02</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="row" style="gap:28px;margin-top:6px">
+<div style="width:520px">
+<p class="lead">Перименопауза и менопауза — это последовательные этапы естественной гормональной перестройки женского организма, связанные с угасанием функции яичников.</p>
+<div class="card def"><div class="dt">Перименопауза (переходный период)</div><p><span class="g gd">•</span><span class="t">Что это: Это длительный переходный этап перед полным прекращением менструаций (включает время до менопаузы и один год после неё).</span></p></div>
+<div class="card def"><div class="dt">Менопауза (точка отсчета)</div><p><span class="g gd">•</span><span class="t">Что это: Это не период, а конкретная дата — день последней самостоятельной менструации в жизни женщины</span></p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div class="fig" style="height:368px"><img src="stages.svg"></div>
+<div class="fig" style="height:200px"><img src="img/s03-1.jpg"></div>
+</div></div><div class="num">03</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>Средний возраст наступления менопаузы</h2>
+<div class="row" style="gap:24px;margin-top:26px">
+<div class="fig" style="width:790px;height:470px"><img src="img/s04-0.png"></div>
+<div class="card tbl" style="flex:1"><div class="tr"><span>Европа</span><b>50,54</b><i>(50,04-51,05)</i></div><div class="tr"><span>США</span><b>49,11</b><i>(48,78-49,43)</i></div><div class="tr"><span>Латинская Америка</span><b>47,42</b><i>(45,88-48,60)</i></div><div class="tr"><span>Африка</span><b>48,38</b><i>(48,12-48,65)</i></div><div class="tr"><span>Ближний Восток</span><b>47,37</b><i>(46,91-47,87)</i></div><div class="tr"><span>Азия</span><b>48,75</b><i>(48,08-49,42)</i></div><div class="tr"><span>Океания</span><b>51,25</b><i>(49,75-52,76)</i></div><div class="unit">лет · 95% ДИ в скобках</div></div>
+</div><div class="num">04</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;left:56px;top:84px;width:760px;height:580px"><img src="img/s05-0.png"></div>
+<div class="word blue" style="left:846px;top:84px;width:378px;height:580px"><span>НОРМА</span></div><div class="num">05</div></section>
+<section class="s dark"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="coaster"><img src="img/s06-0.jpg"></div>
+<div class="sect" style="right:70px;top:150px;text-align:right">ПЕРИМЕНОПАУЗА</div><div class="num">06</div></section>
+<section class="s blueb"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="quote">«Перименопауза начинается в среднем в <span class="m">40–45 лет</span> и длится <span class="m">4–8 лет</span>»</div><div class="num">07</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>НЕ ПРОСТО ПЕРЕХОД!</h2>
+<div class="row" style="gap:24px;margin-top:24px">
+<div class="fig" style="width:700px;height:490px"><img src="img/s08-2.png"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div class="card"><div class="dt">На первом плане</div><div class="chips"><span class="chip">когнитивные симптомы</span><span class="chip">туман в голове</span><span class="chip">головокружение</span><span class="chip">головная боль</span><span class="chip">тревога, депрессия</span><span class="chip">усталость</span></div></div>
+<div class="fig" style="flex:1"><img src="img/s08-3.png"></div>
+</div></div><div class="num">08</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="row" style="gap:24px;margin-top:4px">
+<div style="width:560px;display:flex;flex-direction:column;gap:16px">
+<div class="fig" style="height:300px"><img src="img/s09-1.png"></div>
+<div class="row" style="gap:16px;align-items:center">
+<div class="fig" style="width:170px;height:170px;padding:10px"><img src="img/s09-0.png"></div>
+</div>
+</div>
+<div style="flex:1">
+<p class="lead">Опрос <span class="m">2406 женщин</span> в период менопаузального перехода выявил следующие симптомы, вызывающие наибольшее беспокойство у женщин</p>
+<div class="chips" style="margin:6px 0 22px"><span class="chip">усталость</span><span class="chip">чувство подавленности</span><span class="chip">беспокойство, раздражительность</span><span class="chip">трудности с концентрацией внимания</span><span class="chip">“туман в голове”</span></div>
+<div class="card blue big63"><b><span class="big">63%</span> опрошенных женщин заявили, что они не чувствуют себя прежними</b> половину времени или больше за последние 3 месяца</div>
+</div></div><div class="num">09</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>LifeStance Health</h2>
+<div class="fill"><div class="grid g6"><div class="card stat" style="grid-column:span 2"><span class="g gd">—</span><span class="t"><span class="big">74%</span> испытывали симптомы в течение шести месяцев и дольше, прежде чем заподозрили перименопаузу или менопаузу;</span></div><div class="card stat" style="grid-column:span 2"><span class="g gd">—</span><span class="t"><span class="big">49%</span> считали, что у них обычная тревожность;</span></div><div class="card stat" style="grid-column:span 2"><span class="g gd">—</span><span class="t"><span class="big">39%</span> воспринимали симптомы как отдельную депрессию;</span></div><div class="card stat" style="grid-column:span 3"><span class="g gd">—</span><span class="t"><span class="big">49%</span> не ожидали, что такие проявления могут продолжаться несколько лет;</span></div><div class="card stat" style="grid-column:span 3"><span class="g gd">—</span><span class="t"><span class="big">36%</span> были удивлены тем, что симптомы перименопаузы могут маскироваться под самостоятельное психическое расстройство.</span></div></div></div><div class="num">10</div></section>
+<section class="s blueb"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="sect big" style="left:70px;top:230px;width:900px">Что делать, если  пока ничего не беспокоит</div>
+<div class="dot lime" style="left:1040px;top:420px;width:120px;height:120px;transform:rotate(-14deg)"></div>
+<div class="dot pink" style="left:960px;top:200px;width:56px;height:56px;transform:rotate(18deg)"></div><div class="num">11</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fill" style="top:70px"><p class="lead" style="width:1000px"><span class="m">HARMONY</span> — это модель образа жизни для поддержания здоровья и благополучия женщин в среднем возрасте.</p>
+<div class="dt" style="margin:4px 0 12px">Расшифровка HARMONY:</div>
+<div class="grid g4"><div class="card hm"><span class="g">✓</span><span class="t"><span class="L">H</span> — Healthy Eating — здоровое питание: преимущественно цельные и минимально обработанные продукты, овощи, цельнозерновые, бобовые, орехи.</span></div><div class="card hm"><span class="g">✓</span><span class="t"><span class="L">A</span> — Active Arts Participation — активное участие в творческой деятельности: пение, танцы, рисование и т. д.</span></div><div class="card hm"><span class="g">✓</span><span class="t"><span class="L">R</span> — Restorative Sleep — восстанавливающий сон: 6–9 часов, регулярный режим сна и бодрствования, гигиена сна.</span></div><div class="card hm"><span class="g">✓</span><span class="t"><span class="L">M</span> — Mental Wellness — психическое благополучие: mindfulness-практики, взаимодействие с природой.</span></div><div class="card hm"><span class="g">✓</span><span class="t"><span class="L">O</span> — Ongoing Physical Activity — постоянная физическая активность: 150 минут умеренной или интенсивной нагрузки в неделю + силовые тренировки 2 дня в неделю, сокращение сидячего времени.</span></div><div class="card hm"><span class="g">✓</span><span class="t"><span class="L">N</span> — No Harmful Substances — отказ от вредных веществ: не курить, ограничить алкоголь, избегать наркотических веществ.</span></div><div class="card hm"><span class="g">✓</span><span class="t"><span class="L">Y</span> — Your Social Connections — социальные связи: отношения с партнером и семьей, общение с друзьями, участие в жизни сообщества.</span></div><div class="card hmw">HARMONY</div></div></div><div class="num">12</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>ПИТАНИЕ</h2>
+<div class="fill" style="top:130px"><p class="lead" style="width:1060px"><span class="m">ZOE PREDICT</span> - крупная исследовательская программа в области персонализированного питания, метаболизма и микробиома.</p>
+<div class="grid g2 f17"><div class="card li"><span class="g gl">✅</span><span class="t">Менопауза - это не только гормональные изменения. Сон, настроение, аппетит, питание, физическая активность и метаболическое здоровье тесно взаимосвязаны.</span></div><div class="card li"><span class="g gl">✅</span><span class="t">В постменопаузе меняется композиция тела и становится менее благоприятным метаболический ответ на пищу - выше постпрандиальные глюкоза, триглицериды и маркеры воспаления.</span></div><div class="card li"><span class="g gl">✅</span><span class="t">Ожирение и курение ассоциированы с большей выраженностью менопаузальных симптомов, физическая активность - с меньшей.</span></div><div class="card li"><span class="g gl">✅</span><span class="t">Улучшение качества питания в исследованиях ZOE сопровождалось уменьшением выраженности менопаузальных симптомов.</span></div><div class="card li blue"><span class="g gl">✅</span><span class="t">И главное - имеет значение всё: гормоны, питание, сон, движение, настроение, микробиота и метаболическое здоровье. Всё взаимосвязано и может поддерживать тот самый замкнутый круг.</span></div></div></div><div class="num">13</div></section>
+<section class="s dark"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="photo-c" style="width:700px;height:525px"><img src="img/s14-0.jpg"></div><div class="num">14</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>СПОРТ</h2>
+<div class="row" style="gap:24px;margin-top:22px">
+<div class="card qt" style="width:560px"><p>«Нам десятилетиями продавали идею, что после 45 женщине положено «беречь себя»: ходьба, растяжка, лёгкие гантельки. А наука говорит обратное: <span class="m">70% женщин</span> в переходном периоде чувствуют боли в суставах, мышцах и костях. Все это не старость, не лень и не три разные проблемы, а всего-навсего падение главного гормона — эстрогена.</p><p>В 2024-м этому даже дали имя — мышечно-скелетный синдром менопаузы. И единственное, что доказано тормозит этот процесс, — <span class="m">силовые тренировки</span>.</p></div>
+<div class="fig" style="flex:1;height:470px;padding:22px"><img src="thigh.svg"></div>
+</div><div class="num">15</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="s16"><h2 class="stmt">Силовые в 35 лет — это не «спорт», это <span class="m">профилактика инфаркта в 60</span>.</h2>
+<div class="row" style="gap:24px;margin-top:60px">
+<div class="card stat" style="flex:1.3">С 30 лет женщины уже теряют <span class="big">3–8%</span> мышечной массы каждые 10 лет, и темп ускоряется после 50. Это значит: чем раньше начать, тем лучше защита.</div>
+<div class="card stat blue" style="flex:1">за время менопаузального перехода теряется примерно <span class="big">6–7%</span> костной массы</div>
+</div></div><div class="src">данные SWAN (El Khoudary et al., Menopause, 2019).</div><div class="num">16</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>Факты:</h2>
+<div class="fill"><div class="row" style="gap:24px">
+<div class="card stat lime xl" style="flex:1">Силовые 2+ часа в неделю снижают риск инфаркта на <span class="m">44%</span>. Исследование на <span class="m">117 000 женщин</span> (JACC, июнь 2026).</div>
+<div class="card stat xl2" style="flex:1.25">Кроме того, тренировки — это хороший способ поднятия дофамина и снижения риска депрессивных расстройств. Почему это важно? <span class="m">Каждая третья женщина</span> не знает, что перименопауза может влиять на психическое здоровье.</div>
+</div></div><div class="num">17</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>ПАМЯТЬ</h2>
+<div class="row" style="gap:24px;margin-top:22px">
+<div style="width:620px">
+<div class="card stat blue" style="margin-bottom:18px">И еще одна важная цифра – <span class="big">около 40%</span> женщин в пери- и постменопаузе сообщают о забывчивости.</div>
+<div class="card"><div class="li2"><span class="g">✓</span><span class="t">в гиппокампе очень много рецепторов к эстрадиолу</span></div><div class="li2"><span class="g">✓</span><span class="t">экспериментальные исследования показывают, что эстрадиол увеличивает количество нейрональных связей в гиппокампе и влияет на его пластичность</span></div><div class="li2"><span class="g">✓</span><span class="t">у женщин естественные колебания уровня эстрадиола ассоциированы с изменениями структуры мозга</span></div><div class="li2"><span class="g">✓</span><span class="t">гиппокамп играет ключевую роль в эпизодической памяти</span></div></div>
+</div>
+<div class="photo-c" style="position:static;flex:1;height:420px;transform:none"><img src="img/s18-1.jpg"></div>
+</div><div class="num">18</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2><span class="big">12</span> модифицируемых факторов риска деменции</h2>
+<div class="dt" style="margin:8px 0 18px">Факторы, на которые можно воздействовать в течение жизни:</div>
+<div class="grid g4 f17"><div class="card chipc"><span class="g">✓</span><span class="t">Низкая физическая активность</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Курение</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Чрезмерное употребление алкоголя</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Загрязнение воздуха</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Черепно-мозговые травмы</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Недостаток социальных контактов</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Низкий уровень образования</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Ожирение</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Артериальная гипертензия</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Сахарный диабет</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Депрессия</span></div><div class="card chipc"><span class="g">✓</span><span class="t">Снижение слуха</span></div></div><div class="src">Lancet Commission 2020 по профилактике деменции.</div><div class="num">19</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>СОН</h2>
+<div class="row" style="gap:20px;margin-top:16px">
+<div class="card stat blue" style="width:470px">Около <span class="big">40–60%</span> женщин в период менопаузального перехода испытывают нарушения сна – часто с ночными пробуждениями и длительными периодами бодрствования после засыпания.</div>
+<div class="card" style="flex:1"><p class="sm2">Вклад в нарушения сна могут вносить гормональные изменения, приливы и изменения настроения. Нарушения сна, в свою очередь, могут отражаться на здоровье, самочувствии, отношениях и работоспособности.</p></div>
+</div>
+<div class="dt" style="margin:16px 0 10px">Как могут проявляться нарушения сна:</div>
+<div class="grid g4"><div class="card li sm"><span class="g">✓</span><span class="t">Увеличение латентности сна (sleep latency) – <span class="m">«Мне требуется больше времени, чтобы заснуть»</span>.</span></div><div class="card li sm"><span class="g">✓</span><span class="t">Сокращение продолжительности сна (sleep duration) – <span class="m">«Я уже не могу спать так долго, как раньше»</span>.</span></div><div class="card li sm"><span class="g">✓</span><span class="t">Увеличение WASO (wake after sleep onset) – больше времени бодрствования после первоначального засыпания: <span class="m">«Я стала чаще просыпаться ночью»</span>.</span></div><div class="card li sm"><span class="g">✓</span><span class="t">Снижение эффективности сна (sleep efficiency) – женщина проводит много времени в постели, но меньшую его часть действительно спит: <span class="m">«Я лежу в постели, но не могу уснуть»</span>.</span></div></div><div class="src">Источник – обзор Williams &amp; Maki, 2025 о когнитивных изменениях, сне и настроении во время менопаузального перехода.</div><div class="num">20</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>Лечение нарушений сна в менопаузе</h2>
+<div class="row" style="gap:24px;margin-top:20px">
+<div class="card" style="width:790px"><div class="li2"><span class="g">✓</span><span class="t">Когнитивно-поведенческая терапия бессонницы (CBT-I) – терапия первой линии.</span></div><div class="li2"><span class="g">✓</span><span class="t">Антагонисты нейрокининовых рецепторов – элинзанетант и фезолинетант. Могут улучшать нарушения сна, связанные с приливами.</span></div><div class="li2"><span class="g">✓</span><span class="t">DORA – двойные антагонисты орексиновых рецепторов – потенциальный вариант лечения бессонницы, связанной с менопаузой, однако специфических данных пока недостаточно.</span></div><div class="li2"><span class="g">✓</span><span class="t">Препараты, действующие на GABA-A-рецепторы – бензодиазепины и небензодиазепиновые снотворные. В целом их рекомендуется избегать из-за побочных эффектов и потенциального риска злоупотребления.</span></div><div class="li2"><span class="g">✓</span><span class="t">Магний – данные об эффективности ограничены и противоречивы.</span></div><div class="li2"><span class="g">✓</span><span class="t">Мелатонин – может быть полезен при нарушениях циркадного ритма, в частности у людей со сменной работой или при смене часовых поясов (джетлаге).</span></div></div>
+<div class="photo-c" style="position:static;flex:1;height:520px;transform:none"><img src="img/s21-1.jpg"></div>
+</div><div class="num">21</div></section>
+<section class="s dark"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="sect" style="left:70px;top:110px">Три кейса:</div>
+<div class="cases"><div class="case"><span class="n">1</span>38 лет, нерегулярный цикл и плохой сон;</div><div class="case"><span class="n">2</span>44 года, обильные или межменструальные кровотечения,</div><div class="case"><span class="n">3</span>46 лет, приливы и изменения цикла.</div></div><div class="num">22</div></section>
+<section class="s dark"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig dk" style="position:absolute;left:70px;top:120px;width:640px;height:400px"><img src="img/s23-0.png"></div>
+<div class="opts"><div class="opt">А: ЗГТ</div><div class="opt">В: МГТ</div><div class="opt">С: КОК</div><div class="opt">D: фитоэстрогены</div></div><div class="num">23</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;top:78px;left:56px;width:372px;height:590px"><img src="img/s24-0.jpg"></div><div class="fig" style="position:absolute;top:78px;left:452px;width:372px;height:590px"><img src="img/s24-1.jpg"></div><div class="fig" style="position:absolute;top:78px;left:848px;width:372px;height:590px"><img src="img/s24-2.jpg"></div><div class="num">24</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;left:290px;top:74px;width:700px;height:604px"><img src="img/s25-0.png"></div><div class="num">25</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;left:190px;top:74px;width:900px;height:604px"><img src="img/s26-0.jpg"></div><div class="num">26</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;left:56px;top:74px;width:620px;height:604px"><img src="img/s27-0.jpg"></div>
+<div class="card phys">
+<div class="dt">Это физиология:</div>
+<div class="ar"><span class="arr dn">↓</span>снижение АМГ</div>
+<div class="ar"><span class="arr up">↑</span>повышение ФСГ</div>
+</div><div class="num">27</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>АМГ</h2>
+<div class="fig" style="position:absolute;left:56px;top:250px;width:700px;height:150px"><img src="img/s28-1.jpg"></div>
+<div class="fig" style="position:absolute;left:790px;top:150px;width:434px;height:330px"><img src="img/s28-2.jpg"></div><div class="num">28</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;left:290px;top:74px;width:700px;height:604px"><img src="img/s29-0.png"></div><div class="num">29</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>АМГ и гормоны</h2>
+<div class="row" style="gap:22px;margin-top:18px">
+<div class="card" style="width:520px"><div class="dt" style="margin-bottom:10px">АМГ снижался у женщин, принимающих гормональные контрацептивы:</div><div class="hr"><span class="g gd">•</span><span class="t">💊 Комбинированные ОК (КОК) <span class="val">→ −24%</span></span></div><div class="hr"><span class="g gd">•</span><span class="t">💉 Имплант <span class="val">→ −23%</span></span></div><div class="hr"><span class="g gd">•</span><span class="t">💍 Вагинальное кольцо <span class="val">→ −22%</span></span></div><div class="hr"><span class="g gd">•</span><span class="t">🔹 Мини-пили <span class="val">→ −15%</span></span></div><div class="hr"><span class="g gd">•</span><span class="t">🔸 Гормональная ВМС <span class="val">→ −7%</span></span></div><div class="hr"><span class="g gd">•</span><span class="t">🌀 Медная ВМС — не влияла на АМГ.</span></div></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;height:540px">
+<div class="fig" style="flex:1.1"><img src="img/s30-2.jpg"></div>
+<div class="fig" style="flex:1"><img src="img/s30-3.jpg"></div>
+</div></div><div class="num">30</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2 class="flag"><svg viewBox="0 0 40 48" width="34" height="40"><path d="M6 4v42" stroke="#14151C" stroke-width="4" stroke-linecap="round"/><path d="M8 6h26l-7 9 7 9H8z" fill="#E5484D"/></svg>КРАСНЫЙ ФЛАГ</h2>
+<div class="fill"><div class="grid g2">
+<div class="card eq">Если менструации пропали до 40 + высокий ФСГ (&gt;25) + низкий АМГ <span class="m">= ПНЯ</span> (преждевременная недостаточность яичников)</div>
+<div class="card eq">Если менструации пропали до 45  + высокий ФСГ (&gt;25) + низкий АМГ <span class="m">= ранняя менопауза</span></div>
+</div>
+<div class="card warn">оба случая требуют незамедлительного старта ЗГТ в высоких дозах</div></div><div class="num">31</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="dt pinkt" style="position:absolute;left:70px;top:150px">ВАЖНЫЙ ВОПРОС</div>
+<div class="bigq">Во сколько закончились менструации у вашей мамы?</div>
+<div class="fig" style="position:absolute;left:760px;top:150px;width:460px;height:380px"><img src="img/s32-2.jpg"></div><div class="num">32</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>Три кейса:</h2>
+<div class="fill" style="gap:20px"><div class="card c33"><span class="n">1</span><span class="q">38 лет, нерегулярный цикл и плохой сон</span><span class="gt">&gt;</span><span class="ans">КОК</span></div><div class="card c33"><span class="n">2</span><span class="q">44 года, обильные или межменструальные кровотечения</span><span class="gt">&gt;</span><span class="ans">внутриматочная гормональная спираль</span></div><div class="card c33"><span class="n">3</span><span class="q">46 лет, приливы и изменения цикла</span><span class="gt">&gt;</span><span class="ans">гестагены</span></div></div><div class="num">33</div></section>
+<section class="s dark"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="photo-c" style="width:420px;height:560px"><img src="img/s34-0.jpg"></div><div class="num">34</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2 style="width:1000px">Почему МГТ не всегда оптимальна в ранней перименопаузе?</h2>
+<div class="fill" style="top:200px"><div class="grid g3"><div class="card li tall"><span class="g">✓</span><span class="t">В ранней перименопаузе часто ещё нет устойчивого дефицита эстрогенов — уровень собственного эстрадиола может резко и непредсказуемо колебаться.</span></div><div class="card li tall"><span class="g">✓</span><span class="t">Поэтому собственные гормональные флуктуации продолжаются, могут сохраняться и кровотечения, хотя и не обязательно обильные.</span></div><div class="card li tall"><span class="g">✓</span><span class="t">Кроме того, МГТ не обеспечивает контрацепцию, а овуляции в ранней перименопаузе всё ещё возможны.</span></div></div></div><div class="num">35</div></section>
+<section class="s blueb"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="quote q36"><span class="g">✓</span><span class="t">ключевой принцип, — <span class="m">«подавить и заместить»</span> (SUPPRESS and SUBSTITUTE), то есть контролировать собственную циклическую активность яичников, а не просто добавлять гормоны к уже существующим колебаниям.</span></div><div class="num">36</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fill" style="top:70px"><p class="lead" style="width:1100px">Гормональные контрацептивы — <span class="m">одна из терапий первой линии</span> в перименопаузе у женщин, которым необходима контрацепция, особенно при нарушениях менструального цикла, АМК и сопутствующих симптомах, при отсутствии противопоказаний.</p>
+<div class="card two"><div class="li2 sm"><span class="g">✓</span><span class="t">обеспечивают надежную контрацепцию</span></div><div class="li2 sm"><span class="g">✓</span><span class="t">регулируют менструальный цикл</span></div><div class="li2 sm"><span class="g">✓</span><span class="t">уменьшают обильные менструальные кровотечения и дисменорею</span></div><div class="li2 sm"><span class="g">✓</span><span class="t">уменьшают вазомоторные симптомы и менструальную мигрень</span></div><div class="li2 sm"><span class="g">✓</span><span class="t">помогают сохранять минеральную плотность костной ткани</span></div><div class="li2 sm"><span class="g">✓</span><span class="t">предотвращают гиперплазию эндометрия</span></div><div class="li2 sm"><span class="g">✓</span><span class="t">снижают риск рака яичников и эндометрия</span></div><div class="li2 sm"><span class="g">✓</span><span class="t">помогают контролировать акне</span></div><div class="li2 sm"><span class="g">✓</span><span class="t">уменьшают проявления ПМС/ПМДР</span></div><div class="li2 sm"><span class="g">✓</span><span class="t">способствуют коррекции железодефицита за счет уменьшения менструальной кровопотери</span></div></div></div><div class="src">Grandi G et al, Contraception During Perimenopause: Practical Guidance. Int J Womens Health. 2022:14:913-929.</div><div class="num">37</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>КОГДА НУЖНА МГТ?</h2>
+<div class="card stat blue" style="position:absolute;left:56px;top:250px;width:560px"><b><span class="big">через 6 месяцев</span> </b>после последней менструации, для лечения климактерических симптомов и профилактики постменопаузального остеопороза.</div>
+<div class="fig" style="position:absolute;left:680px;top:74px;width:540px;height:604px"><img src="img/s38-2.jpg"></div><div class="num">38</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;left:340px;top:74px;width:600px;height:604px"><img src="img/s39-0.png"></div><div class="num">39</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>ВИДЫ МГТ</h2>
+<div class="fill"><div class="grid g2"><div class="card rg"><span class="n">1</span><div><div class="rh">Монотерапия эстрогенами.</div>Назначается женщинам после удаления матки (гистерэктомии), так как прогестерон становится ненужным для защиты эндометрия.</div></div><div class="card rg"><span class="n">2</span><div><div class="rh">Комбинированный циклический режим (с менструальноподобными реакциями).</div>Эстрогены 14 дней, а следующие 12–14 дней — эстрогены + прогестерон. Назначается женщинам в период менопаузального перехода, до 55 лет.</div></div><div class="card rg"><span class="n">3</span><div><div class="rh">Комбинированный непрерывный (монофазный) режим (без менструально подобных реакций).</div>Ежедневно эстрогены + прогестерон. Рекомендуется: после 1 года отсутствия менструаций.</div></div><div class="card rg"><span class="n">4</span><div><div class="rh">Комбинированный монофазный режим с ВМС Мирена.</div>Ежедневно назначаются только эстрогены (!!). Прием препаратов гестагенов не нужен.</div></div></div></div><div class="num">40</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>ВИДЫ МГТ</h2>
+<div class="forms"><div class="card form"><svg viewBox="0 0 48 48"><rect x="6" y="17" width="36" height="14" rx="7" fill="#D6E2FC" stroke="#14151C" stroke-width="2.5"/><path d="M24 17v14" stroke="#14151C" stroke-width="2.5"/><path d="M24 17h11a7 7 0 010 14H24z" fill="#3D6AE8"/></svg><span>Таблетки</span></div><div class="card form"><svg viewBox="0 0 48 48"><rect x="15" y="14" width="18" height="28" rx="4" fill="#D6E2FC" stroke="#14151C" stroke-width="2.5"/><rect x="19" y="6" width="10" height="8" rx="2" fill="#3D6AE8" stroke="#14151C" stroke-width="2.5"/></svg><span>Гель</span></div><div class="card form"><svg viewBox="0 0 48 48"><rect x="14" y="18" width="16" height="24" rx="3" fill="#D6E2FC" stroke="#14151C" stroke-width="2.5"/><rect x="18" y="10" width="8" height="8" fill="#3D6AE8" stroke="#14151C" stroke-width="2.5"/><path d="M32 12l8-3M32 15h9M32 18l8 3" stroke="#3D6AE8" stroke-width="2.5" stroke-linecap="round"/></svg><span>Спрей</span></div></div>
+<div class="fig" style="position:absolute;left:560px;top:180px;width:664px;height:380px"><img src="img/s41-2.png"></div><div class="num">41</div></section>
+<section class="s pale"><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;left:330px;top:84px;width:620px;height:560px"><img src="img/s42-0.jpg"></div><div class="num">42</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>МГТ и риск рака</h2>
+<div class="fill" style="top:140px"><p class="lead">В исследование вошли <span class="m">919 женщин</span> с BRCA1 или BRCA2. Среднее наблюдение составило почти 9 лет.</p>
+<div class="row" style="gap:22px">
+<div class="card" style="width:760px"><div class="dt" style="margin-bottom:8px">Что получили авторы:</div><div class="li2 sm"><span class="g gs">▫️</span><span class="t">применение ЗГТ после операции не было связано с повышением риска рака молочной железы;</span></div><div class="li2 sm"><span class="g gs">▫️</span><span class="t">комбинированная эстроген-гестагенная терапия не показала значимого изменения риска;</span></div><div class="li2 sm"><span class="g gs">▫️</span><span class="t">монотерапия эстрогенами не увеличивала риск, а у женщин с BRCA1 была ассоциирована с более низким риском РМЖ;</span></div><div class="li2 sm"><span class="g gs">▫️</span><span class="t">каждый дополнительный год применения монотерапии эстрогенами был связан со снижением риска:</span></div></div>
+<div class="card stat lime hr43" style="flex:1"><div><span class="m">HR 0,90</span> в общей группе и <span class="m">HR 0,87</span> у носительниц BRCA1.</div></div>
+</div></div><div class="src">Источник: Regev-Sadeh S. et al. Hormone Therapy After Oophorectomy and Breast Cancer Risk in Women With BRCA Pathogenic Variant. JAMA Network Open. 2026;9(4):e265648. DOI: 10.1001/jamanetworkopen.2026.5648 PMID: 41949865</div><div class="num">43</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>МГТ и риск тромбозов</h2>
+<div class="dt" style="margin-top:6px;color:var(--blue)">23 сентября 2026 года в The BMJ</div>
+<div class="fill" style="top:170px"><p class="lead">При использовании пероральных эстрогенов риск ВТЭ был выше:</p>
+<div class="grid g3 b44"><div class="card li sm"><span class="g">✓</span><span class="t">Абсолютное увеличение риска - <span class="big">0,09%</span> в год.</span></div><div class="card li sm"><span class="g">✓</span><span class="t">Это примерно 1 дополнительный случай ВТЭ на <span class="big">1055 женщин</span> в год.</span></div><div class="card li sm"><span class="g">✓</span><span class="t">Трансдермальная терапия в целом не была связана с увеличением риска ВТЭ.</span></div><div class="card li sm"><span class="g">✓</span><span class="t">Не выявлено увеличения риска ишемического инсульта.</span></div><div class="card li sm"><span class="g">✓</span><span class="t">Не выявлено увеличения риска инфаркта миокарда.</span></div><div class="card li sm"><span class="g">✓</span><span class="t">Эта закономерность сохранялась независимо от дозы и продолжительности терапии.</span></div></div></div><div class="src">Berggreen J. et al. Contemporary menopausal hormone therapy and thrombotic disease: nationwide nested case-control study. BMJ. 2026;394:e100688.</div><div class="num">44</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;left:200px;top:74px;width:432px;height:604px"><img src="img/s45-0.jpg"></div><div class="fig" style="position:absolute;left:648px;top:74px;width:432px;height:604px"><img src="img/s45-1.jpg"></div><div class="num">45</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div class="fig" style="position:absolute;left:56px;top:74px;width:560px;height:300px"><img src="img/s46-0.jpg"></div><div class="fig" style="position:absolute;left:56px;top:390px;width:560px;height:288px"><img src="img/s46-1.jpg"></div><div class="fig" style="position:absolute;left:640px;top:74px;width:584px;height:604px"><img src="img/s46-2.jpg"></div><div class="num">46</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div style="position:absolute;left:56px;top:110px;width:720px;display:flex;flex-direction:column;gap:20px">
+<div class="card li big2"><span class="g">✓</span><span class="t">Женщины входят в перименопаузу с <span class="m">огромным дефицитом знаний</span> - они не понимают, что происходит с организмом, какие симптомы могут быть связаны с менопаузальным переходом и какие варианты помощи существуют. Это реальная и совершенно обоснованная претензия к медицине.</span></div>
+<div class="card li big2"><span class="g">✓</span><span class="t">Когда существуют пробелы в знаниях, образовании и доступности медицинской помощи, их неизбежно заполняет <span class="m">коммерческий рынок</span>. И само по себе это не плохо. Вопрос в том, действительно ли бизнес закрывает существующий пробел или просто использует его.</span></div>
+</div>
+<div class="photo-c" style="left:820px;top:74px;width:404px;height:604px;transform:none"><img src="img/s47-0.jpg"></div><div class="num">47</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><div style="position:absolute;left:56px;top:96px;right:56px;display:flex;flex-direction:column;gap:18px">
+<div class="card li big2"><span class="g">✓</span><span class="t">Мы продаём не только продукты - <span class="m">мы продаём истории</span>. «Я возвращаю вам гормон, которого не хватает» звучит гораздо понятнее и эмоционально привлекательнее, чем рассказ о модуляции нейрональных рецепторов. Именно поэтому концепция «гормонального дефицита» так хорошо работает в коммерческой среде.</span></div>
+<div class="card li big2"><span class="g">✓</span><span class="t">И отсюда довольно любопытный парадокс - БАДы и МГТ каким-то образом оказались в одной группе <span class="m">«натуральных»</span> и привлекательных решений. И те, и другие прекрасно вписываются в понятный нарратив «дефицита», «дисбаланса» и необходимости что-то восполнить.</span></div>
+<div class="card big2 inkc">А вот КОК, когнитивно-поведенческая терапия, CBT-I при бессоннице и антагонисты нейрокининовых рецепторов почему-то не пользуются такой популярностью. Их значительно сложнее упаковать в красивую историю «у вас чего-то не хватает - мы просто вернём это организму».</div>
+</div><div class="num">48</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>Что делать?</h2>
+<div class="fill"><div class="grid g2"><div class="card todo"><span class="box"></span>Ведите календарь менструального цикла</div><div class="card todo"><span class="box"></span>Отслеживайте симптомы</div><div class="card todo"><span class="box"></span>Заполните шкалу Грина</div><div class="card todo"><span class="box"></span>Проходите регулярный чек-ап</div><div class="card todo"><span class="box"></span>К консультации подготовьте все предыдущие результаты анализов и УЗИ</div><div class="card todo"><span class="box"></span>Заранее запишите вопросы о вашем здоровье и гормональной терапии</div></div></div>
+<div class="dot lime" style="left:1150px;top:110px;width:60px;height:60px;transform:rotate(-10deg)"></div><div class="num">49</div></section>
+<section class="s "><div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div><img class="logo" src="logo.png"><h2>РЕСУРСЫ</h2>
+<div class="fill" style="gap:22px;right:auto;width:780px"><a class="card lk" href="https://thebms.org.uk"><span class="lt">British Menopause Society</span><span class="lu">thebms.org.uk ↗</span></a><a class="card lk" href="https://karinabondarenko.ru"><span class="lt">Доктор Карина Бондаренко</span><span class="lu">karinabondarenko.ru ↗</span></a></div>
+<div class="dot lime" style="left:1010px;top:300px;width:130px;height:130px;transform:rotate(-12deg)"></div>
+<div class="dot pink" style="left:1150px;top:220px;width:50px;height:50px;transform:rotate(14deg)"></div>
+<div class="dot blue" style="left:940px;top:470px;width:44px;height:44px;transform:rotate(20deg)"></div><div class="num">50</div></section></body></html>
