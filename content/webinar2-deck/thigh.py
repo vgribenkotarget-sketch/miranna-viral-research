@@ -1,22 +1,44 @@
-"""Схема «срез бедра в 30 и 70 лет» (по пометке спикера на слайде 15) -> thigh.svg"""
+"""Схема «срез бедра» к МРТ на слайде 15 (молодая / пожилая) -> thigh.svg.
+Подписи «жир», «мышцы», «кость» стоят между срезами, стрелки ведут к обоим."""
 import pathlib, math, random
 P = pathlib.Path(__file__).parent
-def cross(cx, cy, fat, muscle, marbled):
+
+
+def cross(cx, cy, R, fat, marbled):
     random.seed(4 if marbled else 2)
-    s = f'<circle cx="{cx}" cy="{cy}" r="150" fill="#F7E3C9" stroke="#14151C" stroke-width="3"/>'
-    s += f'<circle cx="{cx}" cy="{cy}" r="{150-fat}" fill="#E8A3A3"/>'
-    if marbled:
-        for _ in range(26):
-            a = random.uniform(0, 6.28); r = random.uniform(30, 150 - fat - 8)
-            s += f'<ellipse cx="{cx+r*math.cos(a):.0f}" cy="{cy+r*math.sin(a):.0f}" rx="{random.uniform(6,14):.0f}" ry="{random.uniform(3,7):.0f}" fill="#F7E3C9" transform="rotate({random.uniform(0,180):.0f} {cx+r*math.cos(a):.0f} {cy+r*math.sin(a):.0f})"/>'
-    s += f'<circle cx="{cx+8}" cy="{cy+6}" r="22" fill="#fff" stroke="#14151C" stroke-width="3"/><circle cx="{cx+8}" cy="{cy+6}" r="9" fill="#F3E6A8"/>'
+    s = f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#F7E3C9" stroke="#14151C" stroke-width="3"/>'
+    s += f'<circle cx="{cx}" cy="{cy}" r="{R - fat}" fill="#E8A3A3"/>'
+    if marbled:   # жир прорастает в мышцы
+        for _ in range(22):
+            a = random.uniform(0, 6.28); r = random.uniform(30, R - fat - 8)
+            x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+            s += (f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{random.uniform(5, 11):.0f}" ry="{random.uniform(3, 6):.0f}" '
+                  f'fill="#F7E3C9" transform="rotate({random.uniform(0, 180):.0f} {x:.0f} {y:.0f})"/>')
+    s += f'<circle cx="{cx}" cy="{cy}" r="18" fill="#fff" stroke="#14151C" stroke-width="3"/><circle cx="{cx}" cy="{cy}" r="7" fill="#F3E6A8"/>'
     return s
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" font-family="Golos Text, sans-serif">
-{cross(170, 180, 22, 0, False)}{cross(530, 180, 52, 0, True)}
-<g font-size="28" font-weight="800" fill="#14151C" text-anchor="middle"><text x="170" y="380">30 лет</text><text x="530" y="380">70 лет</text></g>
-<g font-size="15" font-weight="600" fill="#545766"><rect x="40" y="398" width="16" height="16" rx="4" fill="#E8A3A3"/><text x="64" y="411">мышцы</text>
-<rect x="150" y="398" width="16" height="16" rx="4" fill="#F7E3C9" stroke="#14151C"/><text x="174" y="411">жир</text>
-<circle cx="258" cy="406" r="8" fill="#fff" stroke="#14151C" stroke-width="2"/><text x="274" y="411">кость</text>
-<text x="660" y="411" text-anchor="end">схема</text></g>
+
+
+def arrow(x1, y1, x2, y2):
+    a = math.atan2(y2 - y1, x2 - x1); h = 11
+    p1 = (x2 - h * math.cos(a - .45), y2 - h * math.sin(a - .45)); p2 = (x2 - h * math.cos(a + .45), y2 - h * math.sin(a + .45))
+    return (f'<line x1="{x1}" y1="{y1}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="#3D6AE8" stroke-width="2.5"/>'
+            f'<path d="M{x2:.0f} {y2:.0f}L{p1[0]:.0f} {p1[1]:.0f}L{p2[0]:.0f} {p2[1]:.0f}z" fill="#3D6AE8"/>')
+
+
+L, Rx, CY = 140, 560, 140          # центры срезов
+# как на МРТ: у пожилой бедро меньше, мышц меньше, жир прорастает в мышцы
+RY, FY, RO, FO = 120, 26, 96, 22
+lab = ''
+# жир: к кольцу жира сверху-сбоку
+lab += arrow(314, 46, L + 82, CY - 82) + arrow(386, 46, Rx - 62, CY - 66)
+# мышцы
+lab += arrow(296, 140, L + 62, CY + 6) + arrow(404, 140, Rx - 46, CY + 6)
+# кость
+lab += arrow(304, 230, L + 22, CY + 12) + arrow(396, 230, Rx - 22, CY + 12)
+labels = ('<g font-size="24" font-weight="800" fill="#14151C" text-anchor="middle">'
+          '<text x="350" y="54">жир</text><text x="350" y="148">мышцы</text><text x="350" y="240">кость</text></g>')
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" font-family="Golos Text, sans-serif">
+{cross(L, CY, RY, FY, False)}{cross(Rx, CY, RO, FO, True)}{lab}{labels}
+<g font-size="24" font-weight="800" fill="#3D6AE8" text-anchor="middle"><text x="{L}" y="306">21 год</text><text x="{Rx}" y="306">71 год</text></g>
 </svg>'''
 (P / "thigh.svg").write_text(svg); print("ok")

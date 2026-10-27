@@ -203,3 +203,6 @@ h2.stmt{font-size:44px;line-height:1.15}
 .mri figure{display:flex;flex-direction:column;align-items:center;gap:10px}
 .mri figcaption{font:700 22px var(--f-num);color:var(--blue)}
 .mrinote{font-size:14px;line-height:1.45;color:var(--mut);max-width:560px;margin:0 auto}
+.s15{gap:12px}
+.mri figcaption{font-size:18px}
+.toest{font:600 38px 'Caveat',cursive;color:var(--blue);text-align:center;line-height:1}

@@ -220,13 +220,13 @@ S[13] = slide(13, f'''<p class="lead">{P(13,0, mark=[r'ZOE PREDICT'])}</p>
 S[14] = slide(14, f'<div class="center fillc">{fig("img/s14-flat.png", 1100, 600, pad=0)}</div>', theme='notitle')
 
 # 15 — спорт: реальная МРТ бедра (Yoshiko et al., BMC Med Imaging 2017, CC BY 4.0) вместо пометки спикера
-MRI = (f'<div class="mri"><figure>{fig("img/thigh-21.png", 270, 270, cls="photo", pad=0)}<figcaption>21 год</figcaption></figure>'
-       f'<figure>{fig("img/thigh-71.png", 270, 270, cls="photo", pad=0)}<figcaption>71 год</figcaption></figure></div>'
-       '<div class="mrinote">МРТ середины бедра женщин. Тёмное — мышцы (QF — четырёхглавая, AD — приводящие, HM — задняя группа), '
-       'светлое — жир, в центре — кость.</div>')
-S[15] = slide(15, f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 580px">
+MRI = (f'<div class="mri"><figure>{fig("img/thigh-21.png", 190, 190, cls="photo", pad=0)}<figcaption>21 год</figcaption></figure>'
+       f'<figure>{fig("img/thigh-71.png", 190, 190, cls="photo", pad=0)}<figcaption>71 год</figcaption></figure></div>'
+       '<div class="toest">то есть</div>'
+       f'<div class="center">{fig("thigh.svg", 560, 256, cls="bare", pad=0)}</div>')
+S[15] = slide(15, f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 600px">
 <div class="card qt"><p>{P(15,0, mark=[r'70% женщин'])}</p><p>{P(15,1, mark=[r'силовые тренировки'])}</p></div>
-<div class="stack" style="justify-content:center">{MRI}</div>
+<div class="stack s15" style="justify-content:center">{MRI}</div>
 </div>''', title=P(15, 3, strip_bold=True),
     src='МРТ: Yoshiko A. et al. Three-dimensional comparison of intramuscular fat content between young and old adults. BMC Med Imaging. 2017;17:12. doi:10.1186/s12880-017-0185-9 (CC BY 4.0)')
 
@@ -337,8 +337,8 @@ def case33(i, k):
     return f'<div class="card c33"><span class="n">{i}</span><span class="q">{a}</span><span class="gt">&gt;</span><span class="ans">{b}</span></div>'
 S[33] = slide(33, f'''<div class="stack grow" style="justify-content:center">{''.join(case33(i, k) for i, k in enumerate((1, 2, 3), 1))}</div>''', title=P(33, 0))
 
-# 34 — фото слайда «individualization»
-S[34] = slide(34, f'<div class="center fillc">{fig("img/s34-0.jpg", 600, 590, cls="photo", pad=0)}</div>', theme='dark notitle')
+# 34 — слайд «individualization»: фото экрана выпрямлено (flatten34.py)
+S[34] = slide(34, f'<div class="center fillc">{fig("img/s34-flat.png", 1100, 600, cls="photo", pad=0)}</div>', theme='dark notitle')
 
 # 35 — почему МГТ не всегда оптимальна
 S[35] = slide(35, f'''<div class="g3c grow">{''.join(f'<div class="card li tall">{P(35,k)}</div>' for k in (1, 2, 3))}</div>''', title=P(35, 0))
