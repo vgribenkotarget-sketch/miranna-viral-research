@@ -206,3 +206,11 @@ h2.stmt{font-size:44px;line-height:1.15}
 .s15{gap:12px}
 .mri figcaption{font-size:18px}
 .toest{font:600 38px 'Caveat',cursive;color:var(--blue);text-align:center;line-height:1}
+/* слайд 42: сторис + комментарий */
+.c42{flex:1;display:flex;align-items:center;justify-content:center;gap:28px}
+.phone{width:290px;height:530px;border-radius:34px;background:var(--ink);padding:9px;box-shadow:0 24px 60px rgba(20,21,28,.25);flex:none}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block}
+.arc{width:110px;height:74px;flex:none;align-self:center;margin-top:-120px}
+.reply{display:flex;align-items:flex-end;gap:14px;max-width:600px}
+.ava{width:56px;height:56px;border-radius:50%;flex:none}
+.bubble{background:#fff;border-radius:30px 30px 30px 8px;padding:28px 34px;font-size:29px;line-height:1.35;white-space:pre-wrap;box-shadow:0 14px 40px rgba(30,45,110,.12)}

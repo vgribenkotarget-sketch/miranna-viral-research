@@ -286,7 +286,15 @@ S[24] = slide(24, '<div class="g3c">' + ''.join(f'<div class="center">{fig(f"img
 # 25, 29 — гормональные кривые; 26 — STRAW; 39 — показания; 42 — комментарий (обрезка как в оригинале)
 for n, f in ((25, 'img/s25-0-crop.png'), (29, 'img/s29-0-crop.png'), (26, 'img/s26-0.jpg'), (39, 'img/s39-0-crop.png')):
     S[n] = slide(n, f'<div class="center fillc">{fig(f, 1000, 590)}</div>', theme='notitle')
-S[42] = slide(42, f'<div class="center fillc">{fig("img/s42-0-crop.png", 860, 520, pad=0, cls="photo")}</div>', theme='pale notitle')
+# 42 — комментарий к сторис: сторис в рамке телефона + комментарий пузырём (текст символ в символ со скриншота)
+COMMENT = 'Пока будем предупреждать якобы  остеопению ,а РМЖ сам себя вырастит.. побольше такой пропаганды...а потом в онкоцентрах очередя сумасшедшие ... Вы хоть думайте что пишите..'
+ARC = ('<svg class="arc" viewBox="0 0 120 80"><path d="M6 66C30 10 80 6 110 24" fill="none" stroke="#3D6AE8" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>'
+       '<path d="M96 12l16 13-20 5" fill="none" stroke="#3D6AE8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+S[42] = slide(42, f'''<div class="c42">
+<div class="phone"><img src="img/s42-story.png"></div>
+{ARC}
+<div class="reply"><img class="ava" src="img/s42-ava.png"><div class="bubble">{html.escape(COMMENT)}</div></div>
+</div>''', theme='pale notitle')
 
 # 27 — АМГ по возрасту
 S[27] = slide(27, f'''<div class="cols" style="grid-template-columns:1fr 480px;align-items:center">
