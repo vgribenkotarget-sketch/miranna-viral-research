@@ -110,11 +110,16 @@ LOGO = '<img class="logo" src="logo.png">'
 KICK = '<div class="kick">MIRANNA · БИОХАКИНГ-КЛУБ</div>'
 
 
+def page(n):
+    """Номер страницы в PDF для слайда n оригинала: после обложки вставлен слайд «О спикере»."""
+    return n if n < 2 else n + 1
+
+
 def slide(n, body, theme='', src='', title=''):
     foot = f'<div class="src">{src}</div>' if src else ''
     t = f'<h2>{title}</h2>' if title else ''
     return (f'<section class="s {theme}">{KICK}{LOGO}{t}<div class="body">{body}</div>{foot}'
-            f'<div class="num">{n:02d}</div></section>')
+            f'<div class="num">{page(n):02d}</div></section>')
 
 
 S = {}
@@ -131,6 +136,28 @@ S[1] = f'''<section class="s dark cover">
 <div class="dot pink" style="left:1196px;top:410px;width:44px;height:44px;transform:rotate(14deg)"></div>
 <div class="dot blue" style="left:690px;top:560px;width:40px;height:40px;transform:rotate(20deg)"></div>
 </section>'''
+
+# 1.5 — о спикере (данные от Валерии: образование, опыт, главная задача — со скриншота её сайта)
+TIMELINE = [
+    ('2017–2023', 'РНИМУ им. Н.И. Пирогова, лечебное дело'),
+    ('2023–2025', 'Ординатура на кафедре акушерства и гинекологии Института хирургии под руководством Доброхотовой Ю.Э.'),
+    ('', 'Роддом при ГКБ № 52, отделение экстренной гинекологии ГКБ № 1'),
+    ('2024–2025', 'Ультразвуковая диагностика, УЗ-диагностика в акушерстве и гинекологии'),
+    ('2025', 'Клиника «Мать и дитя», клиника Фомина'),
+    ('2026 — н.в.', 'Клиника доказательной медицины «Наше время»'),
+]
+tl = ''.join(f'<div class="tl"><span class="ty">{html.escape(y)}</span><span class="tt">{html.escape(t)}</span></div>' for y, t in TIMELINE)
+S[1.5] = f'''<section class="s notitle">{KICK}{LOGO}<div class="body">
+<div class="cols" style="grid-template-columns:400px minmax(0,1fr)">
+<div class="stack">
+<div class="photo" style="width:400px;height:370px"><img src="valeria-sq.jpg" style="object-position:50% 22%"></div>
+<div class="card mission"><div class="dt">Моя главная задача —</div><p>сделать тему женского здоровья менее табуированной, а&nbsp;гинекологию — не&nbsp;карательной, а&nbsp;бережной</p></div>
+</div>
+<div class="stack">
+<div><div class="dt">О спикере</div><h2 style="margin-top:8px">Валерия Метальникова</h2>
+<div class="sub2">Врач-гинеколог · автор блога «Врач маминой подруги»</div></div>
+<div class="card tlc">{tl}</div>
+</div></div></div><div class="num">02</div></section>'''
 
 # 2 — тренды: метрики, главная (30–40% жизни) крупно слева
 S[2] = slide(2, f'''<div class="g2-hero">
@@ -448,7 +475,7 @@ REFS = [
     ('45', 'Шляхто Е.В., Дедов И.И., Серов В.Н. и др. Российские критерии приемлемости назначения МГТ пациенткам с сердечно-сосудистыми и метаболическими заболеваниями. Согласительный документ. Проблемы эндокринологии'),
     ('46', 'Доктор Карина Бондаренко: «В России зарегистрирован элинзанетант», karinabondarenko.ru'),
 ]
-ref = lambda n, t: f'<div class="ref"><span class="rn">{n}</span><span>{html.escape(t)}</span></div>'
+ref = lambda n, t: f'<div class="ref"><span class="rn">{page(int(n)):02d}</span><span>{html.escape(t)}</span></div>'
 refs = ''.join(f'<div class="rcol">{"".join(ref(n, t) for n, t in part)}</div>' for part in (REFS[:9], REFS[9:]))
 S[50] = slide(50, f'''<div class="lk2">{links}</div>
 <div class="dt">Источники · номер слайда слева</div>
