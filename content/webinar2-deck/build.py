@@ -286,10 +286,10 @@ S[24] = slide(24, '<div class="g3c">' + ''.join(f'<div class="center">{fig(f"img
 # 25, 29 — гормональные кривые; 26 — STRAW; 39 — показания; 42 — комментарий (обрезка как в оригинале)
 for n, f in ((25, 'img/s25-0-crop.png'), (29, 'img/s29-0-crop.png'), (26, 'img/s26-0.jpg'), (39, 'img/s39-0-crop.png')):
     S[n] = slide(n, f'<div class="center fillc">{fig(f, 1000, 590)}</div>', theme='notitle')
-# 42 — комментарий пузырём с аватаркой (текст символ в символ со скриншота)
+# 42 — только комментарий пузырём (текст символ в символ со скриншота)
 COMMENT = 'Пока будем предупреждать якобы  остеопению ,а РМЖ сам себя вырастит.. побольше такой пропаганды...а потом в онкоцентрах очередя сумасшедшие ... Вы хоть думайте что пишите..'
 S[42] = slide(42, f'''<div class="c42">
-<div class="reply solo"><img class="ava" src="img/s42-ava.png"><div class="bubble">{html.escape(COMMENT)}</div></div>
+<div class="reply solo"><div class="bubble">{html.escape(COMMENT)}</div></div>
 </div>''', theme='pale notitle')
 
 # 27 — АМГ по возрасту
