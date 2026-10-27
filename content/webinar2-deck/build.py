@@ -127,7 +127,7 @@ S[1] = f'''<section class="s dark cover">
 <h1 class="ct">{P(1,0, mark=[Q35], strip_bold=True).replace(': ', ':<br>', 1)}</h1>
 <div class="who"><b>Валерия Метальникова</b><br>врач-гинеколог, клиника доказательной медицины «Наше время»,<br>автор блога «Врач маминой подруги»</div>
 <div class="photo"><div class="disc"></div><img src="valeria.png"></div>
-<div class="dot lime" style="left:1012px;top:118px;transform:rotate(-12deg)"></div>
+<div class="dot lime" style="left:1150px;top:150px;transform:rotate(-12deg)"></div>
 <div class="dot pink" style="left:1196px;top:410px;width:44px;height:44px;transform:rotate(14deg)"></div>
 <div class="dot blue" style="left:690px;top:560px;width:40px;height:40px;transform:rotate(20deg)"></div>
 </section>'''
