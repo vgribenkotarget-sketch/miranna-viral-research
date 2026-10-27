@@ -216,14 +216,19 @@ items13 = ''.join(f'<div class="card li{" blue" if k == 5 else ""}">{P(13,k)}</d
 S[13] = slide(13, f'''<p class="lead">{P(13,0, mark=[r'ZOE PREDICT'])}</p>
 <div class="g2 grow c13">{items13}</div>''', title=P(13, 6, strip_bold=True))
 
-# 14 — фото с конференции
-S[14] = slide(14, f'<div class="center fillc">{fig("img/s14-0.jpg", 820, 600, cls="photo", pad=0)}</div>', theme='dark full')
+# 14 — слайд ZOE: фото экрана выпрямлено по перспективе (img/s14-flat.png, см. flatten14.py)
+S[14] = slide(14, f'<div class="center fillc">{fig("img/s14-flat.png", 1100, 600, pad=0)}</div>', theme='notitle')
 
-# 15 — спорт
-S[15] = slide(15, f'''<div class="cols" style="grid-template-columns:1fr 1fr">
+# 15 — спорт: реальная МРТ бедра (Yoshiko et al., BMC Med Imaging 2017, CC BY 4.0) вместо пометки спикера
+MRI = (f'<div class="mri"><figure>{fig("img/thigh-21.png", 270, 270, cls="photo", pad=0)}<figcaption>21 год</figcaption></figure>'
+       f'<figure>{fig("img/thigh-71.png", 270, 270, cls="photo", pad=0)}<figcaption>71 год</figcaption></figure></div>'
+       '<div class="mrinote">МРТ середины бедра женщин. Тёмное — мышцы (QF — четырёхглавая, AD — приводящие, HM — задняя группа), '
+       'светлое — жир, в центре — кость.</div>')
+S[15] = slide(15, f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 580px">
 <div class="card qt"><p>{P(15,0, mark=[r'70% женщин'])}</p><p>{P(15,1, mark=[r'силовые тренировки'])}</p></div>
-<div class="center">{fig('thigh.svg', 560, 470, pad=24)}</div>
-</div>''', title=P(15, 3, strip_bold=True))
+<div class="stack" style="justify-content:center">{MRI}</div>
+</div>''', title=P(15, 3, strip_bold=True),
+    src='МРТ: Yoshiko A. et al. Three-dimensional comparison of intramuscular fat content between young and old adults. BMC Med Imaging. 2017;17:12. doi:10.1186/s12880-017-0185-9 (CC BY 4.0)')
 
 # 16 — силовые
 S[16] = slide(16, f'''<h2 class="stmt">{P(16,0, mark=[r'профилактика инфаркта в 60'])}</h2>
