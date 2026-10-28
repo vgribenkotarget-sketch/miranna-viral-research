@@ -67,28 +67,47 @@ S[1] = page(f"""
 """, "blue")
 
 # 2 — 70%
+TOMORROW = '<div class="abs" style="left:80px;right:80px;top:{top}px;background:var(--lime);color:var(--ink);border-radius:30px;padding:30px 36px;font-size:40px;font-weight:800;line-height:1.2">{txt}</div>'
 S[2] = page(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:400px;background:var(--lime);color:var(--ink);border-radius:40px;padding:50px 44px">
- <div style="font-family:Unbounded;font-weight:800;font-size:220px;line-height:1">70%</div>
- <div style="font-size:46px;font-weight:700;line-height:1.25;margin-top:20px">женщин в&nbsp;переходном периоде чувствуют боли в&nbsp;суставах, мышцах и&nbsp;костях</div>
+<div class="abs" style="left:80px;right:80px;top:360px;color:#fff">
+ <div style="font-family:Unbounded;font-weight:800;font-size:220px;line-height:1;color:var(--lime)">70%</div>
+ <div style="font-size:50px;font-weight:700;line-height:1.22;margin-top:24px">женщин в&nbsp;переходном периоде чувствуют боли в&nbsp;суставах, мышцах и&nbsp;костях</div>
+ <div style="font-size:44px;line-height:1.3;margin-top:40px;color:#C9CDE0">Это не&nbsp;старость. Не&nbsp;лень. И&nbsp;не&nbsp;три разные проблемы.</div>
 </div>
-<div class="abs" style="left:80px;right:80px;top:1060px;font-size:52px;line-height:1.25;color:#fff;font-weight:700">Это не&nbsp;старость. Не&nbsp;лень. И&nbsp;не&nbsp;три разные проблемы.</div>
+{TOMORROW.format(top=1180, txt="Завтра Валерия разберёт, что с&nbsp;этим делать →")}
 """, "dark")
 
-# 3 — ещё цифры
-def stat(num, txt, bg):
-    return f'<div class="card" style="background:{bg};margin-top:26px;padding:34px 40px"><div style="font-family:Unbounded;font-weight:800;font-size:86px;line-height:1;color:var(--blue)">{num}</div><div style="font-size:36px;line-height:1.3;font-weight:600;margin-top:12px">{txt}</div></div>'
+# 3 — «не чувствую себя прежней»
+def sym(t):
+    return f'<span class="chip" style="background:#fff;color:var(--ink);font-size:36px;margin:0 14px 16px 0;box-shadow:0 8px 20px rgba(61,106,232,.12)">{t}</span>'
 S[3] = page(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:340px">
- <h1 style="font-size:84px">Ещё немного цифр</h1>
- {stat("40–60%", "женщин в&nbsp;менопаузальном переходе сталкиваются с&nbsp;нарушениями сна", "#fff")}
- {stat("≈40%", "в&nbsp;пери- и&nbsp;постменопаузе замечают за&nbsp;собой забывчивость", "#fff")}
- {stat("−44%", "риск инфаркта у&nbsp;женщин, которые делают силовые 2+ часа в&nbsp;неделю", "var(--pale)")}
+<div class="abs" style="left:80px;right:80px;top:330px">
+ <div class="hand" style="font-size:96px;line-height:1;color:var(--blue)">«Я как будто не&nbsp;я»</div>
+ <div style="font-size:44px;font-weight:700;line-height:1.25;margin-top:30px"><span style="font-family:Unbounded;font-weight:800;font-size:64px">63%</span> женщин в&nbsp;перименопаузе не&nbsp;чувствуют себя прежними половину времени или больше</div>
+ <div style="font-size:34px;font-weight:600;margin:46px 0 20px;color:#545766">Что беспокоит сильнее всего:</div>
+ <div style="display:flex;flex-wrap:wrap">{sym("усталость")}{sym("подавленность")}{sym("раздражительность")}{sym("трудно сосредоточиться")}{sym("«туман в голове»")}</div>
 </div>
-<div class="abs" style="left:80px;right:80px;top:1560px;font-size:23px;color:#6B6F80">Williams &amp; Maki, 2025; JACC, 2026 — наблюдательное исследование 117&nbsp;000 женщин</div>
+{TOMORROW.format(top=1330, txt="Завтра Валерия объяснит, откуда это берётся →")}
+<div class="abs" style="left:80px;right:80px;top:1530px;font-size:22px;color:#6B6F80">Опрос 2406 женщин, Menopause, 2024</div>
 """, "soft")
+
+# 3b — «просто тревожность»
+S[3.5] = page(f"""
+{LOGO}
+<div class="abs" style="left:80px;right:80px;top:330px">
+ <h1 style="font-size:84px">«Это просто стресс»</h1>
+ <div class="sub" style="margin-top:20px;font-size:40px">Так думали многие — пока не&nbsp;узнали, что это перименопауза</div>
+</div>
+<div class="abs" style="left:80px;right:80px;top:780px;display:flex;gap:26px">
+ <div class="card" style="flex:1;padding:36px 30px"><div style="font-family:Unbounded;font-weight:800;font-size:96px;line-height:1;color:var(--blue)">49%</div><div style="font-size:34px;font-weight:700;line-height:1.25;margin-top:14px">считали, что у&nbsp;них обычная тревожность</div></div>
+ <div class="card" style="flex:1;padding:36px 30px"><div style="font-family:Unbounded;font-weight:800;font-size:96px;line-height:1;color:var(--blue)">39%</div><div style="font-size:34px;font-weight:700;line-height:1.25;margin-top:14px">— что это отдельная депрессия</div></div>
+</div>
+<div class="abs" style="left:80px;right:80px;top:1120px;font-size:38px;line-height:1.3;font-weight:600">А&nbsp;74% жили с&nbsp;симптомами полгода и&nbsp;дольше, прежде чем заподозрить перименопаузу.</div>
+{TOMORROW.format(top=1310, txt="Завтра Валерия разберёт, как отличить одно от&nbsp;другого →")}
+<div class="abs" style="left:80px;right:80px;top:1530px;font-size:22px;color:#6B6F80">Опрос LifeStance Health</div>
+""", "pinkbg")
 
 # 4 — о чём поговорим
 def item(t):
@@ -105,16 +124,6 @@ S[4] = page(f"""
 </div>
 """, "dark")
 
-# 5 — вопрос
-S[5] = page(f"""
-{LOGO}
-<div class="abs" style="left:80px;right:80px;top:340px">
- <h1 style="font-size:96px">Что спросить у&nbsp;гинеколога?</h1>
- <div class="sub" style="margin-top:28px">Напишите сейчас — Валерия ответит завтра в&nbsp;эфире. Имя не&nbsp;назовём.</div>
-</div>
-{arrow(BLUE, "left:760px;top:860px;transform:rotate(40deg)")}
-""", "lime")
-
 # 6 — запись
 S[6] = page(f"""
 {LOGO}
@@ -125,5 +134,5 @@ S[6] = page(f"""
 {arrow(BLUE, "left:740px;top:1040px;transform:rotate(40deg)")}
 """, "soft")
 
-for i, h in S.items():
-    (HERE / f"story-{i}.html").write_text(h)
+for n, k in enumerate(sorted(S), 1):
+    (HERE / f"story-{n}.html").write_text(S[k])

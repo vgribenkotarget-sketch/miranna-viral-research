@@ -1,5 +1,5 @@
-"""Прогрев к вебинару 03, 28.10 (до анонса: без имени, даты и цены). 1080x1920, система stories3.
-Источники: Karen Gurney «Mind The Gap» (Miranna Brain) — Natsal-3 (с. 37–38), Eve Appeal (с. 66); модель двойного контроля — Bancroft & Janssen, 2000."""
+"""Прогрев к вебинару 03, 28.10 вечер (до анонса: без имени, даты и цены). Стиль «блокнот»: бумага, скотч, рукописные пометки, рисованные педали.
+Источники: dual control model — Bancroft & Janssen, 2000 (популярно: Э. Нагоски «Как хочет женщина»); Karen Gurney «Mind The Gap» (Miranna Brain) — Natsal-3 (с. 37–38), The Eve Appeal (с. 66)."""
 import pathlib
 HERE = pathlib.Path(__file__).parent
 FONTS = (HERE / "fonts.css").read_text()
@@ -53,63 +53,102 @@ def arrow(color, style="", flip=False):
 
 
 
+
+PAPER = """
+body.paper{background:#F6F1E7;background-image:radial-gradient(rgba(20,21,28,.06) 1.2px,transparent 1.2px);background-size:34px 34px}
+.note{position:absolute;background:#fff;box-shadow:0 18px 40px rgba(20,21,28,.12)}
+.hw{font-family:'Caveat',cursive;font-weight:600}
+.stk{position:absolute;padding:14px 24px;border-radius:16px;font-weight:700;font-size:30px;box-shadow:0 6px 0 rgba(20,21,28,.12);white-space:nowrap}
+"""
+def ppage(body):
+    return page(f"<style>{PAPER}</style>" + body, "paper")
+
+def pedal(x, y, w, h, fill, rot, label):
+    # рисованная педаль: скруглённая пластина с рифлением + ножка
+    ribs = ''.join(f'<path d="M{24} {30+i*26}h{w-48}" stroke="rgba(20,21,28,.28)" stroke-width="6" stroke-linecap="round"/>' for i in range(int((h-50)/26)))
+    return (f'<svg class="abs" style="left:{x}px;top:{y}px;transform:rotate({rot}deg)" width="{w}" height="{h+170}" viewBox="0 0 {w} {h+170}">'
+            f'<rect x="{w/2-16}" y="{h-10}" width="32" height="170" rx="12" fill="#14151C"/>'
+            f'<rect x="6" y="6" width="{w-12}" height="{h-12}" rx="34" fill="{fill}" stroke="#14151C" stroke-width="8"/>{ribs}</svg>'
+            f'<div class="hw abs" style="left:{x}px;width:{w}px;top:{y+h+180}px;text-align:center;font-size:62px;transform:rotate({rot}deg)">{label}</div>')
+
 S = {}
-# 1 — 51%
-S[1] = page(f"""
+# 1 — газ и тормоз
+S[1] = ppage(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:340px;color:#fff">
- <h1 style="font-size:80px">Если с&nbsp;желанием сейчас сложно — вы точно не&nbsp;одна</h1>
+<div class="abs" style="left:80px;right:80px;top:320px">
+ <h1 style="font-size:88px">У&nbsp;желания есть <span style="background:var(--lime);padding:0 10px">газ</span> и&nbsp;<span style="background:var(--pink);padding:0 10px">тормоз</span></h1>
 </div>
-<div class="abs" style="left:80px;right:80px;top:760px;background:var(--pink);color:var(--ink);border-radius:40px;padding:46px 42px">
- <div style="font-family:Unbounded;font-weight:800;font-size:190px;line-height:1">51%</div>
- <div style="font-size:40px;font-weight:700;line-height:1.28;margin-top:18px">женщин за&nbsp;последний год хотя&nbsp;бы 3&nbsp;месяца подряд сталкивались со&nbsp;сложностями в&nbsp;сексе</div>
+{pedal(150, 560, 230, 300, "#D4FF3A", -4, "газ · SES")}
+{pedal(560, 540, 380, 240, "#FDB8F6", 3, "тормоз · SIS")}
+<div class="stk" style="left:560px;top:500px;background:#fff;transform:rotate(-6deg)">дедлайн</div>
+<div class="stk" style="left:800px;top:580px;background:#fff;transform:rotate(5deg)">посуда</div>
+<div class="stk" style="left:600px;top:660px;background:var(--ink);color:#fff;transform:rotate(3deg)">«а вдруг услышат»</div>
+<div class="stk" style="left:760px;top:740px;background:#fff;transform:rotate(-4deg)">не выспалась</div>
+<div class="stk" style="left:540px;top:820px;background:#fff;transform:rotate(6deg)">мысли о&nbsp;животе</div>
+<div class="note" style="left:80px;right:80px;top:1150px;padding:30px 38px;border-radius:24px;transform:rotate(-1deg)">
+ <div style="font-size:36px;line-height:1.35;font-weight:600">Так устроена модель двойного контроля. <b>SES</b> замечает всё, что возбуждает. <b>SIS</b> — всё, из-за чего «лучше не&nbsp;сейчас».</div>
+ <div class="hw" style="font-size:54px;color:var(--blue);margin-top:14px">часто дело не&nbsp;в&nbsp;слабом газе, а&nbsp;в&nbsp;зажатом тормозе</div>
 </div>
-<div class="abs" style="left:80px;right:80px;top:1250px;font-size:34px;line-height:1.35;color:#fff">Чаще всего — нет интереса. Ещё: мало удовольствия, трудно с&nbsp;оргазмом, сухость.</div>
-<div class="abs" style="left:80px;right:80px;top:1490px;font-size:23px;color:rgba(255,255,255,.55)">Natsal-3, опрос 15&nbsp;000 человек в&nbsp;Великобритании. Из книги Карен Герни «Mind The Gap»</div>
-""", "dark")
+<div class="abs" style="left:80px;right:80px;top:1560px;font-size:36px;font-weight:800;color:var(--ink)">Что у&nbsp;вас чаще жмёт на&nbsp;тормоз? ↓</div>
+<div class="abs" style="left:80px;right:80px;top:1780px;font-size:22px;color:#6B6F80">Bancroft &amp; Janssen, 2000; Эмили Нагоски, «Как хочет женщина»</div>
+""")
 
-# 2 — газ и тормоз
-S[2] = page(f"""
+# 2 — 51%
+S[2] = ppage(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:330px">
- <h1 style="font-size:84px">У&nbsp;желания есть газ и&nbsp;тормоз</h1>
- <div class="sub" style="margin-top:22px;font-size:38px">Так устроена модель двойного контроля — одна из&nbsp;главных в&nbsp;науке о&nbsp;сексе</div>
+<div class="note" style="left:90px;right:90px;top:360px;padding:60px 50px 50px;border-radius:8px;transform:rotate(-2deg)">
+ <div class="tape" style="left:50%;top:-24px;margin-left:-95px;transform:rotate(3deg)"></div>
+ <div style="font-family:Unbounded;font-weight:800;font-size:230px;line-height:1">51%</div>
+ {circle(560, 300, "#E5484D", 10, "", "left:10px;top:20px")}
+ <div style="font-size:46px;font-weight:700;line-height:1.25;margin-top:28px">женщин за&nbsp;последний год хотя&nbsp;бы 3&nbsp;месяца подряд сталкивались со&nbsp;сложностями в&nbsp;сексе</div>
 </div>
-<div class="abs" style="left:80px;top:760px;width:430px;background:var(--lime);border-radius:36px;padding:34px 30px">
- <div style="font-family:Unbounded;font-weight:800;font-size:64px">SES</div><div style="font-size:34px;font-weight:700;margin-top:6px">«газ»</div>
- <div style="font-size:28px;line-height:1.3;margin-top:12px">замечает всё, что возбуждает</div></div>
-<div class="abs" style="left:570px;top:760px;width:430px;background:var(--pink);border-radius:36px;padding:34px 30px">
- <div style="font-family:Unbounded;font-weight:800;font-size:64px">SIS</div><div style="font-size:34px;font-weight:700;margin-top:6px">«тормоз»</div>
- <div style="font-size:28px;line-height:1.3;margin-top:12px">замечает всё, из-за чего лучше не&nbsp;сейчас</div></div>
-<div class="abs" style="left:80px;right:80px;top:1130px;font-size:40px;line-height:1.3;font-weight:600">Часто дело не&nbsp;в&nbsp;слабом газе, а&nbsp;в&nbsp;зажатом тормозе.</div>
-<div class="abs" style="left:80px;right:80px;top:1290px;font-size:30px;font-weight:700;color:var(--blue)">Что у&nbsp;вас чаще жмёт на&nbsp;тормоз? ↓</div>
-<div class="abs" style="left:80px;right:80px;top:1600px;font-size:23px;color:#6B6F80">Bancroft &amp; Janssen, 2000; Эмили Нагоски, «Как хочет женщина»</div>
-""", "soft")
+<div class="hw abs" style="left:640px;top:330px;font-size:64px;color:#E5484D;transform:rotate(8deg)">каждая вторая</div>
+<div class="abs" style="left:90px;right:90px;top:1180px">
+ <div style="font-size:34px;font-weight:600;color:#545766;margin-bottom:18px">Чаще всего:</div>
+ <div style="display:flex;flex-wrap:wrap;gap:14px">
+  <span class="chip" style="background:var(--pink)">нет интереса · 34%</span>
+  <span class="chip" style="background:#fff">трудно с&nbsp;оргазмом · 16%</span>
+  <span class="chip" style="background:#fff">сухость · 13%</span>
+  <span class="chip" style="background:#fff">мало удовольствия · 12%</span>
+ </div>
+</div>
+<div class="abs" style="left:90px;right:90px;top:1560px;font-size:22px;color:#6B6F80">Natsal-3, опрос 15&nbsp;000 человек 16–74 лет, Великобритания. Из книги Карен Герни «Mind The Gap»</div>
+""")
 
-# 3 — 60%
-S[3] = page(f"""
+# 3 — 60%: «карта»
+MAP = """<svg class="abs" style="left:110px;top:640px" width="860" height="560" viewBox="0 0 860 560" fill="none">
+ <rect x="10" y="10" width="840" height="540" rx="26" fill="#fff" stroke="#14151C" stroke-width="6" stroke-dasharray="2 0"/>
+ <path d="M80 440C180 300 260 470 380 330S600 200 700 300" stroke="#3D6AE8" stroke-width="8" stroke-dasharray="4 22" stroke-linecap="round"/>
+ <path d="M690 270l40 40M730 270l-40 40" stroke="#E5484D" stroke-width="12" stroke-linecap="round"/>
+ <circle cx="90" cy="440" r="18" fill="#14151C"/>
+ <text x="120" y="500" font-family="Caveat" font-weight="600" font-size="52" fill="#14151C">вы здесь</text>
+ <text x="560" y="230" font-family="Caveat" font-weight="600" font-size="52" fill="#E5484D">вульва?</text>
+ <text x="300" y="150" font-family="Caveat" font-weight="600" font-size="90" fill="#3D6AE8">?</text>
+ <text x="470" y="470" font-family="Caveat" font-weight="600" font-size="70" fill="#3D6AE8">?</text>
+</svg>"""
+S[3] = ppage(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:340px">
- <h1 style="font-size:80px">А&nbsp;вы найдёте на&nbsp;схеме вульву?</h1>
+<div class="abs" style="left:80px;right:80px;top:320px">
+ <div style="font-family:Unbounded;font-weight:800;font-size:150px;line-height:1">60%</div>
+ <div style="font-size:44px;font-weight:700;line-height:1.25;margin-top:16px">женщин не&nbsp;смогли показать на&nbsp;схеме вульву. 44% — влагалище</div>
 </div>
-<div class="abs" style="left:80px;right:80px;top:700px;display:flex;gap:30px">
- <div class="card" style="flex:1;text-align:center;padding:40px 24px"><div style="font-family:Unbounded;font-weight:800;font-size:120px;line-height:1">60%</div><div style="font-size:32px;font-weight:700;line-height:1.25;margin-top:14px">женщин не&nbsp;смогли показать вульву</div></div>
- <div class="card" style="flex:1;text-align:center;padding:40px 24px"><div style="font-family:Unbounded;font-weight:800;font-size:120px;line-height:1">44%</div><div style="font-size:32px;font-weight:700;line-height:1.25;margin-top:14px">не&nbsp;смогли показать влагалище</div></div>
-</div>
-<div class="abs" style="left:80px;right:80px;top:1130px;font-size:40px;line-height:1.3;font-weight:600">Сложно говорить о&nbsp;своём удовольствии, когда даже слов для тела не&nbsp;хватает.</div>
-<div class="abs" style="left:80px;right:80px;top:1490px;font-size:23px;color:#6B6F80">Опрос The Eve Appeal (Великобритания). Из книги Карен Герни «Mind The Gap»</div>
-""", "pinkbg")
+{MAP}
+<div class="hw abs" style="left:80px;right:80px;top:1250px;font-size:60px;line-height:1.1;color:var(--blue)">сложно говорить о&nbsp;своём удовольствии, когда даже слов для тела не&nbsp;хватает</div>
+<div class="abs" style="left:80px;right:80px;top:1560px;font-size:22px;color:#6B6F80">Опрос The Eve Appeal, Великобритания. Из книги Карен Герни «Mind The Gap»</div>
+""")
 
 # 4 — скоро встреча
-S[4] = page(f"""
+S[4] = ppage(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:340px">
- <div class="chip" style="background:var(--ink);color:var(--lime)">скоро в&nbsp;клубе</div>
- <h1 style="font-size:96px;margin-top:34px">Встреча с&nbsp;врачом-сексологом</h1>
- <div class="sub" style="margin-top:28px">Про желание, удовольствие и&nbsp;то, как говорить об&nbsp;этом дома. Бережно и&nbsp;без «просто купите бельё».</div>
- <div class="sub" style="margin-top:28px;font-weight:700">Дату и&nbsp;имя спикера расскажем совсем скоро 👀</div>
+<div class="note" style="left:90px;right:90px;top:420px;padding:70px 56px 60px;border-radius:8px;transform:rotate(1.5deg);background:var(--lime)">
+ <div class="tape" style="left:60px;top:-24px;transform:rotate(-8deg)"></div>
+ <div class="tape" style="right:60px;top:-24px;transform:rotate(7deg)"></div>
+ <div class="hw" style="font-size:66px;color:var(--ink)">скоро в&nbsp;клубе</div>
+ <h1 style="font-size:92px;margin-top:10px">Встреча с&nbsp;врачом-сексологом</h1>
+ <div style="font-size:40px;line-height:1.32;font-weight:500;margin-top:30px">Про газ и&nbsp;тормоз, удовольствие и&nbsp;то, как говорить об&nbsp;этом дома. Без «просто купите бельё».</div>
 </div>
-""", "lime")
+<div class="hw abs" style="left:110px;right:90px;top:1300px;font-size:64px;color:var(--blue);transform:rotate(-2deg)">дату и&nbsp;имя спикера расскажем совсем скоро 👀</div>
+""")
 
-for i, h in S.items():
-    (HERE / f"story-{i}.html").write_text(h)
+for n, k in enumerate(sorted(S), 1):
+    (HERE / f"story-{n}.html").write_text(S[k])
