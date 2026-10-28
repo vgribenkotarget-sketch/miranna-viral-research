@@ -80,7 +80,7 @@ S[1] = ppage(f"""
 </div>
 {pedal(150, 560, 230, 300, "#D4FF3A", -4, "газ · SES")}
 {pedal(560, 540, 380, 240, "#FDB8F6", 3, "тормоз · SIS")}
-<div class="stk" style="left:560px;top:500px;background:#fff;transform:rotate(-6deg)">дедлайн</div>
+<div class="stk" style="left:560px;top:520px;background:#fff;transform:rotate(-6deg)">дедлайн</div>
 <div class="stk" style="left:800px;top:580px;background:#fff;transform:rotate(5deg)">посуда</div>
 <div class="stk" style="left:600px;top:660px;background:var(--ink);color:#fff;transform:rotate(3deg)">«а вдруг услышат»</div>
 <div class="stk" style="left:760px;top:740px;background:#fff;transform:rotate(-4deg)">не выспалась</div>
@@ -103,12 +103,12 @@ S[2] = ppage(f"""
 {LOGO}
 <div class="abs" style="left:80px;right:80px;top:320px">
  <h1 style="font-size:84px">Как хочет женщина: два сценария</h1>
- <div class="sub" style="margin-top:18px;font-size:38px">И&nbsp;оба нормальные</div>
+ <div class="hw" style="margin-top:10px;font-size:60px;color:var(--blue)">и&nbsp;оба нормальные</div>
 </div>
-{scen("Спонтанное", "«как в кино»", "Желание приходит само, ещё до&nbsp;близости.", "#fff", -1.5, 680)}
-{scen("Отвечающее", "«аппетит приходит во время еды»", "Желание появляется в&nbsp;процессе: от&nbsp;прикосновений, настроения, обстановки.", "var(--lime)", 1.2, 960)}
-<div class="abs" style="left:90px;right:90px;top:1290px;font-size:34px;line-height:1.35;font-weight:600">У&nbsp;многих женщин в&nbsp;долгих отношениях чаще срабатывает второй. Ачаще срабатывает второй. Поэтому во&nbsp;врачебных критерияхnbsp;вочаще срабатывает второй. Поэтому во&nbsp;врачебных критерияхnbsp;врачебных критериях больше нет «нормы» частоты желания — важно, откликается ли оно на&nbsp;подходящие условия.</div>
-<div class="hw abs" style="left:90px;right:90px;top:1500px;font-size:56px;color:var(--blue);transform:rotate(-1deg)">не&nbsp;приходит само — не&nbsp;поломка, а&nbsp;другой сценарий</div>
+{scen("Спонтанное", "«как в кино»", "Желание приходит само, ещё до&nbsp;близости", "#fff", -1.5, 680)}
+{scen("Отвечающее", "«аппетит приходит во время еды»", "Желание появляется в&nbsp;процессе", "var(--lime)", 1.2, 980)}
+<div class="abs" style="left:90px;right:90px;top:1300px;font-size:38px;line-height:1.3;font-weight:700">В&nbsp;долгих отношениях у&nbsp;многих женщин чаще срабатывает второй.</div>
+<div class="hw abs" style="left:90px;right:90px;top:1460px;font-size:58px;color:var(--blue);transform:rotate(-1deg)">не&nbsp;приходит само — не&nbsp;поломка, а&nbsp;другой сценарий</div>
 <div class="abs" style="left:90px;right:90px;top:1700px;font-size:22px;color:#6B6F80">Basson, 2000; Карен Герни «Mind The Gap»; Эмили Нагоски «Как хочет женщина»</div>
 """)
 
@@ -125,8 +125,7 @@ S[3] = ppage(f"""
 </div>
 <div class="abs" style="left:80px;right:80px;top:540px;font-size:44px;font-weight:700;line-height:1.25">пар в&nbsp;первый год после рождения ребёнка замечают, что с&nbsp;сексом что-то поменялось</div>
 <div class="abs" style="left:80px;right:80px;top:820px">
- <div class="hw" style="font-size:56px;color:var(--ink);margin-bottom:22px">и&nbsp;понятно почему:</div>
- <div style="position:relative;height:330px">
+  <div style="position:relative;height:330px">
   <div class="stk" style="left:0;top:0;background:#fff;transform:rotate(-4deg)">недосып</div>
   <div class="stk" style="left:250px;top:10px;background:var(--lime);transform:rotate(3deg)">больше дел по&nbsp;дому</div>
   <div class="stk" style="left:30px;top:100px;background:#fff;transform:rotate(2deg)">меньше времени вдвоём</div>
@@ -134,9 +133,7 @@ S[3] = ppage(f"""
   <div class="stk" style="left:120px;top:200px;background:#fff;transform:rotate(-2deg)">голова занята другим</div>
  </div>
 </div>
-<div class="note" style="left:80px;right:80px;top:1220px;padding:34px 40px;border-radius:24px;transform:rotate(1deg)">
- <div style="font-size:38px;line-height:1.35;font-weight:600">Психолог-сексолог Карен Герни называет это обычным этапом жизни пары, а&nbsp;не&nbsp;поломкой. Близость в&nbsp;этот период просто выглядит иначе.</div>
-</div>
+<div class="hw abs" style="left:80px;right:80px;top:1220px;font-size:66px;line-height:1.1;color:var(--blue);transform:rotate(-1deg)">это обычный этап жизни пары, а&nbsp;не&nbsp;поломка</div>
 <div class="abs" style="left:80px;right:80px;top:1600px;font-size:22px;color:#6B6F80">Из книги Карен Герни «Mind The Gap»</div>
 """)
 
