@@ -78,11 +78,11 @@ h1 em{font-style:normal;color:var(--blue)}
 <div class="pad">
 {brand(1)}
 <span class="pill tag" style="align-self:flex-start"><i></i>{"Вебинар 03 · онлайн с врачом" if LAYOUT == "split" else "Онлайн-встреча с врачом · Вебинар 03"}</span>
-<h1>Я тебя люблю, <em>но с*кса не хочу</em></h1>
-<div class="sub">Как получать удовольствие от с*кса, когда он стал ещё одной обязанностью</div>
+<h1>Я тебя люблю, <em>но сeкса не хочу</em></h1>
+<div class="sub">Как получать удовольствие от близости, когда она стала ещё одной обязанностью</div>
 </div>
 <div class="left">
-<div class="who"><b>Ангелина<br>Прыткова</b><span><strong>Врач-с*ксолог</strong>, специалист по тазовому дну клиники «Наше время»</span></div>
+<div class="who"><b>Ангелина<br>Прыткова</b><span><strong>Врач-сeксолог</strong>, специалист по тазовому дну клиники «Наше время»</span></div>
 <div class="date"><div class="ic">{ICON['cal']}</div><div><b>12 ноября, 18:30</b><span>по Москве · онлайн</span></div></div>
 </div>
 """)
@@ -102,7 +102,7 @@ body{background:#14151C;color:#fff}
 <div class="myth">«Если любишь —<br>должна хотеть»</div>
 <span class="mlabel">Это миф</span>
 <div class="big">1 из 3</div>
-<div class="txt">женщин хотя бы 3 месяца в году не чувствует интереса к с*ксу. <b>Это частая история, а не поломка.</b></div>
+<div class="txt">женщин хотя бы 3 месяца в году не чувствует интереса к близости. <b>Это частая история, а не поломка.</b></div>
 <div class="src">Natsal-3, Великобритания: опрос 15 000 человек 16–74 лет (Mitchell et al., Lancet, 2013).</div>
 </div>
 """)
@@ -130,9 +130,9 @@ h2 em{font-style:normal;color:var(--lime)}
 <div class="list">
  <div class="r"><div class="num s">2<br>сценария</div><p>Желание бывает <b>спонтанным и отвечающим</b> — когда оно появляется уже в процессе. Оба нормальные</p></div>
  <div class="r"><div class="num">быт</div><p>Чем больше быта лежит на женщине, <b>тем ниже её желание</b> к партнёру</p></div>
- <div class="r"><div class="num">55%</div><p>женщин хотели поговорить с партнёром о с*ксе, <b>но не стали</b></p></div>
+ <div class="r"><div class="num">55%</div><p>женщин хотели поговорить с партнёром об интимной жизни, <b>но не стали</b></p></div>
 </div>
-<div class="cta"><div><b>Что выключает желание и как помочь ему включиться — разберёт врач-с*ксолог</b><span>12 ноября · листайте дальше</span></div><div class="arr"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#D4FF3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+<div class="cta"><div><b>Что выключает желание и как помочь ему включиться — разберёт врач-сeксолог</b><span>12 ноября · листайте дальше</span></div><div class="arr"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#D4FF3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
 <div class="src">Источники: Basson, 2000; Harris et al., Archives of Sexual Behavior, 2022; Herbenick et al., Archives of Sexual Behavior, 2019.</div>
 </div>
 """)
@@ -157,10 +157,10 @@ h2 em{font-style:normal;color:var(--blue)}
 <h2>Что разберёт<br><em>врач на встрече</em></h2>
 <div class="list">
  <div class="it"><div class="n">01</div><p><b>Как отличить снижение желания</b> от усталости, привычного сценария и напряжения в отношениях</p></div>
- <div class="it"><div class="n">02</div><p><b>Как устроены возбуждение и орг*зм</b> и почему одного проникновения часто недостаточно</p></div>
+ <div class="it"><div class="n">02</div><p><b>Как устроены возбуждение и удовольствие</b> и почему одного проникновения часто недостаточно</p></div>
  <div class="it"><div class="n">03</div><p><b>Как влияют стресс, недосып, лекарства и гормоны</b> — и когда идти к врачу</p></div>
  <div class="it"><div class="n">04</div><p><b>Готовые фразы:</b> попросить о другом, сказать, что приятно, и отказать без оправданий</p></div>
- <div class="it"><div class="n">05</div><p><b>Как убрать давление</b> «обязательного» с*кса и найти небольшие изменения, которые сделают близость приятнее</p></div>
+ <div class="it"><div class="n">05</div><p><b>Как убрать давление</b> «обязательной» близости и найти небольшие изменения, которые сделают её приятнее</p></div>
 </div>
 <div class="qa"><div class="ic">{ICON['chat']}</div><p>15–20 минут — на ваши вопросы. Можно анонимно в чат</p></div>
 </div>
@@ -212,7 +212,7 @@ h2 em{font-style:normal;color:var(--blue)}
 """, f"""
 <div class="doc2"></div>
 <div class="doc">
- <div class="h">Моя карта<br>с*ксуального удовольствия</div><div class="s">Чек-лист Miranna × Ангелина Прыткова</div>
+ <div class="h">Моя карта<br>удовольствия</div><div class="s">Чек-лист Miranna × Ангелина Прыткова</div>
  <div class="q"><i></i><span class="bl" style="width:420px"></span></div><div class="ln"></div>
  <div class="q"><i></i><span class="bl" style="width:330px"></span></div><div class="ln"></div>
  <div class="q"><i></i><span class="bl" style="width:380px"></span></div><div class="ln"></div>
@@ -223,7 +223,7 @@ h2 em{font-style:normal;color:var(--blue)}
 <div class="pad">
 {brand(6)}
 <span class="pill lbl">🎁 БОНУС</span>
-<h2>Чек-лист <em>«Моя карта с*ксуального удовольствия»</em></h2>
+<h2>Чек-лист <em>«Моя карта удовольствия»</em></h2>
 </div>
 """)
 
@@ -247,15 +247,15 @@ body{background:#fff}
 <div class="hero"></div>
 <div class="brandw"><div class="brand" style="color:var(--ink)"><div class="l"><img src="logo.png"><span>MIRANNA</span></div><span style="opacity:.7">7/8</span></div></div>
 <div class="panel"><span class="lbl">Ведёт встречу</span>
-<div class="name">Ангелина Прыткова</div><div class="role">Врач-с*ксолог, специалист по тазовому дну · 6 лет практики</div>
+<div class="name">Ангелина Прыткова</div><div class="role">Врач-сeксолог, специалист по тазовому дну · 6 лет практики</div>
 <div class="h3">С чем к ней приходят</div>
-<div class="chips"><span>пропало желание</span><span>сложно с возбуждением и орг*змом</span><span>боль при близости</span><span>с*кс стал обязанностью</span></div>
+<div class="chips"><span>пропало желание</span><span>сложно с возбуждением и удовольствием</span><span>боль при близости</span><span>близость стала обязанностью</span></div>
 <div class="h3">Почему ей можно доверять</div>
 <ul class="bio">
  <li><b>Медицинское образование:</b> РостГМУ, «Лечебное дело»</li>
- <li><b>Подготовка</b> по КПТ с*ксуальных трудностей в паре и с*кс-терапии нарушений орг*зма</li>
+ <li><b>Подготовка</b> по КПТ интимных трудностей в паре и терапии трудностей с удовольствием</li>
  <li><b>Член Ассоциации</b> специалистов по хронической тазовой боли · клиника «Наше время», Москва</li>
- <li><b>Автор канала</b> «С*ксолог против с*кса» и книги для «Эксмо» (2027)</li>
+ <li><b>Автор канала</b> «Сeксолог против сeкса» и книги для «Эксмо» (2027)</li>
 </ul>
 </div>
 """)
