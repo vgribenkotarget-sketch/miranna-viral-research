@@ -42,11 +42,11 @@ C1 = page("""
 body{background:linear-gradient(170deg,#F7F3EE 0%,#F4E9F3 55%,#E9EDFB 100%)}
 .tag{margin-top:46px;background:var(--blue);color:#fff;font-size:27px;padding:14px 26px}
 .tag i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:block}
-h1{margin-top:26px;font-weight:800;font-size:92px;line-height:.98;letter-spacing:-.035em;color:var(--ink);width:760px}
+h1{margin-top:26px;font-weight:800;font-size:98px;line-height:.98;letter-spacing:-.035em;color:var(--ink);width:820px}
 h1 em{font-style:normal;color:var(--blue)}
-.sub{margin-top:22px;width:560px;font-size:34px;line-height:1.28;font-weight:500;color:#2A2C38}
-.blob{position:absolute;right:-100px;bottom:-60px;width:600px;height:760px;border-radius:300px 300px 0 0;background:var(--pink)}
-.ph{position:absolute;right:-230px;bottom:-330px;height:1250px}
+.sub{margin-top:22px;width:600px;font-size:37px;line-height:1.28;font-weight:500;color:#2A2C38}
+.blob{position:absolute;right:-90px;bottom:-60px;width:640px;height:760px;border-radius:300px 300px 0 0;background:var(--pink)}
+.ph{position:absolute;right:-190px;bottom:-260px;height:1300px}
 .left{position:absolute;left:72px;bottom:72px;width:430px;display:flex;flex-direction:column;gap:22px}
 .date{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 14px 34px rgba(20,21,28,.10)}
 .date b{display:block;font-size:35px;font-weight:800;white-space:nowrap}
