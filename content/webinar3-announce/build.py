@@ -190,15 +190,17 @@ h2 em{font-style:normal;color:var(--blue)}
 .q{margin-top:26px;display:flex;gap:16px;align-items:flex-start;font-size:29px;font-weight:600;line-height:1.25}
 .q i{flex:none;width:30px;height:30px;border:3px solid var(--blue);border-radius:9px;margin-top:3px}
 .ln{margin:10px 0 0 46px;height:3px;background:#E7E9F2;border-radius:2px}
+.bl{display:block;height:20px;border-radius:10px;background:#E3E7F4;margin-top:6px}
 .stamp{position:absolute;right:90px;top:640px;width:230px;height:230px;border-radius:50%;background:var(--lime);display:grid;place-items:center;text-align:center;font-weight:800;font-size:34px;line-height:1.1;transform:rotate(12deg);box-shadow:0 14px 30px rgba(20,21,28,.15)}
 """, f"""
 <div class="doc2"></div>
 <div class="doc">
  <div class="h">Моя карта<br>сексуального удовольствия</div><div class="s">Чек-лист Miranna × Ангелина Прыткова</div>
- <div class="q"><i></i>Что мне по-настоящему нравится?</div><div class="ln"></div>
- <div class="q"><i></i>Чего мне не хватает?</div><div class="ln"></div>
- <div class="q"><i></i>Что мешает близости?</div><div class="ln"></div>
- <div class="q"><i></i>О чём мне хочется попросить?</div><div class="ln"></div>
+ <div class="q"><i></i><span class="bl" style="width:420px"></span></div><div class="ln"></div>
+ <div class="q"><i></i><span class="bl" style="width:330px"></span></div><div class="ln"></div>
+ <div class="q"><i></i><span class="bl" style="width:380px"></span></div><div class="ln"></div>
+ <div class="q"><i></i><span class="bl" style="width:300px"></span></div><div class="ln"></div>
+ <div class="q"><i></i><span class="bl" style="width:360px"></span></div><div class="ln"></div>
 </div>
 <div class="stamp">остаётся<br>у вас</div>
 <div class="pad">
@@ -266,7 +268,7 @@ h2{margin-top:30px;font-weight:800;font-size:92px;line-height:1.02;letter-spacin
 <div class="url">club.miranna.io</div>
 <div class="info">
  <div class="i"><div class="ic">{ICON['cal']}</div><div><b>12 ноября, 18:30 по Москве</b><span>Вебинар 03 Биохакинг-клуба Miranna</span></div></div>
- <div class="i"><div class="ic">{ICON['cam']}</div><div><b>Онлайн в Zoom · 990 ₽</b><span>40 минут разбора + вопросы, можно анонимно · запись остаётся у вас</span></div></div>
+ <div class="i"><div class="ic">{ICON['cam']}</div><div><b>Онлайн в Zoom</b><span>40 минут разбора + вопросы, можно анонимно · запись остаётся у вас</span></div></div>
 </div>
 <div class="bottom"><div class="wait">Ждём <em>вас!</em></div><div class="lim">Ссылка —<br>в шапке профиля</div></div>
 </div>
