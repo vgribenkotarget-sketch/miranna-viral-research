@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:#14151C;color:#fff;font-family:'Golos Text',sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+.abs{position:absolute}
+.brand{left:80px;top:90px;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:26px;letter-spacing:.2em;color:#9BAEE5}
+.brand img{width:56px;height:56px;border-radius:14px}
+h1{left:80px;right:80px;top:180px;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-.03em}
+h1 .g{color:#D4FF3A}h1 .b{color:#FDB8F6}
+.road{left:0;right:0;top:440px;height:230px;background:#22243A;overflow:hidden}
+.road .edge{position:absolute;left:0;right:0;height:8px;background:#3A3D55}
+.dash{position:absolute;top:111px;left:0;height:10px;width:4000px;background:repeating-linear-gradient(90deg,#D4FF3A 0 90px,transparent 90px 180px);opacity:.75}
+.car{position:absolute;left:300px;top:58px;width:330px;height:150px}
+.smoke{position:absolute;border-radius:50%;background:rgba(220,220,230,.5)}
+.dial{left:140px;top:720px;width:800px;height:470px}
+.cap{left:80px;right:80px;top:1250px;height:130px;font-size:48px;line-height:1.2;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center}
+.cap em{font-style:normal;color:#D4FF3A}.cap i{font-style:normal;color:#FDB8F6}
+.pedal{position:absolute;top:1510px;transform-origin:50% 100%}
+.pedal .plate{border-radius:36px;border:8px solid #0B0C12;position:relative;overflow:hidden}
+.pedal .plate:after{content:'';position:absolute;inset:18px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 10px,transparent 10px 30px);border-radius:20px}
+.pedal .stem{width:40px;height:100px;background:#0B0C12;margin:0 auto;border-radius:0 0 14px 14px}
+.pedal .nm{position:absolute;left:0;right:0;bottom:-70px;text-align:center;font-family:'Caveat',cursive;font-weight:600;font-size:64px}
+.stk{position:absolute;padding:12px 22px;border-radius:14px;font-weight:700;font-size:32px;white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:none}
+.final{left:0;right:0;top:0;bottom:0;background:#3D6AE8;padding:0 80px;display:flex;flex-direction:column;justify-content:center}
+</style></head>
+<body>
+<div class="abs brand"><img src="logo.png">MIRANNA · БИОХАКИНГ-КЛУБ</div>
+<h1 class="abs">У желания есть <span class="g">газ</span><br>и <span class="b">тормоз</span></h1>
+
+<div class="abs road">
+ <div class="edge" style="top:14px"></div><div class="edge" style="bottom:14px"></div>
+ <div class="dash" id="dash"></div>
+ <div id="smoke"></div>
+ <svg class="car" id="car" viewBox="0 0 330 150">
+  <path d="M20 100 Q22 70 60 64 L105 30 Q118 20 140 20 L215 20 Q236 20 250 34 L282 64 Q318 70 318 100 L318 112 L20 112 Z" fill="#3D6AE8" stroke="#0B0C12" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M118 36 L140 30 L180 30 L180 64 L92 64 Z" fill="#D6E2FC" stroke="#0B0C12" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M194 30 L214 30 Q228 30 238 40 L262 64 L194 64 Z" fill="#D6E2FC" stroke="#0B0C12" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="300" cy="84" r="9" fill="#D4FF3A"/>
+  <g id="w1" transform="translate(88 112)"><circle r="30" fill="#0B0C12"/><circle r="13" fill="#9BAEE5"/><path d="M0-13V13M-13 0H13" stroke="#0B0C12" stroke-width="5"/></g>
+  <g id="w2" transform="translate(248 112)"><circle r="30" fill="#0B0C12"/><circle r="13" fill="#9BAEE5"/><path d="M0-13V13M-13 0H13" stroke="#0B0C12" stroke-width="5"/></g>
+ </svg>
+</div>
+
+<svg class="abs dial" viewBox="0 0 800 520" style="height:520px">
+ <defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#FDB8F6"/><stop offset=".5" stop-color="#9BAEE5"/><stop offset="1" stop-color="#D4FF3A"/></linearGradient></defs>
+ <path d="M90 420 A310 310 0 0 1 710 420" fill="none" stroke="#2C2F42" stroke-width="56" stroke-linecap="round"/>
+ <path id="fill" d="M90 420 A310 310 0 0 1 710 420" fill="none" stroke="url(#arc)" stroke-width="56" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+ <g id="ticks"></g>
+ <text x="400" y="505" text-anchor="middle" font-family="JetBrains Mono" font-size="34" letter-spacing="8" fill="#9BAEE5">ЖЕЛАНИЕ</text>
+ <text id="pct" x="400" y="-200" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="70" fill="#fff">0</text>
+ <g id="needle" transform="rotate(-90 400 420)"><path d="M394 420 L400 150 L406 420 Z" fill="#fff"/><circle cx="400" cy="420" r="26" fill="#fff"/><circle cx="400" cy="420" r="10" fill="#14151C"/></g>
+</svg>
+
+<div class="abs cap" id="cap"></div>
+
+<div class="pedal" id="brake" style="left:120px;width:400px">
+ <div class="plate" style="height:200px;background:#FDB8F6"></div><div class="stem"></div>
+ <div class="nm" style="color:#FDB8F6">тормоз · SIS</div>
+</div>
+<div class="pedal" id="gas" style="left:640px;width:300px">
+ <div class="plate" style="height:250px;background:#D4FF3A;margin-top:-50px"></div><div class="stem"></div>
+ <div class="nm" style="color:#D4FF3A">газ · SES</div>
+</div>
+<div id="stickers"></div>
+
+<div class="abs final" id="final" style="transform:translateY(100%)">
+ <div style="display:flex;align-items:center;gap:16px;font-family:'JetBrains Mono',monospace;font-size:28px;letter-spacing:.2em;color:#D6E2FC"><img src="logo.png" style="width:60px;height:60px;border-radius:14px">MIRANNA · БИОХАКИНГ-КЛУБ</div>
+ <div style="margin-top:60px;align-self:flex-start;background:#D4FF3A;color:#14151C;font-weight:800;font-size:44px;padding:14px 30px;border-radius:999px">12 ноября · онлайн</div>
+ <div style="margin-top:40px;font-weight:800;font-size:96px;line-height:1.02;letter-spacing:-.03em">Встреча с врачом-сeксологом</div>
+ <div style="margin-top:36px;font-size:54px;line-height:1.25;font-weight:600">Разберём, что жмёт на тормоз, а что — на газ</div>
+ <div style="margin-top:80px;font-size:38px;color:#D6E2FC">Ссылка в шапке профиля</div>
+</div>
+
+<script>
+// ── таймлайн (секунды)
+const T_END = 16;
+const BRAKE_ON = [2.0, 8.6], GAS_ON = [[6.4, 8.4], [9.2, 12.6]];
+const BRAKE_STK = [['дедлайн',2.4],['дети за стенкой',3.0],['«ну что опять?»',3.6],['не выспалась',4.2],['мысли о животе',4.8]];
+const GAS_STK = [['выспалась',9.4],['время вдвоём',10.0],['объятия без продолжения',10.6],['он сам уложил детей',11.2]];
+const BRAKE_OFF = 8.7, OFF_STEP = 0.18;
+const CAPS = [
+ [0.0, ''],
+ [2.0, '<i>Тормоз</i> — всё, из-за чего «лучше не сейчас»'],
+ [6.4, 'Давить на <em>газ</em>, когда зажат <i>тормоз</i>, — бесполезно'],
+ [8.6, 'Отпускаем <i>тормоз</i> — и <em>желание</em> набирает скорость'],
+];
+const FINAL_AT = 12.9;
+
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const lerp = (a, b, x) => a + (b - a) * ease(x);
+function speed(t) {
+  if (t < 2) return 0.32 + 0.03 * Math.sin(t * 6);
+  if (t < 5.6) return lerp(0.32, 0.03, (t - 2) / 3.4);
+  if (t < 8.6) return 0.03 + (t > 6.4 ? 0.04 + 0.03 * Math.sin(t * 40) : 0);
+  if (t < 12.6) return lerp(0.06, 0.92, (t - 8.8) / 3.4);
+  return 0.92 + 0.02 * Math.sin(t * 5);
+}
+const dist = t => { let d = 0; for (let x = 0; x < t; x += 1 / 60) d += speed(x) / 60; return d; };
+const on = (t, [a, b]) => t >= a && t < b;
+
+// ticks
+const tk = document.getElementById('ticks'); let s = '';
+for (let i = 0; i <= 10; i++) { const a = Math.PI * (1 - i / 10); const r1 = 250, r2 = i % 5 ? 228 : 210;
+  s += `<line x1="${400 + r1 * Math.cos(a)}" y1="${420 - r1 * Math.sin(a)}" x2="${400 + r2 * Math.cos(a)}" y2="${420 - r2 * Math.sin(a)}" stroke="#5A5E78" stroke-width="${i % 5 ? 4 : 7}" stroke-linecap="round"/>`; }
+tk.innerHTML = s;
+
+const stkBox = document.getElementById('stickers');
+const BR = BRAKE_STK.map(([txt], i) => { const e = document.createElement('div'); e.className = 'stk'; e.textContent = txt;
+  e.style.background = i === 2 ? '#0B0C12' : '#fff'; e.style.color = i === 2 ? '#fff' : '#14151C'; stkBox.appendChild(e); return e; });
+const GA = GAS_STK.map(([txt]) => { const e = document.createElement('div'); e.className = 'stk'; e.textContent = txt;
+  e.style.background = '#fff'; e.style.color = '#14151C'; stkBox.appendChild(e); return e; });
+const BR_POS = [[110, 1470, -6], [300, 1530, 5], [140, 1595, 3], [330, 1655, -4], [150, 1720, 4]];
+const GA_POS = [[640, 1430, -5], [700, 1500, 4], [560, 1570, -3], [600, 1640, 5]];
+
+window.render = (t) => {
+  const v = speed(t);
+  // спидометр
+  const ang = -90 + 180 * v;
+  document.getElementById('needle').setAttribute('transform', `rotate(${ang} 400 420)`);
+  document.getElementById('fill').setAttribute('stroke-dasharray', `${(v * 100).toFixed(1)} 100`);
+  document.getElementById('pct').textContent = Math.round(v * 100);
+  // дорога и машина
+  const d = dist(t);
+  document.getElementById('dash').style.transform = `translateX(${-((d * 1400) % 180)}px)`;
+  const rot = (d * 1400 / (2 * Math.PI * 30)) * 360;
+  document.getElementById('w1').setAttribute('transform', `translate(88 112) rotate(${rot})`);
+  document.getElementById('w2').setAttribute('transform', `translate(248 112) rotate(${rot})`);
+  const shake = (t > 6.4 && t < 8.6) ? Math.sin(t * 90) * 6 : 0;
+  const tilt = (t > 2 && t < 2.5) ? -3 * Math.sin((t - 2) / 0.5 * Math.PI) : 0;
+  document.getElementById('car').style.transform = `translate(${shake}px, ${Math.abs(shake) * 0.4}px) rotate(${tilt}deg)`;
+  let sm = '';
+  if (t > 6.4 && t < 8.6) for (let i = 0; i < 6; i++) { const p = ((t * 2.2 + i / 6) % 1); const r = 14 + p * 40;
+    sm += `<div class="smoke" style="left:${290 - p * 160}px;top:${150 - p * 70}px;width:${r}px;height:${r}px;opacity:${0.7 * (1 - p)}"></div>`; }
+  document.getElementById('smoke').innerHTML = sm;
+  // педали
+  const bp = on(t, BRAKE_ON), gp = GAS_ON.some(r => on(t, r));
+  document.getElementById('brake').style.transform = bp ? 'scaleY(.82) translateY(30px)' : 'none';
+  document.getElementById('gas').style.transform = gp ? 'scaleY(.82) translateY(30px)' : 'none';
+  // стикеры тормоза: прилетают, потом улетают
+  BR.forEach((e, i) => { const [x, y, r] = BR_POS[i]; const tin = BRAKE_STK[i][1], tout = BRAKE_OFF + (BR.length - 1 - i) * OFF_STEP;
+    let dy = 0, op = 0, sc = 1, rr = r;
+    if (t >= tin && t < tout) { const p = ease((t - tin) / 0.25); op = p; sc = 1.4 - 0.4 * p; dy = -60 * (1 - p); }
+    else if (t >= tout) { const p = Math.min(1, (t - tout) / 0.5); op = 1 - p; dy = -500 * p; rr = r + 40 * p; }
+    e.style.cssText += `;left:${x}px;top:${y + dy}px;opacity:${op};transform:rotate(${rr}deg) scale(${sc})`; });
+  GA.forEach((e, i) => { const [x, y, r] = GA_POS[i]; const tin = GAS_STK[i][1];
+    let dy = 0, op = 0, sc = 1;
+    if (t >= tin) { const p = ease((t - tin) / 0.25); op = p; sc = 1.4 - 0.4 * p; dy = -60 * (1 - p); }
+    e.style.cssText += `;left:${x}px;top:${y + dy}px;opacity:${op};transform:rotate(${r}deg) scale(${sc})`; });
+  // подпись
+  let c = ''; for (const [a, txt] of CAPS) if (t >= a) c = txt;
+  document.getElementById('cap').innerHTML = c ? `<div>${c}</div>` : '';
+  // финал
+  const fp = ease((t - FINAL_AT) / 0.45);
+  document.getElementById('final').style.transform = `translateY(${(1 - fp) * 100}%)`;
+};
+window.render(0);
+</script>
+</body></html>
