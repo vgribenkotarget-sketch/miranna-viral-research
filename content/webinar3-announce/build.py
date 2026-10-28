@@ -38,9 +38,11 @@ ICON["heart"] = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" str
 ICON["map"] = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14151C" stroke-width="2.2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>'
 
 import os
-COVER_PHOTO = os.environ.get("COVER", "photo-pouf.webp")
-COVER_POS = os.environ.get("COVER_POS", "50% 40%")
+COVER_PHOTO = os.environ.get("COVER", "photo-shirt-sit.jpg")
+COVER_POS = os.environ.get("COVER_POS", "50% 30%")
 LAYOUT = os.environ.get("LAYOUT", "arch")
+COVER_ZOOM = os.environ.get("COVER_ZOOM", "1.5")
+COVER_ORIGIN = os.environ.get("COVER_ORIGIN", "55% 42%")
 SPLIT_CSS = """
 .arch{right:0 !important;top:0 !important;bottom:0 !important;width:470px !important;height:auto !important;border-radius:0 !important;border:0 !important}
 .pad{right:530px !important}
@@ -72,7 +74,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .who span strong{color:var(--blue);font-weight:700}
 .t1{position:absolute;right:470px;top:600px;width:74px;height:74px;border-radius:22px;background:var(--lime);transform:rotate(14deg)}
 """ + SPLIT_CSS, f"""
-<div class="arch"><img src="{COVER_PHOTO}" style="object-position:{COVER_POS}"></div><div class="t1"></div>
+<div class="arch"><img src="{COVER_PHOTO}" style="object-position:{COVER_POS};transform:scale({COVER_ZOOM});transform-origin:{COVER_ORIGIN}"></div><div class="t1"></div>
 <div class="pad">
 {brand(1)}
 <span class="pill tag" style="align-self:flex-start"><i></i>{"Вебинар 03 · онлайн с врачом" if LAYOUT == "split" else "Онлайн-встреча с врачом · Вебинар 03"}</span>
