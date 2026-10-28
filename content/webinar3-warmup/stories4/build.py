@@ -1,5 +1,5 @@
 """Прогрев к вебинару 03, 28.10 вечер (до анонса: без имени, даты и цены). Стиль «блокнот»: бумага, скотч, рукописные пометки, рисованные педали.
-Источники: dual control model — Bancroft & Janssen, 2000 (популярно: Э. Нагоски «Как хочет женщина»); Karen Gurney «Mind The Gap» (Miranna Brain) — Natsal-3 (с. 37–38), The Eve Appeal (с. 66)."""
+Источники: dual control model — Bancroft & Janssen, 2000 (популярно: Э. Нагоски «Как хочет женщина»); Karen Gurney «Mind The Gap» (Miranna Brain) — отвечающее желание и «adequate triggers», критерии DSM-5 без нормы частоты (с. 47–48); ~90% новых родителей (с. 250)."""
 import pathlib
 HERE = pathlib.Path(__file__).parent
 FONTS = (HERE / "fonts.css").read_text()
@@ -93,48 +93,51 @@ S[1] = ppage(f"""
 <div class="abs" style="left:80px;right:80px;top:1780px;font-size:22px;color:#6B6F80">Bancroft &amp; Janssen, 2000; Эмили Нагоски, «Как хочет женщина»</div>
 """)
 
-# 2 — 51%
+# 2 — два сценария желания
+def scen(title, sub, txt, bg, rot, top):
+    return (f'<div class="note" style="left:90px;right:90px;top:{top}px;padding:40px 44px;border-radius:24px;background:{bg};transform:rotate({rot}deg)">'
+            f'<div style="font-size:46px;font-weight:800">{title}</div>'
+            f'<div class="hw" style="font-size:46px;color:var(--blue);margin-top:4px">{sub}</div>'
+            f'<div style="font-size:34px;line-height:1.35;margin-top:10px">{txt}</div></div>')
 S[2] = ppage(f"""
 {LOGO}
-<div class="note" style="left:90px;right:90px;top:360px;padding:60px 50px 50px;border-radius:8px;transform:rotate(-2deg)">
- <div class="tape" style="left:50%;top:-24px;margin-left:-95px;transform:rotate(3deg)"></div>
- <div style="font-family:Unbounded;font-weight:800;font-size:230px;line-height:1">51%</div>
- {circle(560, 300, "#E5484D", 10, "", "left:10px;top:20px")}
- <div style="font-size:46px;font-weight:700;line-height:1.25;margin-top:28px">женщин за&nbsp;последний год хотя&nbsp;бы 3&nbsp;месяца подряд сталкивались со&nbsp;сложностями в&nbsp;сексе</div>
+<div class="abs" style="left:80px;right:80px;top:320px">
+ <h1 style="font-size:84px">Как хочет женщина: два сценария</h1>
+ <div class="sub" style="margin-top:18px;font-size:38px">И&nbsp;оба нормальные</div>
 </div>
-<div class="hw abs" style="left:640px;top:330px;font-size:64px;color:#E5484D;transform:rotate(8deg)">каждая вторая</div>
-<div class="abs" style="left:90px;right:90px;top:1180px">
- <div style="font-size:34px;font-weight:600;color:#545766;margin-bottom:18px">Чаще всего:</div>
- <div style="display:flex;flex-wrap:wrap;gap:14px">
-  <span class="chip" style="background:var(--pink)">нет интереса · 34%</span>
-  <span class="chip" style="background:#fff">трудно с&nbsp;оргазмом · 16%</span>
-  <span class="chip" style="background:#fff">сухость · 13%</span>
-  <span class="chip" style="background:#fff">мало удовольствия · 12%</span>
- </div>
-</div>
-<div class="abs" style="left:90px;right:90px;top:1560px;font-size:22px;color:#6B6F80">Natsal-3, опрос 15&nbsp;000 человек 16–74 лет, Великобритания. Из книги Карен Герни «Mind The Gap»</div>
+{scen("Спонтанное", "«как в кино»", "Желание приходит само, ещё до&nbsp;близости.", "#fff", -1.5, 680)}
+{scen("Отвечающее", "«аппетит приходит во время еды»", "Желание появляется в&nbsp;процессе: от&nbsp;прикосновений, настроения, обстановки.", "var(--lime)", 1.2, 960)}
+<div class="abs" style="left:90px;right:90px;top:1290px;font-size:34px;line-height:1.35;font-weight:600">У&nbsp;многих женщин в&nbsp;долгих отношениях чаще срабатывает второй. Ачаще срабатывает второй. Поэтому во&nbsp;врачебных критерияхnbsp;вочаще срабатывает второй. Поэтому во&nbsp;врачебных критерияхnbsp;врачебных критериях больше нет «нормы» частоты желания — важно, откликается ли оно на&nbsp;подходящие условия.</div>
+<div class="hw abs" style="left:90px;right:90px;top:1500px;font-size:56px;color:var(--blue);transform:rotate(-1deg)">не&nbsp;приходит само — не&nbsp;поломка, а&nbsp;другой сценарий</div>
+<div class="abs" style="left:90px;right:90px;top:1700px;font-size:22px;color:#6B6F80">Basson, 2000; Карен Герни «Mind The Gap»; Эмили Нагоски «Как хочет женщина»</div>
 """)
 
-# 3 — 60%: «карта»
-MAP = """<svg class="abs" style="left:110px;top:640px" width="860" height="560" viewBox="0 0 860 560" fill="none">
- <rect x="10" y="10" width="840" height="540" rx="26" fill="#fff" stroke="#14151C" stroke-width="6" stroke-dasharray="2 0"/>
- <path d="M80 440C180 300 260 470 380 330S600 200 700 300" stroke="#3D6AE8" stroke-width="8" stroke-dasharray="4 22" stroke-linecap="round"/>
- <path d="M690 270l40 40M730 270l-40 40" stroke="#E5484D" stroke-width="12" stroke-linecap="round"/>
- <circle cx="90" cy="440" r="18" fill="#14151C"/>
- <text x="120" y="500" font-family="Caveat" font-weight="600" font-size="52" fill="#14151C">вы здесь</text>
- <text x="560" y="230" font-family="Caveat" font-weight="600" font-size="52" fill="#E5484D">вульва?</text>
- <text x="300" y="150" font-family="Caveat" font-weight="600" font-size="90" fill="#3D6AE8">?</text>
- <text x="470" y="470" font-family="Caveat" font-weight="600" font-size="70" fill="#3D6AE8">?</text>
-</svg>"""
+# 3 — молодые родители
+MOON = """<svg class="abs" style="left:760px;top:300px" width="220" height="220" viewBox="0 0 220 220" fill="none">
+ <path d="M150 40a80 80 0 1 0 40 120A66 66 0 0 1 150 40z" fill="#FDB8F6" stroke="#14151C" stroke-width="7" stroke-linejoin="round"/>
+ <text x="40" y="70" font-family="Caveat" font-weight="600" font-size="54" fill="#3D6AE8">z</text>
+ <text x="12" y="120" font-family="Caveat" font-weight="600" font-size="40" fill="#3D6AE8">z</text></svg>"""
 S[3] = ppage(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:320px">
- <div style="font-family:Unbounded;font-weight:800;font-size:150px;line-height:1">60%</div>
- <div style="font-size:44px;font-weight:700;line-height:1.25;margin-top:16px">женщин не&nbsp;смогли показать на&nbsp;схеме вульву. 44% — влагалище</div>
+{MOON}
+<div class="abs" style="left:80px;right:320px;top:330px">
+ <div style="font-family:Unbounded;font-weight:800;font-size:170px;line-height:1">90%</div>
 </div>
-{MAP}
-<div class="hw abs" style="left:80px;right:80px;top:1250px;font-size:60px;line-height:1.1;color:var(--blue)">сложно говорить о&nbsp;своём удовольствии, когда даже слов для тела не&nbsp;хватает</div>
-<div class="abs" style="left:80px;right:80px;top:1560px;font-size:22px;color:#6B6F80">Опрос The Eve Appeal, Великобритания. Из книги Карен Герни «Mind The Gap»</div>
+<div class="abs" style="left:80px;right:80px;top:540px;font-size:44px;font-weight:700;line-height:1.25">пар в&nbsp;первый год после рождения ребёнка замечают, что с&nbsp;сексом что-то поменялось</div>
+<div class="abs" style="left:80px;right:80px;top:820px">
+ <div class="hw" style="font-size:56px;color:var(--ink);margin-bottom:22px">и&nbsp;понятно почему:</div>
+ <div style="position:relative;height:330px">
+  <div class="stk" style="left:0;top:0;background:#fff;transform:rotate(-4deg)">недосып</div>
+  <div class="stk" style="left:250px;top:10px;background:var(--lime);transform:rotate(3deg)">больше дел по&nbsp;дому</div>
+  <div class="stk" style="left:30px;top:100px;background:#fff;transform:rotate(2deg)">меньше времени вдвоём</div>
+  <div class="stk" style="left:480px;top:110px;background:var(--pink);transform:rotate(-3deg)">тело изменилось</div>
+  <div class="stk" style="left:120px;top:200px;background:#fff;transform:rotate(-2deg)">голова занята другим</div>
+ </div>
+</div>
+<div class="note" style="left:80px;right:80px;top:1220px;padding:34px 40px;border-radius:24px;transform:rotate(1deg)">
+ <div style="font-size:38px;line-height:1.35;font-weight:600">Психолог-сексолог Карен Герни называет это обычным этапом жизни пары, а&nbsp;не&nbsp;поломкой. Близость в&nbsp;этот период просто выглядит иначе.</div>
+</div>
+<div class="abs" style="left:80px;right:80px;top:1600px;font-size:22px;color:#6B6F80">Из книги Карен Герни «Mind The Gap»</div>
 """)
 
 # 4 — скоро встреча
