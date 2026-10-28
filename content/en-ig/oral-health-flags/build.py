@@ -1,8 +1,23 @@
 """EN Instagram carousel «Green flag or red flag? Tooth-care habits» -> slide-NN.html (render.mjs -> PNG 1080×1350).
 All facts come from the Miranna oral-health protocol (Cold Shower, Oct 2026); each slide names the protocol's source."""
-import pathlib
+import os, pathlib
 
 D = pathlib.Path(__file__).parent
+# LI=1 — версия для LinkedIn-документа: служебные строки и карточки уведены от краёв
+# (сверху лента LinkedIn кладёт автора, снизу — свой счётчик страниц) -> li-slide-NN.html
+LI = os.environ.get('LI') == '1'
+PFX = 'li-slide' if LI else 'slide'
+LI_CSS = '''
+.top{top:130px}.foot{bottom:175px}
+.verdict{bottom:270px !important}.verdict p{font-size:34px !important}.guess{margin-top:30px !important}.verdict{padding:40px 48px !important}
+.habit{font-size:76px !important}
+body>div[style*="top:190px"]{top:225px !important}
+body>div[style*="top:200px"]{top:220px !important}
+body>div[style*="top:150px"]{top:205px !important}
+body>div[style*="top:150px"] h1{font-size:76px !important}
+.tier{padding:12px 30px !important;margin-top:12px !important;font-size:32px !important}
+.cta{margin-top:24px !important;padding:30px 40px !important}.ct1{font-size:40px !important}
+''' if LI else ''
 
 FLAG = {
     'red':   ('#E5484D', '#FDE8E8', 'RED FLAG'),
@@ -48,7 +63,7 @@ h1{font-weight:800;letter-spacing:-.02em}
 
 def page(i, body, extra=''):
     return (f'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">'
-            f'<style>{CSS}{extra}</style></head><body>{body}</body></html>')
+            f'<style>{CSS}{extra}{LI_CSS}</style></head><body>{body}</body></html>')
 
 
 def chrome(i, swipe=True):
@@ -71,7 +86,7 @@ cover = page(1, f'''{chrome(1)}
 .pill{width:110px;height:110px;border-radius:28px;display:flex;align-items:center;justify-content:center}
 .score{margin-top:60px;background:#fff;border-radius:28px;padding:34px 40px;font-size:36px;line-height:1.35;box-shadow:0 12px 40px rgba(20,21,28,.06);border-left:12px solid var(--lime)}
 ''')
-(D / 'slide-01.html').write_text(cover)
+(D / f'{PFX}-01.html').write_text(cover)
 
 # 2…9 — привычки
 for k, (v, habit, why, src) in enumerate(HABITS, 2):
@@ -80,8 +95,8 @@ for k, (v, habit, why, src) in enumerate(HABITS, 2):
 <div style="position:absolute;left:80px;right:80px;top:190px">
   <div class="num">{k-1:02d}</div>
   <h1 class="habit">{habit}</h1>
+  <div class="guess"><span class="gq">Your guess?</span><span class="gb">🟢 green</span><span class="gb">🔴 red</span></div>
 </div>
-<div class="guess"><span class="gq">Your guess?</span><span class="gb">🟢 green</span><span class="gb">🔴 red</span></div>
 <div class="verdict" style="background:{bg}">
   <div class="vrow">{FLAG_SVG.format(w=64,h=76,c=c)}<span style="color:{c}">{label}</span></div>
   <p>{why}</p>
@@ -90,7 +105,7 @@ for k, (v, habit, why, src) in enumerate(HABITS, 2):
     extra = '''
 .num{font:700 40px 'Unbounded',sans-serif;color:var(--blue);margin-bottom:26px}
 .habit{font-size:84px;line-height:1.08}
-.guess{position:absolute;left:80px;right:80px;top:640px;display:flex;align-items:center;gap:18px}
+.guess{display:flex;align-items:center;gap:18px;margin-top:56px}
 .gq{font:600 54px 'Caveat',cursive;color:var(--blue);margin-right:8px}
 .gb{background:#fff;border:3px dashed #C9CDE0;border-radius:999px;padding:14px 28px;font-size:30px;font-weight:700;color:var(--mut)}
 .verdict{position:absolute;left:80px;right:80px;bottom:150px;border-radius:36px;padding:48px 52px}
@@ -98,7 +113,7 @@ for k, (v, habit, why, src) in enumerate(HABITS, 2):
 .verdict p{font-size:38px;line-height:1.4;margin-top:26px}
 .src{font-size:24px;color:var(--mut);margin-top:24px}
 '''
-    (D / f'slide-{k:02d}.html').write_text(page(k, body, extra))
+    (D / f'{PFX}-{k:02d}.html').write_text(page(k, body, extra))
 
 # 10 — счёт + призыв
 final = page(N, f'''{chrome(N, swipe=False)}
@@ -110,7 +125,7 @@ final = page(N, f'''{chrome(N, swipe=False)}
   <div class="cta">
     <div class="ct1">We turned 28 sources into one <span class="script" style="color:var(--lime)">simple</span> protocol</div>
     <div class="ct2">Morning, evening, cola, whitening, pregnancy, perimenopause</div>
-    <div class="tg">✈ The guide is in our Cold Shower community on Telegram · link in bio</div>
+    <div class="tg">✈ The guide is in our Cold Shower community on Telegram · {'link in the post' if LI else 'link in bio'}</div>
   </div>
 </div>''', '''
 .tier{display:flex;align-items:center;gap:30px;background:#fff;border-radius:24px;padding:18px 34px;margin-top:16px;font-size:36px;box-shadow:0 10px 30px rgba(20,21,28,.05)}
@@ -120,5 +135,5 @@ final = page(N, f'''{chrome(N, swipe=False)}
 .ct2{font-size:30px;margin-top:16px;opacity:.9}
 .tg{display:inline-block;margin-top:24px;background:#fff;color:var(--blue);border-radius:999px;padding:18px 30px;font-size:28px;font-weight:700}
 ''')
-(D / f'slide-{N:02d}.html').write_text(final)
+(D / f'{PFX}-{N:02d}.html').write_text(final)
 print('slides', N)

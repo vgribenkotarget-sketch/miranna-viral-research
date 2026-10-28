@@ -1,6 +1,6 @@
 # LinkedIn: «The all-day sip» — документ-пост по протоколу ухода за полостью рта
 
-Публикация: документ (PDF-карусель `green-flag-red-flag-teeth.pdf`, 10 слайдов 1080×1350 — те же, что в Instagram) + текст ниже.
+Публикация: документ (PDF-карусель `green-flag-red-flag-teeth.pdf`, 10 слайдов 1080×1350 из li-slide-NN.png: версия с отступами под интерфейс LinkedIn — сверху 130 px, снизу 175 px до служебных строк; «link in the post» вместо «link in bio») + текст ниже.
 Заголовок документа при загрузке: Green flag or red flag? 8 tooth-care habits
 Факты — из протокола Miranna (Cold Shower, октябрь 2026), источники в протоколе.
 

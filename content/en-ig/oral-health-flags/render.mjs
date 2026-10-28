@@ -8,7 +8,7 @@ const { chromium } = require(path.join(execFileSync('npm', ['root', '-g']).toStr
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell' });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
-for (const f of readdirSync(dir).filter(f => /^slide-\d+\.html$/.test(f)).sort()) {
+for (const f of readdirSync(dir).filter(f => new RegExp('^' + (process.env.LI === '1' ? 'li-slide' : 'slide') + '-\\d+\\.html$').test(f)).sort()) {
   await page.goto('file://' + path.join(dir, f));
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(dir, f.replace('.html', '.png')) });
