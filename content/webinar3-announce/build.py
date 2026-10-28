@@ -37,6 +37,20 @@ ICON = {
 ICON["heart"] = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14151C" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'
 ICON["map"] = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14151C" stroke-width="2.2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>'
 
+import os
+COVER_PHOTO = os.environ.get("COVER", "photo-pouf.webp")
+COVER_POS = os.environ.get("COVER_POS", "50% 40%")
+LAYOUT = os.environ.get("LAYOUT", "arch")
+SPLIT_CSS = """
+.arch{right:0 !important;top:0 !important;bottom:0 !important;width:470px !important;height:auto !important;border-radius:0 !important;border:0 !important}
+.pad{right:530px !important}
+h1{width:520px !important;font-size:88px !important}
+.sub{width:500px !important;font-size:34px !important}
+.t1{right:430px !important;top:auto !important;bottom:600px !important}
+.brand>span:last-child{display:none}
+.brand{font-size:17px !important;letter-spacing:.12em !important}
+.tag{font-size:25px !important}
+""" if LAYOUT == "split" else ""
 # 1 — обложка -------------------------------------------------------------
 C1 = page("""
 body{background:linear-gradient(170deg,#F7F3EE 0%,#F4E9F3 55%,#E9EDFB 100%)}
@@ -45,7 +59,8 @@ body{background:linear-gradient(170deg,#F7F3EE 0%,#F4E9F3 55%,#E9EDFB 100%)}
 h1{margin-top:26px;font-weight:800;font-size:98px;line-height:.98;letter-spacing:-.035em;color:var(--ink);width:820px}
 h1 em{font-style:normal;color:var(--blue)}
 .sub{margin-top:22px;width:600px;font-size:37px;line-height:1.28;font-weight:500;color:#2A2C38}
-.blob{position:absolute;right:-90px;bottom:-60px;width:640px;height:760px;border-radius:300px 300px 0 0;background:var(--pink)}
+.arch{position:absolute;right:-40px;bottom:-40px;width:560px;height:760px;border-radius:280px 280px 0 0;overflow:hidden;border:10px solid var(--pink);background:var(--pink)}
+.arch img{width:100%;height:100%;object-fit:cover;filter:brightness(1.04) saturate(1.05)}
 .ph{position:absolute;right:-190px;bottom:-260px;height:1300px}
 .left{position:absolute;left:72px;bottom:72px;width:430px;display:flex;flex-direction:column;gap:22px}
 .date{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 14px 34px rgba(20,21,28,.10)}
@@ -55,12 +70,12 @@ h1 em{font-style:normal;color:var(--blue)}
 .who b{display:block;font-size:50px;font-weight:800;line-height:1.02;letter-spacing:-.02em}
 .who span{display:block;margin-top:12px;font-size:28px;line-height:1.35;color:var(--sub)}
 .who span strong{color:var(--blue);font-weight:700}
-.t1{position:absolute;right:500px;top:640px;width:74px;height:74px;border-radius:22px;background:var(--lime);transform:rotate(14deg)}
-""", f"""
-<div class="blob"></div><img class="ph" src="cut-stand.png"><div class="t1"></div>
+.t1{position:absolute;right:470px;top:600px;width:74px;height:74px;border-radius:22px;background:var(--lime);transform:rotate(14deg)}
+""" + SPLIT_CSS, f"""
+<div class="arch"><img src="{COVER_PHOTO}" style="object-position:{COVER_POS}"></div><div class="t1"></div>
 <div class="pad">
 {brand(1)}
-<span class="pill tag" style="align-self:flex-start"><i></i>Онлайн-встреча с врачом · Вебинар 03</span>
+<span class="pill tag" style="align-self:flex-start"><i></i>{"Вебинар 03 · онлайн с врачом" if LAYOUT == "split" else "Онлайн-встреча с врачом · Вебинар 03"}</span>
 <h1>Я тебя люблю, <em>но секса не хочу</em></h1>
 <div class="sub">Как получать удовольствие от секса, когда он стал ещё одной обязанностью</div>
 </div>
