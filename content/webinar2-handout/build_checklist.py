@@ -29,6 +29,7 @@ h1{font:800 21pt/1.08 'Golos Text';letter-spacing:-.02em}
 .hero .ring{position:absolute;right:-18mm;top:-18mm;width:62mm;height:62mm;border-radius:50%;border:12mm solid rgba(255,255,255,.08)}
 .pt{padding-bottom:1mm}
 .colon{position:relative;top:-.09em}
+.age{color:var(--lime);font-size:1.25em}
 h2{display:flex;align-items:center;gap:3mm;font:800 13.4pt/1.2 'Golos Text';margin:6.5mm 0 2.8mm}
 h2 .st{flex:none;background:var(--pink);font:700 8.5pt 'Unbounded',sans-serif;padding:1.6mm 2.8mm;border-radius:8px}
 p{font-size:10.6pt;line-height:1.5;margin-bottom:2.4mm}
@@ -130,7 +131,7 @@ for i, items in enumerate(pages, 1):
     lead = next((x[1] for x in items if isinstance(x, tuple) and x[0] == "L"), "")
     body = "".join(x for x in items if isinstance(x, str))
     if i == 1:
-        TITLE1 = esc(title).replace("35+:", '35+<span class="colon">:</span>', 1)
+        TITLE1 = esc(title).replace("35+: ", '<span class="age">35+<span class="colon">:</span></span><br>', 1)
         head = (f'<div class="hero"><div class="ring"></div><span class="lbl">Чек-лист и дневник</span>'
                 f'<h1>{TITLE1}</h1><div class="lead"><img src="valeria-sq.jpg"><span>{esc(lead)}</span></div></div>')
     else:
