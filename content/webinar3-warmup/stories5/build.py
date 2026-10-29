@@ -1,5 +1,6 @@
 """Прогрев к вебинару 03, 29.10 (нативно, без даты и имени). Стиль «блокнот», как stories4.
-Источники: Frederick et al., 2018 (Arch Sex Behav 47:273–288), 52 588 взрослых США; Graham et al., 2017 (BMJ Open, Natsal-3).
+Источники: Loewenstein et al., 2015 (J Econ Behav Organ) — 64 пары, удвоить секс на 3 мес.; Muise, Schimmack, Impett, 2016 (SPPS) — 30 000+ американцев;
+Harris, Gormezano, van Anders, 2022 (Arch Sex Behav) — быт и желание, N=677+396.
 Маскировка для Instagram: латинские e/a в «сeкс», «оргaзм»."""
 import pathlib
 HERE = pathlib.Path(__file__).parent
@@ -73,89 +74,86 @@ def pedal(x, y, w, h, fill, rot, label):
             f'<div class="hw abs" style="left:{x}px;width:{w}px;top:{y+h+180}px;text-align:center;font-size:62px;transform:rotate({rot}deg)">{label}</div>')
 
 # маскировка: латинские e / a
-SEKSU, SEKSE, SEKSOLOG, ORG = "с\u0065ксу", "с\u0065ксе", "с\u0065ксолог", "орг\u0061зм"
+SEKS, SEKSOM, SEKSOLOG = "с\u0065кс", "с\u0065ксом", "с\u0065ксолог"
 
 S = {}
-# 1 — шок: разрыв в оргазмах
-def bar(label, pct, color, top, note=""):
-    w = int(660 * pct / 100)
-    return (f'<div class="abs" style="left:80px;right:80px;top:{top}px">'
-            f'<div style="font-size:36px;font-weight:700;margin-bottom:14px">{label}</div>'
-            f'<div style="position:relative;height:120px">'
-            f'<div style="position:absolute;left:0;top:0;width:{w}px;height:120px;border-radius:22px;background:{color};border:6px solid var(--ink)"></div>'
-            f'<div style="position:absolute;left:{w + 24}px;top:14px;font-family:Unbounded;font-weight:800;font-size:76px">{pct}%</div></div>{note}</div>')
-S[1] = ppage(f"""
-{LOGO}
-<div class="abs" style="left:80px;right:80px;top:320px">
- <h1 style="font-size:84px">Кто чаще испытывает {ORG} во&nbsp;время близости?</h1>
+# 1 — ШОК: удвоили секс — захотелось меньше (тёмный фон, крупно)
+S[1] = page(f"""
+<div class="brand"><img src="logo.png"><span>MIRANNA</span></div>
+<div class="abs" style="left:80px;right:80px;top:330px">
+ <div class="hand" style="font-size:62px;color:var(--lime)">эксперимент, 2015</div>
+ <h1 style="font-size:90px;margin-top:14px">Супружеским парам велели заниматься {SEKSOM} в&nbsp;2&nbsp;раза чаще</h1>
 </div>
-{bar("мужчины-гетеро", 95, "#fff", 640)}
-{bar("женщины-лесбиянки", 86, "var(--lime)", 880)}
-{bar("женщины-гетеро", 65, "var(--pink)", 1120)}
-{circle(300, 150, "#3D6AE8", 8, "", "left:500px;top:1162px")}
-<div class="hw abs" style="left:80px;right:80px;top:1400px;font-size:70px;line-height:1.05;color:var(--blue);transform:rotate(-1.5deg)">значит, дело не&nbsp;в&nbsp;«женской физиологии»</div>
-<div class="abs" style="left:80px;right:80px;top:1610px;font-size:34px;font-weight:800">А&nbsp;в&nbsp;чём тогда? →</div>
-<div class="abs" style="left:80px;right:80px;top:1760px;font-size:22px;color:#6B6F80">Доля тех, у&nbsp;кого {ORG} «обычно или всегда». Frederick et&nbsp;al., 2018, 52&nbsp;588 взрослых, США</div>
-""")
+<div class="abs" style="left:80px;top:900px;font-family:Unbounded;font-weight:800;font-size:210px;line-height:1;color:var(--lime)">×2</div>
+<svg class="abs" style="left:560px;top:880px" width="380" height="300" viewBox="0 0 380 300" fill="none">
+ <path d="M20 40 C120 40 170 120 210 170 S300 250 330 250" stroke="#FDB8F6" stroke-width="16" stroke-linecap="round"/>
+ <path d="M280 200 L340 255 L262 270" stroke="#FDB8F6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="abs" style="left:80px;right:80px;top:1230px">
+ <div style="font-size:52px;font-weight:800;line-height:1.15">Через 3&nbsp;месяца им стало <span style="background:var(--pink);color:var(--ink);padding:0 10px">хотеться меньше</span>.</div>
+ <div style="font-size:40px;line-height:1.3;margin-top:24px;color:#D6E2FC">И&nbsp;{SEKS} стал нравиться меньше, а&nbsp;счастья не&nbsp;прибавилось.</div>
+</div>
+<div class="abs" style="left:80px;right:80px;top:1660px;font-size:36px;font-weight:800">Почему так? →</div>
+<div class="abs" style="left:80px;right:80px;top:1780px;font-size:22px;color:#8E93A6">Loewenstein et&nbsp;al., 2015: 64 пары, 35–65 лет, США</div>
+""", "dark")
 
-# 2 — что отличало тех, у кого чаще
+# 2 — объяснение
 S[2] = ppage(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:320px">
- <h1 style="font-size:80px">Женщины, у&nbsp;которых {ORG} бывает чаще, отмечали:</h1>
+<div class="abs" style="left:80px;right:80px;top:330px">
+ <h1 style="font-size:86px">Когда {SEKS} становится заданием, его хочется меньше</h1>
 </div>
-<div class="abs" style="left:80px;right:80px;top:700px;height:560px">
- <div class="stk" style="left:0;top:0;background:#fff;transform:rotate(-3deg);font-size:38px">близость длится дольше</div>
- <div class="stk" style="left:380px;top:110px;background:var(--lime);transform:rotate(3deg);font-size:38px">больше ласк</div>
- <div class="stk" style="left:20px;top:220px;background:#fff;transform:rotate(2deg);font-size:38px">просят о&nbsp;том, чего хочется</div>
- <div class="stk" style="left:300px;top:330px;background:var(--pink);transform:rotate(-2deg);font-size:38px">пробуют новое</div>
- <div class="stk" style="left:0;top:440px;background:#fff;transform:rotate(-1deg);font-size:38px">говорят о&nbsp;любви во&nbsp;время близости</div>
+<div class="note" style="left:80px;right:80px;top:760px;padding:40px 44px;border-radius:24px;transform:rotate(-1deg)">
+ <div style="font-size:40px;line-height:1.35;font-weight:600">Исследователи объяснили это просто: пары занимались {SEKSOM} не&nbsp;потому, что захотели, а&nbsp;потому, что «так надо».</div>
 </div>
-<div class="note" style="left:80px;right:80px;top:1320px;padding:34px 40px;border-radius:24px;transform:rotate(-1deg)">
- <div class="hw" style="font-size:64px;line-height:1.05;color:var(--blue)">не&nbsp;«повезло с&nbsp;телом», а&nbsp;условия и&nbsp;разговор</div>
+<div class="abs" style="left:80px;right:80px;top:1130px;height:300px">
+ <div class="stk" style="left:0;top:0;background:#fff;transform:rotate(-3deg);font-size:38px">«надо, а&nbsp;то обидится»</div>
+ <div class="stk" style="left:300px;top:100px;background:var(--pink);transform:rotate(3deg);font-size:38px">«давно не&nbsp;было»</div>
+ <div class="stk" style="left:30px;top:200px;background:#fff;transform:rotate(2deg);font-size:38px">«по&nbsp;расписанию»</div>
 </div>
-<div class="abs" style="left:80px;right:80px;top:1760px;font-size:22px;color:#6B6F80">Frederick et&nbsp;al., 2018</div>
+<div class="hw abs" style="left:80px;right:80px;top:1470px;font-size:66px;line-height:1.05;color:var(--blue);transform:rotate(-1.5deg)">ощущение «надо» — сильный тормоз</div>
+<div class="abs" style="left:80px;right:80px;top:1780px;font-size:22px;color:#6B6F80">Loewenstein et&nbsp;al., 2015</div>
 """)
 
-# 3 — с чем связана потеря интереса
-def row(t, top, bg="#fff", rot=0):
-    return f'<div class="note" style="left:80px;right:80px;top:{top}px;padding:26px 34px;border-radius:20px;background:{bg};transform:rotate({rot}deg);font-size:38px;font-weight:700;line-height:1.25">{t}</div>'
+# 3 — быт и «ещё один ребёнок»
 S[3] = ppage(f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:320px">
- <div style="font-family:Unbounded;font-weight:800;font-size:150px;line-height:1">1&nbsp;из&nbsp;3</div>
- <div style="font-size:42px;font-weight:700;line-height:1.25;margin-top:20px">женщин хотя бы 3&nbsp;месяца в&nbsp;году не&nbsp;чувствуют интереса к&nbsp;{SEKSU}</div>
+<div class="abs" style="left:80px;right:80px;top:330px">
+ <h1 style="font-size:84px">Чем больше быта на&nbsp;женщине, тем меньше она хочет партнёра</h1>
 </div>
-<div class="hw abs" style="left:80px;right:80px;top:760px;font-size:58px;color:var(--blue)">и&nbsp;сильнее всего это связано с&nbsp;тем, что происходит в&nbsp;паре:</div>
-{row("у&nbsp;партнёров разный уровень интереса к&nbsp;" + SEKSU, 900, "var(--lime)", -1)}
-{row("разные предпочтения в&nbsp;близости", 1060, "#fff", 1)}
-{row("трудно говорить о&nbsp;" + SEKSE, 1220, "var(--pink)", -1)}
-{row("нет эмоциональной близости", 1380, "#fff", 1)}
-<div class="abs" style="left:80px;right:80px;top:1760px;font-size:22px;color:#6B6F80">Graham et&nbsp;al., 2017, Natsal-3: 6&nbsp;669 женщин, Великобритания</div>
+<div class="note" style="left:80px;right:80px;top:820px;padding:40px 44px;border-radius:24px;transform:rotate(1deg);background:var(--lime)">
+ <div class="tape" style="left:50px;top:-24px;transform:rotate(-7deg)"></div>
+ <div style="font-size:40px;line-height:1.35;font-weight:700">Ключевое звено — ощущение, что партнёр стал «ещё одним ребёнком», о&nbsp;котором надо заботиться.</div>
+</div>
+<div class="hw abs" style="left:80px;right:80px;top:1220px;font-size:62px;line-height:1.08;color:var(--blue);transform:rotate(-1deg)">трудно хотеть того, за&nbsp;кем убираешь носки</div>
+<div class="abs" style="left:80px;right:80px;top:1780px;font-size:22px;color:#6B6F80">Harris, Gormezano, van&nbsp;Anders, 2022: два исследования, 1&nbsp;073 женщины с&nbsp;детьми</div>
 """)
 
-# 4 — опрос
+# 4 — квиз про «норму»
 S[4] = ppage(f"""
 {LOGO}
-<div class="note" style="left:90px;right:90px;top:520px;padding:64px 54px;border-radius:10px;transform:rotate(-1.5deg)">
+<div class="note" style="left:90px;right:90px;top:460px;padding:60px 54px;border-radius:10px;transform:rotate(-1.5deg)">
  <div class="tape" style="left:70px;top:-24px;transform:rotate(-7deg)"></div>
- <h1 style="font-size:86px">Легко сказать партнёру, что вам нравится?</h1>
- <div class="hw" style="font-size:56px;color:var(--blue);margin-top:24px">честно, анонимно ↓</div>
+ <h1 style="font-size:80px">Сколько раз в&nbsp;неделю — «норма» для пары?</h1>
+ <div class="hw" style="font-size:54px;color:var(--blue);margin-top:20px">угадайте ↓ ответ в&nbsp;следующей</div>
 </div>
-<div class="abs" style="left:90px;right:90px;top:1080px;height:330px;border:5px dashed rgba(20,21,28,.25);border-radius:30px;display:grid;place-items:center;font-size:28px;color:#9AA0B0">место для стикера-опроса</div>
+<div class="abs" style="left:90px;right:90px;top:1040px;height:420px;border:5px dashed rgba(20,21,28,.25);border-radius:30px;display:grid;place-items:center;font-size:28px;color:#9AA0B0">место для стикера-викторины</div>
 """)
 
-# 5 — намёк на встречу
+# 5 — ответ + намёк на встречу
 S[5] = ppage(f"""
 {LOGO}
-<div class="note" style="left:90px;right:90px;top:460px;padding:70px 56px 60px;border-radius:8px;transform:rotate(1.5deg);background:var(--lime)">
- <div class="tape" style="left:60px;top:-24px;transform:rotate(-8deg)"></div>
- <div class="tape" style="right:60px;top:-24px;transform:rotate(7deg)"></div>
- <div class="hw" style="font-size:66px">скоро в&nbsp;клубе</div>
- <h1 style="font-size:88px;margin-top:10px">Разберём это с&nbsp;врачом-{SEKSOLOG}ом</h1>
- <div style="font-size:40px;line-height:1.32;font-weight:500;margin-top:30px">Почему уходит интерес к&nbsp;{SEKSU}, как устроены удовольствие и&nbsp;{ORG} и&nbsp;как говорить об&nbsp;этом с&nbsp;партнёром.</div>
+<div class="abs" style="left:80px;right:80px;top:330px">
+ <div class="hw" style="font-size:62px;color:var(--blue)">ответ:</div>
+ <h1 style="font-size:96px;margin-top:6px">Нормы нет</h1>
+ <div style="font-size:38px;line-height:1.35;margin-top:24px;font-weight:500">В&nbsp;исследовании 30&nbsp;000+ американцев пары счастливее, когда {SEKS} есть примерно раз в&nbsp;неделю. Но&nbsp;чаще — уже не&nbsp;счастливее. Важнее, нравится ли вам тот {SEKS}, который есть.</div>
 </div>
-<div class="hw abs" style="left:110px;right:90px;top:1330px;font-size:64px;color:var(--blue);transform:rotate(-2deg)">подробности совсем скоро — не&nbsp;пропустите 🔔</div>
+<div class="note" style="left:90px;right:90px;top:1060px;padding:56px 50px 50px;border-radius:8px;transform:rotate(1.5deg);background:var(--lime)">
+ <div class="tape" style="left:60px;top:-24px;transform:rotate(-8deg)"></div>
+ <div class="hw" style="font-size:60px">скоро в&nbsp;клубе</div>
+ <div style="font-weight:800;font-size:64px;line-height:1.05;margin-top:8px">Разберём с&nbsp;врачом-{SEKSOLOG}ом, как убрать из&nbsp;близости «надо»</div>
+</div>
+<div class="abs" style="left:80px;right:80px;top:1780px;font-size:22px;color:#6B6F80">Muise, Schimmack, Impett, 2016; в&nbsp;DSM-5 нет нормы частоты</div>
 """)
 
 for n, k in enumerate(sorted(S), 1):
