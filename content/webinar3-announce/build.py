@@ -78,8 +78,8 @@ h1 em{font-style:normal;color:var(--blue)}
 <div class="pad">
 {brand(1)}
 <span class="pill tag" style="align-self:flex-start"><i></i>{"Вебинар 03 · онлайн с врачом" if LAYOUT == "split" else "Онлайн-встреча с врачом · Вебинар 03"}</span>
-<h1>Я тебя люблю, <em>но сeкса не хочу</em></h1>
-<div class="sub">Как получать удовольствие от близости, когда она стала ещё одной обязанностью</div>
+<h1>Любовь есть,<br><em>а&nbsp;желания нет</em></h1>
+<div class="sub">Почему пропадает интерес к&nbsp;сeксу в&nbsp;долгих отношениях и&nbsp;как его вернуть</div>
 </div>
 <div class="left">
 <div class="who"><b>Ангелина<br>Прыткова</b><span><strong>Врач-сeксолог</strong>, специалист по тазовому дну клиники «Наше время»</span></div>
