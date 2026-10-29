@@ -1,4 +1,4 @@
-"""Короткий анонс вебинара 03 для Telegram-канала Ангелины (t.me/dr_pangy): 4 карточки 1080x1350.
+"""Короткий анонс вебинара 03 для Telegram-канала Ангелины (t.me/dr_pangy): 5 карточек 1080x1350.
 Стили и иконки — из ../build.py. Без маскировки (Telegram). Рендер: sh render.sh"""
 import pathlib, re
 HERE = pathlib.Path(__file__).parent
@@ -6,7 +6,7 @@ SRC = (HERE.parent / "build.py").read_text()
 ns = {"__file__": str(HERE.parent / "build.py")}
 exec(SRC.split("# 1 — обложка")[0], ns)          # page, brand, ICON, FONTS, BASE, COVER_*
 page, ICON = ns["page"], ns["ICON"]
-T = 4
+T = 5
 
 def brand(n, color="var(--blue)", sep="var(--ink)"):
     return ns["brand"](n, color, sep).replace(f"{n}/8", f"{n}/{T}")
@@ -16,35 +16,7 @@ c1 = (HERE.parent / "card-1-final.html").read_text()
 c1 = c1.replace("сeкса", "секса").replace("сeксу", "сексу").replace("сeксолог", "сексолог").replace("1/8", f"1/{T}")
 c1 = c1.replace('src="', 'src="../').replace("url(fonts/", "url(../fonts/")
 
-# 2 — боль с приёма --------------------------------------------------------
-C2 = page("""
-body{background:var(--ink);color:#fff}
-.q{margin-top:70px;font-family:'Caveat',cursive;font-weight:600;font-size:96px;line-height:1;color:var(--pink)}
-.lead{margin-top:28px;font-size:36px;line-height:1.35;color:#C9CCDA;width:860px}
-.list{margin-top:44px;display:flex;flex-direction:column;gap:18px}
-.it{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.07);border-radius:24px;padding:22px 28px;font-size:38px;font-weight:600}
-.it b{font:800 32px 'Unbounded',sans-serif;color:var(--lime);width:40px}
-.it span{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:4px}
-.stamp{margin-top:40px;align-self:flex-start;background:var(--lime);color:var(--ink);font-weight:800;font-size:46px;padding:18px 34px;border-radius:20px;transform:rotate(-2deg)}
-.who{margin-top:auto;display:flex;align-items:center;gap:20px;font-size:28px;color:#C9CCDA}
-.who img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--pink)}
-.who b{color:#fff;display:block;font-size:30px}
-""", f"""
-<div class="pad">
-{brand(2, "#fff", "var(--lime)")}
-<div class="q">«Я его люблю.<br>Но секса не хочу»</div>
-<div class="lead">Так часто начинают разговор на приёме. А следом звучит одно из трёх:</div>
-<div class="list">
- <div class="it"><b>1</b><span>«Наверное, я просто холодная»</span></div>
- <div class="it"><b>2</b><span>«Видимо, разлюбила»</span></div>
- <div class="it"><b>3</b><span>«Надо себя заставлять, а то он уйдёт»</span></div>
-</div>
-<div class="stamp">Ни одно из этого не диагноз</div>
-<div class="who"><img src="../photo-pouf.webp"><div><b>Ангелина Прыткова</b>врач-сексолог</div></div>
-</div>
-""")
-
-# 3 — программа + бонус ----------------------------------------------------
+# 2 — программа ----------------------------------------------------
 ITEMS = [
  ("Почему пропадает желание", "и где ваш тормоз: в теле, в голове или в сценарии пары"),
  ("Возбуждение и удовольствие", "как устроены и почему одного проникновения часто мало"),
@@ -68,21 +40,30 @@ h2 em{font-style:normal;color:var(--blue)}
 .b b{display:block;font-size:30px;font-weight:800;margin-bottom:4px}
 """, f"""
 <div class="pad">
-{brand(3)}
+{brand(2)}
 <h2>Что разберём<br><em>на встрече</em></h2>
 <div class="list">{rows}</div>
 <div class="bonus">
- <div class="b" style="background:var(--lime)"><b>🎁 Чек-лист</b>«Моя карта удовольствия» остаётся у вас</div>
- <div class="b" style="background:var(--blue);color:#fff"><b>Ваши вопросы</b>в конце встречи, можно анонимно</div>
+ <div class="b" style="background:var(--blue);color:#fff"><b>Ваши вопросы</b>в конце встречи — можно анонимно в чат</div>
 </div>
 </div>
 """)
 
-# 4 — как попасть (card-8-tg) ---------------------------------------------
-c4 = (HERE.parent / "card-8-tg.html").read_text().replace("8/8", f"4/{T}")
-c4 = c4.replace('src="', 'src="../').replace("url(fonts/", "url(../fonts/")
+# 3 — с чем уйдёте, 4 — бонус: карточки 5 и 6 основной карусели -----------
+def reuse(name, n, repl=()):
+    h = (HERE.parent / name).read_text()
+    h = re.sub(r"\d/8", f"{n}/{T}", h, count=1)
+    for a, b in repl:
+        assert a in h, a
+        h = h.replace(a, b)
+    return h.replace('src="', 'src="../').replace("url(fonts/", "url(../fonts/").replace("url(photo", "url(../photo")
+c3 = reuse("card-5.html", 3, [("Как устроены возбуждение и удовольствие", "Как устроены возбуждение, удовольствие и оргазм")])
+c4 = reuse("card-6.html", 4, [('<h2>Чек-лист <em>«Моя карта удовольствия»</em></h2>',
+     '<h2>Чек-лист <em>«Моя карта удовольствия»</em></h2><div style="margin-top:22px;font-size:36px;line-height:1.32;font-weight:500;width:860px">Что включает именно вас, что тормозит и чего не хватает близости</div>')])
 
-for i, h in enumerate([c1, C2.replace("url(fonts/", "url(../fonts/").replace('src="logo.png"', 'src="../logo.png"'),
-                       C3.replace("url(fonts/", "url(../fonts/").replace('src="logo.png"', 'src="../logo.png"'), c4], 1):
+# 5 — как попасть (card-8-tg) ---------------------------------------------
+c5 = reuse("card-8-tg.html", 5)
+
+for i, h in enumerate([c1, C3.replace("url(fonts/", "url(../fonts/").replace('src="logo.png"', 'src="../logo.png"'), c3, c4, c5], 1):
     (HERE / f"card-{i}.html").write_text(h)
 print("ok")

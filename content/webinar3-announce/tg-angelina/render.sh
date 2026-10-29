@@ -1,8 +1,8 @@
 #!/bin/sh
-# 4 карточки для канала Ангелины (1080x1350)
+# 5 карточек для канала Ангелины (1080x1350)
 cd "$(dirname "$0")"
 python3 build.py
-for i in 1 2 3 4; do
+for i in 1 2 3 4 5; do
   /opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell --no-sandbox --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1350 --virtual-time-budget=3000 --screenshot="$PWD/card-$i.png" "file://$PWD/card-$i.html" 2>/dev/null
 done
 ls card-*.png
