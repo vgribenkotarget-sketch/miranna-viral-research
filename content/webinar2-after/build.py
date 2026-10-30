@@ -1,5 +1,5 @@
-"""Сторис после вебинара 02 (30.10): спасибо Валерии, главный инсайт, ваши вопросы, «не страшно», запись.
-1080x1920, стиль stories8. Скриншоты — из Zoom 29.10 (участница в чате обезличена). node render.mjs"""
+"""Сторис после вебинара 02 (30.10): спасибо Валерии, инсайт, ваши вопросы (перефразированы), запись.
+1080x1920, стиль stories8. Скриншоты Zoom 29.10 целиком, с плитками участников; чат обрезан (вопросы анонимные). node render.mjs"""
 import pathlib
 HERE = pathlib.Path(__file__).parent
 src = (HERE.parent / "webinar2-announce/stories8/build.py").read_text().split("# ── рисованные")[0]
@@ -17,54 +17,45 @@ S = {}
 S[1] = page(EXTRA + f"""
 {LOGO}
 <div class="abs" style="left:80px;right:80px;top:330px">
- <div class="hand" style="font-size:68px;color:var(--blue)">вчера, встреча №02</div>
- <h1 style="font-size:88px;margin-top:8px">Перименопауза: что стоит знать уже в&nbsp;35</h1>
+ <div style="font-size:54px;font-weight:800;line-height:1.2">Спасибо, Валерия, за&nbsp;честный и&nbsp;бережный разговор 💙</div>
+ <div class="sub" style="margin-top:24px;font-size:40px">Вчера прошёл второй вебинар нашего Биохакинг-клуба — говорили о&nbsp;перименопаузе.</div>
 </div>
-<div class="shot" style="left:80px;right:80px;top:760px;transform:rotate(-1.5deg)"><img src="slide-cases.png"></div>
-<div class="abs" style="left:80px;right:80px;top:1340px;font-size:46px;font-weight:800;line-height:1.2">Спасибо, Валерия, за честный и&nbsp;бережный разговор 💙</div>
-<div class="tagbox" style="left:80px;width:520px;top:1500px;height:130px">отметка @Валерии</div>
+<div class="shot" style="left:70px;width:780px;top:720px;transform:rotate(-1.5deg)"><img src="zoom-cases.png"></div>
+<div class="shot" style="right:70px;width:780px;top:1230px;transform:rotate(1.5deg)"><img src="zoom-sleep.png"></div>
 """, "soft")
 
 S[2] = page(EXTRA + f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:330px">
- <div class="chip" style="background:var(--lime)">главный инсайт вечера</div>
- <h1 style="font-size:96px;margin-top:34px">Гормональная терапия — не&nbsp;для&nbsp;всех</h1>
- <div class="sub" style="margin-top:30px">И&nbsp;это не&nbsp;приговор. Есть другие варианты помощи, и&nbsp;Валерия разобрала, какие и&nbsp;кому они подходят.</div>
+<div class="abs" style="left:80px;right:80px;top:380px">
+ <div style="font-size:58px;font-weight:800;line-height:1.2">Наверное, главный инсайт вечера:</div>
+ <div style="font-size:46px;line-height:1.35;margin-top:30px">гормональная терапия нужна не&nbsp;всем подряд. Есть и&nbsp;другие способы помочь себе.</div>
+ <div style="font-size:46px;line-height:1.35;margin-top:30px">И&nbsp;сам переход теперь кажется не&nbsp;таким страшным, как раньше. Да, он неизбежен. Но&nbsp;к&nbsp;нему можно подготовиться и&nbsp;найти то, что подойдёт именно вам 🤍</div>
 </div>
-<div class="shot" style="left:120px;right:60px;top:1150px;transform:rotate(1.5deg)"><img src="slide-sleep.png"></div>
-<div class="abs" style="left:80px;right:80px;top:1800px;font-size:22px;color:#6B6F80">Решение о&nbsp;терапии — только вместе с&nbsp;врачом</div>
 """, "soft")
 
-S[3] = page(EXTRA + f"""
+QS = ["Мне 29. Стоит ли уже думать о&nbsp;перименопаузе?",
+      "Что такое когнитивно-поведенческая терапия?",
+      "Чем ЗГТ отличается от&nbsp;МГТ?",
+      "Мне 50. Нужно ли переходить с&nbsp;КОК на&nbsp;гормональную терапию — и&nbsp;как?"]
+qs = "".join(f'<div class="q" style="transform:rotate({r}deg);align-self:{a}">{q}</div>' for q, r, a in zip(QS, (-1.5, 1.2, -1, 1.5), ("flex-start", "flex-end", "flex-start", "flex-end")))
+S[3] = page(EXTRA + """<style>.qs{position:absolute;left:80px;right:80px;top:640px;display:flex;flex-direction:column;gap:30px}
+.q{max-width:840px;background:#fff;color:var(--ink);border-radius:30px;padding:30px 36px;font-size:42px;line-height:1.25;font-weight:700;box-shadow:0 16px 36px rgba(0,0,0,.25)}
+.q:nth-child(even){background:var(--lime)}</style>""" + f"""
 {LOGO}
-<div class="abs" style="left:80px;right:80px;top:330px">
- <h1 style="font-size:88px">Вы задали столько вопросов 🙌</h1>
- <div class="sub" style="margin-top:24px;color:#C9CCDA">Вот один из&nbsp;них — кажется, он про многих:</div>
+<div class="abs" style="left:80px;right:80px;top:340px">
+ <div style="font-size:64px;font-weight:800;line-height:1.1">Вы задали столько вопросов 🙌</div>
+ <div class="sub" style="margin-top:20px;font-size:38px;color:#C9CCDA">И&nbsp;они были очень разные:</div>
 </div>
-<div class="bub abs" style="left:80px;right:110px;top:760px">«Мне пока 29, но я&nbsp;уже тревожусь насчёт перименопаузы. Детей ещё не&nbsp;планирую, возможно ближе к&nbsp;38. А&nbsp;у&nbsp;мамы перименопауза началась в&nbsp;45. Надо ли думать и&nbsp;планировать всё заранее?»</div>
-<div class="hand abs" style="left:80px;right:80px;top:1440px;font-size:66px;line-height:1.05;color:var(--lime);transform:rotate(-1.5deg)">думать заранее — нормально. бояться — не&nbsp;обязательно</div>
+<div class="qs">{qs}</div>
 """, "dark")
 
 S[4] = page(EXTRA + f"""
 {LOGO}
 <div class="abs" style="left:80px;right:80px;top:420px">
- <h1 style="font-size:100px">Перименопауза — не&nbsp;обрыв, а&nbsp;этап</h1>
- <div class="sub" style="margin-top:40px">К&nbsp;нему можно подготовиться: понимать, что происходит с&nbsp;телом, знать, какие вопросы задать врачу, и&nbsp;выбирать помощь под себя.</div>
+ <div style="font-size:56px;font-weight:800;line-height:1.25">Если вы не&nbsp;смогли быть на&nbsp;встрече или не&nbsp;успели —</div>
+ <div style="font-size:48px;line-height:1.35;margin-top:30px">запись скоро появится на&nbsp;нашем сайте. Её&nbsp;можно будет купить 🙌</div>
 </div>
-<div class="card abs" style="left:80px;right:80px;top:1250px;background:var(--lime);transform:rotate(-1deg)">
- <div class="hand" style="font-size:70px;line-height:1.05">и&nbsp;тогда он&nbsp;перестаёт пугать 💛</div>
-</div>
-""", "soft")
-
-S[5] = page(EXTRA + f"""
-{LOGO}
-<div class="abs" style="left:80px;right:80px;top:380px">
- <div class="hand" style="font-size:70px;color:var(--lime)">не&nbsp;успели?</div>
- <h1 style="font-size:96px;margin-top:10px">Запись встречи скоро будет на&nbsp;сайте</h1>
- <div class="sub" style="margin-top:34px">Её можно будет купить и&nbsp;посмотреть в&nbsp;удобное время. Очень рекомендуем — особенно если вам 35+ или вы&nbsp;думаете о&nbsp;будущем заранее.</div>
-</div>
-<div class="tagbox" style="left:80px;right:80px;top:1300px;height:170px;border-color:rgba(255,255,255,.5);color:#E3E9FF">стикер-ссылка на&nbsp;страницу встречи</div>
+<div class="tagbox" style="left:80px;right:80px;top:1150px;height:170px;border-color:rgba(255,255,255,.5);color:#E3E9FF">стикер-ссылка на&nbsp;страницу встречи</div>
 """, "blue")
 
 for n, h in S.items():
