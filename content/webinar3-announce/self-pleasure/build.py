@@ -7,7 +7,7 @@ exec((HERE.parent / "build.py").read_text().split("# 1 — обложка")[0], 
 page, ICON = ns["page"], ns["ICON"]
 
 def card(org):
-    brand = ns["brand"](0).replace('<span style="opacity:.7">0/8</span>', '')
+    brand = ns["brand"](0)
     qs = [f"«{org.capitalize()} получается только одной, а&nbsp;с&nbsp;партнёром&nbsp;— нет»",
           "«Только в&nbsp;одной позе. Можно это переучить?»",
           "«Стыдно себя трогать — так воспитали»",
