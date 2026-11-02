@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset='utf-8'><style>*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1204px;background:#fff;overflow:hidden}
+body{position:relative;font-family:'Liberation Sans',Arial,sans-serif}
+.top{position:absolute;left:0;top:0;width:1080px;height:604px}
+.bot{position:absolute;left:0;top:614px;width:1080px;height:590px}
+.p{position:absolute;top:0;height:604px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:26px 22px 30px}
+.l{left:0;width:538px} .r{left:544px;width:536px}
+.lbl{font-weight:700;font-size:60px;line-height:1;text-transform:uppercase;color:#fff;letter-spacing:.01em;
+ -webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,.35)}
+.sub{font-size:46px;line-height:1.14;color:#fff;
+ text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 0 8px rgba(0,0,0,.8)}
+</style></head><body><img class='top' src='../src/top-row-clean.png'><img class='bot' src='../src/bottom-row.png'><div class='p l'><div class='lbl'>Я</div><div class='sub'>Ты правда защитишь меня от всех болезней?</div></div><div class='p r'><div class='lbl'>Мультивитамины</div><div class='sub'>Зачем мне тебя обманывать?</div></div><script>document.querySelectorAll('.lbl').forEach(e=>{let f=60;e.style.maxWidth='100%';while((e.scrollWidth>e.parentNode.clientWidth-44||e.offsetHeight>130)&&f>30){f-=2;e.style.fontSize=f+'px'}})</script></body></html>
