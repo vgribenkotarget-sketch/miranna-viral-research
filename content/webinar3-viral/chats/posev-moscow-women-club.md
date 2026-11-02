@@ -1,7 +1,7 @@
 # Посев в Telegram: «Женский Клуб Подружек Москва» (t.me/moscow_women_club, 26,3 тыс. подписчиков)
 
 Канал: девичники, фотосессии, туры, тон «подружки», эмодзи, обращение на «ты»/«подружки».
-Формат: обложка анонса (webinar3-announce/sets/tg/w03-tg-01) или альбом карточек sets/tg + текст. В Telegram слова не маскируем.
+Формат: одна картинка + весь текст одним постом (у админа Premium). Картинка: webinar3-announce/posev/w03-posev-oblozhka.png. В Telegram слова не маскируем.
 Ссылка вшивается в «Записаться на встречу» (все метки одинаковые, как в посевах вебинара 02):
 https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=tg_posev_moscow_women_club&utm_medium=tg_posev_moscow_women_club&utm_campaign=tg_posev_moscow_women_club&utm_content=tg_posev_moscow_women_club
 
