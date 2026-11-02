@@ -30,4 +30,4 @@ https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=tg_posev_moscow_wome
 
 👉 [Записаться на встречу](https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=tg_posev_moscow_women_club&utm_medium=tg_posev_moscow_women_club&utm_campaign=tg_posev_moscow_women_club&utm_content=tg_posev_moscow_women_club)
 
-❄️ А ещё у Miranna есть бесплатное сообщество «Холодный душ» в Telegram: разбираем свежие исследования о женском здоровье простым языком, участницы обсуждают их и делятся опытом. [Вступайте здесь](https://t.me/holoddush)
+❄️ А ещё у Miranna есть бесплатное сообщество «Холодный душ»: там простым языком разбирают свежие исследования о женском здоровье, а участницы обсуждают их и делятся опытом. [Вступить можно здесь](https://t.me/holoddush)
