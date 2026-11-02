@@ -3,7 +3,7 @@
 Канал: девичники, фотосессии, туры, тон «подружки», эмодзи, обращение на «ты»/«подружки».
 Формат: обложка анонса (webinar3-announce/sets/tg/w03-tg-01) или альбом карточек sets/tg + текст. В Telegram слова не маскируем.
 Ссылка вшивается в «Записаться на встречу»:
-https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=telegram&utm_medium=posev&utm_campaign=webinar03_desire&utm_content=moscow_women_club
+https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=telegram&utm_campaign=miranna&utm_medium=moscow_women_club
 
 ---
 
@@ -28,4 +28,4 @@ https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=telegram&utm_medium=
 
 Без «надо стараться ради мужа» и советов купить красивое бельё. 40 минут разбора и ответы на вопросы — их можно задать анонимно. Запись остаётся у тебя.
 
-👉 [Записаться на встречу](https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=telegram&utm_medium=posev&utm_campaign=webinar03_desire&utm_content=moscow_women_club)
+👉 [Записаться на встречу](https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=telegram&utm_campaign=miranna&utm_medium=moscow_women_club)
