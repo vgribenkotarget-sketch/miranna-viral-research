@@ -30,23 +30,20 @@ td.v{{text-align:right;font-weight:500}}
 """
 def page(body):
     return f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{body}</body></html>"
-HD = '<div class="hd"><div class="t">ЛАБОРАТОРИЯ: ИНСТИТУТ ВЕЙЦМАНА<br>ОПУБЛИКОВАНО: NATURE MEDICINE<br>ДАТА: 12.10.2026</div><img src="logo.png"></div>'
+HD = '<div style="display:flex;justify-content:flex-end"><img src="logo.png" style="width:58px;height:58px;border-radius:14px"></div>'
 FOOT = '<div class="foot">Источник: Nature Medicine, 12.10.2026 · пересказ Miranna</div>'
 S = {}
 S[1] = page(f"""<div class="sheet">{HD}
- <div class="title">РЕЗУЛЬТАТЫ ИССЛЕДОВАНИЯ</div>
- <table>
-  <tr><td>Участницы</td><td class="v">1 000 000+</td></tr>
-  <tr><td>Анализов изучено</td><td class="v">300 000 000+</td></tr>
-  <tr><td>Страны</td><td class="v">США, Израиль</td></tr>
-  <tr><td>Вопрос</td><td class="v">что с телом<br>в менопаузу?</td></tr>
+ <div class="big" style="font-size:118px;margin-top:40px">Менопауза —<br>не плавный спуск,</div>
+ <div class="big" style="font-size:118px;margin-top:14px"><span class="ymark">а скачок</span></div>
+ <div style="margin-top:50px;font-size:40px;line-height:1.35;font-weight:500">Так показало новое исследование в журнале Nature Medicine</div>
+ <table style="margin-top:40px">
+  <tr><td>Женщин</td><td class="v">1 000 000+</td></tr>
+  <tr><td>Анализов</td><td class="v">300 000 000+</td></tr>
  </table>
- <div class="title" style="margin-top:56px">ЗАКЛЮЧЕНИЕ:</div>
- <div class="big" style="font-size:92px;margin-top:22px">Это не плавный спуск.</div>
- <div class="big" style="font-size:92px;margin-top:10px"><span class="ymark">Это скачок.</span></div>
- <div class="hand" style="font-size:64px;margin-top:60px;transform:rotate(-3deg)">листай, объясняю →</div>
+ <div class="hand" style="font-size:66px;margin-top:70px;transform:rotate(-3deg)">листай, объясняю →</div>
  {FOOT}</div>
-<div class="circle" style="left:610px;top:540px;width:400px;height:130px"></div>""")
+<div class="circle" style="left:620px;top:1060px;width:390px;height:120px"></div>""")
 CHART = f"""<svg width="860" height="520" viewBox="0 0 860 520" style="display:block;margin-top:24px;overflow:visible">
  <defs><pattern id="mm" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(61,106,232,.18)" stroke-width="1.2"/></pattern></defs>
  <rect x="0" y="0" width="860" height="440" fill="url(#mm)"/>
@@ -81,14 +78,11 @@ S[3] = page(f"""<div class="sheet">{HD}
 <div class="circle" style="left:80px;top:470px;width:420px;height:210px"></div>
 <div class="note" style="left:470px;top:1390px;width:500px;transform:rotate(3deg)">У мужчин того же возраста — <u>без скачка</u>. Значит, дело в менопаузе, а не просто в возрасте</div>""")
 S[4] = page(f"""<div class="sheet">{HD}
- <div class="title">ВАЖНОЕ</div>
- <div class="big" style="font-size:230px;margin-top:30px;color:{PINK}">−10</div>
- <div class="big" style="font-size:70px">лет</div>
- <div style="margin-top:40px;font-size:44px;line-height:1.3;font-weight:700">Гормоны начинают меняться <span class="ymark">почти за 10 лет</span> до последних месячных.</div>
- <div style="margin-top:28px;font-size:38px;line-height:1.35;font-weight:500">Авторы говорят: окно для профилактики открывается гораздо раньше, чем принято думать.</div>
- <div style="margin-top:28px;font-size:38px;line-height:1.35;font-weight:500">У женщин на гормональной терапии часть показателей менялась мягче.</div>
- {FOOT}</div>
-<div class="note" style="left:110px;top:1430px;width:860px;transform:rotate(-1.5deg);font-size:34px">Это не значит, что здоровье «обрушивается». Это показывает, когда тело меняется быстрее всего.</div>""")
+ <div class="big" style="font-size:250px;margin-top:60px;color:{PINK}">−10</div>
+ <div class="big" style="font-size:80px">лет</div>
+ <div style="margin-top:60px;font-size:54px;line-height:1.25;font-weight:800">Гормоны начинают меняться <span class="ymark">почти за 10 лет</span> до последних месячных</div>
+ <div style="margin-top:40px;font-size:42px;line-height:1.35;font-weight:500">Значит, готовиться к менопаузе можно заранее, а не когда всё уже началось.</div>
+ {FOOT}</div>""")
 S[5] = page(f"""<div class="sheet">{HD}
  <div class="title">РЕКОМЕНДАЦИЯ</div>
  <div class="big" style="font-size:96px;margin-top:36px">Что делать в эти 10&nbsp;лет?</div>
