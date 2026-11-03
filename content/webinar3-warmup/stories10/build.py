@@ -35,8 +35,8 @@ p.s{font-size:40px;line-height:1.34;font-weight:500}
 def page(body, cls=""):
     return f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body class='{cls}'>{body}</body></html>"
 def top(n, label="ВОПРОС"):
-    d = "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(3))
-    return f'<div class="top"><span class="badge">{label} {n} ИЗ 3</span><div class="dots">{d}</div></div>'
+    d = "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(2))
+    return f'<div class="top"><span class="badge">{label} {n} ИЗ 2</span><div class="dots">{d}</div></div>'
 DOC = '<div class="doc"><img src="ava.jpg"><div><b>Отвечает Ангелина Прыткова</b><span>врач-сeксолог</span></div></div>'
 S = {}
 S[1] = page(top(1) + """
@@ -55,6 +55,7 @@ S[2] = page(top(1, "ОТВЕТ") + f"""
   <p class="s" style="font-size:48px">Сниженное либидо — известный побочный эффект КОК.</p>
   <p class="s" style="font-size:48px;margin-top:30px;font-weight:700">Таблеткой желание не «поднять».</p>
  </div>
+ <p class="s" style="margin-top:50px;font-size:46px;font-weight:700">А что тогда помогает — Ангелина разберёт 12 ноября 👇</p>
 </div>""", "ans")
 S[3] = page(top(2) + """
 <div class="qbox">
@@ -70,33 +71,18 @@ S[4] = page(top(2, "ОТВЕТ") + f"""
  <span class="ok" style="margin-top:56px;align-self:flex-start">✓ Антидепрессанты + КОК</span>
  <div class="card" style="margin-top:44px">
   <p class="s" style="font-size:48px">Вместе они могут резко снизить желание.</p>
-  <p class="s" style="font-size:48px;margin-top:30px;font-weight:700">Это решаемо, но лечить сложнее.</p>
+  <p class="s" style="font-size:48px;margin-top:30px;font-weight:700">Это решаемо.</p>
  </div>
+ <p class="s" style="margin-top:50px;font-size:46px;font-weight:700">Как именно — Ангелина разберёт 12 ноября 👇</p>
  <div class="warn" style="margin-top:40px"><span>⚠️</span><span>Препараты сами не отменяйте</span></div>
 </div>""", "ans")
-S[5] = page(top(3) + """
-<div class="qbox">
- <div class="kicker">Вопрос, который часто задают сeксологу</div>
- <h1>Нормально ли хотеть близости раз в месяц?</h1>
- <p class="s mut" style="margin-top:40px">Как думаете?</p>
-</div>
-<!-- место под стикер «Опрос»: «Да, это норма» / «Нет, это мало», top 1250–1600 -->""")
-S[6] = page(top(3, "ОТВЕТ") + f"""
-<div class="abs" style="left:80px;right:80px;top:560px;display:flex;flex-direction:column">
- {DOC}
- <span class="ok" style="margin-top:56px;align-self:flex-start">Зависит не от цифры</span>
- <div class="card" style="margin-top:44px">
-  <p class="s" style="font-size:48px">Нормы нет. Присмотритесь, если:</p>
-  <p class="s" style="font-size:46px;margin-top:26px;font-weight:700">· раньше хотелось чаще<br>· к себе желание есть, к нему — нет<br>· в паре из-за этого напряжение</p>
- </div>
-</div>""", "ans")
-S[7] = page("""
+S[5] = page("""
 <div class="abs" style="left:80px;right:80px;top:300px">
  <div style="font-family:'JetBrains Mono',monospace;font-size:26px;letter-spacing:.18em;color:#D4FF3A">БИОХАКИНГ-КЛУБ MIRANNA · ОНЛАЙН</div>
- <h1 style="margin-top:56px;font-size:84px">12 ноября — ещё больше таких вопросов</h1>
- <p class="s" style="margin-top:46px">Ангелина Прыткова разберёт, как лекарства, стресс и гормоны влияют на желание, и ответит на ваши вопросы. Их можно задать анонимно.</p>
+ <h1 style="margin-top:56px;font-size:84px">А какой вопрос у вас?</h1>
+ <p class="s" style="margin-top:46px">Задайте его Ангелине Прытковой — разберём на встрече 12 ноября. Анонимно.</p>
  <p class="s" style="margin-top:34px;color:#D6E2FC">Встреча «Я тебя люблю, но сeкса не хочу»<br>18:30 МСК</p>
 </div>
-<div class="abs" style="left:80px;right:80px;top:1260px;font-size:40px;font-weight:700;text-align:center">Подробности и запись 👇</div>""", "blue")
+<!-- стикер «Вопрос» ~top 980; стикер «Обратный отсчёт» 12.11 18:30 и ссылка «Записаться» ниже, top 1350–1750 -->""", "blue")
 for n, h in S.items():
     (HERE / f"story-{n}.html").write_text(h)
