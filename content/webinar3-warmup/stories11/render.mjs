@@ -5,5 +5,5 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(path.join(execFileSync('npm', ['root', '-g']).toString().trim(), 'playwright'));
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-for (const n of [1,2,3,4,5]) { await p.goto('file://' + path.join(dir, `story-${n}.html`)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(200); await p.screenshot({ path: path.join(dir, `story-${n}.png`) }); }
+for (const n of [1,2,3,4]) { await p.goto('file://' + path.join(dir, `story-${n}.html`)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(200); await p.screenshot({ path: path.join(dir, `story-${n}.png`) }); }
 await b.close();
