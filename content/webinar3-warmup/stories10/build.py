@@ -48,14 +48,13 @@ S[1] = page(top(1) + """
 <div class="hint" style="top:1780px">ОТВЕТ — В СЛЕДУЮЩЕЙ СТОРИС →</div>
 <!-- место под стикер «Викторина»: «Желание вернулось» / «Ничего не изменилось» / «Могло стать ещё меньше» ✅, top 1380–1720 -->""")
 S[2] = page(top(1, "ОТВЕТ") + f"""
-<div class="abs" style="left:80px;right:80px;top:380px;display:flex;flex-direction:column">
+<div class="abs" style="left:80px;right:80px;top:560px;display:flex;flex-direction:column">
  {DOC}
  <span class="ok" style="margin-top:56px;align-self:flex-start">✓ Могло стать ещё меньше</span>
  <div class="card" style="margin-top:44px">
-  <p class="s">Ангелина объясняет: сниженное либидо — известный побочный эффект комбинированных оральных контрацептивов (КОК). Они уменьшают количество свободного тестостерона, который участвует в желании.</p>
-  <p class="s" style="margin-top:30px;font-weight:700">То есть на сниженное желание назначили то, что может снизить его ещё сильнее.</p>
+  <p class="s" style="font-size:48px">Сниженное либидо — известный побочный эффект КОК.</p>
+  <p class="s" style="font-size:48px;margin-top:30px;font-weight:700">Таблеткой желание не «поднять».</p>
  </div>
- <p class="s mut" style="margin-top:44px">Поэтому, по её словам, либидо не «поднимают» таблеткой. Ищут, на каком этапе что-то пошло не так.</p>
 </div>""", "ans")
 S[3] = page(top(2) + """
 <div class="qbox">
@@ -66,14 +65,14 @@ S[3] = page(top(2) + """
 <div class="hint" style="top:1780px">ОТВЕТ — В СЛЕДУЮЩЕЙ СТОРИС →</div>
 <!-- место под стикер «Викторина»: «Кофе + недосып» / «Вино + стресс» / «Антидепрессанты + КОК» ✅, top 1300–1720 -->""")
 S[4] = page(top(2, "ОТВЕТ") + f"""
-<div class="abs" style="left:80px;right:80px;top:380px;display:flex;flex-direction:column">
+<div class="abs" style="left:80px;right:80px;top:560px;display:flex;flex-direction:column">
  {DOC}
  <span class="ok" style="margin-top:56px;align-self:flex-start">✓ Антидепрессанты + КОК</span>
  <div class="card" style="margin-top:44px">
-  <p class="s">По словам Ангелины, когда их принимают одновременно, желание может снизиться резко и заметно. Антидепрессанты влияют на систему удовольствия и мотивации, КОК — на свободный тестостерон.</p>
-  <p class="s" style="margin-top:30px;font-weight:700">Хорошая новость: это решаемо. Просто терапия становится сложнее.</p>
+  <p class="s" style="font-size:48px">Вместе они могут резко снизить желание.</p>
+  <p class="s" style="font-size:48px;margin-top:30px;font-weight:700">Это решаемо, но лечить сложнее.</p>
  </div>
- <div class="warn" style="margin-top:40px"><span>⚠️</span><span>Не отменяйте и не меняйте препараты сами. Это разговор с вашим врачом.</span></div>
+ <div class="warn" style="margin-top:40px"><span>⚠️</span><span>Препараты сами не отменяйте</span></div>
 </div>""", "ans")
 S[5] = page(top(3) + """
 <div class="qbox">
@@ -83,14 +82,13 @@ S[5] = page(top(3) + """
 </div>
 <!-- место под стикер «Опрос»: «Да, это норма» / «Нет, это мало», top 1250–1600 -->""")
 S[6] = page(top(3, "ОТВЕТ") + f"""
-<div class="abs" style="left:80px;right:80px;top:380px;display:flex;flex-direction:column">
+<div class="abs" style="left:80px;right:80px;top:560px;display:flex;flex-direction:column">
  {DOC}
  <span class="ok" style="margin-top:56px;align-self:flex-start">Зависит не от цифры</span>
  <div class="card" style="margin-top:44px">
-  <p class="s">Единой нормы частоты нет. Ангелина советует присмотреться, если:</p>
-  <p class="s" style="margin-top:26px;font-weight:700">· раньше хотелось намного чаще<br>· к себе желание есть, а к партнёру нет<br>· из-за разницы в желании в паре напряжение</p>
+  <p class="s" style="font-size:48px">Нормы нет. Присмотритесь, если:</p>
+  <p class="s" style="font-size:46px;margin-top:26px;font-weight:700">· раньше хотелось чаще<br>· к себе желание есть, к нему — нет<br>· в паре из-за этого напряжение</p>
  </div>
- <p class="s mut" style="margin-top:44px">Если вас обоих всё устраивает — это и есть ваша норма.</p>
 </div>""", "ans")
 S[7] = page("""
 <div class="abs" style="left:80px;right:80px;top:300px">
