@@ -83,14 +83,14 @@ S[4] = page(HEAD.replace('#FF3B30','#FF3B30') + f"""
 </div><div class="src" style="color:{INK}">Nature Medicine, 12 октября 2026 · Институт Вейцмана</div>""", LIME, INK)
 S[5] = page(f"""<img class="logo" src="logo.png">
 <div class="abs" style="left:70px;right:70px;top:340px">
- <div class="U" style="font-size:110px">Что делать в эти 10&nbsp;лет?</div>
+ <div class="U" style="font-size:110px">Что делать в эти <span style="color:{PINK}">10&nbsp;лет?</span></div>
  <p class="s" style="margin-top:50px;font-weight:600">Разобрали с врачом-гинекологом Валерией Метальниковой на встрече о перименопаузе:</p>
- <div class="row" style="color:{INK}"><b style="background:{INK};color:#fff">✓</b><span>как отличить перименопаузу от стресса</span></div>
- <div class="row" style="color:{INK}"><b style="background:{INK};color:#fff">✓</b><span>какие анализы нужны, а какие нет</span></div>
- <div class="row" style="color:{INK}"><b style="background:{INK};color:#fff">✓</b><span>что правда, а что мифы про МГТ</span></div>
- <div style="margin-top:60px;display:inline-block;background:{INK};color:#fff;border-radius:999px;padding:24px 40px;font-size:42px;font-weight:800">🎥 Запись уже доступна</div>
+ <div class="row"><b>✓</b><span>как отличить перименопаузу от стресса</span></div>
+ <div class="row"><b>✓</b><span>какие анализы нужны, а какие нет</span></div>
+ <div class="row"><b>✓</b><span>что правда, а что мифы про МГТ</span></div>
+ <div style="margin-top:60px;display:inline-block;background:{PINK};color:{INK};border-radius:999px;padding:24px 40px;font-size:42px;font-weight:800">🎥 Запись уже доступна</div>
  <div style="margin-top:20px;display:inline-block;background:#fff;color:{INK};border-radius:999px;padding:18px 34px;font-size:32px;font-weight:700">+ чек-лист и памятка «Как говорить с врачом»</div>
 </div>
-<!-- стикер-ссылка «Купить запись» ~top 1580 -->""", PINK, INK)
+<!-- стикер-ссылка «Купить запись» ~top 1580 -->""")
 for n, h in S.items():
     (HERE / f"story-{n}.html").write_text(h)
