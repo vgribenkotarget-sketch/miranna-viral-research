@@ -1,6 +1,6 @@
 """Прогрев к вебинару 03 — сторис «вопросы без ответов» (телевикторина). Только вопросы, ответы — на встрече 12.11.
 Стикер — «Опрос» (не «Викторина»: викторина сразу раскрывает ответ). Без ответов и без атрибуции спикеру.
-Темы из канала t.me/dr_pangy (посты 4709, 4027), пересказ. Маскировка Instagram: латинская e в «сeкс», «сeксолог»."""
+Темы из канала t.me/dr_pangy (посты 4709, 4735–4736, 4027), пересказ. Маскировка Instagram: латинская e в «сeкс», «сeксолог»."""
 import pathlib
 HERE = pathlib.Path(__file__).parent
 FONTS = (HERE / "fonts.css").read_text()
@@ -33,7 +33,7 @@ p.s{font-size:40px;line-height:1.34;font-weight:500}
 """
 def page(body, cls=""):
     return f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body class='{cls}'>{body}</body></html>"
-N = 3
+N = 4
 def top(n):
     d = "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(N))
     return f'<div class="top"><span class="badge">ВОПРОС {n} ИЗ {N}</span><div class="dots">{d}</div></div>'
@@ -48,12 +48,13 @@ def q(n, kicker, title, sub="", fs=96):
 <!-- место под стикер «Опрос», top 1300–1650 -->""")
 S = {}
 S[1] = q(1, "История с приёма врача", "Гинеколог выписала противозачаточные таблетки, чтобы вернуть желание", "Как думаете, сработает?", fs=80)
-S[2] = q(2, "Вопрос, который стесняются задать", "Можно ли хотеть себя, но не хотеть мужа?")
-S[3] = q(3, "Вопрос про «норму»", "Нормально ли хотеть близости раз в месяц?")
-S[4] = page("""
+S[2] = q(2, "Сочетание, которого побаиваются сeксологи", "Антидепрессанты и противозачаточные одновременно. Что будет с желанием?", fs=84)
+S[3] = q(3, "Вопрос, который стесняются задать", "Можно ли хотеть себя, но не хотеть мужа?")
+S[4] = q(4, "Вопрос про «норму»", "Нормально ли хотеть близости раз в месяц?")
+S[5] = page("""
 <div class="abs" style="left:80px;right:80px;top:300px">
  <div style="font-family:'JetBrains Mono',monospace;font-size:26px;letter-spacing:.18em;color:#D4FF3A">БИОХАКИНГ-КЛУБ MIRANNA · ОНЛАЙН</div>
- <h1 style="margin-top:56px;font-size:84px">Ответы на все три — 12 ноября</h1>
+ <h1 style="margin-top:56px;font-size:84px">Ответы на все четыре — 12 ноября</h1>
  <p class="s" style="margin-top:46px">Разберём с врачом-сeксологом на встрече «Я тебя люблю, но сeкса не хочу». И ответим на ваши вопросы — анонимно.</p>
  <p class="s" style="margin-top:34px;color:#D6E2FC">18:30 МСК</p>
 </div>
