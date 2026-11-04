@@ -44,7 +44,7 @@ S = {}
 S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:210px">
  <div class="h" style="font-size:118px">Женщин заводит <span class="it acc">не&nbsp;то,</span> что вы думаете</div>
  <div class="s" style="margin-top:44px;font-size:38px;max-width:560px;opacity:.95">Это показали <b style="color:{LIME}">664 000</b> прослушиваний чувственных аудиоисторий для женщин в Yessa</div>
- <div style="margin-top:44px;display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:20px 34px;font-size:40px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.18)">Смотри, что →</div>
+ <div style="margin-top:44px;display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:20px 34px;font-size:40px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.18)">Смотрим, что →</div>
 </div>
 <img class="abs st" src="retro/woman.png" style="right:40px;bottom:90px;width:380px;transform:rotate(4deg)">""", "b")
 S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:210px">
@@ -72,8 +72,8 @@ S[8] = page(8, f"""<div class="abs" style="left:72px;right:72px;top:210px">
  <div style="margin-top:44px;display:flex;flex-direction:column;gap:18px;font-size:34px;line-height:1.3;font-weight:600">
   <div style="background:#fff;border-radius:28px;padding:24px 30px;box-shadow:0 10px 24px rgba(61,106,232,.10)"><b style="color:{BLUE}">01</b>&nbsp; почему желание уходит, даже когда любишь</div>
   <div style="background:#fff;border-radius:28px;padding:24px 30px;box-shadow:0 10px 24px rgba(61,106,232,.10)"><b style="color:{BLUE}">02</b>&nbsp; как устроены возбуждение и удовольствие</div>
-  <div style="background:#fff;border-radius:28px;padding:24px 30px;box-shadow:0 10px 24px rgba(61,106,232,.10)"><b style="color:{BLUE}">03</b>&nbsp; как сказать, что тебе нравится, — без ссор и вины</div>
-  <div style="background:#fff;border-radius:28px;padding:24px 30px;box-shadow:0 10px 24px rgba(61,106,232,.10)"><b style="color:{BLUE}">04</b>&nbsp; удовольствие для себя: как без стыда понять, что нравится именно тебе</div>
+  <div style="background:#fff;border-radius:28px;padding:24px 30px;box-shadow:0 10px 24px rgba(61,106,232,.10)"><b style="color:{BLUE}">03</b>&nbsp; как сказать, что вам нравится, — без ссор и вины</div>
+  <div style="background:#fff;border-radius:28px;padding:24px 30px;box-shadow:0 10px 24px rgba(61,106,232,.10)"><b style="color:{BLUE}">04</b>&nbsp; удовольствие для себя: как без стыда понять, что нравится именно вам</div>
  </div></div>""", "p")
 S[9] = page(9, f"""<div class="abs" style="left:72px;right:72px;top:200px;display:flex;gap:40px;align-items:center">
  <img src="angelina.jpg" style="width:250px;height:250px;border-radius:50%;object-fit:cover;border:8px solid {PINK}">
@@ -81,7 +81,7 @@ S[9] = page(9, f"""<div class="abs" style="left:72px;right:72px;top:200px;displa
 <div class="abs" style="left:72px;right:72px;top:510px">
  <div class="s" style="opacity:.95">Врач-сeксолог клиники «Наше время», специалист по тазовому дну, автор канала «Сeксолог против сeкса»</div>
  <div class="t" style="margin-top:40px;font-size:46px">12 ноября · 18:30 МСК · онлайн</div>
- <div class="s" style="margin-top:14px">Вопросы можно задать анонимно, запись останется у тебя</div>
+ <div class="s" style="margin-top:14px">Вопросы можно задать анонимно, запись останется у вас</div>
  <div style="margin-top:44px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
   <span style="background:{LIME};color:{INK};border-radius:999px;padding:22px 36px;font-size:38px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.18)">Ссылка — в шапке @miranna.io</span>
   <span style="border:2px solid rgba(255,255,255,.6);border-radius:999px;padding:18px 32px;font-size:32px;font-weight:600">🎧 Сами истории — в @yessa_app</span>
