@@ -48,9 +48,8 @@ def stat(n, num, title, sub="", extra="", cls=""):
 S = {}
 S[1] = page(TOP + f"""
 <div class="abs" style="left:80px;right:80px;top:220px">
- <h1 style="font-size:104px;line-height:1.0">Что слушают женщины, <span class="q">когда их никто не видит</span></h1>
+ <h1 style="font-size:120px;line-height:1.0">Чего женщины хотят <span class="q">в&nbsp;постели?</span></h1>
  <div class="s" style="margin-top:40px;opacity:.95">Мы вместе с Yessa — сервисом чувственных аудиоисторий для женщин — посмотрели, какие истории слушают чаще всего.</div>
- <div class="t" style="margin-top:28px;font-size:42px">И это многое говорит о том, чего женщины хотят в постели</div>
  <span class="pill" style="margin-top:30px;border-color:{ROSE};color:{ROSE}">🎧 664 000 прослушиваний</span>
 </div>{wave(1110)}{foot(1)}""")
 S[2] = stat(2, "62%", "прослушиваний — истории, где он говорит ей <span class='q'>«умница»</span> и&nbsp;<span class='q'>«ты прекрасна»</span>", cls="light")
