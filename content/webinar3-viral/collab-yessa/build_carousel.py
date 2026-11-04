@@ -34,7 +34,7 @@ def wave(top, n=48, hi=None):
 TOP = '<div class="top"><div class="b"><img src="logo.png">MIRANNA × YESSA</div><span>🎧 ДАННЫЕ</span></div>'
 def foot(n, T=8):
     d = "".join(f'<i class="{"on" if k == n-1 else ""}"></i>' for k in range(T))
-    return f'<div class="foot"><span>По открытым данным каталога Yessa · 110 историй · 03.11.2026</span><div class="dots">{d}</div></div>'
+    return f'<div class="foot"><span>Данные: открытый каталог Yessa — сервиса чувственных аудиоисторий для женщин · ноябрь 2026</span><div class="dots">{d}</div></div>'
 def page(body, cls=""):
     return f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body class='{cls}'>{body}</body></html>"
 def stat(n, num, title, sub="", extra="", cls=""):
@@ -47,29 +47,27 @@ def stat(n, num, title, sub="", extra="", cls=""):
 </div>{wave(1060)}{foot(n)}""", cls)
 S = {}
 S[1] = page(TOP + f"""
-<div class="abs" style="left:80px;right:80px;top:230px">
- <div class="num" style="font-size:230px">664 000</div>
- <div class="t" style="margin-top:20px">прослушиваний</div>
- <h1 style="margin-top:80px">Что на самом деле слушают в аудиоисториях <span class="q">для женщин</span></h1>
- <div class="s" style="margin-top:36px">Мы посмотрели статистику Yessa — и она многое говорит о желании</div>
-</div>{wave(1080)}{foot(1)}""")
-S[2] = stat(2, "№1", "История, где он никуда не торопится и бережно ведёт",
-            "41 146 прослушиваний — больше, чем у любой другой из 110",
-            '<div style="margin-top:44px"><span class="pill">не спешит</span><span class="pill">спрашивает, хочется ли ей</span><span class="pill">ведёт</span></div>')
-S[3] = stat(3, "62%", "прослушиваний — истории, где он говорит ей <span class='q'>«умница»</span> и&nbsp;<span class='q'>«ты прекрасна»</span>",
-            "Это 52 истории из 110", cls="light")
-S[4] = stat(4, "32%", "прослушиваний — истории с заботой после",
+<div class="abs" style="left:80px;right:80px;top:220px">
+ <h1 style="font-size:104px;line-height:1.0">Что слушают женщины, <span class="q">когда их никто не видит</span></h1>
+ <div class="s" style="margin-top:40px;opacity:.95">Мы вместе с Yessa — сервисом чувственных аудиоисторий для женщин — посмотрели, какие истории слушают чаще всего.</div>
+ <div class="t" style="margin-top:28px;font-size:42px">И это многое говорит о том, чего женщины хотят в постели</div>
+ <span class="pill" style="margin-top:30px;border-color:{ROSE};color:{ROSE}">🎧 664 000 прослушиваний</span>
+</div>{wave(1110)}{foot(1)}""")
+S[2] = stat(2, "62%", "прослушиваний — истории, где он говорит ей <span class='q'>«умница»</span> и&nbsp;<span class='q'>«ты прекрасна»</span>", cls="light")
+S[3] = stat(3, "32%", "прослушиваний — истории с заботой после",
             "Когда он не отворачивается к стене, а остаётся рядом: обнимает, укрывает, спрашивает, как ты")
+S[4] = stat(4, "21%", "прослушиваний — истории, где он ведёт и никуда не торопится",
+            "Самая слушаемая история каталога — именно такая", cls="light")
 S[5] = stat(5, "19%", "прослушиваний — истории вообще без проникновения",
-            "Удовольствие не равно одному сценарию", cls="light")
+            "Удовольствие не равно одному сценарию")
 S[6] = stat(6, "18%", "прослушиваний — истории про любящего мужа",
-            "Фантазии бывают и о своём партнёре")
+            "Фантазии бывают и о своём партнёре", cls="light")
 S[7] = page(TOP + f"""
 <div class="abs" style="left:80px;right:80px;top:260px">
  <div class="s" style="opacity:.7">Что из этого следует</div>
  <h1 style="margin-top:30px;font-size:84px">Желанию нужны <span class="q">восхищение, забота</span> и&nbsp;время</h1>
  <div class="t" style="margin-top:60px;font-weight:600;font-size:44px">Ровно то, что первым пропадает в долгих отношениях</div>
-</div>{wave(1060)}{foot(7)}""", "light")
+</div>{wave(1060)}{foot(7)}""")
 S[8] = page(TOP + f"""
 <div class="abs" style="left:80px;right:80px;top:230px">
  <h1 style="font-size:80px">Как вернуть это <span class="q">в реальную жизнь?</span></h1>
