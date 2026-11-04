@@ -44,15 +44,17 @@ def stat(n, num, title, sub="", extra="", cls=""):
  <div class="t" style="margin-top:40px">{title}</div>
  {f'<div class="s" style="margin-top:28px">{sub}</div>' if sub else ''}
  {extra}
-</div>{wave(1060)}{foot(n)}""", cls)
+</div>{wave(1060)}{foot(n)}{'<div class="abs" style="right:80px;top:990px;font-size:30px;font-weight:700;opacity:.8">дальше →</div>' if n < 7 else ''}""", cls)
 S = {}
 S[1] = page(TOP + f"""
-<div class="abs" style="left:80px;right:80px;top:220px">
- <h1 style="font-size:120px;line-height:1.0">Чего женщины хотят <span class="q">в&nbsp;постели?</span></h1>
- <div class="s" style="margin-top:40px;opacity:.95">Мы вместе с Yessa — сервисом чувственных аудиоисторий для женщин — посмотрели, какие истории слушают чаще всего.</div>
- <span class="pill" style="margin-top:30px;border-color:{ROSE};color:{ROSE}">🎧 664 000 прослушиваний</span>
+<div class="abs" style="left:80px;right:80px;top:230px">
+ <span class="pill" style="border-color:{ROSE};color:{ROSE};font-size:30px">📊 Данные: 664 000 прослушиваний</span>
+ <h1 style="margin-top:40px;font-size:128px;line-height:.98">Что на самом деле <span class="q">заводит женщин?</span></h1>
+ <div class="s" style="margin-top:44px;opacity:.95">Разобрали статистику Yessa — сервиса аудиоисторий для женщин</div>
+ <div class="t" style="margin-top:56px;font-size:40px;color:{ROSE}">Ответ — листай →</div>
 </div>{wave(1110)}{foot(1)}""")
-S[2] = stat(2, "62%", "прослушиваний — истории, где он говорит ей <span class='q'>«умница»</span> и&nbsp;<span class='q'>«ты прекрасна»</span>", cls="light")
+S[2] = stat(2, "62%", "прослушиваний — истории, где он говорит ей <span class='q'>«умница»</span> и&nbsp;<span class='q'>«ты прекрасна»</span>",
+            "Самое частое в историях, которые слушают больше всего", cls="light")
 S[3] = stat(3, "32%", "прослушиваний — истории с заботой после",
             "Когда он не отворачивается к стене, а остаётся рядом: обнимает, укрывает, спрашивает, как ты")
 S[4] = stat(4, "21%", "прослушиваний — истории, где он ведёт и никуда не торопится",
@@ -66,6 +68,7 @@ S[7] = page(TOP + f"""
  <div class="s" style="opacity:.7">Что из этого следует</div>
  <h1 style="margin-top:30px;font-size:84px">Желанию нужны <span class="q">восхищение, забота</span> и&nbsp;время</h1>
  <div class="t" style="margin-top:60px;font-weight:600;font-size:44px">Ровно то, что первым пропадает в долгих отношениях</div>
+ <div style="margin-top:56px;display:inline-block;background:#C2186B;color:#fff;border-radius:999px;padding:18px 32px;font-size:32px;font-weight:700">📩 Перешли тому, кому стоит это знать</div>
 </div>{wave(1060)}{foot(7)}""")
 S[8] = page(TOP + f"""
 <div class="abs" style="left:80px;right:80px;top:230px">
