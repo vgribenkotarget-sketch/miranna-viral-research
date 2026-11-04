@@ -49,8 +49,8 @@ S = {}
 S[1] = page(TOP + f"""
 <div class="abs" style="left:80px;right:80px;top:250px">
  <h1 style="font-size:128px;line-height:.98">Что на самом деле <span class="q">заводит женщин?</span></h1>
- <div class="s" style="margin-top:48px;opacity:.95;font-size:40px">Мы разобрали 664 000 прослушиваний чувственных аудиоисторий для женщин в сервисе Yessa. Вот результаты</div>
- <div class="t" style="margin-top:56px;font-size:40px;color:{ROSE}">Листай →</div>
+ <div class="s" style="margin-top:48px;opacity:.95;font-size:42px">664 000 прослушиваний чувственных аудиоисторий для женщин в Yessa</div>
+ <div class="t" style="margin-top:56px;font-size:48px;color:{ROSE}">Ответ удивил →</div>
 </div>{wave(1110)}{foot(1)}""")
 S[2] = page(TOP + f"""
 <div class="abs" style="left:80px;right:80px;top:230px">
@@ -66,7 +66,7 @@ S[4] = stat(4, "32%", "прослушиваний — истории с забо
 S[5] = stat(5, "19%", "прослушиваний — истории вообще без проникновения",
             "Удовольствие не равно одному сценарию", cls="light")
 S[6] = stat(6, "18%", "прослушиваний — истории про любящего мужа",
-            "Фантазии бывают и о своём партнёре")
+            "О своём партнёре тоже фантазируют — и немало")
 S[7] = page(TOP + f"""
 <div class="abs" style="left:80px;right:80px;top:260px">
  <div class="s" style="opacity:.7">Что из этого следует</div>
