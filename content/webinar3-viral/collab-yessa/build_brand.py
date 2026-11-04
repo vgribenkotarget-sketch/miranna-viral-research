@@ -58,14 +58,14 @@ S[3] = stat(3, "62%", "прослушиваний — истории, где о�
             "Слова одобрения звучат почти в каждой второй истории", "navy",
             '<div class="abs" style="right:80px;bottom:150px;background:#fff;padding:12px 12px 40px;transform:rotate(-4deg);box-shadow:0 18px 30px rgba(0,0,0,.3)"><img src="retro/couple-raw.png" style="width:300px;height:230px;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.1);display:block"></div>')
 S[4] = stat(4, "32%", "прослушиваний — истории с заботой после",
-            "Когда он не отворачивается к стене, а остаётся рядом: обнимает, укрывает, спрашивает, как ты", "lime", top=380)
-S[5] = stat(5, "19%", "прослушиваний — истории вообще без проникновения", "Удовольствие не равно одному сценарию", "peri", top=400)
-S[6] = stat(6, "18%", "прослушиваний — истории про любящего мужа", "О своём партнёре тоже фантазируют — и немало", "pink", top=400)
-S[7] = page(7, f"""<div class="abs" style="left:72px;right:72px;top:400px">
+            "Когда он не отворачивается к стене, а остаётся рядом: обнимает, укрывает, спрашивает, как ты", "lime", '<img class="abs st" src="retro/ok-woman.png" style="right:70px;bottom:160px;width:320px;transform:rotate(-4deg)">', top=300)
+S[5] = stat(5, "19%", "прослушиваний — истории вообще без проникновения", "Удовольствие не равно одному сценарию", "peri", '<img class="abs st" src="retro/glasses-woman.png" style="right:90px;bottom:160px;width:240px;transform:rotate(3deg)">', top=300)
+S[6] = stat(6, "18%", "прослушиваний — истории про любящего мужа", "О своём партнёре тоже фантазируют — и немало", "pink", '<img class="abs st" src="retro/wink-man.png" style="right:80px;bottom:160px;width:290px;transform:rotate(-3deg)">', top=300)
+S[7] = page(7, f"""<div class="abs" style="left:72px;right:72px;top:300px">
  <div class="s" style="opacity:.75">Что из этого следует</div>
  <div class="h" style="margin-top:30px;font-size:92px">Желанию нужны <span class="it acc">восхищение, забота</span> и&nbsp;время</div>
  <div class="t" style="margin-top:60px;font-size:44px;font-weight:700">Ровно то, что первым пропадает в долгих отношениях</div>
-</div>""", "navy")
+</div><img class="abs st" src="retro/smirk-woman.png" style="right:70px;bottom:150px;width:330px;transform:rotate(4deg)">""", "navy")
 S[8] = page(8, f"""<div class="abs" style="left:72px;right:72px;top:210px">
  <div class="h" style="font-size:88px">Как вернуть это <span class="it acc">в реальную жизнь?</span></div>
  <div class="s" style="margin-top:36px;opacity:.95">12 ноября — онлайн-встреча Биохакинг-клуба Miranna «Я тебя люблю, но сeкса не хочу»</div>
