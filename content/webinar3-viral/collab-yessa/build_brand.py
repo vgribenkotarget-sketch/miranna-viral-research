@@ -7,18 +7,20 @@ INK, BLUE, PALE, PINK, LIME, PAPER = "#14151C", "#3D6AE8", "#D6E2FC", "#FDB8F6",
 CSS = f"""*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:1080px;height:1350px}}
 body{{font-family:'Golos Text',sans-serif;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}}
 body.b{{background:{BLUE};color:#fff}} body.p{{background:{PAPER};color:{INK}}}
+body.sky{{background:#D6E2FC;color:{INK}}} body.navy{{background:#1B2A6B;color:#fff}} body.lime{{background:{LIME};color:{INK}}}
+body.peri{{background:#9BAEE5;color:{INK}}} body.pink{{background:{PINK};color:{INK}}}
 .abs{{position:absolute}}
 .top{{position:absolute;left:72px;right:72px;top:64px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.2em}}
 .top .l{{display:flex;align-items:center;gap:12px}} .top img{{width:46px;height:46px;border-radius:12px}}
 .h{{font-weight:800;letter-spacing:-.035em;line-height:.98}}
 .it{{font-family:'Lora',serif;font-style:italic;font-weight:600;letter-spacing:-.01em}}
 .num{{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.05em;line-height:.9}}
-.b .num{{color:{LIME}}} .p .num{{color:{BLUE}}}
-.b .acc{{color:{PINK}}} .p .acc{{color:{BLUE}}}
+.b .num{{color:{LIME}}} .p .num,.sky .num{{color:{BLUE}}} .navy .num{{color:#FF7A45}} .lime .num{{color:{BLUE}}} .peri .num{{color:#fff}} .pink .num{{color:{BLUE}}}
+.b .acc,.navy .acc{{color:{PINK}}} .p .acc,.sky .acc,.lime .acc,.pink .acc{{color:{BLUE}}} .peri .acc{{color:#fff}}
 .t{{font-size:50px;font-weight:800;line-height:1.12;letter-spacing:-.02em}}
 .s{{font-size:36px;line-height:1.35;font-weight:500;opacity:.85}}
 .chip{{display:inline-block;border-radius:999px;padding:12px 26px;font-size:30px;font-weight:700;margin:0 10px 12px 0}}
-.b .chip{{background:rgba(255,255,255,.16)}} .p .chip{{background:{PALE};color:{INK}}}
+.b .chip,.navy .chip{{background:rgba(255,255,255,.16)}} .p .chip,.sky .chip,.lime .chip,.peri .chip,.pink .chip{{background:#fff;color:{INK}}}
 .st{{filter:drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 18px 24px rgba(20,21,28,.28)) grayscale(1) contrast(1.08)}}
 .mark{{background:linear-gradient(transparent 58%,{LIME} 58%,{LIME} 92%,transparent 92%);padding:0 6px}}
 .foot{{position:absolute;left:72px;right:72px;bottom:42px;display:flex;justify-content:space-between;align-items:center;font-size:20px;opacity:.65}}
@@ -40,30 +42,30 @@ def stat(n, num, title, sub, cls, img="", top=220):
  <div class="s" style="margin-top:28px;max-width:780px">{sub}</div></div>{img}""", cls)
 S = {}
 S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:210px">
- <div class="h" style="font-size:122px">Что на самом деле <span class="it acc">заводит</span> женщин?</div>
- <div class="s" style="margin-top:44px;font-size:38px;max-width:560px;opacity:.95">664 000 прослушиваний чувственных аудиоисторий для женщин в Yessa</div>
- <div style="margin-top:44px;display:inline-block;background:{LIME};color:{INK};border-radius:999px;padding:20px 34px;font-size:40px;font-weight:800">Ответ удивил →</div>
+ <div class="h" style="font-size:118px">Женщин заводит <span class="it acc">не&nbsp;то,</span> что вы думаете</div>
+ <div class="s" style="margin-top:44px;font-size:38px;max-width:560px;opacity:.95">Это показали <b style="color:{LIME}">664 000</b> прослушиваний чувственных аудиоисторий для женщин в Yessa</div>
+ <div style="margin-top:44px;display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:20px 34px;font-size:40px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.18)">Смотри, что →</div>
 </div>
 <img class="abs st" src="retro/woman.png" style="right:40px;bottom:90px;width:380px;transform:rotate(4deg)">""", "b")
 S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:210px">
  <div class="num" style="font-size:230px">№1</div>
  <div class="t" style="margin-top:40px;max-width:900px">по прослушиваниям — история, где он помогает ей впервые исследовать своё тело</div>
  <div style="margin-top:34px;max-width:640px"><span class="chip">без спешки</span><span class="chip">паузы и «ты в порядке?»</span><span class="chip">контроль у неё</span></div>
- <div class="s" style="margin-top:20px;max-width:600px">А все истории, где он бережно ведёт, — это <b class="mark" style="color:{INK}">21%</b> прослушиваний</div>
+ <div class="s" style="margin-top:20px;max-width:600px">А все истории, где он бережно ведёт, — это <b style="color:{BLUE}">21%</b> прослушиваний</div>
 </div>
-<img class="abs st" src="retro/man.png" style="right:70px;bottom:120px;height:430px">""", "p")
+<img class="abs st" src="retro/man.png" style="right:70px;bottom:120px;height:430px">""", "sky")
 S[3] = stat(3, "62%", "прослушиваний — истории, где он говорит ей <span class='it acc'>«умница»</span> и&nbsp;<span class='it acc'>«ты прекрасна»</span>",
-            "Слова одобрения звучат почти в каждой второй истории", "b",
+            "Слова одобрения звучат почти в каждой второй истории", "navy",
             '<div class="abs" style="right:80px;bottom:150px;background:#fff;padding:12px 12px 40px;transform:rotate(-4deg);box-shadow:0 18px 30px rgba(0,0,0,.3)"><img src="retro/couple-raw.png" style="width:300px;height:230px;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.1);display:block"></div>')
 S[4] = stat(4, "32%", "прослушиваний — истории с заботой после",
-            "Когда он не отворачивается к стене, а остаётся рядом: обнимает, укрывает, спрашивает, как ты", "p", top=380)
-S[5] = stat(5, "19%", "прослушиваний — истории вообще без проникновения", "Удовольствие не равно одному сценарию", "b", top=400)
-S[6] = stat(6, "18%", "прослушиваний — истории про любящего мужа", "О своём партнёре тоже фантазируют — и немало", "p", top=400)
+            "Когда он не отворачивается к стене, а остаётся рядом: обнимает, укрывает, спрашивает, как ты", "lime", top=380)
+S[5] = stat(5, "19%", "прослушиваний — истории вообще без проникновения", "Удовольствие не равно одному сценарию", "peri", top=400)
+S[6] = stat(6, "18%", "прослушиваний — истории про любящего мужа", "О своём партнёре тоже фантазируют — и немало", "pink", top=400)
 S[7] = page(7, f"""<div class="abs" style="left:72px;right:72px;top:400px">
  <div class="s" style="opacity:.75">Что из этого следует</div>
  <div class="h" style="margin-top:30px;font-size:92px">Желанию нужны <span class="it acc">восхищение, забота</span> и&nbsp;время</div>
  <div class="t" style="margin-top:60px;font-size:44px;font-weight:700">Ровно то, что первым пропадает в долгих отношениях</div>
-</div>""", "b")
+</div>""", "navy")
 S[8] = page(8, f"""<div class="abs" style="left:72px;right:72px;top:210px">
  <div class="h" style="font-size:88px">Как вернуть это <span class="it acc">в реальную жизнь?</span></div>
  <div class="s" style="margin-top:36px;opacity:.95">12 ноября — онлайн-встреча Биохакинг-клуба Miranna «Я тебя люблю, но сeкса не хочу»</div>
@@ -81,7 +83,7 @@ S[9] = page(9, f"""<div class="abs" style="left:72px;right:72px;top:200px;displa
  <div class="t" style="margin-top:40px;font-size:46px">12 ноября · 18:30 МСК · онлайн</div>
  <div class="s" style="margin-top:14px">Вопросы можно задать анонимно, запись останется у тебя</div>
  <div style="margin-top:44px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
-  <span style="background:{LIME};color:{INK};border-radius:999px;padding:22px 36px;font-size:38px;font-weight:800">Ссылка — в шапке @miranna.io</span>
+  <span style="background:{LIME};color:{INK};border-radius:999px;padding:22px 36px;font-size:38px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.18)">Ссылка — в шапке @miranna.io</span>
   <span style="border:2px solid rgba(255,255,255,.6);border-radius:999px;padding:18px 32px;font-size:32px;font-weight:600">🎧 Сами истории — в @yessa_app</span>
  </div></div>""", "b")
 jobs = []
