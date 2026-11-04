@@ -32,7 +32,7 @@ def wave(top, n=48, hi=None):
     bars = "".join(f'<i style="height:{random.randint(18,100)}%"></i>' for _ in range(n))
     return f'<div class="wave" style="top:{top}px">{bars}</div>'
 TOP = '<div class="top"><div class="b"><img src="logo.png">MIRANNA × YESSA</div><span>🎧 ДАННЫЕ</span></div>'
-def foot(n, T=8):
+def foot(n, T=9):
     d = "".join(f'<i class="{"on" if k == n-1 else ""}"></i>' for k in range(T))
     return f'<div class="foot"><span>Данные: открытый каталог Yessa — сервиса чувственных аудиоисторий для женщин · ноябрь 2026</span><div class="dots">{d}</div></div>'
 def page(body, cls=""):
@@ -47,38 +47,57 @@ def stat(n, num, title, sub="", extra="", cls=""):
 </div>{wave(1060)}{foot(n)}{'<div class="abs" style="right:80px;top:990px;font-size:30px;font-weight:700;opacity:.8">дальше →</div>' if n < 7 else ''}""", cls)
 S = {}
 S[1] = page(TOP + f"""
-<div class="abs" style="left:80px;right:80px;top:230px">
- <span class="pill" style="border-color:{ROSE};color:{ROSE};font-size:30px">📊 Данные: 664 000 прослушиваний</span>
- <h1 style="margin-top:40px;font-size:128px;line-height:.98">Что на самом деле <span class="q">заводит женщин?</span></h1>
- <div class="s" style="margin-top:44px;opacity:.95">Разобрали статистику Yessa — сервиса аудиоисторий для женщин</div>
- <div class="t" style="margin-top:56px;font-size:40px;color:{ROSE}">Ответ — листай →</div>
+<div class="abs" style="left:80px;right:80px;top:250px">
+ <h1 style="font-size:128px;line-height:.98">Что на самом деле <span class="q">заводит женщин?</span></h1>
+ <div class="s" style="margin-top:48px;opacity:.95;font-size:40px">Мы разобрали 664 000 прослушиваний чувственных аудиоисторий для женщин в сервисе Yessa. Вот результаты</div>
+ <div class="t" style="margin-top:56px;font-size:40px;color:{ROSE}">Листай →</div>
 </div>{wave(1110)}{foot(1)}""")
-S[2] = stat(2, "62%", "прослушиваний — истории, где он говорит ей <span class='q'>«умница»</span> и&nbsp;<span class='q'>«ты прекрасна»</span>",
-            "Самое частое в историях, которые слушают больше всего", cls="light")
-S[3] = stat(3, "32%", "прослушиваний — истории с заботой после",
+S[2] = page(TOP + f"""
+<div class="abs" style="left:80px;right:80px;top:230px">
+ <div class="num" style="font-size:220px">№1</div>
+ <div class="t" style="margin-top:30px">по прослушиваниям — история, где он помогает ей впервые исследовать своё тело</div>
+ <div style="margin-top:36px"><span class="pill">без спешки</span><span class="pill">паузы и «ты в порядке?»</span><span class="pill">контроль у неё</span></div>
+ <div class="s" style="margin-top:30px">А все истории, где он бережно ведёт, — это <b style="color:{ROSE}">21%</b> прослушиваний</div>
+</div>{wave(1060)}{foot(2)}<div class="abs" style="right:80px;top:990px;font-size:30px;font-weight:700;opacity:.8">дальше →</div>""")
+S[3] = stat(3, "62%", "прослушиваний — истории, где он говорит ей <span class='q'>«умница»</span> и&nbsp;<span class='q'>«ты прекрасна»</span>",
+            "Слова одобрения звучат почти в каждой второй истории", cls="light")
+S[4] = stat(4, "32%", "прослушиваний — истории с заботой после",
             "Когда он не отворачивается к стене, а остаётся рядом: обнимает, укрывает, спрашивает, как ты")
-S[4] = stat(4, "21%", "прослушиваний — истории, где он ведёт и никуда не торопится",
-            "Самая слушаемая история каталога — именно такая", cls="light")
 S[5] = stat(5, "19%", "прослушиваний — истории вообще без проникновения",
-            "Удовольствие не равно одному сценарию")
+            "Удовольствие не равно одному сценарию", cls="light")
 S[6] = stat(6, "18%", "прослушиваний — истории про любящего мужа",
-            "Фантазии бывают и о своём партнёре", cls="light")
+            "Фантазии бывают и о своём партнёре")
 S[7] = page(TOP + f"""
 <div class="abs" style="left:80px;right:80px;top:260px">
  <div class="s" style="opacity:.7">Что из этого следует</div>
  <h1 style="margin-top:30px;font-size:84px">Желанию нужны <span class="q">восхищение, забота</span> и&nbsp;время</h1>
  <div class="t" style="margin-top:60px;font-weight:600;font-size:44px">Ровно то, что первым пропадает в долгих отношениях</div>
- <div style="margin-top:56px;display:inline-block;background:#C2186B;color:#fff;border-radius:999px;padding:18px 32px;font-size:32px;font-weight:700">📩 Перешли тому, кому стоит это знать</div>
-</div>{wave(1060)}{foot(7)}""")
+</div>{wave(1060)}{foot(7)}""", "light")
 S[8] = page(TOP + f"""
-<div class="abs" style="left:80px;right:80px;top:230px">
- <h1 style="font-size:80px">Как вернуть это <span class="q">в реальную жизнь?</span></h1>
- <div class="s" style="margin-top:40px;opacity:.95">Разберём 12 ноября на онлайн-встрече Биохакинг-клуба Miranna «Я тебя люблю, но сeкса не хочу» с врачом-сeксологом Ангелиной Прытковой</div>
- <div style="margin-top:56px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+<div class="abs" style="left:80px;right:80px;top:220px">
+ <h1 style="font-size:84px">Как вернуть это <span class="q">в реальную жизнь?</span></h1>
+ <div class="s" style="margin-top:34px;opacity:.95">12 ноября — онлайн-встреча Биохакинг-клуба Miranna «Я тебя люблю, но сeкса не хочу»</div>
+ <div style="margin-top:40px;display:flex;flex-direction:column;gap:22px;font-size:34px;line-height:1.3;font-weight:600">
+  <div>✦ почему желание уходит, даже когда любишь</div>
+  <div>✦ как устроены возбуждение и удовольствие</div>
+  <div>✦ как сказать, что тебе нравится, — без ссор и вины</div>
+  <div>✦ удовольствие для себя: как без стыда понять, что нравится именно тебе</div>
+ </div>
+</div>{wave(1110)}{foot(8)}""")
+S[9] = page(TOP + f"""
+<div class="abs" style="left:80px;right:80px;top:210px;display:flex;gap:40px;align-items:center">
+ <img src="angelina.jpg" style="width:260px;height:260px;border-radius:50%;object-fit:cover;border:6px solid {ROSE}">
+ <div><div class="s" style="opacity:.7;font-size:30px">Ведёт</div><div class="t" style="font-size:52px;margin-top:8px">Ангелина Прыткова</div></div>
+</div>
+<div class="abs" style="left:80px;right:80px;top:530px">
+ <div class="s" style="opacity:.95">Врач-сeксолог клиники «Наше время», специалист по тазовому дну, автор канала «Сeксолог против сeкса»</div>
+ <div class="t" style="margin-top:40px;font-size:44px">12 ноября · 18:30 МСК · онлайн</div>
+ <div class="s" style="margin-top:16px">Вопросы можно задать анонимно, запись останется у тебя</div>
+ <div style="margin-top:44px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
   <span style="background:{ROSE};color:{PLUM};border-radius:999px;padding:22px 36px;font-size:36px;font-weight:800">Ссылка — в шапке @miranna.io</span>
   <span style="border:2px solid {BLUSH};border-radius:999px;padding:18px 32px;font-size:32px;font-weight:600">🎧 Сами истории — в @yessa_app</span>
  </div>
-</div>{wave(1080)}{foot(8)}""")
+</div>{foot(9)}""")
 jobs = []
 for n, h in S.items():
     p = HERE / f"car-{n}.html"; p.write_text(h); jobs.append([str(p), str(HERE / f"yessa-collab-{n:02d}.png")])
