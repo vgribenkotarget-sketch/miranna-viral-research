@@ -34,7 +34,7 @@ def foot(n):
     return f'<div class="foot"><span>Данные: открытый каталог Yessa — сервиса чувственных аудиоисторий для женщин · ноябрь 2026</span><div class="dots">{d}</div></div>'
 def page(n, body, cls, nxt=True):
     return (f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body class='{cls}'>"
-            + top() + body + (f'<div class="next">дальше →</div>' if nxt and n in (2,4,5,6,7) else "") + foot(n) + "</body></html>")
+            + top() + body + (f'<div class="next">дальше →</div>' if nxt and n in (4,5,6,7) else "") + foot(n) + "</body></html>")
 def stat(n, num, title, sub, cls, img="", top=220):
     return page(n, f"""<div class="abs" style="left:72px;right:72px;top:{top}px">
  <div class="num" style="font-size:250px">{num}</div>
@@ -65,6 +65,7 @@ S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:210px">
  <div class="t" style="margin-top:40px;max-width:900px">по прослушиваниям — история, где он помогает ей впервые исследовать своё тело</div>
  <div style="margin-top:34px;max-width:640px"><span class="chip">без спешки</span><span class="chip">паузы и «ты в порядке?»</span><span class="chip">контроль у неё</span></div>
  <div class="s" style="margin-top:20px;max-width:600px">А все истории, где он бережно ведёт, — это <b style="color:{BLUE}">21%</b> прослушиваний</div>
+ <div class="t" style="margin-top:34px;font-size:38px;max-width:600px;color:{BLUE}">Почему именно это? →</div>
 </div>
 <img class="abs st" src="retro/man.png" style="right:70px;bottom:120px;height:430px">""", "sky")
 S[4] = stat(4, "62%", "прослушиваний — истории, где он говорит ей <span class='it acc'>«умница»</span> и&nbsp;<span class='it acc'>«ты прекрасна»</span>",
@@ -75,8 +76,8 @@ S[5] = stat(5, "32%", "прослушиваний — истории с забо
 S[6] = stat(6, "19%", "прослушиваний — истории вообще без проникновения", "Удовольствие не равно одному сценарию", "peri", '<img class="abs st" src="retro/glasses-woman.png" style="right:90px;bottom:160px;width:240px;transform:rotate(3deg)">', top=300)
 S[7] = stat(7, "18%", "прослушиваний — истории про любящего мужа", "О своём партнёре тоже фантазируют — и немало", "pink", '<img class="abs st" src="retro/wink-man.png" style="right:80px;bottom:160px;width:290px;transform:rotate(-3deg)">', top=300)
 S[3] = page(3, f"""<div class="abs" style="left:72px;right:72px;top:200px">
- <div class="h" style="font-size:88px">Кстати, <span class="it acc">об&nbsp;этом</span> поговорим 12&nbsp;ноября</div>
- <div class="s" style="margin-top:28px;opacity:.95">На онлайн-встрече с врачом-сeксологом разберём:</div>
+ <div class="h" style="font-size:84px">Почему нам так важно, <span class="it acc">чтобы не&nbsp;торопили?</span></div>
+ <div class="s" style="margin-top:28px;opacity:.95">Об этом и не только — 12 ноября на онлайн-встрече с врачом-сeксологом. Разберём:</div>
  <div style="margin-top:30px;display:flex;flex-direction:column;gap:14px;font-size:32px;line-height:1.28"><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Либидо или усталость</b><span style="opacity:.7"> — как отличить и почему у них разные решения</span></div><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Газ и тормоз желания</b><span style="opacity:.7"> — что его включает, а что глушит</span></div><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Возбуждение и удовольствие</b><span style="opacity:.7"> — почему одного проникновения часто мало</span></div><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Стресс, недосып, лекарства, гормоны</b><span style="opacity:.7"> — когда идти к врачу, а не «стараться»</span></div><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Удовольствие для себя</b><span style="opacity:.7"> — как без стыда понять, что нравится именно вам</span></div></div>
  <div class="t" style="margin-top:50px;font-size:42px;color:{BLUE}">А что ещё показали данные →</div>
 </div>""", "p")
