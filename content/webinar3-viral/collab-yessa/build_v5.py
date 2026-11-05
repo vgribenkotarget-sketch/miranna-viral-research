@@ -44,19 +44,23 @@ S = {}
 S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:180px">
  <div class="h" style="font-size:96px">Женщин заводит <span class="it acc">не&nbsp;то,</span> что вы думаете</div>
 </div>
-<div class="abs" style="left:72px;right:72px;top:560px;background:#fff;color:{INK};border-radius:44px;padding:36px;box-shadow:0 30px 60px rgba(20,21,28,.28)">
+<div class="abs" style="left:72px;right:72px;top:490px;background:#fff;color:{INK};border-radius:40px;padding:30px;box-shadow:0 30px 60px rgba(20,21,28,.28)">
  <div style="display:flex;gap:30px;align-items:center">
-  <div style="width:250px;height:250px;border-radius:26px;background:linear-gradient(160deg,{PINK},#9BAEE5);overflow:hidden;flex:none;position:relative">
-   <img src="retro/woman.png" style="position:absolute;left:-30px;top:6px;width:310px;filter:grayscale(1) contrast(1.08)"></div>
+  <div style="width:200px;height:200px;border-radius:22px;background:linear-gradient(160deg,{PINK},#9BAEE5);overflow:hidden;flex:none;position:relative">
+   <img src="retro/woman.png" style="position:absolute;left:-24px;top:4px;width:250px;filter:grayscale(1) contrast(1.08)"></div>
   <div style="flex:1">
    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.14em;color:#6B6F80">СЕЙЧАС ИГРАЕТ</div>
    <div style="font-size:46px;font-weight:800;line-height:1.08;margin-top:12px">Топ историй Yessa</div>
    <div style="font-size:30px;color:#545766;margin-top:10px"><b style="color:{BLUE}">664 000</b> прослушиваний</div>
   </div></div>
- <div style="margin-top:34px;height:10px;border-radius:5px;background:#E3E5EE;position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:5px;background:{BLUE}"></div><div style="position:absolute;left:38%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:{BLUE}"></div></div>
- <div style="display:flex;justify-content:space-between;font-size:22px;color:#6B6F80;margin-top:12px;font-family:'JetBrains Mono',monospace"><span>1:47</span><span>листай →</span></div>
- <div style="display:flex;justify-content:center;gap:70px;align-items:center;margin-top:14px;font-size:50px">
-  <span>⏮</span><span style="width:110px;height:110px;border-radius:50%;background:{INK};color:#fff;display:grid;place-items:center;font-size:46px">▶</span><span>⏭</span></div>
+ <div style="margin-top:26px;height:10px;border-radius:5px;background:#E3E5EE;position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:5px;background:{BLUE}"></div><div style="position:absolute;left:38%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:{BLUE}"></div></div>
+ <div style="display:flex;justify-content:space-between;font-size:22px;color:#6B6F80;margin-top:12px;font-family:'JetBrains Mono',monospace"><span>1:47</span><span>12:30</span></div>
+ <div style="display:flex;justify-content:center;gap:70px;align-items:center;margin-top:6px;font-size:40px">
+  <span>⏮</span><span style="width:84px;height:84px;border-radius:50%;background:{INK};color:#fff;display:grid;place-items:center;font-size:46px">▶</span><span>⏭</span></div>
+</div>
+<div class="abs" style="left:72px;right:72px;top:1010px">
+ <div class="s" style="font-size:36px;opacity:.95;max-width:880px">Это показали <b style="color:{LIME}">664 000</b> прослушиваний чувственных аудиоисторий для женщин в Yessa</div>
+ <div style="margin-top:22px;display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:16px 30px;font-size:34px;font-weight:800">Смотрим, что →</div>
 </div>""", "b")
 S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:210px">
  <div class="num" style="font-size:230px">№1</div>
