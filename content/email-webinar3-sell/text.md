@@ -6,14 +6,14 @@ HTML для Unisender: `email.html`. Маскировка как в Instagram: �
 ## Тема (на выбор)
 1. Я тебя люблю, но сeкса не хочу — разберём с врачом 12 ноября
 2. Почему уходит желание, даже когда любишь
-3. Встреча №3 Биохакинг-клуба: врач-сексолог о желании в долгих отношениях
+3. Встреча №3 Биохакинг-клуба: врач-сeксолог о желании в долгих отношениях
 
 ## Прехедер
-Врач-сексолог Ангелина Прыткова разберёт, почему уходит желание в долгих отношениях и как его вернуть. 12 ноября, 18:30 МСК, онлайн.
+Врач-сeксолог Ангелина Прыткова разберёт, почему уходит желание в долгих отношениях и как его вернуть. 12 ноября, 18:30 МСК, онлайн.
 
 ## Ссылки
-- Кнопка вверху: https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=unisender&utm_medium=email&utm_campaign=webinar03_sell&utm_content=hero
-- Кнопка внизу: https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=unisender&utm_medium=email&utm_campaign=webinar03_sell&utm_content=bottom
+- Кнопка вверху: https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=email&utm_campaign=miranna&utm_medium=baza&utm_content=hero
+- Кнопка внизу: https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=email&utm_campaign=miranna&utm_medium=baza&utm_content=bottom
 - Отписка: {{UnsubscribeUrl}}
 
 ## Структура
@@ -30,3 +30,4 @@ HTML для Unisender: `email.html`. Маскировка как в Instagram: �
 - 16% — трудности с оргазмом: Natsal-3.
 - Программа, «С чем уйдёте», бонус, регалии — из согласованного анонса (webinar3-announce/telegram.md).
 - Пункт про оргазм всё ещё ждёт подтверждения Ангелины (как в анонсе).
+Google Doc: https://docs.google.com/document/d/14e0SFzmaCLrT_Ljl75aQUUPk29UZDM9h3lNKG4GrGJg/edit
