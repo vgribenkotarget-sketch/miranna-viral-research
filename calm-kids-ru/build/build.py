@@ -20,6 +20,8 @@ CLEAN = [
     (" (Семенович: три расстояния, фигуры)", ""), (" (Шевцова)", ""),
     ("Схема усложнения взята из теста Head-Toes-Knees-Shoulders", "Взрослый меняет пары по ходу игры"),
     ("\\~", "~"),
+    ("Вариант на два положения (Вернуться к В1)", "Упрощённо: только два положения — ладонь и кулак"),
+    ("Становится основой приёма «Стоп-вдох»", "Используйте как первый шаг приёма «Стоп-вдох»"),
 ]
 def clean(s):
     for a, b in CLEAN:
@@ -171,7 +173,7 @@ def howto(a):
     <li>Короткие инструкции. Хвалите сразу и за попытку, а не за идеальный результат.</li>
     <li>Не получается — вернитесь к более простой версии. Получается слишком легко — возьмите следующий уровень. Задача должна быть трудной, но выполнимой.</li>
     <li>Пропустили день — просто продолжайте со следующего, ничего не нужно догонять.</li>
-    <li>Каждое упражнение в плане обозначено кодом (например, <span class="code a">А3</span>). Полное описание ищите по этому коду в разделе «Упражнения».</li>
+    <li>Каждый день расписан на отдельной странице. Откройте нужный день и делайте упражнения по порядку сверху вниз, листать никуда не нужно.</li>
   </ul>
 </section>"""
 
@@ -196,12 +198,12 @@ def plan(age):
         return out
     return f"""<section class="page">
   <h2>План на 28 дней</h2>
-  <p>Дни 7, 14 и 21 — дни выбора: ребёнок сам выбирает любимое упражнение из каждого блока. В день 28 он ведёт всё занятие, а вы выполняете его команды. Отмечайте каждый день в последней колонке.</p>
+  <p>Дни 7, 14 и 21 — дни выбора: ребёнок сам выбирает любимое упражнение из каждого блока. В день 28 он ведёт всё занятие, а вы выполняете его команды. Это обзор всего месяца: отмечайте сделанные дни в последней колонке. Подробная инструкция на каждый день начинается со следующих страниц.</p>
   <table class="grid">{head}{body((1,2))}</table>
 </section>
 <section class="page">
   <h2>План на 28 дней · недели 3–4</h2>
-  <p>Те же упражнения возвращаются в более сложных версиях: смотрите строку «Недели 3–4: усложняем» в описании каждого упражнения.</p>
+  <p>С третьей недели те же упражнения возвращаются в более сложных версиях. Что именно усложнить, написано на странице каждого дня.</p>
   <table class="grid">{head}{body((3,4))}</table>
 </section>"""
 
@@ -251,8 +253,94 @@ def stop(age):
   <div class="disc">Программа носит игровой и образовательный характер и не заменяет диагностику и занятия со специалистом. Если у ребёнка есть неврологический диагноз или судорожная готовность, перед началом проконсультируйтесь с врачом. Дыхательные упражнения выполняются мягко, без задержек дыхания; при головокружении упражнение нужно прекратить. Упражнения составлены по мотивам открытых материалов о развитии исполнительных функций у детей и упражнений, которые используют детские нейропсихологи.</div>
 </section>"""
 
+DAY_CSS = """
+.day-page { display:flex; flex-direction:column; gap:3.2mm; }
+.dhead { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--brand); padding-bottom:2.5mm; }
+.dhead .num { font-family:'Nunito'; font-weight:900; font-size:34pt; line-height:1; color:var(--brand); }
+.dhead .wk { text-align:right; font-size:10pt; color:var(--muted); }
+.dhead .wk b { display:block; font-family:'Nunito'; font-size:13pt; color:var(--ink); }
+.role { background:var(--brand-soft); border-radius:2.5mm; padding:2.4mm 3.5mm; font-size:10pt; }
+.step { display:grid; grid-template-columns:11mm 1fr; gap:3mm; border-radius:3mm; padding:3mm 3.5mm; break-inside:avoid; }
+.step.a{background:var(--a-soft)} .step.b{background:var(--b-soft)} .step.c{background:var(--c-soft)} .step.d{background:var(--d-soft)}
+.step .n { width:10mm; height:10mm; border-radius:50%; color:#fff; font-family:'Nunito'; font-weight:900; font-size:15pt; display:flex; align-items:center; justify-content:center; }
+.step.a .n{background:var(--a)} .step.b .n{background:var(--b)} .step.c .n{background:var(--c)} .step.d .n{background:var(--d)}
+.step .meta { font-size:8.2pt; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:600; }
+.step h3 { margin:0.3mm 0 1.4mm; font-size:14pt; }
+.step p { margin:0 0 1mm; font-size:10.2pt; }
+.step .today { background:#fff; border-radius:2mm; padding:1.8mm 2.6mm; margin-top:1mm; }
+.step .today b { color:var(--ink); }
+.opts { font-size:10pt; }
+.fin { display:flex; justify-content:space-between; align-items:center; border:1.5px dashed var(--brand); border-radius:3mm; padding:3mm 4mm; font-size:10.2pt; }
+.fin .chk { display:flex; align-items:center; gap:2mm; font-family:'Nunito'; font-weight:800; color:var(--brand); }
+.fin .chk span { width:6.5mm; height:6.5mm; border:2px solid var(--brand); border-radius:1.5mm; display:inline-block; }
+.notes { font-size:9pt; color:var(--muted); }
+.notes .ln { border-bottom:1px solid var(--line); height:7mm; }
+"""
+CSS += DAY_CSS
+
+BLOCKMETA = {
+    "А": ("a", "Дыхание", "1–2 минуты · 3–5 спокойных выдохов"),
+    "Б": ("b", "Тело", "2–3 минуты · 6–8 раз, медленно"),
+    "В": ("c", "Руки", "2 минуты · 8–10 повторов"),
+    "Г": ("d", "Игра на правило", "3 минуты · закончить тихо"),
+}
+WEEKNAME = {1: "Знакомство", 2: "Правила", 3: "Две задачи", 4: "Сам ведущий"}
+ROLE = {
+    1: "Показывайте и делайте всё вместе с ребёнком. Медленно, по одной задаче.",
+    2: "Ребёнок уже знает упражнения. Темп чуть быстрее; вы только называете правило и подсказываете.",
+    3: "Сегодня усложнённые версии. Подсказывайте, только если ребёнок ошибся.",
+    4: "Усложнённые версии, и ребёнок как можно больше ведёт сам: считает, даёт сигналы. Вы играете по его правилам.",
+}
+BYCODE = {it["code"]: (b, it) for b in catalog for it in catalog[b]}
+
+def day_pages(age):
+    col = ages[age]["col"]
+    rs = grid_rows(age)
+    out = ""
+    for r in rs:
+        d, w = int(r[0]), int(r[1])
+        head = f"""<div class="dhead"><div class="num">День {d}</div><div class="wk"><b>Неделя {w} · {WEEKNAME[w]}</b>около 10 минут</div></div>"""
+        steps = ""
+        if r[2].startswith("Любимое") or r[2].startswith("Ребёнок"):
+            final = d == 28
+            role = ("Сегодня ведёт ребёнок: он выбирает упражнения, показывает, считает и даёт сигналы. Вы выполняете его команды." if final
+                    else "День выбора. Ребёнок выбирает одно любимое упражнение из каждого блока. Если оно даётся легко, сделайте его в более сложной версии.")
+            weeks = range(1, 5) if final else [w]
+            for i, b in enumerate("АБВГ"):
+                cls, label, timing = BLOCKMETA[b]
+                codes = []
+                for rr in rs:
+                    if int(rr[1]) in weeks:
+                        m = re.match(r"([АБВГ]\d+) ", rr[2 + i])
+                        if m and m.group(1) not in codes:
+                            codes.append(m.group(1))
+                opts = ", ".join(f"{html.escape(BYCODE[c][1]['name'])}" for c in codes)
+                src = "любое из этого месяца" if final else "любое из этой недели"
+                steps += f"""<div class="step {cls}"><div class="n">{i+1}</div><div><div class="meta">{label} · {timing}</div>
+<h3>На выбор ребёнка</h3><p class="opts">Выберите {src}: {opts}.</p></div></div>"""
+            notes = "Вспомните день 1. Что изменилось? Что ребёнку понравилось больше всего?" if final else "Что ребёнок выбрал? Что далось легко, а что трудно?"
+        else:
+            role = ROLE[w]
+            for i, c in enumerate(r[2:6]):
+                code = re.match(r"([АБВГ]\d+)", c).group(1)
+                b, it = BYCODE[code]
+                cls, label, timing = BLOCKMETA[b]
+                today = f"<b>Сегодня:</b> {clean(it['v'][col])}"
+                if w >= 3:
+                    today += f"<br><b>Усложнение:</b> {clean(it['up'])}"
+                steps += f"""<div class="step {cls}"><div class="n">{i+1}</div><div><div class="meta">{label} · {timing}</div>
+<h3>{clean(it['name'])}</h3><p>{clean(it['how'])}</p><p class="today">{today}</p></div></div>"""
+            notes = "Что получилось? Что было трудно?"
+        out += f"""<section class="page day-page">{head}<div class="role">{role}</div>{steps}
+<div class="fin"><div>Финал: три спокойных выдоха вместе и похвала за старание.</div><div class="chk"><span></span>Сделано</div></div>
+<div class="notes">{notes}<div class="ln"></div><div class="ln"></div></div></section>"""
+    return out
+
+def plan_check(age):
+    return plan(age).replace("План на 28 дней</h2>", "Чек-лист: все 28 дней</h2>", 1)
+
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap">'
 for age, a in ages.items():
-    doc = f"<!doctype html><html lang='ru'><head><meta charset='utf-8'>{FONTS}<style>{CSS}</style></head><body>" + cover(a) + howto(a) + plan(age) + exercises(age) + stop(age) + "</body></html>"
+    doc = f"<!doctype html><html lang='ru'><head><meta charset='utf-8'>{FONTS}<style>{CSS}</style></head><body>" + cover(a) + howto(a) + stop(age) + plan_check(age) + day_pages(age) + "</body></html>"
     (OUT / f"program-{age}.html").write_text(doc, encoding="utf-8")
-    print("wrote", age, sum(1 for b in catalog for it in catalog[b] if not it['v'][a['col']].lower().startswith('не даём')), "exercises")
+    print("wrote", age)
