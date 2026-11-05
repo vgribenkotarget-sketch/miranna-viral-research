@@ -61,19 +61,11 @@ S[5] = stat(5, "32%", "прослушиваний — истории с забо
             "Когда он не отворачивается к стене, а остаётся рядом: обнимает, укрывает, спрашивает, как ты", "lime", '<img class="abs st" src="retro/ok-woman.png" style="right:70px;bottom:160px;width:320px;transform:rotate(-4deg)">', top=300)
 S[6] = stat(6, "19%", "прослушиваний — истории вообще без проникновения", "Удовольствие не равно одному сценарию", "peri", '<img class="abs st" src="retro/glasses-woman.png" style="right:90px;bottom:160px;width:240px;transform:rotate(3deg)">', top=300)
 S[7] = stat(7, "18%", "прослушиваний — истории про любящего мужа", "О своём партнёре тоже фантазируют — и немало", "pink", '<img class="abs st" src="retro/wink-man.png" style="right:80px;bottom:160px;width:290px;transform:rotate(-3deg)">', top=300)
-S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:210px">
- <div class="h" style="font-size:92px">Кстати, <span class="it acc">об&nbsp;этом</span> поговорим 12&nbsp;ноября</div>
- <div class="s" style="margin-top:44px;opacity:.95">На онлайн-встрече Биохакинг-клуба Miranna «Я тебя люблю, но сeкса не хочу» разберём:</div>
- <div style="margin-top:40px;display:flex;flex-direction:column;gap:20px;font-size:36px;line-height:1.3;font-weight:600">
-  <div style="background:#fff;border-radius:26px;padding:28px 32px"><b style="color:{BLUE}">01</b>&nbsp; почему желание уходит, даже когда любишь</div>
-  <div style="background:#fff;border-radius:26px;padding:28px 32px"><b style="color:{BLUE}">02</b>&nbsp; как вернуть то, что включает желание, в реальную жизнь</div>
- </div>
- <div style="margin-top:60px;display:flex;gap:30px;align-items:center">
-  <img src="angelina-big.jpg" style="width:180px;height:180px;border-radius:50%;object-fit:cover;border:6px solid {PINK}">
-  <div><div class="t" style="font-size:40px">Ангелина Прыткова</div><div class="s" style="font-size:28px;margin-top:6px">врач-сeксолог · 12 ноября, 18:30 МСК, онлайн</div>
-  <div style="margin-top:12px;display:inline-block;background:{LIME};color:{INK};border-radius:999px;padding:10px 22px;font-size:28px;font-weight:800">Ссылка — в шапке @miranna.io</div></div>
- </div>
- <div class="t" style="margin-top:50px;font-size:44px;color:{BLUE}">А теперь — данные →</div>
+S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:200px">
+ <div class="h" style="font-size:88px">Кстати, <span class="it acc">об&nbsp;этом</span> поговорим 12&nbsp;ноября</div>
+ <div class="s" style="margin-top:28px;opacity:.95">На онлайн-встрече с врачом-сeксологом разберём:</div>
+ <div style="margin-top:30px;display:flex;flex-direction:column;gap:14px;font-size:32px;line-height:1.28"><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Либидо или усталость</b><span style="opacity:.7"> — как отличить и почему у них разные решения</span></div><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Газ и тормоз желания</b><span style="opacity:.7"> — что его включает, а что глушит</span></div><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Возбуждение и удовольствие</b><span style="opacity:.7"> — почему одного проникновения часто мало</span></div><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Стресс, недосып, лекарства, гормоны</b><span style="opacity:.7"> — когда идти к врачу, а не «стараться»</span></div><div style="background:#fff;border-radius:24px;padding:20px 26px"><b>Удовольствие для себя</b><span style="opacity:.7"> — как без стыда понять, что нравится именно вам</span></div></div>
+ <div class="t" style="margin-top:50px;font-size:42px;color:{BLUE}">А теперь — данные →</div>
 </div>""", "p")
 S[8] = page(8, f"""<div class="abs" style="left:72px;right:72px;top:320px">
  <div class="s" style="opacity:.75">Что из этого следует</div>
@@ -82,22 +74,18 @@ S[8] = page(8, f"""<div class="abs" style="left:72px;right:72px;top:320px">
  <div class="t" style="margin-top:60px;font-size:40px;color:{LIME}">Как это вернуть →</div>
 </div>
 <img class="abs st" src="retro/smirk-woman.png" style="right:70px;bottom:130px;width:280px;transform:rotate(4deg)">""", "navy")
-S[9] = page(9, f"""<div class="abs" style="left:72px;right:72px;top:160px">
- <span style="display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:12px 26px;font-size:28px;font-weight:800">12 ноября · 18:30 МСК · онлайн</span>
- <div class="h" style="font-size:70px;margin-top:22px">Вернуть это <span class="it acc">в&nbsp;реальную жизнь</span></div>
- <div class="s" style="margin-top:16px;font-size:30px;opacity:.95">Встреча Биохакинг-клуба Miranna «Я тебя люблю, но сeкса не хочу». Вы узнаете:</div>
- <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;font-size:29px;line-height:1.28;font-weight:600">
-  <div style="background:#fff;border-radius:24px;padding:16px 24px"><b style="color:{BLUE}">01</b>&nbsp; почему желание уходит, даже когда любишь, — и что его тормозит</div>
-  <div style="background:#fff;border-radius:24px;padding:16px 24px"><b style="color:{BLUE}">02</b>&nbsp; как устроены возбуждение и удовольствие</div>
-  <div style="background:#fff;border-radius:24px;padding:16px 24px"><b style="color:{BLUE}">03</b>&nbsp; готовые фразы: как сказать, что вам нравится, — без ссор и вины</div>
-  <div style="background:#fff;border-radius:24px;padding:16px 24px"><b style="color:{BLUE}">04</b>&nbsp; удовольствие для себя: как без стыда понять, что нравится именно вам</div>
+S[9] = page(9, f"""<div class="abs" style="left:72px;right:72px;top:170px">
+ <div style="display:flex;gap:28px;align-items:center">
+  <img src="angelina-big.jpg" style="width:170px;height:170px;border-radius:50%;object-fit:cover;border:7px solid {PINK}">
+  <div><div class="s" style="font-size:26px;opacity:.7">Ведёт</div><div class="t" style="font-size:46px;margin-top:4px">Ангелина Прыткова</div>
+  <div class="s" style="font-size:26px;margin-top:6px;opacity:.9">врач-сeксолог и специалист по тазовому дну клиники «Наше время», 6 лет практики</div></div>
  </div>
- <div style="margin-top:20px;font-size:28px;font-weight:700">🎁 Бонус — чек-лист «Моя карта удовольствия» от Ангелины</div>
- <div style="margin-top:18px;display:flex;gap:22px;align-items:center">
-  <img src="angelina-big.jpg" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:6px solid {PINK}">
-  <div><div class="t" style="font-size:36px">Ангелина Прыткова</div><div class="s" style="font-size:26px;margin-top:4px">врач-сeксолог · вопросы анонимно · запись останется у вас</div></div>
- </div>
- <div style="margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:nowrap">
+ <div class="h" style="font-size:60px;margin-top:40px">С чем <span class="it acc">уйдёте</span></div>
+ <div style="margin-top:22px;display:flex;flex-direction:column;gap:14px;font-size:31px;line-height:1.28;font-weight:600"><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>понимание своего желания: что включает, чего не хватает, что тормозит</span></div><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>понимание тела: как устроены возбуждение, удовольствие и оргaзм</span></div><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>готовые фразы для разговора с партнёром — без ссор и оправданий</span></div><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>одно конкретное изменение, с которого начать</span></div></div>
+ <div style="margin-top:28px;background:#fff;border-radius:24px;padding:20px 26px;font-size:30px;font-weight:700">🎁 Бонус: чек-лист «Моя карта удовольствия» — остаётся у вас</div>
+ <div style="margin-top:26px;font-size:32px;font-weight:800">12 ноября · 18:30 МСК · онлайн</div>
+ <div class="s" style="font-size:26px;margin-top:6px">Вопросы можно задать анонимно, запись останется у вас</div>
+ <div style="margin-top:22px;display:flex;gap:14px;align-items:center">
   <span style="background:{LIME};color:{INK};border-radius:999px;padding:16px 26px;font-size:28px;font-weight:800">Ссылка — в шапке @miranna.io</span>
   <span style="border:2px solid rgba(20,21,28,.3);border-radius:999px;padding:12px 20px;font-size:24px;font-weight:600">🎧 Истории — в @yessa_app</span>
  </div>
