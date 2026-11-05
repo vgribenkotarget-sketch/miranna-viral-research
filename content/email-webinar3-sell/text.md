@@ -30,4 +30,4 @@ HTML для Unisender: `email.html`. Маскировка как в Instagram: �
 - 16% — трудности с оргазмом: Natsal-3.
 - Программа, «С чем уйдёте», бонус, регалии — из согласованного анонса (webinar3-announce/telegram.md).
 - Пункт про оргазм всё ещё ждёт подтверждения Ангелины (как в анонсе).
-Google Doc: https://docs.google.com/document/d/14e0SFzmaCLrT_Ljl75aQUUPk29UZDM9h3lNKG4GrGJg/edit
+Google Doc (актуальный, v2): https://docs.google.com/document/d/1d7KujP9-ERrGlLGKmMZc5PR4B0s6LbNXbzZCVCDlcMg/edit
