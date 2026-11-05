@@ -31,7 +31,8 @@ T = 10
 def top(): return '<div class="top"><div class="l"><img src="logo.png">MIRANNA × YESSA</div><span>🎧 ДАННЫЕ</span></div>'
 def foot(n):
     d = "".join(f'<i class="{"on" if k == n-1 else ""}"></i>' for k in range(T))
-    return f'<div class="foot"><span>Данные: открытый каталог Yessa — сервиса чувственных аудиоисторий для женщин · ноябрь 2026</span><div class="dots">{d}</div></div>'
+    src = "" if n in (3, 4, 10) else "Данные: открытый каталог Yessa — сервиса чувственных аудиоисторий для женщин · ноябрь 2026"
+    return f'<div class="foot"><span>{src}</span><div class="dots">{d}</div></div>'
 def page(n, body, cls, nxt=True):
     return (f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body class='{cls}'>"
             + top() + body + (f'<div class="next">дальше →</div>' if nxt and n in (5,6,7,8) else "") + foot(n) + "</body></html>")
@@ -70,16 +71,16 @@ S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:210px">
  <div class="t" style="margin-top:34px;font-size:38px;max-width:600px;color:{BLUE}">Почему именно это? →</div>
 </div>
 <img class="abs st" src="retro/man.png" style="right:70px;bottom:120px;height:430px">""", "sky")
-S[4] = page(4, f"""<div class="abs" style="left:72px;right:72px;top:250px">
+S[4] = page(4, f"""<div class="abs" style="left:72px;right:72px;top:230px">
  <div class="s" style="opacity:.85">Встречу ведёт врач-сeксолог</div>
  <div style="margin-top:24px;display:flex;gap:34px;align-items:center">
   <img src="angelina-big.jpg" style="width:260px;height:260px;border-radius:50%;object-fit:cover;border:9px solid {PINK}">
-  <div><div class="h" style="font-size:62px">Ангелина Прыткова</div>
-  <div class="s" style="margin-top:12px;font-size:30px;opacity:.95">врач-сeксолог и специалист по тазовому дну клиники «Наше время», 6 лет практики</div></div>
+  <div><div class="h" style="font-size:70px">Ангелина Прыткова</div>
+  <div class="s" style="margin-top:14px;font-size:34px;opacity:.95">врач-сeксолог и специалист по тазовому дну клиники «Наше время», 6 лет практики</div></div>
  </div>
- <div class="t" style="margin-top:64px;font-size:42px;line-height:1.28">Разбирает, где дело в теле, а где в нагрузке и сценарии пары. <span class="it acc">Без чувства вины</span> и «надо стараться ради партнёра»</div>
- <div style="margin-top:56px"><span class="chip">онлайн · 12 ноября, 18:30 МСК</span><span class="chip">вопросы — анонимно</span><span class="chip">запись останется у вас</span></div>
- <div class="t" style="margin-top:64px;font-size:42px;color:{LIME}">А теперь — что ещё показали данные →</div>
+ <div class="t" style="margin-top:70px;font-size:48px;line-height:1.28">Разбирает, где дело в теле, а где в нагрузке и сценарии пары. <span class="it acc">Без чувства вины</span> и «надо стараться ради партнёра»</div>
+ <div style="margin-top:60px;font-size:34px"><span class="chip" style="font-size:32px">онлайн · 12 ноября, 18:30 МСК</span><span class="chip" style="font-size:32px">вопросы — анонимно</span><span class="chip" style="font-size:32px">запись останется у вас</span></div>
+ <div class="t" style="margin-top:70px;font-size:46px;color:{LIME}">А теперь — что ещё показали данные →</div>
 </div>""", "b")
 S[5] = stat(5, "62%", "прослушиваний — истории, где он говорит ей <span class='it acc'>«умница»</span> и&nbsp;<span class='it acc'>«ты прекрасна»</span>",
             "Слова одобрения звучат почти в каждой второй истории", "navy",
@@ -88,12 +89,11 @@ S[6] = stat(6, "32%", "прослушиваний — истории с забо
             "Когда он не отворачивается к стене, а остаётся рядом: обнимает, укрывает, спрашивает, как ты", "lime", '<img class="abs st" src="retro/ok-woman.png" style="right:70px;bottom:160px;width:320px;transform:rotate(-4deg)">', top=300)
 S[7] = stat(7, "19%", "прослушиваний — истории вообще без проникновения", "Удовольствие не равно одному сценарию", "peri", '<img class="abs st" src="retro/glasses-woman.png" style="right:90px;bottom:160px;width:240px;transform:rotate(3deg)">', top=300)
 S[8] = stat(8, "18%", "прослушиваний — истории про любящего мужа", "О своём партнёре тоже фантазируют — и немало", "pink", '<img class="abs st" src="retro/wink-man.png" style="right:80px;bottom:160px;width:290px;transform:rotate(-3deg)">', top=300)
-S[3] = page(3, f"""<div class="abs" style="left:72px;right:72px;top:170px">
- <span style="display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:12px 26px;font-size:28px;font-weight:800">Онлайн-встреча с врачом-сeксологом · 12 ноября</span>
- <div class="h" style="font-size:72px;margin-top:22px">Почему нам так важно, <span class="it acc">чтобы не&nbsp;торопили?</span></div>
- <div class="s" style="margin-top:24px;opacity:.95">Об этом и не только — на онлайн-встрече с врачом-сeксологом. Разберём:</div>
- <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;font-size:29px;line-height:1.25"><div style="background:#fff;border-radius:24px;padding:16px 24px"><b>Либидо или усталость</b><span style="opacity:.7"> — как отличить и почему у них разные решения</span></div><div style="background:#fff;border-radius:24px;padding:16px 24px"><b>Газ и тормоз желания</b><span style="opacity:.7"> — что его включает, а что глушит</span></div><div style="background:#fff;border-radius:24px;padding:16px 24px"><b>Возбуждение и удовольствие</b><span style="opacity:.7"> — почему одного проникновения часто мало</span></div><div style="background:#fff;border-radius:24px;padding:16px 24px"><b>Стресс, недосып, лекарства, гормоны</b><span style="opacity:.7"> — когда идти к врачу, а не «стараться»</span></div><div style="background:#fff;border-radius:24px;padding:16px 24px"><b>Удовольствие для себя</b><span style="opacity:.7"> — как без стыда понять, что нравится именно вам</span></div></div>
- <div class="t" style="margin-top:30px;font-size:38px;color:{BLUE}">Кто ведёт встречу →</div>
+S[3] = page(3, f"""<div class="abs" style="left:72px;right:72px;top:200px">
+ <div class="h" style="font-size:76px">Почему нам так важно, <span class="it acc">чтобы не&nbsp;торопили?</span></div>
+ <div class="s" style="margin-top:30px;opacity:.95;font-size:34px">Об этом и не только — на онлайн-встрече с врачом-сeксологом 12&nbsp;ноября. Разберём:</div>
+ <div style="margin-top:30px;display:flex;flex-direction:column;gap:14px;font-size:35px;line-height:1.25"><div style="background:#fff;border-radius:24px;padding:16px 26px"><b>Либидо или усталость</b><span style="opacity:.7"> — как отличить и почему у них разные решения</span></div><div style="background:#fff;border-radius:24px;padding:16px 26px"><b>Газ и тормоз желания</b><span style="opacity:.7"> — что его включает, а что глушит</span></div><div style="background:#fff;border-radius:24px;padding:16px 26px"><b>Возбуждение и удовольствие</b><span style="opacity:.7"> — почему одного проникновения часто мало</span></div><div style="background:#fff;border-radius:24px;padding:16px 26px"><b>Стресс, недосып, лекарства, гормоны</b><span style="opacity:.7"> — когда идти к врачу, а не «стараться»</span></div><div style="background:#fff;border-radius:24px;padding:16px 26px"><b>Удовольствие для себя</b><span style="opacity:.7"> — как без стыда понять, что нравится именно вам</span></div></div>
+ <div class="t" style="margin-top:34px;font-size:42px;color:{BLUE}">Кто ведёт встречу →</div>
 </div>""", "p")
 S[9] = page(9, f"""<div class="abs" style="left:72px;right:72px;top:320px">
  <div class="s" style="opacity:.75">Что из этого следует</div>
@@ -102,17 +102,15 @@ S[9] = page(9, f"""<div class="abs" style="left:72px;right:72px;top:320px">
  <div class="t" style="margin-top:60px;font-size:40px;color:{LIME}">Как это вернуть →</div>
 </div>
 <img class="abs st" src="retro/smirk-woman.png" style="right:70px;bottom:130px;width:280px;transform:rotate(4deg)">""", "navy")
-S[10] = page(10, f"""<div class="abs" style="left:72px;right:72px;top:190px">
- <div class="h" style="font-size:72px">Приходите поговорить <span class="it acc">12&nbsp;ноября</span></div>
- <div class="t" style="margin-top:18px;font-size:40px">в 18:30 МСК · онлайн</div>
- <div style="margin-top:22px;display:inline-block;background:{LIME};color:{INK};border-radius:20px;padding:16px 26px;font-size:34px;font-weight:800">Регистрация: club.miranna.io</div>
- <div class="h" style="font-size:56px;margin-top:44px">С чем <span class="it acc">уйдёте</span></div>
- <div style="margin-top:24px;display:flex;flex-direction:column;gap:14px;font-size:31px;line-height:1.28;font-weight:600"><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>понимание своего желания: что включает, чего не хватает, что тормозит</span></div><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>понимание тела: как устроены возбуждение, удовольствие и оргaзм</span></div><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>готовые фразы для разговора с партнёром — без ссор и оправданий</span></div><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>одно конкретное изменение, с которого начать</span></div></div>
- <div style="margin-top:28px;background:#fff;border-radius:24px;padding:20px 26px;font-size:30px;font-weight:700">🎁 Бонус: чек-лист «Моя карта удовольствия» — остаётся у вас</div>
- <div class="s" style="font-size:28px;margin-top:30px">Вопросы можно задать анонимно, запись останется у вас</div>
- <div style="margin-top:34px;display:flex;gap:14px;align-items:center">
-  <span style="background:{LIME};color:{INK};border-radius:999px;padding:16px 26px;font-size:28px;font-weight:800">Ссылка — в шапке @miranna.io</span>
-  <span style="border:2px solid rgba(20,21,28,.3);border-radius:999px;padding:12px 20px;font-size:24px;font-weight:600">🎧 Истории — в @yessa_app</span>
+S[10] = page(10, f"""<div class="abs" style="left:72px;right:72px;top:210px">
+ <div class="h" style="font-size:82px">Приходите поговорить <span class="it acc">12&nbsp;ноября</span></div>
+ <div class="t" style="margin-top:20px;font-size:46px">в 18:30 МСК · онлайн</div>
+ <div style="margin-top:30px;display:inline-block;background:{LIME};color:{INK};border-radius:20px;padding:18px 30px;font-size:40px;font-weight:800">Регистрация: club.miranna.io</div>
+ <div class="h" style="font-size:62px;margin-top:56px">С чем <span class="it acc">уйдёте</span></div>
+ <div style="margin-top:26px;display:flex;flex-direction:column;gap:16px;font-size:33px;line-height:1.28;font-weight:600"><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>понимание своего желания: что включает, чего не хватает, что тормозит</span></div><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>понимание тела: как устроены возбуждение, удовольствие и оргaзм</span></div><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>готовые фразы для разговора с партнёром — без ссор и оправданий</span></div><div style="display:flex;gap:16px"><b style="color:{BLUE}">✓</b><span>одно конкретное изменение, с которого начать</span></div><div style="display:flex;gap:16px"><b>🎁</b><span>бонус: чек-лист «Моя карта удовольствия»</span></div></div>
+ <div style="margin-top:50px;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+  <span style="background:{LIME};color:{INK};border-radius:999px;padding:18px 28px;font-size:30px;font-weight:800">Ссылка — в шапке @miranna.io</span>
+  <span style="border:2px solid rgba(20,21,28,.3);border-radius:999px;padding:14px 22px;font-size:26px;font-weight:600">🎧 Истории — в @yessa_app</span>
  </div>
 </div>""", "sky")
 jobs = []
