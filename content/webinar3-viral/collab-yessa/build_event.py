@@ -44,12 +44,20 @@ def stat(n, num, title, sub, cls, img="", top=220):
  <div class="t" style="margin-top:44px;max-width:900px">{title}</div>
  <div class="s" style="margin-top:28px;max-width:780px">{sub}</div></div>{img}""", cls)
 S = {}
-S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:220px">
- <span style="display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:14px 28px;font-size:30px;font-weight:800">Онлайн-встреча · 12 ноября</span>
- <div class="h" style="font-size:118px;margin-top:40px">Почему уходит желание <span class="it acc">и&nbsp;что его возвращает</span></div>
- <div class="s" style="margin-top:44px;font-size:38px;max-width:560px;opacity:.95">Начнём с данных: что слушают женщины в Yessa — <b style="color:{LIME}">664 000</b> прослушиваний →</div>
+S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:190px">
+ <span style="display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:14px 28px;font-size:30px;font-weight:800">Онлайн-встреча с врачом-сeксологом</span>
+ <div class="h" style="font-size:104px;margin-top:34px">Я тебя люблю, <span class="it acc">но&nbsp;сeкса не&nbsp;хочу</span></div>
+ <div class="s" style="margin-top:30px;font-size:38px;max-width:900px;opacity:.95">Разберём, почему уходит желание в долгих отношениях и как его вернуть</div>
 </div>
-<img class="abs st" src="retro/woman.png" style="right:40px;bottom:110px;width:340px;transform:rotate(4deg)">""", "b")
+<div class="abs" style="left:72px;top:720px;display:flex;align-items:center;gap:30px">
+ <img src="angelina-big.jpg" style="width:250px;height:250px;border-radius:50%;object-fit:cover;border:8px solid {PINK}">
+ <div><div class="t" style="font-size:44px">Ангелина Прыткова</div><div class="s" style="font-size:28px;margin-top:6px">врач-сeксолог, специалист по тазовому дну</div>
+ <div style="margin-top:16px;display:inline-block;background:#fff;color:{INK};border-radius:16px;padding:10px 20px;font-size:32px;font-weight:800">12 ноября · 18:30 МСК</div></div>
+</div>
+<div class="abs" style="left:72px;right:72px;top:1060px;display:flex;justify-content:space-between;align-items:center;gap:20px">
+ <span style="background:{LIME};color:{INK};border-radius:999px;padding:18px 28px;font-size:30px;font-weight:800;white-space:nowrap">Ссылка — в шапке @miranna.io</span>
+ <span style="font-size:26px;font-weight:700;text-align:right;line-height:1.25">А пока — что показали<br><b style="color:{LIME}">664 000</b> прослушиваний Yessa →</span>
+</div>""", "b")
 S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:200px">
  <div class="num" style="font-size:200px">№1</div>
  <div class="t" style="margin-top:34px;max-width:900px">по прослушиваниям — история, где он помогает ей впервые исследовать своё тело</div>
