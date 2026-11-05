@@ -103,6 +103,7 @@ table { width:100%; border-collapse:collapse; }
 .weeks td, .weeks th { border-bottom:1px solid var(--line); padding:2mm 2mm; vertical-align:top; text-align:left; font-size:9.5pt; }
 .weeks th { font-size:8.5pt; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
 .weeks td:first-child { font-family:'Nunito'; font-weight:900; color:var(--brand); font-size:12pt; width:10mm; }
+.weeks td b { font-family:'Nunito'; font-size:10.5pt; color:var(--ink); white-space:nowrap; }
 ul { margin:0 0 3mm; padding-left:5mm; } li { margin-bottom:1.2mm; }
 .note { background:var(--brand-soft); border-radius:3mm; padding:3.5mm 4mm; margin:4mm 0; }
 .grid th { background:var(--brand); color:#fff; font-size:8.5pt; padding:1.6mm 1.8mm; text-align:left; font-weight:600; }
@@ -254,7 +255,11 @@ def stop(age):
 </section>"""
 
 DAY_CSS = """
-.day-page { display:flex; flex-direction:column; gap:2.2mm; }
+.day-page > * { margin-bottom:2.4mm; }
+.step ol.how { margin:0.5mm 0 1mm; padding-left:4.5mm; font-size:9.3pt; line-height:1.35; }
+.step ol.how li { margin-bottom:0.6mm; }
+.step .prep { font-size:9pt; color:var(--ink); }
+.step .today.hard { background:#fffaf0; }
 .dhead { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--brand); padding-bottom:2.5mm; }
 .dhead .num { font-family:'Nunito'; font-weight:900; font-size:28pt; line-height:1; color:var(--brand); }
 .dhead .wk { text-align:right; font-size:10pt; color:var(--muted); }
@@ -274,7 +279,7 @@ DAY_CSS = """
 .fin .chk { display:flex; align-items:center; gap:2mm; font-family:'Nunito'; font-weight:800; color:var(--brand); }
 .fin .chk span { width:6.5mm; height:6.5mm; border:2px solid var(--brand); border-radius:1.5mm; display:inline-block; }
 .step .play { font-size:9.3pt; }
-.poem { font-style:italic; font-size:8.9pt; line-height:1.3; border-left:2.5px solid var(--c); padding:0.3mm 0 0.3mm 2.6mm; margin:0.8mm 0 1mm; columns:2; column-gap:6mm; }
+.poem { font-style:italic; font-size:8.9pt; line-height:1.3; border-left:2.5px solid var(--c); padding:0.3mm 0 0.3mm 2.6mm; margin:0.8mm 0 1mm; }
 .notes { font-size:9pt; color:var(--muted); }
 .notes .ln { border-bottom:1px solid var(--line); height:7mm; }
 """
@@ -296,6 +301,7 @@ ROLE = {
 BYCODE = {it["code"]: (b, it) for b in catalog for it in catalog[b]}
 
 exec(open(pathlib.Path(__file__).parent / 'play.py', encoding='utf-8').read())
+exec(open(pathlib.Path(__file__).parent / 'instr.py', encoding='utf-8').read())
 AGEI = {'3-5':0,'6-7':1,'8-10':2}
 
 def playblock(age, code):
@@ -306,6 +312,42 @@ def playblock(age, code):
         out += '<div class="poem">' + "<br>".join(html.escape(x) for x in poem.split("\n")) + '</div>'
     return out
 
+def prep_for(text, age):
+    tags = {"3-5": ("Для малышей", "Для 3–5 лет"), "6-7": ("Для 6–7 лет",), "8-10": ("Для 8–10 лет",)}
+    sents = re.split(r"(?<=\.)\s+", text)
+    out = []
+    for snt in sents:
+        hit = None
+        for a, ts in tags.items():
+            for t in ts:
+                if snt.startswith(t):
+                    hit = (a, t)
+        if hit is None:
+            out.append(snt)
+        elif hit[0] == age:
+            rest = snt[len(hit[1]):].lstrip(" :—-")
+            out.append(rest[0].upper() + rest[1:])
+    res = " ".join(out).strip()
+    return res or "Ничего."
+
+def prep_page(age):
+    used = []
+    for r in grid_rows(age):
+        for c in r[2:6]:
+            m = re.match(r"([АБВГ]\d+)", c)
+            if m and m.group(1) not in used:
+                used.append(m.group(1))
+    order = sorted(used, key=lambda c: ("АБВГ".index(c[0]), int(c[1:])))
+    rows_ = ""
+    for c in order:
+        pr = prep_for(I[c]["prep"], age)
+        if pr.startswith("Ничего"):
+            continue
+        rows_ += f"<tr><td><b>{html.escape(BYCODE[c][1]['name'])}</b></td><td>{html.escape(pr)}</td></tr>"
+    return f"""<section class="page"><h2>Что подготовить заранее</h2>
+<p class="lead">Большинству упражнений ничего не нужно. Для остальных соберите всё один раз в коробку — на всё уйдёт около 20 минут, и потом каждый день не придётся ничего искать.</p>
+<table class="weeks"><tr><th>Упражнение</th><th>Что нужно</th></tr>{rows_}</table></section>"""
+
 def day_pages(age):
     col = ages[age]["col"]
     rs = grid_rows(age)
@@ -314,35 +356,26 @@ def day_pages(age):
         d, w = int(r[0]), int(r[1])
         head = f"""<div class="dhead"><div class="num">День {d}</div><div class="wk"><b>Неделя {w} · {WEEKNAME[w]}</b>около 10 минут</div></div>"""
         steps = ""
-        if r[2].startswith("Любимое") or r[2].startswith("Ребёнок"):
-            final = d == 28
-            role = ("Сегодня ведёт ребёнок: он выбирает упражнения, показывает, считает и даёт сигналы. Вы выполняете его команды." if final
-                    else "День выбора. Ребёнок выбирает одно любимое упражнение из каждого блока. Если оно даётся легко, сделайте его в более сложной версии.")
-            weeks = range(1, 5) if final else [w]
-            for i, b in enumerate("АБВГ"):
-                cls, label, timing = BLOCKMETA[b]
-                codes = []
-                for rr in rs:
-                    if int(rr[1]) in weeks:
-                        m = re.match(r"([АБВГ]\d+) ", rr[2 + i])
-                        if m and m.group(1) not in codes:
-                            codes.append(m.group(1))
-                opts = ", ".join(f"{html.escape(BYCODE[c][1]['name'])}" for c in codes)
-                src = "любое из этого месяца" if final else "любое из этой недели"
-                steps += f"""<div class="step {cls}"><div class="n">{i+1}</div><div><div class="meta">{label} · {timing}</div>
-<h3>На выбор ребёнка</h3><p class="opts">Выберите {src}: {opts}.</p></div></div>"""
-            notes = "Вспомните день 1. Что изменилось? Что ребёнку понравилось больше всего?" if final else "Что ребёнок выбрал? Что далось легко, а что трудно?"
+        special = r[2].startswith("Любимое") or r[2].startswith("Ребёнок")
+        src = r
+        if special:
+            src = next(rr for rr in rs if int(rr[0]) == (22 if d == 28 else d - 6))
+            role = ("Финальный день: сегодня ведёт ребёнок. Он объясняет и показывает упражнения, считает и даёт сигналы, а вы выполняете его команды. Подсказывайте только по инструкции ниже." if d == 28
+                    else f"День повторения: те же упражнения, что в день {d-6}, но теперь ребёнок уже знает их. Если он просит другое любимое упражнение этой недели — можно заменить.")
         else:
             role = ROLE[w]
-            for i, c in enumerate(r[2:6]):
-                code = re.match(r"([АБВГ]\d+)", c).group(1)
-                b, it = BYCODE[code]
-                cls, label, timing = BLOCKMETA[b]
-                today = f"<b>Сегодня:</b> {clean(it['v'][col])}"
-                if w >= 3:
-                    today += f"<br><b>Усложнение:</b> {clean(it['up'])}"
-                steps += f"""<div class="step {cls}"><div class="n">{i+1}</div><div><div class="meta">{label} · {timing}</div>
-<h3>{clean(it['name'])}</h3><p>{clean(it['how'])}</p>{playblock(age, code)}<p class="today">{today}</p></div></div>"""
+        for i, c in enumerate(src[2:6]):
+            code = re.match(r"([АБВГ]\d+)", c).group(1)
+            b_, it = BYCODE[code]
+            cls, label, timing = BLOCKMETA[b_]
+            ins = I[code]; ai = AGEI[age]
+            stepsli = "".join(f"<li>{html.escape(x)}</li>" for x in ins["steps"])
+            body = f'<p class="prep"><b>Подготовьте:</b> {html.escape(prep_for(ins["prep"], age))}</p><ol class="how">{stepsli}</ol>'
+            body += f'<p class="today"><b>Для вашего возраста:</b> {html.escape(ins["age"][ai])}</p>'
+            if w >= 3:
+                body += f'<p class="today hard"><b>Усложнение (недели 3–4):</b> {html.escape(ins["hard"][ai])}</p>'
+            steps += f"""<div class="step {cls}"><div class="n">{i+1}</div><div><div class="meta">{label} · {timing}</div>
+<h3>{clean(it['name'])}</h3>{body}{playblock(age, code)}</div></div>"""
             notes = "Что получилось? Что было трудно?"
         out += f"""<section class="page day-page">{head}<div class="role">{role}</div>{steps}
 <div class="fin"><div>Финал: три спокойных выдоха вместе и похвала за старание.</div><div class="chk"><span></span>Сделано</div></div>
@@ -354,6 +387,6 @@ def plan_check(age):
 
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap">'
 for age, a in ages.items():
-    doc = f"<!doctype html><html lang='ru'><head><meta charset='utf-8'>{FONTS}<style>{CSS}</style></head><body>" + cover(a) + howto(a) + stop(age) + plan_check(age) + day_pages(age) + "</body></html>"
+    doc = f"<!doctype html><html lang='ru'><head><meta charset='utf-8'>{FONTS}<style>{CSS}</style></head><body>" + cover(a) + howto(a) + prep_page(age) + stop(age) + plan_check(age) + day_pages(age) + "</body></html>"
     (OUT / f"program-{age}.html").write_text(doc, encoding="utf-8")
     print("wrote", age)
