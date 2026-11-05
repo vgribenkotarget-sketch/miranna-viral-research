@@ -83,11 +83,14 @@ h1,h2,h3 { font-family:'Nunito', 'Inter', sans-serif; margin:0; text-wrap:balanc
 .age-pill { background:var(--brand); color:#fff; border-radius:999px; padding:3mm 6mm; font-family:'Nunito'; font-weight:800; font-size:13pt; letter-spacing:0; text-transform:none; }
 .cover .kicker { font-family:'Nunito'; font-weight:800; font-size:15pt; color:var(--d); margin-bottom:5mm; max-width:160mm; }
 .cover h1 { font-size:46pt; line-height:1.02; font-weight:900; color:var(--brand); }
-.cover .sub { font-size:15pt; color:var(--ink); margin-top:6mm; max-width:150mm; }
+.cover .sub { font-size:11.5pt; line-height:1.5; color:var(--ink); margin-top:7mm; max-width:160mm; }
+.cover .sub p { margin:0 0 3mm; }
+.cover blockquote { margin:4mm 0; padding:3mm 0 3mm 5mm; border-left:3px solid var(--brand); font-family:'Nunito'; font-weight:700; font-size:12.5pt; color:var(--brand); }
+.cover blockquote cite { display:block; font-family:'Golos Text'; font-weight:400; font-style:normal; font-size:8.8pt; color:var(--muted); margin-top:1.5mm; }
 .dots { display:flex; gap:4mm; }
 .dot { width:14mm; height:14mm; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Nunito'; font-weight:900; font-size:16pt; color:#fff; }
 .dot.a{background:var(--a)} .dot.b{background:var(--b)} .dot.c{background:var(--c)} .dot.d{background:var(--d)}
-.legend { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:8mm; }
+.legend { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:6mm; }
 .legend div { font-size:10pt; color:var(--muted); }
 .legend b { display:block; color:var(--ink); font-size:11pt; }
 .cover .foot { font-size:8.5pt; color:var(--muted); border-top:1px solid var(--line); padding-top:3mm; }
@@ -141,9 +144,13 @@ def cover(a):
     return f"""<section class="page cover">
   <div class="top"><span>Домашняя программа · 10 минут в день</span><span class="age-pill">{a['label']}</span></div>
   <div>
-    <div class="kicker">Ребёнок не слушается, взрывается из-за мелочей и не может подождать?</div>
     <h1>28 дней игр<br>на развитие мозга</h1>
-    <div class="sub">Дело не в характере и не в том, что вы недостаточно строги. Мозг ребёнка ещё учится останавливаться, слушать и успокаиваться. Эта программа тренирует именно это: 10 минут игр в день, дома, без гаджетов и специального оборудования.</div>
+    <div class="sub">
+      <p>Скорее всего, вы уже многое перепробовали: объясняли, договаривались, были то строже, то мягче. И, возможно, не раз слышали, что ребёнка «просто надо воспитывать». Вы делаете достаточно.</p>
+      <p>Умение остановиться, подождать и успокоиться — это не черта характера, а навык. За него отвечает префронтальная кора, одна из самых поздно созревающих частей мозга. У ребёнка она только учится работать, и ей нужна тренировка, а не строгость.</p>
+      <blockquote>«Никто не рождается с этими навыками — мы рождаемся со способностью их развить». Они развиваются через практику.<cite>Гарвардский центр развития ребёнка (Harvard University, Center on the Developing Child)</cite></blockquote>
+      <p>Одна из лучших тренировок — игра. Достаточно 10 минут в день вместе с вами. Дальше каждый день расписан по шагам: откройте нужный и просто играйте.</p>
+    </div>
     <div class="legend">
       <div><div class="dots"><div class="dot a">А</div></div><b>Дыхание</b>длинный спокойный выдох</div>
       <div><div class="dots"><div class="dot b">Б</div></div><b>Тело</b>баланс и точные движения</div>
