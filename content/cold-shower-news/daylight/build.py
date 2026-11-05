@@ -58,17 +58,16 @@ CSS += """.hand{font-family:'Caveat',cursive;font-weight:600;line-height:1}
 """
 SRC = '<div class="src">Источник: General Psychiatry, 2026. Это связь, а не гарантия</div>'
 S = {}
-S[1] = page(1, f"""{STARS}<div class="moon" style="left:860px;top:330px;width:110px;height:110px"></div>
+S[1] = page(1, f"""{STARS}<div class="moon" style="left:600px;top:150px;width:110px;height:110px"></div>
 <div class="wrap" style="top:360px">
- <div class="loc">Забота о подписчицах <span class="emo">🫶</span></div>
- <div class="num" style="font-size:98px;line-height:1.08;margin-top:50px;letter-spacing:-.03em">Проверьте, насколько вы сегодня снизили риск деменции</div>
+ <div class="num" style="font-size:98px;line-height:1.08;margin-top:0;letter-spacing:-.03em">Проверьте, насколько вы сегодня снизили риск деменции</div>
  <div class="glass" style="margin-top:80px">
   <div class="lab">Чек-лист на сегодня</div>
   <div class="item t" style="margin-top:24px"><div class="cb"></div>пункт 1 из 1</div>
  </div>
  <div class="t" style="margin-top:56px;opacity:.85">начинаем →</div>
 </div>
-<div class="stk" style="left:470px;top:1400px;transform:rotate(-7deg)"><span class="emo" style="font-size:64px">😅</span><span class="hand" style="font-size:64px">шутка. почти</span></div>""")
+<div class="emo" style="position:absolute;left:700px;top:1330px;font-size:230px;transform:rotate(12deg);filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))">🤓</div>""")
 S[2] = page(2, f"""<div class="wrap" style="top:330px">
  <div class="loc">Пункт 1 <span class="emo">☀️</span></div>
  <div class="num" style="font-size:104px;line-height:1.08;margin-top:50px;letter-spacing:-.03em">Сколько вы сегодня видели дневной свет?</div>
