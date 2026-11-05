@@ -51,7 +51,7 @@ S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:180px">
   <div style="flex:1">
    <div style="font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.14em;color:#6B6F80">СЕЙЧАС ИГРАЕТ</div>
    <div style="font-size:46px;font-weight:800;line-height:1.08;margin-top:12px">Топ историй Yessa</div>
-   <div style="font-size:30px;color:#545766;margin-top:10px"><b style="color:{BLUE}">664 000</b> прослушиваний</div>
+   <div style="font-size:30px;color:#545766;margin-top:10px">110 историй · по прослушиваниям</div>
   </div></div>
  <div style="margin-top:26px;height:10px;border-radius:5px;background:#E3E5EE;position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:5px;background:{BLUE}"></div><div style="position:absolute;left:38%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:{BLUE}"></div></div>
  <div style="display:flex;justify-content:space-between;font-size:22px;color:#6B6F80;margin-top:12px;font-family:'JetBrains Mono',monospace"><span>1:47</span><span>12:30</span></div>
