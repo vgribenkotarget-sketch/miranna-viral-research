@@ -81,6 +81,7 @@ h1,h2,h3 { font-family:'Nunito', 'Inter', sans-serif; margin:0; text-wrap:balanc
 .cover { height:262mm; display:flex; flex-direction:column; justify-content:space-between; padding:6mm 2mm; }
 .cover .top { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:10pt; letter-spacing:.08em; text-transform:uppercase; }
 .age-pill { background:var(--brand); color:#fff; border-radius:999px; padding:3mm 6mm; font-family:'Nunito'; font-weight:800; font-size:13pt; letter-spacing:0; text-transform:none; }
+.cover .kicker { font-family:'Nunito'; font-weight:800; font-size:15pt; color:var(--d); margin-bottom:5mm; max-width:160mm; }
 .cover h1 { font-size:46pt; line-height:1.02; font-weight:900; color:var(--brand); }
 .cover .sub { font-size:15pt; color:var(--ink); margin-top:6mm; max-width:150mm; }
 .dots { display:flex; gap:4mm; }
@@ -138,10 +139,11 @@ ul { margin:0 0 3mm; padding-left:5mm; } li { margin-bottom:1.2mm; }
 
 def cover(a):
     return f"""<section class="page cover">
-  <div class="top"><span>Домашняя программа · 28 дней</span><span class="age-pill">{a['label']}</span></div>
+  <div class="top"><span>Домашняя программа · 10 минут в день</span><span class="age-pill">{a['label']}</span></div>
   <div>
-    <h1>28 дней<br>спокойных игр</h1>
-    <div class="sub">10 минут в день. Игры, которые тренируют умение остановиться, подождать и успокоиться. Без гаджетов и специального оборудования.</div>
+    <div class="kicker">Ребёнок не слушается, взрывается из-за мелочей и не может подождать?</div>
+    <h1>28 дней игр<br>на развитие мозга</h1>
+    <div class="sub">Дело не в характере и не в том, что вы недостаточно строги. Мозг ребёнка ещё учится останавливаться, слушать и успокаиваться. Эта программа тренирует именно это: 10 минут игр в день, дома, без гаджетов и специального оборудования.</div>
     <div class="legend">
       <div><div class="dots"><div class="dot a">А</div></div><b>Дыхание</b>длинный спокойный выдох</div>
       <div><div class="dots"><div class="dot b">Б</div></div><b>Тело</b>баланс и точные движения</div>
