@@ -37,19 +37,19 @@ def foot(n):
 RIB = '<div class="rib"><i></i>12 ноября · встреча с врачом-сeксологом · ссылка в шапке @miranna.io</div>'
 def page(n, body, cls, nxt=True):
     return (f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body class='{cls}'>"
-            + top() + body + (RIB if n < T else "") + foot(n) + "</body></html>")
+            + top() + body + (RIB if 1 < n < T else "") + foot(n) + "</body></html>")
 def stat(n, num, title, sub, cls, img="", top=220):
     return page(n, f"""<div class="abs" style="left:72px;right:72px;top:{top}px">
  <div class="num" style="font-size:250px">{num}</div>
  <div class="t" style="margin-top:44px;max-width:900px">{title}</div>
  <div class="s" style="margin-top:28px;max-width:780px">{sub}</div></div>{img}""", cls)
 S = {}
-S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:190px">
- <span style="display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:14px 28px;font-size:30px;font-weight:800">12 ноября · онлайн · врач-сeксолог</span>
- <div class="h" style="font-size:112px;margin-top:34px">Женщин заводит <span class="it acc">не&nbsp;то,</span> что вы думаете</div>
- <div class="s" style="margin-top:36px;font-size:36px;max-width:600px;opacity:.95">Разберём на встрече «Я тебя люблю, но сeкса не хочу». А пока — что показали <b style="color:{LIME}">664 000</b> прослушиваний чувственных аудиоисторий в Yessa →</div>
+S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:220px">
+ <span style="display:inline-block;background:#FF7A45;color:#fff;border-radius:999px;padding:14px 28px;font-size:30px;font-weight:800">Онлайн-встреча · 12 ноября</span>
+ <div class="h" style="font-size:118px;margin-top:40px">Почему уходит желание <span class="it acc">и&nbsp;что его возвращает</span></div>
+ <div class="s" style="margin-top:44px;font-size:38px;max-width:560px;opacity:.95">Начнём с данных: что слушают женщины в Yessa — <b style="color:{LIME}">664 000</b> прослушиваний →</div>
 </div>
-<img class="abs st" src="retro/woman.png" style="right:40px;bottom:170px;width:330px;transform:rotate(4deg)">""", "b")
+<img class="abs st" src="retro/woman.png" style="right:40px;bottom:110px;width:340px;transform:rotate(4deg)">""", "b")
 S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:200px">
  <div class="num" style="font-size:200px">№1</div>
  <div class="t" style="margin-top:34px;max-width:900px">по прослушиваниям — история, где он помогает ей впервые исследовать своё тело</div>
