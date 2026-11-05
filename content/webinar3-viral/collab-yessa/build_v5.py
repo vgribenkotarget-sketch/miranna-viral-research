@@ -44,7 +44,7 @@ S = {}
 S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:180px">
  <div class="h" style="font-size:96px">Женщин заводит <span class="it acc">не&nbsp;то,</span> что вы думаете</div>
 </div>
-<div class="abs" style="left:72px;right:72px;top:520px;background:#fff;color:{INK};border-radius:44px;padding:36px;box-shadow:0 30px 60px rgba(20,21,28,.28)">
+<div class="abs" style="left:72px;right:72px;top:560px;background:#fff;color:{INK};border-radius:44px;padding:36px;box-shadow:0 30px 60px rgba(20,21,28,.28)">
  <div style="display:flex;gap:30px;align-items:center">
   <div style="width:250px;height:250px;border-radius:26px;background:linear-gradient(160deg,{PINK},#9BAEE5);overflow:hidden;flex:none;position:relative">
    <img src="retro/woman.png" style="position:absolute;left:-30px;top:6px;width:310px;filter:grayscale(1) contrast(1.08)"></div>
@@ -57,9 +57,7 @@ S[1] = page(1, f"""<div class="abs" style="left:72px;right:72px;top:180px">
  <div style="display:flex;justify-content:space-between;font-size:22px;color:#6B6F80;margin-top:12px;font-family:'JetBrains Mono',monospace"><span>1:47</span><span>листай →</span></div>
  <div style="display:flex;justify-content:center;gap:70px;align-items:center;margin-top:14px;font-size:50px">
   <span>⏮</span><span style="width:110px;height:110px;border-radius:50%;background:{INK};color:#fff;display:grid;place-items:center;font-size:46px">▶</span><span>⏭</span></div>
-</div>
-<div class="abs" style="left:72px;right:72px;top:1130px;display:flex;align-items:center;gap:16px;background:#E5484D;color:#fff;border-radius:999px;padding:20px 30px;font-size:32px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.2)">
- <i style="width:18px;height:18px;border-radius:50%;background:#fff;flex:none"></i>Разбор с врачом-сeксологом · 12 ноября, онлайн</div>""", "b")
+</div>""", "b")
 S[2] = page(2, f"""<div class="abs" style="left:72px;right:72px;top:210px">
  <div class="num" style="font-size:230px">№1</div>
  <div class="t" style="margin-top:40px;max-width:900px">по прослушиваниям — история, где он помогает ей впервые исследовать своё тело</div>
