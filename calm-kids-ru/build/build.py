@@ -254,25 +254,27 @@ def stop(age):
 </section>"""
 
 DAY_CSS = """
-.day-page { display:flex; flex-direction:column; gap:3.2mm; }
+.day-page { display:flex; flex-direction:column; gap:2.2mm; }
 .dhead { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--brand); padding-bottom:2.5mm; }
-.dhead .num { font-family:'Nunito'; font-weight:900; font-size:34pt; line-height:1; color:var(--brand); }
+.dhead .num { font-family:'Nunito'; font-weight:900; font-size:28pt; line-height:1; color:var(--brand); }
 .dhead .wk { text-align:right; font-size:10pt; color:var(--muted); }
 .dhead .wk b { display:block; font-family:'Nunito'; font-size:13pt; color:var(--ink); }
-.role { background:var(--brand-soft); border-radius:2.5mm; padding:2.4mm 3.5mm; font-size:10pt; }
-.step { display:grid; grid-template-columns:11mm 1fr; gap:3mm; border-radius:3mm; padding:3mm 3.5mm; break-inside:avoid; }
+.role { background:var(--brand-soft); border-radius:2.5mm; padding:1.8mm 3.2mm; font-size:9.4pt; }
+.step { display:grid; grid-template-columns:9mm 1fr; gap:2.5mm; border-radius:3mm; padding:2.2mm 3mm; break-inside:avoid; }
 .step.a{background:var(--a-soft)} .step.b{background:var(--b-soft)} .step.c{background:var(--c-soft)} .step.d{background:var(--d-soft)}
-.step .n { width:10mm; height:10mm; border-radius:50%; color:#fff; font-family:'Nunito'; font-weight:900; font-size:15pt; display:flex; align-items:center; justify-content:center; }
+.step .n { width:8.5mm; height:8.5mm; border-radius:50%; color:#fff; font-family:'Nunito'; font-weight:900; font-size:15pt; display:flex; align-items:center; justify-content:center; }
 .step.a .n{background:var(--a)} .step.b .n{background:var(--b)} .step.c .n{background:var(--c)} .step.d .n{background:var(--d)}
 .step .meta { font-size:8.2pt; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:600; }
-.step h3 { margin:0.3mm 0 1.4mm; font-size:14pt; }
-.step p { margin:0 0 1mm; font-size:10.2pt; }
-.step .today { background:#fff; border-radius:2mm; padding:1.8mm 2.6mm; margin-top:1mm; }
+.step h3 { margin:0.2mm 0 0.8mm; font-size:12.5pt; }
+.step p { margin:0 0 0.7mm; font-size:9.3pt; line-height:1.35; }
+.step .today { background:#fff; border-radius:2mm; padding:1.3mm 2.4mm; margin-top:0.8mm; clear:both; }
 .step .today b { color:var(--ink); }
 .opts { font-size:10pt; }
-.fin { display:flex; justify-content:space-between; align-items:center; border:1.5px dashed var(--brand); border-radius:3mm; padding:3mm 4mm; font-size:10.2pt; }
+.fin { display:flex; justify-content:space-between; align-items:center; border:1.5px dashed var(--brand); border-radius:3mm; padding:2mm 3.5mm; font-size:9.4pt; }
 .fin .chk { display:flex; align-items:center; gap:2mm; font-family:'Nunito'; font-weight:800; color:var(--brand); }
 .fin .chk span { width:6.5mm; height:6.5mm; border:2px solid var(--brand); border-radius:1.5mm; display:inline-block; }
+.step .play { font-size:9.3pt; }
+.poem { font-style:italic; font-size:8.9pt; line-height:1.3; border-left:2.5px solid var(--c); padding:0.3mm 0 0.3mm 2.6mm; margin:0.8mm 0 1mm; columns:2; column-gap:6mm; }
 .notes { font-size:9pt; color:var(--muted); }
 .notes .ln { border-bottom:1px solid var(--line); height:7mm; }
 """
@@ -292,6 +294,17 @@ ROLE = {
     4: "Усложнённые версии, и ребёнок как можно больше ведёт сам: считает, даёт сигналы. Вы играете по его правилам.",
 }
 BYCODE = {it["code"]: (b, it) for b in catalog for it in catalog[b]}
+
+exec(open(pathlib.Path(__file__).parent / 'play.py', encoding='utf-8').read())
+AGEI = {'3-5':0,'6-7':1,'8-10':2}
+
+def playblock(age, code):
+    pl = PLAY.get(code, ("","",""))[AGEI[age]]
+    out = f'<p class="play"><b>Как подать:</b> {html.escape(pl)}</p>' if pl else ""
+    poem = (POEM_35.get(code) if age == "3-5" else None) or POEM.get(code)
+    if poem:
+        out += '<div class="poem">' + "<br>".join(html.escape(x) for x in poem.split("\n")) + '</div>'
+    return out
 
 def day_pages(age):
     col = ages[age]["col"]
@@ -329,11 +342,11 @@ def day_pages(age):
                 if w >= 3:
                     today += f"<br><b>Усложнение:</b> {clean(it['up'])}"
                 steps += f"""<div class="step {cls}"><div class="n">{i+1}</div><div><div class="meta">{label} · {timing}</div>
-<h3>{clean(it['name'])}</h3><p>{clean(it['how'])}</p><p class="today">{today}</p></div></div>"""
+<h3>{clean(it['name'])}</h3><p>{clean(it['how'])}</p>{playblock(age, code)}<p class="today">{today}</p></div></div>"""
             notes = "Что получилось? Что было трудно?"
         out += f"""<section class="page day-page">{head}<div class="role">{role}</div>{steps}
 <div class="fin"><div>Финал: три спокойных выдоха вместе и похвала за старание.</div><div class="chk"><span></span>Сделано</div></div>
-<div class="notes">{notes}<div class="ln"></div><div class="ln"></div></div></section>"""
+<div class="notes">{notes}<div class="ln"></div></div></section>"""
     return out
 
 def plan_check(age):
