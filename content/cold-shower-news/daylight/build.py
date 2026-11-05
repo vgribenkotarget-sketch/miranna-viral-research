@@ -40,7 +40,7 @@ body{font-family:'Golos Text',sans-serif;color:#fff;position:relative;overflow:h
 STARS = "".join(f'<div class="star" style="left:{x}px;top:{y}px;opacity:{o}"></div>' for x, y, o in
                 [(120, 160, .7), (300, 90, .5), (520, 140, .8), (760, 70, .4), (930, 210, .6), (860, 520, .5),
                  (180, 640, .4), (980, 900, .5), (90, 1150, .3), (640, 1700, .3), (400, 1820, .4)])
-SRC = '<div class="src">Источник: General Psychiatry, 2026 · пересказ Miranna</div>'
+SRC = '<div class="src" style="color:#13203F;opacity:.55">Источник: General Psychiatry, 2026 · пересказ Miranna</div>'
 LOGO = '<img class="logo" src="logo.png">'
 
 
@@ -50,65 +50,53 @@ def page(n, body, dark=False):
             f"<body{cls} style=\"background:{SKY[n]}\">{body}{LOGO}</body></html>")
 
 
+CSS += """.hand{font-family:'Caveat',cursive;font-weight:600;line-height:1}
+.stk{position:absolute;background:#fff;color:#13203F;border-radius:40px;padding:22px 34px;box-shadow:0 20px 40px rgba(0,0,0,.25);font-size:46px;font-weight:700;display:flex;align-items:center;gap:16px}
+.emo{font-family:'Noto Color Emoji'}
+.cb{width:78px;height:78px;border-radius:20px;border:5px solid currentColor;flex:none;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800}
+.item{display:flex;gap:30px;align-items:center}
+"""
+SRC = '<div class="src">Источник: General Psychiatry, 2026. Это связь, а не гарантия</div>'
 S = {}
 S[1] = page(1, f"""{STARS}<div class="moon" style="left:860px;top:330px;width:110px;height:110px"></div>
-<div class="wrap" style="top:300px">
- <div class="loc">Ваш мозг <small>· прогноз на зиму</small></div>
- <div class="num" style="font-size:360px;margin-top:60px">42<span style="font-size:100px;letter-spacing:0;margin-left:14px">мин</span></div>
- <div class="t" style="font-size:60px;line-height:1.15;font-weight:700;margin-top:30px">яркого дневного света в день. Если меньше — риск деменции выше</div>
- <div class="glass" style="margin-top:60px">
-  <div class="lab">Новое исследование · 87 577 человек</div>
-  <div class="t" style="margin-top:18px">Если света меньше, это предсказывало деменцию <b style="color:#FFD45C">сильнее, чем 6 известных факторов риска</b></div>
+<div class="wrap" style="top:360px">
+ <div class="loc">Забота о подписчицах <span class="emo">🫶</span></div>
+ <div class="num" style="font-size:98px;line-height:1.08;margin-top:50px;letter-spacing:-.03em">Проверьте, насколько вы сегодня снизили риск деменции</div>
+ <div class="glass" style="margin-top:80px">
+  <div class="lab">Чек-лист на сегодня</div>
+  <div class="item t" style="margin-top:24px"><div class="cb"></div>пункт 1 из 1</div>
  </div>
- <div class="t" style="margin-top:56px;opacity:.85">что именно нашли →</div>
-</div>{SRC}""")
-S[2] = page(2, f"""<div class="wrap">
- <div class="loc">Что измеряли <small>· 8 лет наблюдений</small></div>
- <div style="display:flex;gap:28px;margin-top:44px">
-  <div class="glass" style="flex:1"><div class="lab">Человек</div><div class="num" style="font-size:84px;margin-top:16px">87 577</div><div class="s" style="font-size:30px;margin-top:12px">носили на руке датчик света</div></div>
-  <div class="glass" style="flex:1"><div class="lab">Деменция</div><div class="num" style="font-size:84px;margin-top:16px">741</div><div class="s" style="font-size:30px;margin-top:12px">случай за время наблюдения</div></div>
+ <div class="t" style="margin-top:56px;opacity:.85">начинаем →</div>
+</div>
+<div class="stk" style="left:470px;top:1400px;transform:rotate(-7deg)"><span class="emo" style="font-size:64px">😅</span><span class="hand" style="font-size:64px">шутка. почти</span></div>""")
+S[2] = page(2, f"""<div class="wrap" style="top:330px">
+ <div class="loc">Пункт 1 <span class="emo">☀️</span></div>
+ <div class="num" style="font-size:104px;line-height:1.08;margin-top:50px;letter-spacing:-.03em">Сколько вы сегодня видели дневной свет?</div>
+ <div class="s" style="margin-top:44px;opacity:.85">Не у окна, а на улице. Дорога до метро тоже считается.</div>
+</div>""")
+S[3] = page(4, f"""<div class="sun" style="left:560px;top:1340px;width:620px;height:620px"></div>
+<div class="wrap" style="top:300px">
+ <div class="loc">Ответ</div>
+ <div class="glass" style="margin-top:40px">
+  <div class="item"><div class="cb" style="background:#fff;color:#2E6BD8;border-color:#fff">✓</div><div class="num" style="font-size:150px">42<span style="font-size:70px;letter-spacing:0;margin-left:10px">мин</span></div></div>
+  <div class="t" style="margin-top:24px">дневного света в день. Меньше — и риск деменции выше</div>
  </div>
  <div class="glass" style="margin-top:28px">
-  <div class="lab">Больше света днём</div>
-  <div class="row" style="margin-top:14px"><div class="num" style="font-size:190px;color:#FFD45C">−16%</div></div>
-  <div class="t" style="margin-top:10px">риск деменции у тех, у кого днём в среднем было светлее 1000 люкс</div>
-  <div class="bar"><i style="width:84%;background:linear-gradient(90deg,#FFD45C,#FFB347)"></i></div>
-  <div class="s" style="margin-top:22px;opacity:.85">1000 люкс — это примерно пасмурный день на улице. Кто дольше бывал на ещё более ярком свету, у тех риск был ещё ниже.</div>
+  <div class="num" style="font-size:150px;color:#FFE27A">−16%</div>
+  <div class="t" style="margin-top:16px">риск у тех, кто днём больше бывает на свету</div>
  </div>
- <div class="t" style="margin-top:50px;opacity:.85">важные детали →</div>
+ <div class="t" style="margin-top:50px">Не набрали? Завтра обед на улице <span class="emo">😉</span></div>
 </div>{SRC}""")
-S[3] = page(3, f"""<div class="sun" style="left:340px;top:1500px;width:420px;height:420px;opacity:.75"></div>
-<div class="wrap">
- <div class="loc">Важные детали</div>
- <div class="glass" style="margin-top:44px">
-  <div class="lab">Ночной свет</div>
-  <div class="t" style="margin-top:14px">Связи с деменцией не нашли. Дело именно в свете днём.</div>
- </div>
- <div class="glass" style="margin-top:28px">
-  <div class="lab">Пасмурно ≠ темно</div>
-  <div class="t" style="margin-top:14px">Даже серый ноябрьский день на улице обычно ярче, чем свет в квартире или офисе.</div>
- </div>
- <div class="glass" style="margin-top:28px;background:rgba(19,32,63,.35)">
-  <div class="lab">Честно</div>
-  <div class="t" style="margin-top:14px">Это связь, а не доказательство: свет не лечит и ничего не гарантирует. Сами авторы называют его «новым индикатором риска».</div>
- </div>
-</div>{SRC}""")
-S[4] = page(4, f"""<div class="sun" style="left:520px;top:1300px;width:640px;height:640px"></div>
+S[4] = page(5, f"""<div class="sun" style="left:-120px;top:1340px;width:620px;height:620px"></div>
 <div class="wrap" style="top:300px">
- <div class="loc">Проверка на сегодня</div>
- <div class="num" style="font-size:96px;line-height:1.05;margin-top:40px;letter-spacing:-.03em">Сколько вы сегодня были на дневном свету?</div>
- <div class="s" style="margin-top:40px">Не у окна, а на улице: дорога до работы тоже считается.</div>
-</div>""", dark=True)
-S[5] = page(5, f"""<div class="sun" style="left:-120px;top:1320px;width:640px;height:640px"></div>
-<div class="wrap">
- <div class="loc">Дальше — про желание</div>
- <div class="num" style="font-size:84px;line-height:1.08;margin-top:40px;letter-spacing:-.03em">Тело реагирует на свет, сон и стресс — и желание тоже</div>
- <div class="glass" style="margin-top:50px">
-  <div class="lab">12 ноября · 18:30 МСК · онлайн</div>
-  <div class="t" style="margin-top:16px">Врач-сeксолог <b>Ангелина Прыткова</b> расскажет, почему пропадает желание, даже когда любишь, и что с этим делать.</div>
+ <div class="loc">Кстати</div>
+ <div class="num" style="font-size:92px;line-height:1.1;margin-top:44px;letter-spacing:-.03em">Тело реагирует на свет, сон, стресс…</div>
+ <div class="num" style="font-size:92px;line-height:1.1;margin-top:30px;letter-spacing:-.03em"><span style="background:#FFE27A;padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone">и на желание тоже</span></div>
+ <div class="glass" style="margin-top:300px">
+  <div class="t">Про желание поговорим отдельно. Приходите 12 ноября: онлайн-встреча с врачом-сeксологом Ангелиной Прытковой</div>
  </div>
- <div class="s" style="margin-top:44px;font-weight:600">Регистрация — по ссылке ↓</div>
-</div>""", dark=True)
-
+ <div class="s" style="margin-top:40px;font-weight:600">ссылка ↓</div>
+</div>
+<div class="stk" style="left:470px;top:950px;transform:rotate(6deg)"><span class="emo" style="font-size:72px">👀</span><span class="hand" style="font-size:66px">неожиданно, да?</span></div>""", dark=True)
 for n, h in S.items():
     (HERE / f"story-{n}.html").write_text(h)
