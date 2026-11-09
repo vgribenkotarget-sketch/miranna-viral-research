@@ -11,7 +11,7 @@ duration 2.000
 file '/home/user/miranna-viral-research/calm-kids-ru/video/animatic/frames/05.png'
 duration 5.008
 file '/home/user/miranna-viral-research/calm-kids-ru/video/animatic/frames/06.png'
-duration 2.535
+duration 3.491
 file '/home/user/miranna-viral-research/calm-kids-ru/video/animatic/frames/07.png'
 duration 1.800
 file '/home/user/miranna-viral-research/calm-kids-ru/video/animatic/frames/08.png'
