@@ -41,7 +41,6 @@ S = [
  ("5.2", "HF", "1-kuhnya", "Мама записывает ответ, телефон у рта.", "Мама (голосовое): «Сомневаюсь, что он будет…»", "5.2-mama-golosovoe", None),
  ("5.3", "HF", "1-kuhnya", "Мама слушает, смотрит на Мишу, улыбается, вырезает цветные ладошки.", "Голосовое Оли: «Мой первый день тоже ныл…»", "5.3-olya-golosovoe", None),
  ("6.1", "HF", "2-gostinaya", "ДЕНЬ 1. «Кулак — ребро — ладонь», Миша путается.", "Миша: «Не получается!» Мама: «Давай медленнее, вместе».", "6.1-mama-vo", None),
- ("6.2", "HF", "2-gostinaya", "ДЕНЬ 7. «Светофор»: красный круг — Миша замирает.", "", None, 3.0),
  ("6.3", "HF", "2-gostinaya", "ДЕНЬ 14. «Кричалки — молчалки»: синяя ладошка — тишина.", "", None, 3.0),
  ("6.4", "HF", "2-gostinaya", "ДЕНЬ 28. Миша командует «Голова!», мама путается, смеются.", "", None, 3.0),
  ("7.1", "HF", "2-gostinaya", "Ужин. Мама несёт тарелки, Миша с рисунком (со спины).", "Миша (за кадром): «Мама, смотри!»", None, 2.3),
@@ -112,7 +111,7 @@ for p, d, aud, t in segs:
 mix = "".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0[aout]"
 cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst)] + inputs + [
     "-filter_complex", ";".join(filt + [mix]), "-map", "0:v", "-map", "[aout]",
-    "-vf", "fps=25,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac", "-t", f"{tot:.2f}", str(OUT / "animatic-v2.mp4")]
+    "-vf", "fps=25,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac", "-t", f"{tot:.2f}", str(OUT / "animatic-v3.mp4")]
 subprocess.run(cmd, check=True)
 json.dump([{"shot": s[0], "start": round(seg[3], 2), "dur": round(seg[1], 2)} for s, seg in zip(S, segs)], open(OUT / "timings.json", "w"), ensure_ascii=False, indent=1)
 print(f"total {tot:.1f}s")
