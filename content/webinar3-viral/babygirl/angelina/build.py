@@ -38,7 +38,7 @@ for n, txt in CHUNKS:
     if txt: SUBS.append((ws[0][0], ws[-1][1], txt))
 for k in range(len(SUBS) - 1):   # держим субтитр до следующего, если пауза короткая
     s, e, t = SUBS[k]
-    if SUBS[k + 1][0] - e < 0.6: SUBS[k] = (s, SUBS[k + 1][0], t)
+    if SUBS[k + 1][0] - e < 1.2: SUBS[k] = (s, SUBS[k + 1][0], t)
 SUBS[-1] = (SUBS[-1][0], END, SUBS[-1][2])
 BLEEPS = [(70.50, 71.00), (91.18, 91.42)]   # src-время: вторая половина слова
 
@@ -67,6 +67,8 @@ for i, (s, e, txt) in enumerate(SUBS):
     if CUT[0] < s < CUT[1]: continue
     add(f"sub-{i:02d}", f'<div class="sub" style="top:1300px"><span>{txt}</span></div>')
     overlays.append([f"sub-{i:02d}.png", T(s), T(min(e, CUT[0]) if s < CUT[0] else e)])
+for k in range(len(overlays) - 1):   # закрываем короткие паузы и в итоговой шкале (в том числе на склейке)
+    if overlays[k + 1][1] - overlays[k][2] < 1.2: overlays[k][2] = overlays[k + 1][1]
 (HERE / "jobs.json").write_text(json.dumps(jobs))
 
 FILM = "../babygirl-narezka-hint.mp4"
@@ -88,7 +90,8 @@ fc = [
 ]
 last = "p1"
 for k, (_, s, e) in enumerate(overlays):
-    fc.append(f"[{last}][{6 + k}:v]overlay=0:0:enable='between(t,{s},{e})':shortest=1[q{k}]"); last = f"q{k}"
+    fs, fe = round(s * 30), round(e * 30)   # кадры; полуинтервал по t с границей посередине между кадрами: соседние субтитры не накладываются и не мигают
+    fc.append(f"[{last}][{6 + k}:v]overlay=0:0:enable='gte(t,{(fs - 0.5) / 30:.4f})*lt(t,{(fe - 0.5) / 30:.4f})':shortest=1[q{k}]"); last = f"q{k}"
 fc.append("[1:a]atrim=0:13.5,asetpts=PTS-STARTPTS,loudnorm=I=-20:TP=-2:LRA=11,afade=t=out:st=12.6:d=0.9,aresample=48000[fa]")
 fc.append(f"[2:a]afade=t=out:st={d1 - 0.04}:d=0.04[x1];[3:a]afade=t=in:d=0.04[x2];[x1][x2]concat=n=2:v=0:a=1[va0]")
 vol = ",".join(f"volume=0:enable='between(t,{T(s) - R:.2f},{T(e) - R:.2f})'" for s, e in BLEEPS)
