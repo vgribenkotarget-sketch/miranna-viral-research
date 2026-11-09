@@ -99,9 +99,18 @@ S[4] = myth(2, "Чтобы похудеть, надо сесть на диету
 
 S[5] = page(f"""<div class="wrap">
  <div class="lab">Приходите</div>
- <div class="h" style="font-size:88px;margin-top:24px">Самый простой способ не верить мифам — <span style="color:{BLUE}">проверять их вместе</span></div>
- <div style="margin-top:50px;font-size:42px;line-height:1.35;font-weight:500">В «Холодном душе» разбираем свежие исследования о женском здоровье простым языком. Бесплатно.</div>
- <div class="card" style="margin-top:56px"><div style="font-size:44px;line-height:1.3;font-weight:700">Какой миф разобрать следующим? <span class="emo">👇</span></div><div style="font-size:34px;margin-top:14px;color:#3A4A5C">Присылайте фразу, которую давно хотите проверить</div></div>
+ <div class="h" style="font-size:92px;margin-top:24px">Мифы проще разбирать <span style="color:{BLUE}">вместе</span></div>
+ <div style="margin-top:50px;font-size:44px;line-height:1.35;font-weight:500">В «Холодном душе» мы проверяем популярные фразы по исследованиям и объясняем простым языком.</div>
+ <div style="margin-top:36px;font-size:44px;line-height:1.35;font-weight:700">Бесплатно. Без воды и запугиваний.</div>
+ <div class="hand" style="font-size:76px;margin-top:70px;color:{BLUE};transform:rotate(-3deg)">вступить — по ссылке ↓</div>
+</div>
+<div class="emo" style="position:absolute;right:90px;top:1180px;font-size:180px;transform:rotate(10deg)">🚿</div>""")
+
+S[6] = page(f"""<div class="wrap">
+ <div class="stamp" style="color:{RED};transform:rotate(-6deg)">МИФ?</div>
+ <div class="h" style="font-size:100px;margin-top:50px">Какой миф разобрать следующим?</div>
+ <div style="margin-top:50px;font-size:44px;line-height:1.35;font-weight:500">Пишите фразу, которую давно хотите проверить. Самые частые разберём в «Холодном душе».</div>
+ <div class="hand" style="font-size:76px;margin-top:60px;color:{BLUE};transform:rotate(-3deg)">пишите здесь ↓</div>
 </div>""")
 
 for n, h in S.items():
