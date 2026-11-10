@@ -65,7 +65,7 @@ def myth(n, text, num, fact, note, src):
 S = {}
 S[1] = page(f"""<div class="wrap" style="top:300px">
  <div class="lab">Рубрика «Мифы» · про желание</div>
- <div class="h" style="font-size:100px;margin-top:30px">3 мифа о желании, в которые верит почти каждая пара</div>
+ <div class="h" style="font-size:100px;margin-top:30px">3 мифа о желании в долгих отношениях</div>
  <div class="stamp" style="color:{RED};margin-top:70px;transform:rotate(-6deg);font-size:60px">МИФ × 3</div>
  <div class="hand" style="font-size:74px;margin-top:70px;color:{BLUE};transform:rotate(-3deg)">проверим данными →</div>
 </div>""")
