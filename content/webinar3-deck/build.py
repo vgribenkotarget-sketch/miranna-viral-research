@@ -5,7 +5,8 @@
 Служебные пометки спикеру (слайд 10 «Предложить слушательницам…», слово «Подчеркнуть:» на слайде 17) на слайды не выносятся —
 см. NOTES. verify: каждая строка спикера попадает в USED (print в конце).
 python3 build.py && node render.mjs   (PREVIEW=1 node render.mjs — ещё PNG-превью в preview/)"""
-import html, pathlib, re
+import html, os, pathlib, re
+ILL = os.environ.get('ILL', '1') == '1'   # ILL=0 — версия без иллюстраций и мемов
 
 D = pathlib.Path(__file__).parent
 FIX = [('Sex &amp; Marital', 'Sex & Marital')]
@@ -119,12 +120,15 @@ SECT_ILL = {  # Microsoft Fluent Emoji 3D (MIT), ill/
 }
 
 
+BTW = ' style="width:1100px"'
+
+
 def section(k):
     PAGE[0] += 1
-    ims = SECT_ILL[k]
+    ims = SECT_ILL[k] if ILL else []
     art = ''.join(f'<img class="si si{i}" src="ill/{f}">' for i, f in enumerate(ims))
     return (f'<section class="s blueb sectn">{KICK}{LOGO}<div class="bn">Блок {k}</div>'
-            f'<div class="bt">{E(BL[k])}</div><div class="sart n{len(ims)}"><div class="sdisc"></div>{art}</div>'
+            f'<div class="bt"{BTW if not ims else ""}>{E(BL[k])}</div>' + (f'<div class="sart n{len(ims)}"><div class="sdisc"></div>{art}</div>' if ims else '') +
             f'<div class="num">{PAGE[0]:02d}</div></section>')
 
 
@@ -148,10 +152,11 @@ S.append(f'''<section class="s dark cover">
 S.append(slide(f'<div class="g3c agenda">{items(2, range(6), ["search", "flame", "battery", "msg", "shield", "gift"])}</div>', T(2)))
 
 # 3 — миф
+HF = '<div class="hf"><img src="ill/red_heart_3d.png"><span>≠</span><img src="ill/fire_3d.png"></div>' if ILL else ic('heart', 'lg')
 S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 440px">
 <div class="stack"><p class="lead">{E(L(3, 0))}</p>
 {items(3, [1, 2, 3], ["search", "x", "hand"], "icard row")}</div>
-<div class="card stmt blue big"><div class="hf"><img src="ill/red_heart_3d.png"><span>≠</span><img src="ill/fire_3d.png"></div><div>{E(L(3, 4))}</div></div></div>''',
+<div class="card stmt blue big">{HF}<div>{E(L(3, 4))}</div></div></div>''',
                f'<span class="mythw">Миф:</span> {T(3).split("Миф: ", 1)[1]}', theme='myth'))
 
 # 4 — исследования
@@ -211,6 +216,8 @@ def pedal(w, h, col):
             f'<g transform="translate(5,22)">{ribs}</g></svg>')
 PEDAL_GAS = pedal(64, 150, '#9BD60B')
 PEDAL_BRAKE = pedal(120, 100, '#FF7A85')
+if not ILL:
+    PEDAL_GAS, PEDAL_BRAKE = ic('flame', 'lg'), ic('hand', 'lg')
 S.append(slide(f'''<p class="lead">{E(L(10, 0))}</p>
 <div class="g2"><div class="card pedal gas">{PEDAL_GAS}<div>{E(L(10, 1))}</div></div>
 <div class="card pedal brake">{PEDAL_BRAKE}<div>{E(L(10, 2))}</div></div></div>
@@ -234,22 +241,26 @@ def tab(i, t):
     spin = '<i class="spin"></i>' if last else ''
     return f'<div class="tab{" ld" if last else ""}">{spin}{t}<b>×</b></div>'
 TABH = ''.join(tab(i, t) for i, t in enumerate(TABS))
-S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 560px">
+if not ILL:
+    S.append(slide(f'''<div class="g3c" style="flex:none">{items(13, [0, 1, 2], ["zap", "brain", "home"], "icard tall")}</div>
+<div class="card stmt blue">{ic("users", "lg")}<div>{E(L(13, 3))}</div></div>''', T(13)))
+else: S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 560px">
 <div class="stack">{items(13, [0, 1, 2], ["zap", "brain", "home"], "icard row")}
 <div class="card stmt blue">{ic("users", "lg")}<div>{E(L(13, 3))}</div></div></div>
 <div class="brw"><div class="bdots"><i></i><i></i><i></i><span>47 вкладок</span></div><div class="tabs">{TABH}</div>
 <div class="bbody"><div class="ld2"><i class="spin big"></i></div></div></div></div>''', T(13)))
 # 14 — сон
+SLEEP = '<div class="sleepart"><img src="ill/crescent_moon_3d.png"><img class="z" src="ill/zzz_3d.png"></div>' if ILL else ''
 S.append(slide(f'''<div class="cols" style="grid-template-columns:420px minmax(0,1fr)">
 <div class="card metric blue hero"><div class="mnum">+14%</div><div class="mtxt">{E(L(14, 0))}</div></div>
-<div class="stack"><div class="sleepart"><img src="ill/crescent_moon_3d.png"><img class="z" src="ill/zzz_3d.png"></div>{items(14, [1], ["moon"], "icard row")}
+<div class="stack">{SLEEP}{items(14, [1], ["moon"], "icard row")}
 <div class="card stmt lime">{ic("moon", "lg")}<div>{E(L(14, 2))}</div></div></div></div>''', T(14)))
 # 15 — лекарства
 S.append(slide(f'''<p class="lead">{E(L(15, 0))}</p>
 <div class="g3c" style="flex:none">{items(15, [1, 2, 3], ["pill", "pill", "pill"], "icard tall s19")}</div>
 <div class="card warn2">{ic("alert", "lg")}<div>{E(L(15, 4))}</div></div>''', T(15)))
 # 16 — гормоны и периоды жизни
-S.append(slide(f'<div class="g5i">{items(16, range(5), ["drop", "thermo", "zap", "battery", "alert"], "icard tall")}</div>', T(16)))
+S.append(slide(f'<div class="g2r">{items(16, range(5), ["drop", "thermo", "zap", "battery", "alert"], "icard row")}</div>', T(16)))
 # 17 — когда к врачу (служебное «Подчеркнуть:» убрано)
 note17 = L(17, 6).replace('Подчеркнуть: ', '', 1)
 note17 = note17[0].upper() + note17[1:]
@@ -272,11 +283,13 @@ S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 
 # блок 5
 S.append(section(5))
 # 20 — почему «надо» выключает
-S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 440px">
+if not ILL:
+    S.append(slide(f'<div class="g3c solo">{items(20, [0, 1, 2], ["x", "hand", "brain"], "icard tall")}</div>', T(20)))
+else: S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 440px">
 <div class="stack">{items(20, [0, 1, 2], ["x", "hand", "brain"], "icard row")}</div>
 <div class="fridge"><div class="stick"><div class="mag"></div><div class="sl">✓ оплатить коммуналку</div><div class="sl">✓ купить молоко</div><div class="sl">✓ записать сына к стоматологу</div><div class="sl un">☐ секс (вторник)</div></div></div></div>''', T(20)))
 # 21 — что помогает
-S.append(slide(f'<div class="g5i">{items(21, range(5), ["heart", "hand", "users", "home", "msg"], "icard tall")}</div>', T(21)))
+S.append(slide(f'<div class="g2r">{items(21, range(5), ["heart", "hand", "users", "home", "msg"], "icard row")}</div>', T(21)))
 # 22 — главное
 CK22 = ''.join(ck(22, k) for k in range(5))
 S.append(slide(f'<div class="card chk big">{CK22}</div>', T(22)))
@@ -415,13 +428,16 @@ CSS = (D / 'deck.css').read_text() + """
 .g3c.solo .card{min-height:340px}
 .icard.tall.s19{font-size:19px;padding:26px;gap:14px}
 .g5i .icard{font-size:18px}
+.g2r{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center}
+.g2r .icard.row{font-size:21px;padding:26px 30px;min-height:120px}
+.g2r .icard:last-child{grid-column:1/3}
 .icard.tall{font-size:23px;justify-content:flex-start;padding:36px}
 
 """
 
 out = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Я тебя люблю, но секса не хочу — Miranna</title>
 <style>{(D / 'fonts.css').read_text()}{CSS}</style></head><body>{''.join(S)}</body></html>"""
-(D / 'deck.html').write_text(out)
+(D / ('deck.html' if ILL else 'deck-noill.html')).write_text(out)
 
 missing = [(n, k) for n in SL for k in range(len(SL[n]['L'])) if (n, k) not in USED]
 print('slides', PAGE[0], '| unused speaker lines:', missing, '| refs', len(REFS))

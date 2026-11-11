@@ -13,7 +13,7 @@ const tmp = path.join(dir, '.pages'); rmSync(tmp, { recursive: true, force: true
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 await page.emulateMedia({ media: 'screen' });
-await page.goto('file://' + path.join(dir, 'deck.html'));
+await page.goto('file://' + path.join(dir, process.env.DECK || 'deck.html'));
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(500);
 const n = await page.locator('section.s').count();
