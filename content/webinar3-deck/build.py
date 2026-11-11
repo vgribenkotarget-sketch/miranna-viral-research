@@ -84,6 +84,9 @@ IC = {
     'link': 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
     'weight': 'M12 5a3 3 0 1 0 0 6a3 3 0 1 0 0-6 M6.5 8h11l2.5 13H4z',
     'eye': 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+    'grad': 'M22 10 12 5 2 10l10 5 10-5z M6 12v5c3 3 9 3 12 0v-5',
+    'globe': 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M2 12h20 M12 2a15 15 0 0 1 0 20 M12 2a15 15 0 0 0 0 20',
+    'book': 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20',
     'sun': 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4',
 }
 
@@ -147,6 +150,31 @@ S.append(f'''<section class="s dark cover">
 <div class="dot pink" style="left:1200px;top:560px;width:44px;height:44px;transform:rotate(14deg)"></div>
 <div class="dot blue" style="left:700px;top:600px;width:40px;height:40px;transform:rotate(20deg)"></div>
 </section>''')
+
+# 2 — о спикере (био из Google Doc «Био Прыткова Ангелина Алексеевна», 11.11)
+ABOUT_ROWS = [
+    ('globe', 'Шесть лет опыта, в том числе три года в Южной Америке'),
+    ('grad', 'РостГМУ, «Лечебное дело». Дополнительная подготовка по сексологии, когнитивно-поведенческой терапии сексуальных трудностей в паре и секс-терапии нарушений оргазма'),
+    ('users', 'Член Ассоциации специалистов по хронической тазовой боли'),
+    ('msg', 'Автор Telegram-канала «Сексолог против секса»'),
+    ('book', 'Готовит к выпуску в 2027 году книгу «Твоё тело изнутри: честно о тазовом дне и женском здоровье» (издательство «Эксмо»)'),
+]
+WORKS = ['снижение желания', 'трудности с возбуждением и оргазмом', 'боль при близости', 'ощущение, что секс стал обязанностью']
+arows = ''.join(f'<div class="ab">{ic(i)}<div>{E(t)}</div></div>' for i, t in ABOUT_ROWS)
+achips = ''.join(f'<span class="chip">{E(w)}</span>' for w in WORKS)
+PAGE[0] += 1
+S.append(f'''<section class="s notitle">{KICK}{LOGO}<div class="body">
+<div class="cols" style="grid-template-columns:380px minmax(0,1fr)">
+<div class="stack" style="justify-content:flex-start">
+<div class="photo" style="width:380px;height:330px"><img src="angelina.jpg" style="object-position:50% 30%"></div>
+<div class="card mission"><div class="dt">На встрече поможет</div><p>разобраться, что мешает желанию и удовольствию, как говорить о своих потребностях и с чего начать — без обязанности хотеть чаще, чувства вины и советов «просто больше стараться» ради партнёра.</p></div>
+</div>
+<div class="stack" style="justify-content:flex-start;gap:16px">
+<div><div class="dt">О спикере</div><h2 style="margin-top:6px">Ангелина Прыткова</h2>
+<div class="sub2">Сексолог с медицинским образованием, специалист по тазовому дну московской клиники «Наше время»</div></div>
+<div class="card abc">{arows}</div>
+<div><div class="dt" style="font-size:12px">Работает с вопросами, о которых сложно заговорить</div><div class="chips">{achips}</div></div>
+</div></div></div><div class="num">{PAGE[0]:02d}</div></section>''')
 
 # 2 — о чём поговорим
 S.append(slide(f'<div class="g3c agenda">{items(2, range(6), ["search", "flame", "battery", "msg", "shield", "gift"])}</div>', T(2)))
@@ -401,6 +429,10 @@ CSS = (D / 'deck.css').read_text() + """
 .stack{justify-content:center}
 .gap .mtxt{font-size:18px}
 .basson{flex:none}
+.abc{padding:8px 24px}
+.ab{display:flex;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.4}
+.ab:last-child{border-bottom:0}.ab .ic{width:38px;height:38px;border-radius:11px}.ab .ic svg{width:20px;height:20px}
+.mission p{font-size:17px}
 /* иллюстрации: Microsoft Fluent Emoji 3D (MIT) + нарисованные педали и мемы */
 .sart{position:absolute;right:70px;top:150px;width:420px;height:420px}
 .sdisc{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.12)}

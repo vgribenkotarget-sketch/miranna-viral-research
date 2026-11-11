@@ -1,6 +1,6 @@
 # Дека вебинара 03 «Я тебя люблю, но секса не хочу» — Ангелина Прыткова
 
-Итог: miranna-zhelanie-prytkova.pdf — с иллюстрациями; miranna-zhelanie-prytkova-bez-kartinok.pdf — без (29 слайдов, 1280×720).
+Итог: miranna-zhelanie-prytkova.pdf — с иллюстрациями; miranna-zhelanie-prytkova-bez-kartinok.pdf — без (30 слайдов, 1280×720; 2-й — «О спикере» по био из Google Doc).
 Версия без картинок: `ILL=0 python3 build.py && DECK=deck-noill.html node render.mjs miranna-zhelanie-prytkova-bez-kartinok.pdf`. Превью: preview/p-NN.png.
 Сборка: `python3 build.py && PREVIEW=1 node render.mjs` (стиль и токены — как у деки вебинара 02, deck.css).
 Источник текста: source.docx → source.txt (построчно). Текст спикера не переписан; build.py печатает список неиспользованных строк — он пуст.
