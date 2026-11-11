@@ -63,7 +63,7 @@ S[1] = page(1, f"""<div style="position:absolute;left:72px;right:72px;top:170px"
 </div>
 <div class="note y" style="left:70px;top:760px;width:500px;transform:rotate(-6deg);font-size:70px">✓ 10-minute walk</div>
 <div class="note p" style="left:580px;top:800px;width:430px;transform:rotate(4deg);font-size:70px">✓ 2 pages a night</div>
-<div class="note b" style="left:250px;top:1040px;width:520px;transform:rotate(-2deg);font-size:70px">✓ water before coffee</div>""")
+<div class="note b" style="left:250px;top:990px;width:520px;transform:rotate(-2deg);font-size:70px">✓ water before coffee</div>""")
 
 
 def book(n, card, color, rot, idea, body, minutes, author_title, new=False):
