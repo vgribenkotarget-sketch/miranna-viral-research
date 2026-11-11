@@ -6,7 +6,7 @@ Covers: Miranna summary thumbnails; the Wendy Wood card is recreated in the same
 Fact on slide 2: ~43% of everyday actions are habitual (Wood, Quinn & Kashy, Journal of Personality and Social Psychology, 2002).
 
 ## Slide copy
-1. Start next year’s habits now. Make them stick. 4 books, one simple idea each. (sticky notes: ✓ 10-minute walk ✓ 2 pages a night ✓ water before coffee)
+1. Start next year’s habits now. Make them stick. 4 books, one simple idea each. (crossed-out sticky notes: ~~gym 5x a week~~ ~~no sugar. ever.~~ ~~read 50 books~~; red arrow → pill «4 books that work →»)
 2. NEW · Wendy Wood — Stop relying on willpower. Change the setup. About 43% of what we do each day runs on autopilot. So make the good thing easier and the bad thing harder: shoes by the door, phone in another room. ▶ 8:39
 3. James Clear — Make it so small you can’t say no. Two minutes of stretching beats the hour-long workout you never start. Repeat it until it becomes part of who you are. ▶ 18:42
 4. Anne-Laure Le Cunff — Swap the goal for a 30-day experiment. “I will write for 20 minutes a day for 30 days.” Then look at what happened and decide. No failure, just data. ▶ 6:32
