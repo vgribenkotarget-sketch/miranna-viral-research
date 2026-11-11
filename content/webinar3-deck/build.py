@@ -113,10 +113,19 @@ def statement(n, k, cls='blue'):
     return f'<div class="card stmt {cls}">{ic("spark", "lg")}<div>{E(L(n, k))}</div></div>'
 
 
+SECT_ILL = {  # Microsoft Fluent Emoji 3D (MIT), ill/
+    1: ['low_battery_3d.png'], 2: ['fire_3d.png'], 3: ['alarm_clock_3d.png', 'hot_beverage_3d.png'],
+    4: ['speech_balloon_3d.png', 'left_speech_bubble_3d.png'], 5: ['feather_3d.png'],
+}
+
+
 def section(k):
     PAGE[0] += 1
+    ims = SECT_ILL[k]
+    art = ''.join(f'<img class="si si{i}" src="ill/{f}">' for i, f in enumerate(ims))
     return (f'<section class="s blueb sectn">{KICK}{LOGO}<div class="bn">Блок {k}</div>'
-            f'<div class="bt">{E(BL[k])}</div><div class="num">{PAGE[0]:02d}</div></section>')
+            f'<div class="bt">{E(BL[k])}</div><div class="sart n{len(ims)}"><div class="sdisc"></div>{art}</div>'
+            f'<div class="num">{PAGE[0]:02d}</div></section>')
 
 
 S = []
@@ -142,7 +151,7 @@ S.append(slide(f'<div class="g3c agenda">{items(2, range(6), ["search", "flame",
 S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 440px">
 <div class="stack"><p class="lead">{E(L(3, 0))}</p>
 {items(3, [1, 2, 3], ["search", "x", "hand"], "icard row")}</div>
-<div class="card stmt blue big">{ic("heart", "lg")}<div>{E(L(3, 4))}</div></div></div>''',
+<div class="card stmt blue big"><div class="hf"><img src="ill/red_heart_3d.png"><span>≠</span><img src="ill/fire_3d.png"></div><div>{E(L(3, 4))}</div></div></div>''',
                f'<span class="mythw">Миф:</span> {T(3).split("Миф: ", 1)[1]}', theme='myth'))
 
 # 4 — исследования
@@ -194,9 +203,17 @@ S.append(slide(f'''<div class="g2" style="flex:none">{items(9, [0, 1], ["zap", "
 <div class="card basson"><div class="dt">{E(head)}</div><div class="flow">{flow}</div></div>
 <div class="card stmt blue">{ic("check", "lg")}<div>{E(L(9, 3))}</div></div>''', T(9)))
 # 10 — газ и тормоз
+def pedal(w, h, col):
+    ribs = ''.join(f'<rect x="{w*0.18:.0f}" y="{10 + i*(h-20)/6:.0f}" width="{w*0.64:.0f}" height="5" rx="2.5" fill="rgba(0,0,0,.18)"/>' for i in range(1, 6))
+    return (f'<svg class="pd" width="{w + 10}" height="{h + 40}" viewBox="0 0 {w + 10} {h + 40}">'
+            f'<rect x="{w/2 - 3:.0f}" y="0" width="16" height="30" rx="4" fill="#9AA3B8"/>'
+            f'<rect x="5" y="22" width="{w}" height="{h}" rx="16" fill="{col}" stroke="#14151C" stroke-width="4"/>'
+            f'<g transform="translate(5,22)">{ribs}</g></svg>')
+PEDAL_GAS = pedal(64, 150, '#9BD60B')
+PEDAL_BRAKE = pedal(120, 100, '#FF7A85')
 S.append(slide(f'''<p class="lead">{E(L(10, 0))}</p>
-<div class="g2"><div class="card pedal gas">{ic("flame", "lg")}<div>{E(L(10, 1))}</div></div>
-<div class="card pedal brake">{ic("hand", "lg")}<div>{E(L(10, 2))}</div></div></div>
+<div class="g2"><div class="card pedal gas">{PEDAL_GAS}<div>{E(L(10, 1))}</div></div>
+<div class="card pedal brake">{PEDAL_BRAKE}<div>{E(L(10, 2))}</div></div></div>
 <div class="card stmt blue">{ic("spark", "lg")}<div>{E(L(10, 3))}</div></div>''', T(10)))
 # 11 — тело и голова
 S.append(slide(f'<div class="g3c solo">{items(11, [0, 1, 2], ["brain", "drop", "check"], "icard tall")}</div>', T(11)))
@@ -211,12 +228,21 @@ S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 
 # блок 3
 S.append(section(3))
 # 13 — стресс
-S.append(slide(f'''<div class="g3c" style="flex:none">{items(13, [0, 1, 2], ["zap", "brain", "home"], "icard tall")}</div>
-<div class="card stmt blue">{ic("users", "lg")}<div>{E(L(13, 3))}</div></div>''', T(13)))
+TABS = ['Записать к врачу', 'Подарок свекрови', 'Кружок в среду', 'Что на ужин?', 'Желание']
+def tab(i, t):
+    last = i == len(TABS) - 1
+    spin = '<i class="spin"></i>' if last else ''
+    return f'<div class="tab{" ld" if last else ""}">{spin}{t}<b>×</b></div>'
+TABH = ''.join(tab(i, t) for i, t in enumerate(TABS))
+S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 560px">
+<div class="stack">{items(13, [0, 1, 2], ["zap", "brain", "home"], "icard row")}
+<div class="card stmt blue">{ic("users", "lg")}<div>{E(L(13, 3))}</div></div></div>
+<div class="brw"><div class="bdots"><i></i><i></i><i></i><span>47 вкладок</span></div><div class="tabs">{TABH}</div>
+<div class="bbody"><div class="ld2"><i class="spin big"></i></div></div></div></div>''', T(13)))
 # 14 — сон
 S.append(slide(f'''<div class="cols" style="grid-template-columns:420px minmax(0,1fr)">
 <div class="card metric blue hero"><div class="mnum">+14%</div><div class="mtxt">{E(L(14, 0))}</div></div>
-<div class="stack">{items(14, [1], ["moon"], "icard row")}
+<div class="stack"><div class="sleepart"><img src="ill/crescent_moon_3d.png"><img class="z" src="ill/zzz_3d.png"></div>{items(14, [1], ["moon"], "icard row")}
 <div class="card stmt lime">{ic("moon", "lg")}<div>{E(L(14, 2))}</div></div></div></div>''', T(14)))
 # 15 — лекарства
 S.append(slide(f'''<p class="lead">{E(L(15, 0))}</p>
@@ -246,7 +272,9 @@ S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 
 # блок 5
 S.append(section(5))
 # 20 — почему «надо» выключает
-S.append(slide(f'<div class="g3c solo">{items(20, [0, 1, 2], ["x", "hand", "brain"], "icard tall")}</div>', T(20)))
+S.append(slide(f'''<div class="cols" style="grid-template-columns:minmax(0,1fr) 440px">
+<div class="stack">{items(20, [0, 1, 2], ["x", "hand", "brain"], "icard row")}</div>
+<div class="fridge"><div class="stick"><div class="mag"></div><div class="sl">✓ оплатить коммуналку</div><div class="sl">✓ купить молоко</div><div class="sl">✓ записать сына к стоматологу</div><div class="sl un">☐ секс (вторник)</div></div></div></div>''', T(20)))
 # 21 — что помогает
 S.append(slide(f'<div class="g5i">{items(21, range(5), ["heart", "hand", "users", "home", "msg"], "icard tall")}</div>', T(21)))
 # 22 — главное
@@ -360,6 +388,29 @@ CSS = (D / 'deck.css').read_text() + """
 .stack{justify-content:center}
 .gap .mtxt{font-size:18px}
 .basson{flex:none}
+/* иллюстрации: Microsoft Fluent Emoji 3D (MIT) + нарисованные педали и мемы */
+.sart{position:absolute;right:70px;top:150px;width:420px;height:420px}
+.sdisc{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.12)}
+.si{position:absolute;width:300px;height:300px;left:60px;top:60px;filter:drop-shadow(0 30px 40px rgba(10,20,80,.35))}
+.sart.n2 .si0{width:260px;height:260px;left:10px;top:30px}.sart.n2 .si1{width:220px;height:220px;left:190px;top:180px}
+.sectn .bt{width:700px}
+.hf{display:flex;align-items:center;gap:18px}.hf img{width:96px;height:96px}.hf span{font:800 52px var(--f-num);color:var(--lime)}
+.pd{flex:none}.pedal{align-items:center}
+.brw{background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;align-self:center;height:430px}
+.bdots{display:flex;gap:8px;align-items:center;padding:14px 18px;background:#E9ECF3}.bdots i{width:12px;height:12px;border-radius:50%;background:#FF6B6B;display:block}
+.bdots i:nth-child(2){background:#FFC94D}.bdots i:nth-child(3){background:#4ED07A}.bdots span{margin-left:auto;font:500 13px var(--f-mono);color:var(--mut)}
+.tabs{display:flex;flex-direction:column;gap:8px;padding:14px}
+.tab{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:17px;font-weight:600}
+.tab b{margin-left:auto;color:var(--mut);font-weight:400}
+.tab.ld{background:var(--pale);color:var(--blue)}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid #B9C6F5;border-top-color:var(--blue);display:inline-block;flex:none}
+.bbody{flex:1;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--line)}.spin.big{width:44px;height:44px;border-width:5px}
+.sleepart{position:relative;height:150px}.sleepart img{position:absolute;left:40px;top:0;width:150px;height:150px}.sleepart .z{left:180px;top:-10px;width:90px;height:90px}
+.fridge{align-self:center;position:relative;height:440px;background:linear-gradient(90deg,#E8ECF2,#F7F9FC 40%,#E3E8EF);border-radius:28px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+.fridge:before{content:'';position:absolute;left:24px;top:40px;width:10px;height:120px;border-radius:5px;background:#C9D0DC}
+.stick{width:300px;background:#FFF07A;padding:40px 26px 26px;transform:rotate(-3deg);box-shadow:0 14px 26px rgba(0,0,0,.12);font:600 34px/1.3 'Caveat',cursive}
+.sl{padding:3px 0}.sl.un{color:var(--red)}
+.stick{position:relative}.mag{position:absolute;z-index:2;top:-20px;left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:var(--blue);box-shadow:0 4px 8px rgba(0,0,0,.2)}
 .g3c{align-content:center;grid-auto-rows:auto}
 .g3c.solo .card{min-height:340px}
 .icard.tall.s19{font-size:19px;padding:26px;gap:14px}
