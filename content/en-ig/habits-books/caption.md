@@ -1,4 +1,4 @@
-# EN Instagram · Your January resolutions start failing in November (carousel, 6 slides)
+# EN Instagram · Start next year’s habits now. Make them stick. (carousel, 6 slides)
 
 Slides: slide-01.png … slide-06.png (1080×1350). 4 habit summaries from the Miranna library:
 Good Habits, Bad Habits (Wendy Wood, NEW, 8:39) · Atomic Habits (James Clear, 18:42) · Tiny Experiments (Anne-Laure Le Cunff, 6:32) · The Let Them Theory (Mel Robbins, 19:49).
@@ -6,7 +6,7 @@ Covers: Miranna summary thumbnails; the Wendy Wood card is recreated in the same
 Fact on slide 2: ~43% of everyday actions are habitual (Wood, Quinn & Kashy, Journal of Personality and Social Psychology, 2002).
 
 ## Slide copy
-1. Your January resolutions start failing in November. 4 books that explain why — and what works instead. (sticky notes: ~~gym 5x a week~~ ~~no sugar. ever.~~ ~~read 50 books~~)
+1. Start next year’s habits now. Make them stick. 4 books, one simple idea each. (sticky notes: ✓ 10-minute walk ✓ 2 pages a night ✓ water before coffee)
 2. NEW · Wendy Wood — Stop relying on willpower. Change the setup. About 43% of what we do each day runs on autopilot. So make the good thing easier and the bad thing harder: shoes by the door, phone in another room. ▶ 8:39
 3. James Clear — Make it so small you can’t say no. Two minutes of stretching beats the hour-long workout you never start. Repeat it until it becomes part of who you are. ▶ 18:42
 4. Anne-Laure Le Cunff — Swap the goal for a 30-day experiment. “I will write for 20 minutes a day for 30 days.” Then look at what happened and decide. No failure, just data. ▶ 6:32
@@ -15,7 +15,7 @@ Fact on slide 2: ~43% of everyday actions are habitual (Wood, Quinn & Kashy, Jou
 
 ## Caption
 
-Every year we write the same list. Every year it’s gone by February. 📝
+The best day to start a habit isn’t January 1. It’s any ordinary Tuesday, like this one. 📝
 
 Four books on why habits stick (or don’t), boiled down to one idea each. Our pick for this week: Wendy Wood’s Good Habits, Bad Habits, just added to the app. Turns out willpower isn’t the problem. The setup is.
 

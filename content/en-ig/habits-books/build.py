@@ -58,12 +58,12 @@ def wood_card(x, y, w, rot=0):
 
 S = {}
 S[1] = page(1, f"""<div style="position:absolute;left:72px;right:72px;top:170px">
- <div class="h" style="font-size:94px">Your January resolutions start failing in&nbsp;November</div>
- <div style="font-size:42px;line-height:1.35;font-weight:500;margin-top:36px;color:#3A362F">4 books that explain why — and what works instead</div>
+ <div class="h" style="font-size:94px">Start next year’s habits now. Make them&nbsp;stick.</div>
+ <div style="font-size:42px;line-height:1.35;font-weight:500;margin-top:36px;color:#3A362F">4 books, one simple idea each</div>
 </div>
-<div class="note y" style="left:70px;top:760px;width:500px;transform:rotate(-6deg);font-size:70px"><span class="strike">gym 5x a week</span></div>
-<div class="note p" style="left:580px;top:800px;width:430px;transform:rotate(4deg);font-size:70px"><span class="strike">no sugar. ever.</span></div>
-<div class="note b" style="left:250px;top:1040px;width:520px;transform:rotate(-2deg);font-size:70px"><span class="strike">read 50 books</span></div>""")
+<div class="note y" style="left:70px;top:760px;width:500px;transform:rotate(-6deg);font-size:70px">✓ 10-minute walk</div>
+<div class="note p" style="left:580px;top:800px;width:430px;transform:rotate(4deg);font-size:70px">✓ 2 pages a night</div>
+<div class="note b" style="left:250px;top:1040px;width:520px;transform:rotate(-2deg);font-size:70px">✓ water before coffee</div>""")
 
 
 def book(n, card, color, rot, idea, body, minutes, author_title, new=False):
