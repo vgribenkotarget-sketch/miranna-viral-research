@@ -31,7 +31,10 @@ TOP = '<div class="top"><span>MIRANNA · BOOK SUMMARIES</span><img src="logo.png
 
 def page(n, body, total=6):
     foot = '' if LI else f'<div class="foot"><span>{"swipe →" if n < total else "link in bio"}</span><span>{n}/{total}</span></div>'
-    return f"<!doctype html><html lang='en'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{TOP}{body}{foot}</body></html>"
+    inner = f"{TOP}{body}{foot}"
+    if LI:   # безопасная зона LinkedIn: ~130 px сверху и ~175 px снизу закрыты интерфейсом — ужимаем содержимое, фон остаётся
+        inner = f'<div style="position:absolute;inset:0;transform:translateY(-10px) scale(.78);transform-origin:50% 50%">{inner}</div>'
+    return f"<!doctype html><html lang='en'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{inner}</body></html>"
 
 
 def thumb(src, x, y, w, rot=0):
