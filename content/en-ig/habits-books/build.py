@@ -4,7 +4,8 @@ The Let Them Theory (Mel Robbins, 19:49). Durations from the Miranna catalog / s
 Covers: Miranna summary thumbnails (covers/*.jpg, from the Miranna YouTube channel); Wendy Wood card is recreated in the same template (no cover file yet).
 Fact: ~43% of everyday actions are done habitually (Wood, Quinn & Kashy, JPSP 2002 — the diary studies behind the book).
 python3 build.py && node render.mjs -> slide-NN.png (1080x1350)."""
-import pathlib
+import os, pathlib
+LI = os.environ.get('LI') == '1'   # LI=1 — версия для LinkedIn-документа: без нижней строки (счётчик страниц даёт LinkedIn) -> li-slide-NN.html
 D = pathlib.Path(__file__).parent
 FONTS = (D / "fonts.css").read_text()
 INK, CREAM = "#1D1B19", "#F6F1E8"
@@ -29,7 +30,7 @@ TOP = '<div class="top"><span>MIRANNA · BOOK SUMMARIES</span><img src="logo.png
 
 
 def page(n, body, total=6):
-    foot = f'<div class="foot"><span>{"swipe →" if n < total else "link in bio"}</span><span>{n}/{total}</span></div>'
+    foot = '' if LI else f'<div class="foot"><span>{"swipe →" if n < total else "link in bio"}</span><span>{n}/{total}</span></div>'
     return f"<!doctype html><html lang='en'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{TOP}{body}{foot}</body></html>"
 
 
@@ -100,4 +101,4 @@ S[6] = page(6, f"""<div style="position:absolute;left:72px;right:72px;top:160px"
 <div class="note y" style="left:150px;top:1080px;width:780px;transform:rotate(-1.5deg);font-size:54px;padding:30px 40px">Which one first? Comment 1–4 👇</div>""")
 
 for n, h in S.items():
-    (D / f"slide-{n:02d}.html").write_text(h)
+    (D / f"{'li-slide' if LI else 'slide'}-{n:02d}.html").write_text(h)
