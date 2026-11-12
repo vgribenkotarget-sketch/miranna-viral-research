@@ -34,28 +34,43 @@ def page(body, cls=""):
 
 
 S = {}
-S[1] = page(f"""<div class="wrap">
- <div class="h" style="font-size:92px">Почему пропало желание?</div>
- <div class="t" style="margin-top:30px;opacity:.85">Тест на 10 секунд. Что больше похоже на вас?</div>
- <div style="display:flex;flex-direction:column;gap:26px;margin-top:60px">
-  <div class="card opt"><span class="L">A</span>Нет сил ни на что. В отпуске желание возвращается</div>
-  <div class="card opt"><span class="L p">B</span>Всё по одному сценарию — знаю каждый шаг заранее</div>
-  <div class="card opt"><span class="L bl">C</span>Не хочется именно с партнёром, но фантазии есть</div>
- </div>
- <div class="hand" style="font-size:76px;color:{BLUE};margin-top:60px;transform:rotate(-3deg)">голосуйте ↓ ответ дальше</div>
-</div>""")
+NOTES = [
+    ("🍽️", "Посудомойка", "Цикл завершён. Разгрузите посуду", "21:12"),
+    ("🏫", "Родительский чат 3«Б»", "Завтра сдаём по 200 ₽ на подарок учителю. И не забудьте сменку!", "21:30"),
+    ("📅", "Напоминание", "Записаться к стоматологу. Оплатить кружок", "21:40"),
+    ("💼", "Рабочий чат", "Глянешь завтра с утра? Там срочно", "21:44"),
+]
 
-S[2] = page(f"""<div class="wrap">
- <div class="h" style="font-size:80px">Что это значит</div>
- <div class="t" style="margin-top:22px;opacity:.85">по слайду врача-сeксолога Ангелины Прытковой</div>
- <div style="display:flex;flex-direction:column;gap:24px;margin-top:50px">
-  <div class="card opt"><span class="L">A</span><div><b>Усталость и перегрузка</b><div style="font-size:32px;font-weight:500;margin-top:6px;color:#4A5262">тормоз — не в желании, а в ресурсе</div></div></div>
-  <div class="card opt"><span class="L p">B</span><div><b>Привычный сценарий, скука</b><div style="font-size:32px;font-weight:500;margin-top:6px;color:#4A5262">не хватает новизны</div></div></div>
-  <div class="card opt"><span class="L bl">C</span><div><b>Напряжение в отношениях</b><div style="font-size:32px;font-weight:500;margin-top:6px;color:#4A5262">обиды, недосказанность, неравный быт</div></div></div>
- </div>
- <div class="card" style="margin-top:40px;background:{INK};color:#fff;font-size:34px;line-height:1.35;font-weight:600">Если желание есть, но тело не откликается или больно — это повод к врачу.</div>
- <div class="t" style="margin-top:40px;font-weight:700">У каждого варианта свой выход. Разберём сегодня →</div>
-</div>""")
+
+def note(e, app, txt, t, red=False):
+    tag = '<span class="brk">тормоз</span>' if red else ''
+    return (f'<div class="nt"><div class="ni">{e}</div><div style="flex:1;min-width:0"><div class="nh"><b>{app}</b><span>{t}</span></div>'
+            f'<div class="nx">{txt}</div></div>{tag}</div>')
+
+
+LOCK_CSS = """<style>
+.lock{position:absolute;inset:0;background:radial-gradient(70% 50% at 30% 20%,#5B6FD8,transparent 70%),radial-gradient(60% 50% at 80% 80%,#C38BD8,transparent 70%),#1E2340}
+.clk{position:absolute;left:0;right:0;top:250px;text-align:center;color:#fff;font:600 230px/1 'Golos Text';letter-spacing:-.04em}
+.dte{position:absolute;left:0;right:0;top:210px;text-align:center;color:rgba(255,255,255,.85);font-size:40px;font-weight:500}
+.nts{position:absolute;left:48px;right:48px;top:620px;display:flex;flex-direction:column;gap:18px}
+.nt{display:flex;gap:22px;align-items:center;background:rgba(255,255,255,.72);backdrop-filter:blur(20px);border-radius:40px;padding:26px 30px;color:#14151C}
+.ni{width:76px;height:76px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font:46px 'Noto Color Emoji';flex:none}
+.nh{display:flex;justify-content:space-between;font-size:30px}.nh span{color:#555;font-size:26px}
+.nx{font-size:32px;line-height:1.3;margin-top:4px}
+.nt.him{background:rgba(255,255,255,.95);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.brk{flex:none;background:#E5484D;color:#fff;font:700 24px 'Golos Text';padding:8px 16px;border-radius:999px}
+</style>"""
+
+S[1] = page(LOCK_CSS + f'''<div class="lock"></div><div class="dte">четверг, 12 ноября</div><div class="clk">21:47</div>
+<div class="nts">{''.join(note(*n) for n in NOTES)}
+<div class="nt him"><div class="ni">❤️</div><div style="flex:1"><div class="nh"><b>Он</b><span>21:47</span></div><div class="nx">Ляжем сегодня пораньше? 😏</div></div></div></div>''').replace("<div class='kick'>СЕГОДНЯ В 18:30 · ВСТРЕЧА №03</div><img class='logo' src='logo.png'>", "")
+
+S[2] = page(LOCK_CSS + f'''<div class="wrap">
+ <div class="h" style="font-size:78px">Почему после такого вечера не хочется ничего</div>
+ <div class="t" style="margin-top:26px">Врач-сeксолог Ангелина Прыткова объясняет это моделью «газа и тормоза». Каждое из этих уведомлений — тормоз.</div>
+</div>
+<div class="nts" style="top:820px">{''.join(note(*n, red=True) for n in NOTES)}</div>
+<div class="hand" style="position:absolute;left:80px;bottom:150px;font-size:70px;color:{BLUE};transform:rotate(-3deg)">и тут любовь ни при чём →</div>''')
 
 S[3] = page(f"""<img src="fire_3d.png" style="position:absolute;right:70px;top:250px;width:230px;height:230px;transform:rotate(8deg)">
 <div class="wrap">
