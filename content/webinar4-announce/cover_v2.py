@@ -6,9 +6,9 @@ FONTS = (D / "fonts.css").read_text()
 html = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{FONTS}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:1080px;height:1350px}}
-body{{font-family:'Golos Text',sans-serif;color:#14151C;background:linear-gradient(180deg,#D3D4DB 0%,#DCDDE3 55%,#D2D2DB 100%);position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}}
+body{{font-family:'Golos Text',sans-serif;color:#14151C;background:linear-gradient(170deg,#F7F3EE 0%,#F4E9F3 55%,#E9EDFB 100%);position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}}
 .ph{{position:absolute;right:-170px;bottom:0;height:1160px;
- -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(0deg,#000 80%,transparent 100%);-webkit-mask-composite:source-in}}
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(0deg,#000 80%,transparent 100%);-webkit-mask-composite:source-in;filter:brightness(1.13) saturate(1.05)}}
 .no{{position:absolute;right:64px;top:232px;z-index:2;font-family:'Unbounded';font-weight:800;font-size:260px;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:4px rgba(61,106,232,.55)}}
 .brand{{position:absolute;left:72px;right:72px;top:66px;display:flex;justify-content:space-between;align-items:center;font:500 22px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#3D6AE8}}
 .brand .l{{display:flex;align-items:center;gap:14px}} .brand img{{width:52px;height:52px;border-radius:12px}}
