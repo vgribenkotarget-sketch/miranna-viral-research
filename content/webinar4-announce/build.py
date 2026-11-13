@@ -62,12 +62,12 @@ C1 = page(CSS[1] + ".who38{margin-top:34px;width:560px;display:flex;gap:20px;ali
 """)
 
 HEADS = [("fox.png", 30, 170, 620, -4), ("nails.png", 440, 230, 600, 3), ("iz.png", 70, 380, 540, 2),
-         ("cbs.png", 590, 420, 440, -3), ("upf.png", 40, 870, 600, -2), ("asp.png", 500, 930, 540, 4),
-         ("black.png", 80, 1050, 520, 3), ("hday.png", 560, 1070, 470, -2)]
+         ("cbs.png", 590, 420, 440, -3), ("upf.png", 40, 920, 600, -2), ("asp.png", 500, 990, 540, 4),
+         ("black.png", 80, 1140, 520, 3), ("hday.png", 560, 1170, 470, -2)]
 C2 = page(CSS[2] + """body{background:#ECEDF2 !important}
 .hd{position:absolute;box-shadow:0 18px 40px rgba(20,21,28,.22);border-radius:10px;overflow:hidden;background:#fff}
 .hd img{display:block;width:100%}
-.bot{position:absolute;left:56px;right:56px;top:530px;background:#14151C;color:#fff;padding:46px 54px 50px;border-radius:36px;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(20,21,28,.45);z-index:5}
+.bot{position:absolute;left:56px;right:56px;top:560px;background:#14151C;color:#fff;padding:46px 54px 50px;border-radius:36px;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(20,21,28,.45);z-index:5}
 .bot b{display:block;font-size:68px;line-height:1.06;font-weight:800;letter-spacing:-.03em}
 .bot b em{font-style:normal;color:var(--lime)}
 .bot span{display:block;margin-top:22px;font-size:36px;line-height:1.3;color:#D9DBE5;font-weight:600}
@@ -157,7 +157,6 @@ C7 = page(CSS[8], f"""
 LIGHT = "linear-gradient(170deg,#F7F3EE 0%,#F4E9F3 55%,#E9EDFB 100%)"
 V2 = f"""<style>
 h2,.name,.wait{{font-family:'Unbounded',sans-serif !important;letter-spacing:-.045em !important}}
-.pad{{bottom:174px !important}}
 .strip{{position:absolute;left:0;right:0;bottom:0;height:110px;background:#14151C;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 72px;z-index:20}}
 .strip .l{{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:700}}
 .strip .l i{{font:800 24px 'Unbounded';font-style:normal;background:#D4FF3A;color:#14151C;border-radius:999px;padding:6px 12px}}
@@ -168,16 +167,16 @@ STRIP = '<div class="strip"><div class="l"><i>04</i>Полина Шило <span>
 EXTRA = {
  2: f"<style>body{{background:{LIGHT} !important}}</style>",
  3: "<style>.q{font-family:'Unbounded';font-size:70px !important;letter-spacing:-.045em}</style>",
- 4: f"<style>body{{background:{LIGHT} !important}}h2{{font-size:64px !important}}.it p{{font-size:29px !important}}.it{{padding:14px 0 !important}}</style>",
- 5: f"""<style>body{{background:{LIGHT} !important;color:var(--ink) !important}}h2{{font-size:68px !important;margin-top:44px !important}}h2 em{{color:var(--blue) !important}}.lead{{font-size:31px !important;margin-top:18px !important}}.grid{{margin-top:22px !important;gap:16px !important}}.c p{{font-size:25px !important}}.c b{{font-size:32px !important}}
+ 4: f"<style>body{{background:{LIGHT} !important}}h2{{font-size:64px !important}}.it p{{font-size:31px !important}}.it{{padding:19px 0 !important}}</style>",
+ 5: f"""<style>body{{background:{LIGHT} !important;color:var(--ink) !important}}h2{{font-size:68px !important;margin-top:44px !important}}h2 em{{color:var(--blue) !important}}.lead{{font-size:33px !important;margin-top:22px !important}}.grid{{margin-top:40px !important;gap:22px !important}}.c{{padding:34px 32px 38px !important}}.c .ic{{margin-bottom:20px !important}}.c p{{font-size:29px !important}}.c b{{font-size:36px !important}}
    .lead{{color:#2A2C38 !important}}.lead b{{color:var(--blue) !important}}.c{{box-shadow:0 14px 34px rgba(20,21,28,.08)}}.c .ic{{background:var(--lime)}}.keep{{background:var(--ink) !important;color:var(--lime) !important}}</style>""",
- 6: f"<style>body{{background:{LIGHT} !important}}.panel{{bottom:110px !important;border-radius:44px !important;left:24px !important;right:24px !important;padding-bottom:40px !important}}.name{{font-size:50px !important}}.hero{{height:470px !important;background-position:center 8% !important}}.panel{{top:430px !important;padding-top:40px !important}}.bio{{gap:22px !important;margin-top:30px !important}}.bio li{{font-size:30px !important}}.q{{font-size:27px !important}}</style>",
+ 6: f"<style>body{{background:{LIGHT} !important}}.panel{{bottom:24px !important;border-radius:44px !important;left:24px !important;right:24px !important;padding-bottom:40px !important}}.name{{font-size:50px !important}}.hero{{height:540px !important;background-position:center 10% !important}}.panel{{top:500px !important;padding-top:44px !important}}.bio{{gap:22px !important;margin-top:30px !important}}.bio li{{font-size:31px !important}}.q{{font-size:27px !important}}</style>",
  7: f"""<style>body{{background:{LIGHT} !important;color:var(--ink) !important}}h2{{font-size:78px !important}}.lbl{{background:var(--ink) !important;color:var(--lime) !important}}
-   .wait{{font-size:64px !important}}.wait em{{color:var(--blue) !important}}.lim{{color:var(--sub) !important}}.deco{{background:rgba(61,106,232,.07) !important}}.i{{box-shadow:0 14px 34px rgba(20,21,28,.08)}}</style>""",
+   .wait{{font-size:64px !important}}.info{{margin-top:80px !important;gap:22px !important}}.i{{padding:24px 28px !important}}.url{{margin-top:34px !important}}.wait em{{color:var(--blue) !important}}.lim{{color:var(--sub) !important}}.deco{{background:rgba(61,106,232,.07) !important}}.i{{box-shadow:0 14px 34px rgba(20,21,28,.08)}}</style>""",
 }
 CARDS = [C1, C2, C3, C4, C5, C6, C7]
 for i in range(2, 8):
-    CARDS[i - 1] = CARDS[i - 1].replace("</head>", V2 + EXTRA.get(i, "") + "</head>").replace("</body>", STRIP + "</body>")
+    CARDS[i - 1] = CARDS[i - 1].replace("</head>", V2 + EXTRA.get(i, "") + "</head>")
 C1, C2, C3, C4, C5, C6, C7 = CARDS
 for i, html in enumerate([C1, C2, C3, C4, C5, C6, C7], 1):
     (HERE / f"card-{i}.html").write_text(html)
