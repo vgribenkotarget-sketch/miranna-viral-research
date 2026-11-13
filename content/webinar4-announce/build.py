@@ -74,7 +74,7 @@ C2 = page(CSS[2] + """body{background:#ECEDF2 !important}
 """, f"""
 {''.join(f'<div class="hd" style="left:{x}px;top:{y}px;width:{w}px;transform:rotate({r}deg)"><img src="heads/{f}"></div>' for f, x, y, w, r in HEADS)}
 <div class="pad" style="bottom:auto">{brand(2)}</div>
-<div class="bot"><b>Каждый день — новость, что что-то <em>вызывает рак</em></b><span>А всё это по-прежнему свободно продаётся в магазинах</span></div>
+<div class="bot"><b>Каждый день — новость о&nbsp;том, что рак вызывает <em>что-то новое</em></b><span>А всё это по-прежнему свободно продаётся в магазинах</span></div>
 """)
 
 C3 = page(CSS[2] + """.q{margin-top:auto;font-weight:800;font-size:84px;line-height:1.04;letter-spacing:-.03em}
