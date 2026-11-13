@@ -47,7 +47,7 @@ ICON["sun"] = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" strok
 ICON["tree"] = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14151C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M12 7.5v4M5.5 15.5v-2h13v2"/></svg>'
 
 C1 = page(CSS[1] + ".who38{margin-top:34px;width:560px;display:flex;gap:20px;align-items:center;background:#fff;border-radius:26px;padding:18px 24px;box-shadow:0 14px 34px rgba(20,21,28,.10)}.who38 b{font-family:Unbounded;font-weight:800;font-size:58px;color:var(--blue);letter-spacing:-.03em}.who38 span{font-size:25px;line-height:1.3;font-weight:600}.t1{display:none}", f"""
-<div class="arch"><img src="polina-4.jpg" style="object-position:50% 20%;transform:scale(1.35);transform-origin:50% 22%"></div><div class="t1"></div>
+<div class="arch"><img src="polina-4.jpg" style="object-position:50% 20%;transform:translateY(-120px) scale(1.4);transform-origin:50% 22%"></div><div class="t1"></div>
 <div class="pad">
 {brand(1)}
 <span class="pill tag" style="align-self:flex-start"><i></i>Онлайн-встреча с врачом · Вебинар 04</span>
@@ -122,13 +122,12 @@ C5 = page(CSS[5] + ".grid{margin-top:28px !important}.c{padding:24px 28px 26px !
 </div>
 """)
 
-C6 = page(CSS[7].replace("photo-pouf.webp", "polina-1.jpg").replace("center 38%/cover", "center 12%/cover") + ".q{margin-top:auto;border-left:6px solid var(--lime);padding:6px 0 6px 26px;font-size:28px;line-height:1.35;font-style:italic;color:#2A2C38}", f"""
+C6 = page(CSS[7].replace("photo-pouf.webp", "polina-1.jpg").replace("center 38%/cover", "center 12%/cover") + ".bio li{font-size:31px !important;line-height:1.3 !important;padding-left:32px !important}.bio li:before{top:14px !important}.q{margin-top:auto;border-left:6px solid var(--lime);padding:6px 0 6px 26px;font-size:30px;line-height:1.35;font-style:italic;color:#2A2C38}", f"""
 <div class="hero"></div>
 <div class="brandw"><div class="brand" style="color:var(--ink)"><div class="l"><img src="logo.png"><span>MIRANNA</span></div><span style="opacity:.7">6/7</span></div></div>
 <div class="panel"><span class="lbl">Ведёт встречу</span>
 <div class="name">Полина Шило</div><div class="role">Врач-онколог, Санкт-Петербург · исполнительный директор Высшей школы онкологии</div>
-<div class="h3">Почему ей можно доверять</div>
-<ul class="bio">
+<ul class="bio" style="margin-top:34px;gap:24px">
  <li><b>Автор «Не страшной книги о раке»</b> — о том, как разбираться в медицинской информации и не терять голову от новостей</li>
  <li><b>Гарвардская медицинская школа</b> (программа GCSRT), магистратура ИТМО Public Health Sciences, экзамен ESMO</li>
  <li><b>Учит врачей читать исследования:</b> Высшая школа онкологии выпустила более 140 врачей</li>
