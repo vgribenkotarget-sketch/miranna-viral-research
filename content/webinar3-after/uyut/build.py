@@ -58,7 +58,7 @@ S[1] = page(f"""<img src="candle_3d.png" style="position:absolute;right:70px;top
  <div class="hand" style="font-size:70px;color:{TERRA}">вчера</div>
  <div class="h" style="font-size:86px;margin-top:10px;max-width:760px">прошёл ещё один уютный вечерочек в&nbsp;нашем Биохакинг-клубе</div>
 </div>
-{pol(1, 130, 930, 820, 470, -3, "встреча №03 🧡")}
+{pol(1, 90, 990, 900, 410, -3, "встреча №03 🧡")}
 <img src="hot_beverage_3d.png" style="position:absolute;left:60px;top:1370px;width:230px;z-index:3;transform:rotate(-8deg)">
 <div class="hand" style="position:absolute;right:90px;top:1660px;z-index:3;font-size:64px;color:#FFF3E2;transform:rotate(-4deg)">«Я тебя люблю, но сeкса не хочу»</div>""", 1560)
 
