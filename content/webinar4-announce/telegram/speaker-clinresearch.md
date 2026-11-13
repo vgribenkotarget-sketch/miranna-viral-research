@@ -1,7 +1,7 @@
 # Анонс вебинара 04 — пост для канала Полины Шило (t.me/clinresearch, «Doc_shilo», ~4,7K), от её лица
 
 Ссылка вшивается в «тут»:
-https://club.miranna.io/kak-snizit-risk-raka?utm_source=telegram&utm_medium=speaker&utm_campaign=webinar04_cancer&utm_content=clinresearch
+https://club.miranna.io/kak-snizit-risk-raka?utm_source=tg_posev_clinresearch&utm_medium=tg_posev_clinresearch&utm_campaign=tg_posev_clinresearch&utm_content=tg_posev_clinresearch
 
 ## Что взято из её канала (тон и приёмы)
 - Первая строка — тезис или вопрос без эмодзи («Как вообще развивается доказательная медицина как концепт?», «Рак, выражаясь юридическим языком — это разрыв договора о многоклеточности»), дальше «Сейчас немного разверну эту мысль».
@@ -61,7 +61,7 @@ https://club.miranna.io/kak-snizit-risk-raka?utm_source=telegram&utm_medium=spea
 🗓 26 ноября, 18:30 по Москве, онлайн
 💾 Запись останется у вас
 
-Подробности и регистрация 👉 [тут](https://club.miranna.io/kak-snizit-risk-raka?utm_source=telegram&utm_medium=speaker&utm_campaign=webinar04_cancer&utm_content=clinresearch)
+Подробности и регистрация 👉 [тут](https://club.miranna.io/kak-snizit-risk-raka?utm_source=tg_posev_clinresearch&utm_medium=tg_posev_clinresearch&utm_campaign=tg_posev_clinresearch&utm_content=tg_posev_clinresearch)
 
 Я понимаю, что здесь в основном коллеги и исследователи, и для многих из вас это база 😄
 
