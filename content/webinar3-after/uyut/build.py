@@ -69,7 +69,7 @@ notes = "".join(f'<div class="note" style="transform:rotate({r}deg)"><span class
                 for t, r in zip(TOP, (-1.2, 1, -.8, 1.2)))
 S[2] = page(f"""<div class="wrap">
  <div class="h" style="font-size:74px">Спасибо всем участницам за&nbsp;вопросы&nbsp;🧡</div>
- <div class="t" style="margin-top:30px">Кроме всего, что планировали, Ангелина разобрала ещё:</div>
+ <div class="t" style="margin-top:30px">Благодаря вашим вопросам, кроме запланированного, мы&nbsp;разобрали ещё:</div>
  <div style="display:flex;flex-direction:column;gap:22px;margin-top:44px">{notes}</div>
  <div class="hand" style="font-size:66px;color:{TERRA};margin-top:40px;transform:rotate(-2deg)">…и ещё много всего</div>
 </div>
