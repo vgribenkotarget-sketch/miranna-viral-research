@@ -61,16 +61,16 @@ C1 = page(CSS[1] + ".who38{margin-top:34px;width:560px;display:flex;gap:20px;ali
 </div>
 """)
 
-HEADS = [("fox.png", 40, 250, 640, -4), ("nails.png", 400, 330, 600, 3), ("iz.png", 60, 520, 560, 2),
-         ("cbs.png", 560, 560, 460, -3), ("upf.png", 30, 700, 600, -2), ("asp.png", 480, 790, 560, 4),
-         ("black.png", 90, 905, 520, 3), ("hday.png", 540, 960, 480, -2)]
+HEADS = [("fox.png", 30, 170, 620, -4), ("nails.png", 440, 230, 600, 3), ("iz.png", 70, 380, 540, 2),
+         ("cbs.png", 590, 420, 440, -3), ("upf.png", 40, 900, 600, -2), ("asp.png", 500, 960, 540, 4),
+         ("black.png", 80, 1110, 520, 3), ("hday.png", 560, 1140, 470, -2)]
 C2 = page(CSS[2] + """body{background:#ECEDF2 !important}
 .hd{position:absolute;box-shadow:0 18px 40px rgba(20,21,28,.22);border-radius:10px;overflow:hidden;background:#fff}
 .hd img{display:block;width:100%}
-.bot{position:absolute;left:0;right:0;bottom:0;height:300px;background:#14151C;color:#fff;padding:44px 72px}
-.bot b{display:block;font-size:46px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.bot{position:absolute;left:56px;right:56px;top:560px;background:#14151C;color:#fff;padding:46px 54px 50px;border-radius:36px;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(20,21,28,.45);z-index:5}
+.bot b{display:block;font-size:68px;line-height:1.06;font-weight:800;letter-spacing:-.03em}
 .bot b em{font-style:normal;color:var(--lime)}
-.bot span{display:block;margin-top:16px;font-size:30px;line-height:1.35;color:#C9CCD9}
+.bot span{display:block;margin-top:22px;font-size:36px;line-height:1.3;color:#D9DBE5;font-weight:600}
 """, f"""
 {''.join(f'<div class="hd" style="left:{x}px;top:{y}px;width:{w}px;transform:rotate({r}deg)"><img src="heads/{f}"></div>' for f, x, y, w, r in HEADS)}
 <div class="pad" style="bottom:auto">{brand(2)}</div>
