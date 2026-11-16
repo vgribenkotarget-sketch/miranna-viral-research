@@ -39,7 +39,7 @@ def page(n, body, cls=""):
 
 
 S = {}
-S[1] = page(1, f"""<img class="ph" src="../polina-4.jpg" style="right:-220px;bottom:0;height:980px">
+S[1] = page(1, f"""<img class="ph" src="../polina-4.jpg" style="right:-40px;bottom:0;height:980px">
 <div class="wrap" style="top:140px">
  <div><span class="s"><i>02</i>гинеколог <span class="c">✓</span></span><span class="s"><i>03</i>сексолог <span class="c">✓</span></span></div>
  <div style="margin-top:12px"><span class="s on"><i>04</i>онколог</span></div>
@@ -73,7 +73,7 @@ S[4] = page(4, f"""<div class="wrap" style="top:240px">
 
 
 def prog(n, title, items, start, extra=""):
-    rows = "".join(f'<div class="li"><span class="n">{i:02d}</span><div>{t}</div></div>' for i, t in enumerate(items, start))
+    rows = "".join(f'<div class="li" style="align-items:baseline"><span class="n" style="padding-top:0">{i:02d}</span><div>{t}</div></div>' for i, t in enumerate(items, start))
     return page(n, f"""<div class="wrap">
  <div class="h" style="font-size:72px">{title}</div>
  <div style="margin-top:70px;display:flex;flex-direction:column;gap:60px">{rows}</div>{extra}
@@ -97,12 +97,12 @@ S[7] = page(7, f"""<div class="wrap">
 
 BIO = ["Автор «Не страшной книги о раке»", "Исполнительный директор Высшей школы онкологии", "Гарвард, Forbes «30 до 30»"]
 bio = "".join(f'<div class="li" style="font-size:40px"><span class="ck" style="width:56px;height:56px;font-size:30px">✓</span><div>{t}</div></div>' for t in BIO)
-S[8] = page(8, f"""<img class="ph" src="../polina-4.jpg" style="right:-230px;bottom:0;height:960px">
+S[8] = page(8, f"""<img class="ph" src="../polina-4.jpg" style="right:-50px;bottom:0;height:960px">
 <div class="wrap" style="top:150px">
  <span style="display:inline-block;background:{LIME};border-radius:999px;padding:12px 26px;font-size:30px;font-weight:700">Ведёт встречу</span>
  <div class="h" style="font-size:84px;margin-top:30px">Полина<br>Шило</div>
  <div class="t" style="margin-top:14px;color:{BLUE};font-weight:700">врач-онколог</div>
- <div style="margin-top:50px;display:flex;flex-direction:column;gap:30px;width:600px">{bio}</div>
+ <div style="margin-top:50px;display:flex;flex-direction:column;gap:30px;width:540px">{bio}</div>
 </div>""")
 
 S[9] = page(9, f"""<div class="wrap">
