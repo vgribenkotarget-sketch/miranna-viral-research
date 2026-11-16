@@ -97,3 +97,28 @@ S[4] = page(f"""<img src="red_heart_3d.png" style="position:absolute;right:80px;
 
 for n, h in S.items():
     (D / f"story-{n}.html").write_text(h)
+
+# --- сторис «запись уже на сайте» (16.11): zapis-1, zapis-2
+# Ссылка: https://club.miranna.io/pochemu-propalo-zhelanie?utm_source=instagram&utm_campaign=miranna&utm_medium=stories&utm_content=zapis
+Z = {}
+Z[1] = page(f"""<img src="candle_3d.png" style="position:absolute;right:70px;top:250px;width:200px;transform:rotate(6deg)">
+<div class="wrap">
+ <div class="hand" style="font-size:72px;color:{TERRA}">обещали — выложили</div>
+ <div class="h" style="font-size:88px;margin-top:14px;max-width:780px">Запись уютного вечерочка уже на&nbsp;сайте</div>
+ <div class="t" style="margin-top:30px">«Я тебя люблю, но сeкса не хочу» с врачом-сeксологом Ангелиной Прытковой</div>
+</div>
+{pol(1, 90, 1010, 900, 410, 3, "можно пересматривать 🧡")}
+<img src="hot_beverage_3d.png" style="position:absolute;left:60px;top:1380px;width:230px;z-index:3;transform:rotate(-8deg)">""", 1560)
+ZIN = ["вся встреча с Ангелиной: желание, возбуждение, «газ и тормоз»", "фразы, чтобы попросить о своём и отказать без оправданий",
+       "ответы на вопросы участниц: массажёры, БАДы, КОК и не только"]
+zn = "".join(f'<div class="note" style="transform:rotate({r}deg)"><span class="dot"></span>{t}</div>' for t, r in zip(ZIN, (-1.2, 1, -.8)))
+Z[2] = page(f"""<img src="red_heart_3d.png" style="position:absolute;right:80px;top:250px;width:170px;transform:rotate(10deg)">
+<div class="wrap">
+ <div class="h" style="font-size:84px;max-width:740px">Не успели вживую?</div>
+ <div class="t" style="margin-top:26px">Посмотрите запись в удобный вечер — можно тоже под пледом и с чаем. Внутри:</div>
+ <div style="display:flex;flex-direction:column;gap:22px;margin-top:40px">{zn}</div>
+</div>
+<div class="hand" style="position:absolute;left:0;right:0;top:1230px;text-align:center;font-size:72px;color:{TERRA}">купить запись ↓</div>
+<img src="hot_beverage_3d.png" style="position:absolute;right:90px;top:1390px;width:210px;z-index:3;transform:rotate(8deg)">""", 1560)
+for n, h in Z.items():
+    (D / f"zapis-{n}.html").write_text(h)
