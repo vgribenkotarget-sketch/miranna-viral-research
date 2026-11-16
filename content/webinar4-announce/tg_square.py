@@ -39,13 +39,13 @@ def page(n, body, cls=""):
 
 
 S = {}
-S[1] = page(1, f"""<img class="ph" src="../polina-4.jpg" style="right:-40px;bottom:0;height:980px">
+S[1] = page(1, f"""<img class="ph" src="../polina-4.jpg" style="right:-40px;bottom:40px;height:960px">
 <div class="wrap" style="top:140px">
  <div><span class="s"><i>02</i>гинеколог <span class="c">✓</span></span><span class="s"><i>03</i>сексолог <span class="c">✓</span></span></div>
  <div style="margin-top:12px"><span class="s on"><i>04</i>онколог</span></div>
  <div class="h" style="font-size:100px;margin-top:56px">Рак:<br>что<br>правда<br><em>опасно</em></div>
 </div>
-<div style="position:absolute;left:0;right:0;bottom:0;height:170px;background:{INK};color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 64px">
+<div style="position:absolute;left:0;right:0;bottom:0;height:210px;background:{INK};color:#fff;display:flex;align-items:flex-start;justify-content:space-between;padding:34px 64px 0">
  <div><div style="font-size:46px;font-weight:800;letter-spacing:-.02em">Полина Шило</div><div style="font-size:30px;color:#C9CCD9;margin-top:4px">врач-онколог</div></div>
  <div style="text-align:right"><div class="h" style="font-size:46px;color:{LIME};font-weight:700">26 ноября</div><div style="font-size:30px;color:#C9CCD9;margin-top:6px">18:30 МСК · онлайн</div></div>
 </div>""")
