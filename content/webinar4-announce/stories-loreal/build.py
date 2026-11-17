@@ -72,15 +72,19 @@ S[3] = page(f"""<img src="magnifying_glass_tilted_left_3d.png" style="position:a
  <div class="h" style="font-size:54px;margin-top:56px">Связь или причина? <em>Кому верить?</em></div>
 </div>""")
 
-S[4] = page(f"""<img src="lotion_bottle_3d.png" style="position:absolute;right:90px;top:1400px;width:240px;transform:rotate(-10deg)">
+S[4] = page(f"""<img src="lotion_bottle_3d.png" style="position:absolute;right:90px;top:1500px;width:220px;transform:rotate(-10deg)">
 <div class="wrap">
- <div class="h" style="font-size:80px;color:#fff;max-width:760px">Вчера анонсировали вебинар —<br>сегодня <span style="color:{LIME}">новая новость</span></div>
+ <div class="h" style="font-size:68px;color:#fff;max-width:760px">Вчера анонсировали вебинар —<br>сегодня <span style="color:{LIME}">новая новость</span></div>
  <div class="t" style="margin-top:44px">И ещё +100 к тревожности 😮‍💨</div>
- <div class="t" style="margin-top:30px">26 ноября врач-онколог <b>Полина Шило</b> разберёт, как читать такие новости и что правда влияет на риск рака, а что — шум.</div>
- <div style="margin-top:60px;display:inline-block;background:{LIME};color:{INK};border-radius:30px;padding:24px 30px;transform:rotate(-2deg)">
+ <div class="card" style="margin-top:40px">
+  <div style="font:500 24px 'JetBrains Mono';letter-spacing:.14em;color:{BLUE}">ОНЛАЙН-ВСТРЕЧА БИОХАКИНГ-КЛУБА</div>
+  <div class="h" style="font-size:56px;margin-top:14px">«Рак: что правда опасно — и как снизить риск для себя»</div>
+  <div class="t" style="margin-top:18px;font-size:36px">Врач-онколог <b>Полина Шило</b> разберёт, как читать такие новости и что правда влияет на риск, а что — шум</div>
+ </div>
+ <div style="margin-top:44px;display:inline-block;background:{LIME};color:{INK};border-radius:30px;padding:24px 30px;transform:rotate(-2deg)">
   <div class="h" style="font-size:48px">26 ноября · 18:30</div><div style="font-size:30px;font-weight:600;margin-top:6px">онлайн · запись останется у вас</div></div>
 </div>
-<div class="hand" style="position:absolute;left:80px;top:1480px;font-size:84px;color:{LIME};transform:rotate(-3deg)">записывайтесь ↓</div>""", "b").replace("😮‍💨", '<span style="font-family:Noto Color Emoji">😮‍💨</span>')
+<div class="hand" style="position:absolute;left:80px;top:1560px;font-size:84px;color:{LIME};transform:rotate(-3deg)">записывайтесь ↓</div>""", "b").replace("😮‍💨", '<span style="font-family:Noto Color Emoji">😮‍💨</span>')
 
 for n, h in S.items():
     (D / f"story-{n}.html").write_text(h)
