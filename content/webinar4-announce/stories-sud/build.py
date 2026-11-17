@@ -1,6 +1,6 @@
 """Сторис к анонсу вебинара 04 «Суд над вещами, которые „вызывают рак“» (6 шт., 1080x1920).
 Подсудимые + улика (реальный заголовок, ../heads) + место под опрос «Виновна / Оправдана». Вердикт — на встрече 26.11.
-Ссылка: https://club.miranna.io/kak-snizit-risk-raka?utm_source=instagram&utm_campaign=miranna&utm_medium=stories&utm_content=sud
+Ссылка: https://club.miranna.io/kak-snizit-risk-raka?utm_source=insta_miranna_stories&utm_medium=insta_miranna_stories&utm_campaign=insta_miranna_stories&utm_content=insta_miranna_stories
 3D: Microsoft Fluent Emoji (MIT). python3 build.py && node render.mjs"""
 import pathlib
 D = pathlib.Path(__file__).parent
