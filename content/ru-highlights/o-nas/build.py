@@ -138,16 +138,27 @@ SP = [("sokolova.jpg", "01", "Евгения Соколова", "эндокри�
       ("polina-sq.jpg", "04", "Полина Шило", "онколог · что правда опасно")]
 sp = "".join(f'''<div style="display:flex;gap:26px;align-items:center"><img src="{p}" style="width:118px;height:118px;border-radius:50%;object-fit:cover;flex:none;border:5px solid #fff;box-shadow:0 8px 20px rgba(20,21,28,.12)">
 <div><div style="font-size:38px;font-weight:800"><span style="font-family:Unbounded;color:{BLUE};margin-right:12px">{n}</span>{nm}</div><div style="font-size:32px;color:{SUB};margin-top:4px">{d}</div></div></div>''' for p, n, nm, d in SP)
-S[11] = page(f"""<div class="wrap" style="top:270px">
- <div class="h" style="font-size:76px">Кто уже был <em>у нас в клубе?</em></div>
- <div class="card" style="margin-top:40px;display:flex;flex-direction:column;gap:28px;padding:36px 40px">{sp}</div>
- <div style="margin-top:56px;font:500 26px 'JetBrains Mono';letter-spacing:.16em;color:{SUB}">ИЗ ЧАТА СООБЩЕСТВА</div>
- <div style="margin-top:20px;background:#fff;border-radius:40px 40px 40px 12px;padding:34px 40px;box-shadow:0 20px 50px rgba(20,21,28,.10);font-size:46px;line-height:1.32;font-weight:500">
-  Какие же у вас интересные и полезные вебинары! Каждый раз восхищаюсь <span class="emo">💓</span></div>
+S[11] = page(f"""<div class="wrap" style="top:300px">
+ <div class="h" style="font-size:80px">Кто уже был <em>у нас в клубе?</em></div>
+ <div class="card" style="margin-top:56px;display:flex;flex-direction:column;gap:40px;padding:46px 44px">{sp}</div>
+</div>""").replace("width:118px;height:118px", "width:150px;height:150px").replace("font-size:38px;font-weight:800", "font-size:42px;font-weight:800").replace("font-size:32px;color", "font-size:34px;color")
+
+# 12 — отзывы (реальные: чат сообщества, директ; третий прислан как отзыв участницы 18.11)
+BUB = "background:#fff;padding:30px 38px;box-shadow:0 16px 40px rgba(20,21,28,.10);font-size:44px;line-height:1.32;font-weight:500;color:#14151C;display:inline-block;max-width:880px"
+LBL = f"font:500 24px 'JetBrains Mono';letter-spacing:.16em;color:{SUB};margin:0 0 14px 6px"
+S[12] = page(f"""<div class="wrap" style="top:280px">
+ <div class="h" style="font-size:80px">Что говорят <em>участницы</em></div>
+ <div style="margin-top:60px"><div style="{LBL}">ИЗ ЧАТА СООБЩЕСТВА</div>
+  <div style="{BUB};border-radius:36px 36px 36px 10px">Какие же у вас интересные и полезные вебинары! Каждый раз восхищаюсь <span class="emo">💓</span></div></div>
+ <div style="margin-top:56px"><div style="{LBL}">ИЗ ДИРЕКТА</div>
+  <div style="{BUB};border-radius:36px">Да, спасибо, всё пришло</div><br>
+  <div style="{BUB};border-radius:36px 36px 36px 10px;margin-top:12px">Великолепная лекция</div></div>
+ <div style="margin-top:56px"><div style="{LBL}">ИЗ СООБЩЕНИЙ</div>
+  <div style="{BUB};border-radius:36px 36px 36px 10px">Я так много нового от врача никогда не слышала. Классно поговорить без тревоги, что уже что-то болит</div></div>
 </div>""")
 
-# 12 — записи
-S[12] = page(f"""<div class="wrap" style="top:420px">
+# 13 — записи
+S[13] = page(f"""<div class="wrap" style="top:420px">
  <div class="h" style="font-size:90px;color:#fff">Не успели на встречу?</div>
  <div class="t" style="margin-top:40px;font-size:52px;font-weight:700">Не страшно <span class="emo">🧡</span></div>
  <div class="card" style="margin-top:60px">
