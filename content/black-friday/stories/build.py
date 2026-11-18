@@ -41,26 +41,25 @@ S[1] = page(f"""<img src="shopping_bags_3d.png" style="position:absolute;right:7
 <div class="tape" style="top:1560px;transform:rotate(-4deg)">{TAPE}</div>""")
 
 LECT = [
-    ("sokolova.jpg", "01 · ЭНДОКРИНОЛОГ", "Евгения Соколова", "Почему вес встал после 30 — и как его сдвинуть",
-     ["почему вес не уходит, даже если вы едите немного", "как отличить отёки, стресс и нарушения насыщения от «переедаю»",
-      "что проверять и корректировать в первую очередь", "сколько силовых нужно после 30 и почему без них вес не держится"]),
-    ("valeria.jpg", "02 · ГИНЕКОЛОГ", "Валерия Метальникова", "Перименопауза: что знать уже в 35",
-     ["что можно делать уже сейчас, даже если ничего не беспокоит", "нерегулярный цикл, бессонница, приливы — что за этим стоит",
-      "какие обследования помогают, а какие покупают зря", "МГТ без мифов: про рак и тромбозы"]),
-    ("angelina.jpg", "03 · СEКСОЛОГ", "Ангелина Прыткова", "«Я тебя люблю, но сeкса не хочу»",
-     ["как отличить снижение желания от усталости и напряжения в паре", "как устроены возбуждение и удовольствие",
-      "стресс, недосып, лекарства, гормоны — и когда к врачу", "фразы, чтобы попросить о своём и отказать без вины"]),
+    ("sokolova.jpg", "Эндокринолог", "Евгения Соколова",
+     ["Почему вес стоит, хотя я ем немного?", "Это отёки, стресс или я просто переедаю?",
+      "Что проверить в первую очередь?", "Сколько силовых нужно после 30?"]),
+    ("valeria.jpg", "Гинеколог", "Валерия Метальникова",
+     ["Что делать уже сейчас, если ничего не беспокоит?", "Цикл сбился, сплю хуже — это уже перименопауза?",
+      "Какие анализы нужны, а какие покупают зря?", "МГТ правда повышает риск рака и тромбозов?"]),
+    ("angelina.jpg", "Сeксолог", "Ангелина Прыткова",
+     ["Желание пропало — или я просто устала?", "Почему одного проникновения часто мало?",
+      "Могут ли стресс, таблетки или гормоны снижать желание?", "Как сказать партнёру, чего хочу, — и отказать без вины?"]),
 ]
-for i, (ph, role, name, topic, items) in enumerate(LECT, 2):
-    li = "".join(f'<div style="display:flex;gap:22px;align-items:flex-start;font-size:40px;line-height:1.3;font-weight:600"><span style="flex:none;width:56px;height:56px;border-radius:18px;background:#D4FF3A;color:#14151C;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800">✓</span><div>{t}</div></div>' for t in items)
+for i, (ph, role, name, qs) in enumerate(LECT, 2):
+    bub = "".join(f'<div style="align-self:{"flex-start" if k % 2 == 0 else "flex-end"};max-width:860px;background:{"#fff" if k % 2 == 0 else "#3D6AE8"};color:{"#14151C" if k % 2 == 0 else "#fff"};border-radius:{"36px 36px 36px 10px" if k % 2 == 0 else "36px 36px 10px 36px"};padding:28px 36px;font-size:42px;line-height:1.3;font-weight:600;box-shadow:0 16px 40px rgba(20,21,28,.10)">{q}</div>' for k, q in enumerate(qs))
     S[i] = page(f"""<div class="wrap" style="top:270px">
- <div style="display:flex;gap:30px;align-items:center">
-  <img src="{ph}" style="width:170px;height:170px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 10px 30px rgba(20,21,28,.15);flex:none">
-  <div><div style="font:800 26px 'Unbounded';color:{BLUE};letter-spacing:.02em">{role}</div><div style="font-size:42px;font-weight:800;margin-top:8px;color:#14151C">{name}</div></div>
+ <div class="h" style="font-size:70px">Вопросы, на которые <em>отвечает врач</em></div>
+ <div style="display:flex;gap:26px;align-items:center;margin-top:40px">
+  <img src="{ph}" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 10px 30px rgba(20,21,28,.15);flex:none">
+  <div><div style="font-size:32px;color:#3D6AE8;font-weight:700">Лекция {i - 1} из 3 · {role.lower()}</div><div style="font-size:42px;font-weight:800;margin-top:4px">{name}</div></div>
  </div>
- <div class="h" style="font-size:62px;margin-top:44px">{topic}</div>
- <div class="t" style="margin-top:36px;font-size:40px">Вы узнаете:</div>
- <div class="card" style="margin-top:22px;display:flex;flex-direction:column;gap:30px;padding:40px">{li}</div>
+ <div style="margin-top:50px;display:flex;flex-direction:column;gap:22px">{bub}</div>
 </div>""")
 
 S[5] = page(f"""<div class="wrap" style="top:280px">
