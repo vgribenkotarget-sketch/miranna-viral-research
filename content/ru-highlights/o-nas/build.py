@@ -168,7 +168,7 @@ S[13] = page(f"""<div class="wrap" style="top:420px">
 </div>
 <div class="hand" style="position:absolute;left:80px;top:1480px;font-size:88px;color:{LIME};transform:rotate(-3deg)">смотреть записи ↓</div>""", "b")
 
-for f in D.glob("story-*.*"):
+for f in D.glob("story-*.html"):
     f.unlink()
 for n, h in S.items():
     (D / f"story-{n:02d}.html").write_text(h)
