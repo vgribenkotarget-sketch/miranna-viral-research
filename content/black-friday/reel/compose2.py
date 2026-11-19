@@ -7,7 +7,7 @@ import cv2, numpy as np, json, sys
 from PIL import Image, ImageDraw, ImageFont
 FR, OUT = sys.argv[1], sys.argv[2]
 W, H = 1080, 1920; S = W / 716
-T = json.load(open("tracks2.json"))
+T = json.load(open("tracks4.json"))
 INK = (22, 28, 70)
 TEXT = {"L": "Отёки\nпо утрам", "M": "Плюс\n5 кг\nпросто\nтак", "R": "Либидо\nна нуле"}
 
@@ -24,13 +24,12 @@ def card_rgba(text, cw, ch):
     k = 4; im = Image.new("RGBA", (cw * k, ch * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     size = int(ch * k * 0.6)
     while True:
-        f = font("fonts/Caveat.ttf", size, 700)
-        bb = d.multiline_textbbox((0, 0), text, font=f, spacing=-size * 0.08, align="center", stroke_width=size // 30)
+        f = font("fonts/Caveat.ttf", size, 500)
+        bb = d.multiline_textbbox((0, 0), text, font=f, spacing=-size * 0.08, align="center")
         if bb[2] - bb[0] < cw * k * 0.94 and bb[3] - bb[1] < ch * k * 0.80: break
         size -= 4
     x = (cw * k - (bb[2] - bb[0])) / 2 - bb[0]; y = ch * k * 0.06 - bb[1]
-    d.multiline_text((x, y), text, font=f, fill=INK + (240,), spacing=-size * 0.08, align="center",
-                     stroke_width=size // 30, stroke_fill=INK + (240,))
+    d.multiline_text((x, y), text, font=f, fill=INK + (240,), spacing=-size * 0.08, align="center")
     return im
 
 
@@ -39,12 +38,20 @@ def quad_mask(quad):
     return cv2.GaussianBlur(m, (5, 5), 0)
 
 
+PAPER = None
+def paper_mask(frame):
+    hsv = cv2.cvtColor(np.clip(frame, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)
+    m = ((hsv[..., 1] < 50) & (hsv[..., 2] > 170)).astype(np.float32)
+    return cv2.GaussianBlur(m, (7, 7), 0)
+
+
 def warp_onto(frame, rgba, quad, occl=None):
     h, w = rgba.height, rgba.width
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32(quad))
     wp = cv2.warpPerspective(np.array(rgba).astype(np.float32), M, (W, H), flags=cv2.INTER_AREA)
     a = wp[..., 3:4] / 255.0
     if occl is not None: a = a * (1 - occl[..., None])
+    if PAPER is not None: a = a * PAPER[..., None]
     frame[:] = frame * (1 - a) + wp[..., 2::-1] * a
 
 
@@ -72,18 +79,21 @@ def write(fr):
 
 
 cards = {"L": card_rgba(TEXT["L"], 300, 230), "M": card_rgba(TEXT["M"], 300, 380), "R": card_rgba(TEXT["R"], 300, 380)}
+def sq(pts): return [[x * S, y * S] for x, y in pts]
 for i in range(1, 129):
-    fr = src(i); A = T["A"]
-    qm = q(T["Aq"]["M"], A["M"][str(i)])
-    warp_onto(fr, cards["L"], q(T["Aq"]["L"], A["L"][str(i)]), occl=quad_mask(qm) if i > 80 else None)
-    warp_onto(fr, cards["M"], qm)
-    warp_onto(fr, cards["R"], q(T["Aq"]["R"], A["R"][str(i)]))
+    fr = src(i); A = T["A"]; PAPER = paper_mask(fr)
+    qm, qr = sq(A["M"][str(i)]), sq(A["R"][str(i)])
+    warp_onto(fr, cards["L"], sq(A["L"][str(i)]), occl=quad_mask(qm) if i > 80 else None)
+    warp_onto(fr, cards["M"], qm, occl=quad_mask(qr) if i > 80 else None)
+    warp_onto(fr, cards["R"], qr)
     write(cap(fr))
 
 cl = card_rgba(TEXT["L"], 300, 300)
 for i in range(160, 242):
-    fr = src(i); off = T["C"]["M"][str(i)]; qm = q(T["Cq"]["M"], off)
-    warp_onto(fr, cl, q(T["Cq"]["L"], off), occl=quad_mask(qm))
+    fr = src(i); PAPER = paper_mask(fr); qm = sq(T["C"]["M"][str(i)])
+    c0 = np.float32(T["C"]["M"]["160"]).mean(0); c1 = np.float32(T["C"]["M"][str(i)]).mean(0)
+    off = (c1 - c0) + (np.float32([301, 703]) - np.float32([301, 703]))
+    warp_onto(fr, cl, q([[252,737],[392,722],[404,858],[260,851]], off), occl=quad_mask(qm))
     warp_onto(fr, cards["M"], qm)
     write(cap(fr))
 print("frames", n)
