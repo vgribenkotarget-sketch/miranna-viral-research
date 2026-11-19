@@ -29,6 +29,6 @@ https://club.miranna.io/kak-snizit-risk-raka?utm_source=tg_posev_noborders&utm_m
 — какие скрининги обсуждать в 25, 35 и 45 лет
 — ответы на вопросы в прямом эфире, можно анонимно
 Условия: участие платное, запись получат все участницы
-Регистрация
+[Регистрация](https://club.miranna.io/kak-snizit-risk-raka?utm_source=tg_posev_noborders&utm_medium=tg_posev_noborders&utm_campaign=tg_posev_noborders&utm_content=tg_posev_noborders)
 
-❄️ О женском здоровье без воды и мифов — в бесплатном сообществе «Холодный душ»
+❄️ О женском здоровье без воды и мифов — в бесплатном сообществе [«Холодный душ»](https://t.me/holoddush)
