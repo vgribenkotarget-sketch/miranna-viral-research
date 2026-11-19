@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(path.join(execFileSync('npm', ['root', '-g']).toString().trim(), 'playwright'));
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const src = path.join(dir, '..', 'tg-square');
-const cards = [['sq-01', 'olya-1-oblozhka'], ['sq-02', 'olya-2-zagolovki'], ['sq-08', 'olya-3-spiker']];
+const cards = [['sq-01', 'olya-1-oblozhka'], ['sq-02', 'olya-2-zagolovki'], ['sq-07', 'olya-3-s-chem-ujdete']];
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1080 } });
 for (const [s, out] of cards) {
   await p.goto('file://' + path.join(src, `${s}.html`)); await p.evaluate(() => document.fonts.ready);
