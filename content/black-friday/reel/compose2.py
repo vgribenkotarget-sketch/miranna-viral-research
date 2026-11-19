@@ -1,0 +1,89 @@
+"""Монтаж v2 (по правкам 19.11): только видео, без вставок и плашек.
+A: кадры 1–128 — три карточки с надписями (L «Отёки по утрам», M «Плюс 5 кг просто так», R «Либидо на нуле» — её вытягивает Вера).
+Склейка (момент «переворота» вырезан) → C: кадры 160–241 — Вера читает и хохочет, в руках остаются «Плюс 5 кг» и «Отёки» (L за M).
+Одна надпись в стиле личного рилса: «Подарки Вселенной после 30» — ниже карточек, не на лице.
+python3.13 track2.py FR && python3.13 compose2.py FR OUT"""
+import cv2, numpy as np, json, sys
+from PIL import Image, ImageDraw, ImageFont
+FR, OUT = sys.argv[1], sys.argv[2]
+W, H = 1080, 1920; S = W / 716
+T = json.load(open("tracks2.json"))
+INK = (22, 28, 70)
+TEXT = {"L": "Отёки\nпо утрам", "M": "Плюс\n5 кг\nпросто\nтак", "R": "Либидо\nна нуле"}
+
+
+def font(path, size, wght=None):
+    f = ImageFont.truetype(path, size)
+    if wght:
+        try: f.set_variation_by_axes([wght])
+        except Exception: pass
+    return f
+
+
+def card_rgba(text, cw, ch):
+    k = 4; im = Image.new("RGBA", (cw * k, ch * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    size = int(ch * k * 0.6)
+    while True:
+        f = font("fonts/Caveat.ttf", size, 700)
+        bb = d.multiline_textbbox((0, 0), text, font=f, spacing=-size * 0.08, align="center", stroke_width=size // 30)
+        if bb[2] - bb[0] < cw * k * 0.94 and bb[3] - bb[1] < ch * k * 0.80: break
+        size -= 4
+    x = (cw * k - (bb[2] - bb[0])) / 2 - bb[0]; y = ch * k * 0.06 - bb[1]
+    d.multiline_text((x, y), text, font=f, fill=INK + (240,), spacing=-size * 0.08, align="center",
+                     stroke_width=size // 30, stroke_fill=INK + (240,))
+    return im
+
+
+def quad_mask(quad):
+    m = np.zeros((H, W), np.float32); cv2.fillConvexPoly(m, np.int32(quad), 1.0)
+    return cv2.GaussianBlur(m, (5, 5), 0)
+
+
+def warp_onto(frame, rgba, quad, occl=None):
+    h, w = rgba.height, rgba.width
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32(quad))
+    wp = cv2.warpPerspective(np.array(rgba).astype(np.float32), M, (W, H), flags=cv2.INTER_AREA)
+    a = wp[..., 3:4] / 255.0
+    if occl is not None: a = a * (1 - occl[..., None])
+    frame[:] = frame * (1 - a) + wp[..., 2::-1] * a
+
+
+def q(base, off): return [[(x + off[0]) * S, (y + off[1]) * S] for x, y in base]
+
+
+def src(i): return cv2.resize(cv2.imread(f"{FR}/{i:04d}.png"), (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+
+
+# одна надпись — как у обычного человека в Instagram: белая плашка, чёрный текст
+CAP = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(CAP); f = font("fonts/Manrope-ExtraBold.ttf", 58)
+txt = "Подарки Вселенной после 30"; bb = d.textbbox((0, 0), txt, font=f); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+y0 = 1440
+d.rounded_rectangle([W / 2 - tw / 2 - 26, y0, W / 2 + tw / 2 + 26, y0 + th + 34], radius=14, fill=(255, 255, 255, 250))
+d.text((W / 2 - tw / 2 - bb[0], y0 + 17 - bb[1]), txt, font=f, fill=(0, 0, 0))
+CAP = np.array(CAP).astype(np.float32); CA = CAP[..., 3:4] / 255.0
+
+
+def cap(fr): return fr * (1 - CA) + CAP[..., 2::-1] * CA
+
+
+n = 0
+def write(fr):
+    global n; n += 1; cv2.imwrite(f"{OUT}/{n:04d}.png", np.clip(fr, 0, 255).astype(np.uint8))
+
+
+cards = {"L": card_rgba(TEXT["L"], 300, 230), "M": card_rgba(TEXT["M"], 300, 380), "R": card_rgba(TEXT["R"], 300, 380)}
+for i in range(1, 129):
+    fr = src(i); A = T["A"]
+    qm = q(T["Aq"]["M"], A["M"][str(i)])
+    warp_onto(fr, cards["L"], q(T["Aq"]["L"], A["L"][str(i)]), occl=quad_mask(qm) if i > 80 else None)
+    warp_onto(fr, cards["M"], qm)
+    warp_onto(fr, cards["R"], q(T["Aq"]["R"], A["R"][str(i)]))
+    write(cap(fr))
+
+cl = card_rgba(TEXT["L"], 300, 300)
+for i in range(160, 242):
+    fr = src(i); off = T["C"]["M"][str(i)]; qm = q(T["Cq"]["M"], off)
+    warp_onto(fr, cl, q(T["Cq"]["L"], off), occl=quad_mask(qm))
+    warp_onto(fr, cards["M"], qm)
+    write(cap(fr))
+print("frames", n)
