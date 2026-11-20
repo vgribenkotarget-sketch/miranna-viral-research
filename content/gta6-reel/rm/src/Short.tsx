@@ -66,25 +66,25 @@ const Like: React.FC<{ delay: number }> = ({ delay }) => {
 
 // клипы Лусии: [файл, секунда, позиция кадра, длительность в кадрах]
 const CLIPS: [string, number, string, number][] = [
-  ["gta6-launch.mp4", 25.6, "28% 50%", 38],
-  ["gta6-trailer2.mp4", 95.0, "52% 50%", 37],
-  ["lucia-gym.mp4", 181, "55% 50%", 38],
-  ["lucia-gym.mp4", 189, "55% 50%", 37],
-  ["lucia-gym.mp4", 329.5, "22% 50%", 38],
-  ["lucia-gym.mp4", 337.5, "38% 50%", 37],
-  ["gta6-trailer2.mp4", 96.3, "42% 50%", 38],
-  ["lucia-gym.mp4", 344.5, "46% 50%", 37],
+  ["gta6-launch.mp4", 25.6, "28% 50%", 43],
+  ["gta6-trailer2.mp4", 95.0, "52% 50%", 43],
+  ["lucia-gym.mp4", 181, "55% 50%", 29],
+  ["lucia-gym.mp4", 189, "55% 50%", 29],
+  ["lucia-gym.mp4", 329.5, "22% 50%", 29],
+  ["lucia-gym.mp4", 337.5, "38% 50%", 28],
+  ["gta6-trailer2.mp4", 96.3, "42% 50%", 44],
+  ["lucia-gym.mp4", 344.5, "46% 50%", 28],
 ];
-export const VERA = 150;
+export const VERA = 149; // 4,96 с — 10 долей при 125 BPM
 const LUCIA = CLIPS.reduce((a, c) => a + c[3], 0);
-const FINAL = 130; // музыка — 19,3 с; финальные плашки и лайк — на долях
+const FINAL = 159; // музыка — 19,3 с; финальные плашки и лайк — на долях
 export const SHORT_TOTAL = VERA + LUCIA + FINAL;
 
 export const Short: React.FC = () => {
   let at = VERA;
   return (
     <AbsoluteFill style={{ background: INK }}>
-      <Audio src={staticFile("music.wav")} />
+      <Audio src={staticFile("music2.wav")} />
       <Sequence durationInFrames={VERA}>
         <OffthreadVideo src={staticFile("vera2.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <Plaque top={1180} delay={6} lines={["Я в шоке: даже героиня GTA 6", "доказывает, что сила и мышцы —", "новая роскошь. Смотрите"]} />
@@ -100,11 +100,11 @@ export const Short: React.FC = () => {
       <Sequence from={at} durationInFrames={FINAL} premountFor={30}>
         <Full src="lucia-gym.mp4" at={511.5} pos="36% 50%" /><Flash />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 55%, #120A1Ecc 100%)" }} />
-        <Chip text="Главная роль" icon="check_mark_button_3d.png" delay={2} x={80} y={1480} />
-        <Chip text="Голос" icon="check_mark_button_3d.png" delay={11} x={600} y={1480} />
-        <Chip text="История" icon="check_mark_button_3d.png" delay={21} x={80} y={1610} />
-        <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={30} x={560} y={1610} color={PINK} />
-        <Like delay={37} />
+        <Chip text="Главная роль" icon="check_mark_button_3d.png" delay={1} x={80} y={1480} />
+        <Chip text="Голос" icon="check_mark_button_3d.png" delay={14} x={600} y={1480} />
+        <Chip text="История" icon="check_mark_button_3d.png" delay={29} x={80} y={1610} />
+        <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={43} x={560} y={1610} color={PINK} />
+        <Like delay={58} />
       </Sequence>
     </AbsoluteFill>
   );
