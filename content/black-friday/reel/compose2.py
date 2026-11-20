@@ -95,5 +95,31 @@ for i in range(160, 242):
     off = (c1 - c0) + (np.float32([301, 703]) - np.float32([301, 703]))
     warp_onto(fr, cl, q([[252,737],[392,722],[404,858],[260,851]], off), occl=quad_mask(qm))
     warp_onto(fr, cards["M"], qm)
+    last = fr.copy()
     write(cap(fr))
+
+# E — переход к продукту: последний кадр размывается, поверх — текст в стиле обычного рилса
+def lines_layer(lines, y_start):
+    im = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(im); y = y_start
+    for txt, size, fill, color in lines:
+        f = font("fonts/Manrope-ExtraBold.ttf", size); bb = d.textbbox((0, 0), txt, font=f)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        d.rounded_rectangle([W / 2 - tw / 2 - 24, y, W / 2 + tw / 2 + 24, y + th + 30], radius=14, fill=fill)
+        d.text((W / 2 - tw / 2 - bb[0], y + 15 - bb[1]), txt, font=f, fill=color); y += th + 30 + 10
+    a = np.array(im).astype(np.float32); return a, a[..., 3:4] / 255.0
+WH, BK, LIME = (255, 255, 255, 250), (0, 0, 0), (212, 255, 58, 255)
+L1 = lines_layer([("Вселенная, спасибо,", 60, WH, BK), ("но я лучше возьму", 60, WH, BK)], 640)
+L2 = lines_layer([("3 лекции от крутых врачей", 60, WH, BK), ("за 1000 ₽", 76, LIME, BK)], 820)
+L3 = lines_layer([("потому что Чёрная пятница", 60, WH, BK)], 1050)
+L4 = lines_layer([("ссылка в шапке", 46, (61, 106, 232, 245), (255, 255, 255))], 1190)
+def put(fr, layer): a, al = layer; return fr * (1 - al) + a[..., 2::-1] * al
+for t in range(84):
+    sig = 28 * min(1, t / 8)
+    fr = cv2.GaussianBlur(last, (0, 0), sig) if sig > 0 else last.copy()
+    fr = fr * (1 - 0.15 * min(1, t / 8))  # чуть темнее, чтобы текст читался
+    if t >= 6: fr = put(fr, L1)
+    if t >= 22: fr = put(fr, L2)
+    if t >= 40: fr = put(fr, L3)
+    if t >= 52: fr = put(fr, L4)
+    write(fr)
 print("frames", n)
