@@ -48,6 +48,22 @@ const Chip: React.FC<{ text: string; icon: string; delay: number; x: number; y: 
   );
 };
 
+// лайк в центре, как двойной тап в Instagram: сердце «выстреливает», пульсирует, рядом слово «лайк»
+const Like: React.FC<{ delay: number }> = ({ delay }) => {
+  const f = useCurrentFrame(); const t = f - delay;
+  if (t < 0) return null;
+  const s = spring({ frame: t, fps: 30, config: { damping: 9, stiffness: 180 } });
+  const pulse = 1 + 0.06 * Math.max(0, Math.sin((t - 15) / 4));
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 260 }}>
+      <Img src={staticFile("red_heart_3d.png")} style={{ width: 380, transform: `scale(${s * pulse}) rotate(${(1 - s) * -20}deg)`,
+        filter: "drop-shadow(0 20px 40px #0008)" }} />
+      <div style={{ marginTop: 10, fontFamily: "Man", fontSize: 64, color: "#fff", background: PINK, padding: "10px 36px", borderRadius: 999,
+        opacity: interpolate(t, [8, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), transform: `scale(${0.8 + 0.2 * s})` }}>лайк</div>
+    </AbsoluteFill>
+  );
+};
+
 // клипы Лусии: [файл, секунда, позиция кадра, длительность в кадрах]
 const CLIPS: [string, number, string, number][] = [
   ["gta6-launch.mp4", 25.6, "28% 50%", 36],
@@ -70,7 +86,7 @@ export const Short: React.FC = () => {
     <AbsoluteFill style={{ background: INK }}>
       <Sequence durationInFrames={VERA}>
         <OffthreadVideo src={staticFile("vera2.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        <Plaque top={1180} delay={6} lines={["Я в шоке: даже героиня GTA", "доказывает, что сила и мышцы —", "новая роскошь. Смотрите 👇"]} />
+        <Plaque top={1180} delay={6} lines={["Я в шоке: даже героиня GTA 6", "доказывает, что сила и мышцы —", "новая роскошь. Смотрите"]} />
       </Sequence>
       {CLIPS.map(([s, t, pos, d], i) => {
         const from = at; at += d;
@@ -87,6 +103,7 @@ export const Short: React.FC = () => {
         <Chip text="Голос" icon="check_mark_button_3d.png" delay={18} x={600} y={1480} />
         <Chip text="История" icon="check_mark_button_3d.png" delay={26} x={80} y={1610} />
         <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={34} x={560} y={1610} color={PINK} />
+        <Like delay={48} />
       </Sequence>
     </AbsoluteFill>
   );
