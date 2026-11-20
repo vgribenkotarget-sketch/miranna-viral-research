@@ -1,1 +1,3 @@
 *.mp4
+_tag_lib.py
+__pycache__/
