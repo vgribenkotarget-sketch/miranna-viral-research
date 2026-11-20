@@ -80,9 +80,10 @@ export const VERA = 149; // 4,96 с — 10 долей при 125 BPM
 const LUCIA = CLIPS.reduce((a, c) => a + c[3], 0);
 export const CFG2: Cfg = { music: "music2.wav", vera: 149, clips: CLIPS, final: 159, chips: [1, 14, 29, 43], like: 58 };
 // трек 3 (живое исполнение): взрыв на 16,88 с трека совпадает с первым кадром Лусии (4,96 с ролика); склейки — каждые 2 удара (0,98 с)
-export const CFG3: Cfg = { music: "music3.wav", vera: 149, final: 95, chips: [0, 15, 29, 44], like: 59, clips: [
-  ["gta6-launch.mp4", 25.6, "28% 50%", 29], ["gta6-trailer2.mp4", 95.0, "52% 50%", 30], ["lucia-gym.mp4", 181, "55% 50%", 29],
-  ["lucia-gym.mp4", 329.5, "22% 50%", 30], ["gta6-trailer2.mp4", 96.3, "42% 50%", 29], ["lucia-gym.mp4", 337.5, "38% 50%", 30], ["lucia-gym.mp4", 344.5, "46% 50%", 29]] };
+export const CFG3: Cfg = { music: "music3.wav", vera: 149, final: 95, // удар 16,68 с трека = 4,96 с ролика; дальше склейки по сетке ударов (первая через 1,18 с, потом каждые 0,98 с)
+  chips: [0, 15, 29, 44], like: 59, clips: [
+  ["gta6-launch.mp4", 25.6, "28% 50%", 35], ["gta6-trailer2.mp4", 95.0, "52% 50%", 29], ["lucia-gym.mp4", 181, "55% 50%", 30],
+  ["lucia-gym.mp4", 329.5, "22% 50%", 29], ["gta6-trailer2.mp4", 96.3, "42% 50%", 30], ["lucia-gym.mp4", 337.5, "38% 50%", 29], ["lucia-gym.mp4", 344.5, "46% 50%", 30]] };
 export const total = (c: Cfg) => c.vera + c.clips.reduce((a, x) => a + x[3], 0) + c.final;
 const FINAL = 159; // музыка — 19,3 с; финальные плашки и лайк — на долях
 export const SHORT_TOTAL = VERA + LUCIA + FINAL;
