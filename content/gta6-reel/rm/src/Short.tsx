@@ -1,6 +1,6 @@
 // Короткая версия рилса (20.11.2026): Вера молча удивляется + плашка текста «от блогера» → Лусия (лицо, золотое платье, зал) → финал с плашками.
 import React from "react";
-import { AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, spring } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, spring } from "remotion";
 import { loadFont } from "@remotion/fonts";
 
 loadFont({ family: "Man", url: staticFile("Manrope-ExtraBold.ttf"), weight: "800" });
@@ -66,24 +66,25 @@ const Like: React.FC<{ delay: number }> = ({ delay }) => {
 
 // клипы Лусии: [файл, секунда, позиция кадра, длительность в кадрах]
 const CLIPS: [string, number, string, number][] = [
-  ["gta6-launch.mp4", 25.6, "28% 50%", 36],
-  ["gta6-trailer2.mp4", 95.0, "52% 50%", 45],
-  ["lucia-gym.mp4", 181, "55% 50%", 36],
-  ["lucia-gym.mp4", 189, "55% 50%", 33],
-  ["lucia-gym.mp4", 329.5, "22% 50%", 36],
-  ["lucia-gym.mp4", 337.5, "38% 50%", 33],
-  ["gta6-trailer2.mp4", 96.3, "42% 50%", 36],
-  ["lucia-gym.mp4", 344.5, "46% 50%", 33],
+  ["gta6-launch.mp4", 25.6, "28% 50%", 38],
+  ["gta6-trailer2.mp4", 95.0, "52% 50%", 37],
+  ["lucia-gym.mp4", 181, "55% 50%", 38],
+  ["lucia-gym.mp4", 189, "55% 50%", 37],
+  ["lucia-gym.mp4", 329.5, "22% 50%", 38],
+  ["lucia-gym.mp4", 337.5, "38% 50%", 37],
+  ["gta6-trailer2.mp4", 96.3, "42% 50%", 38],
+  ["lucia-gym.mp4", 344.5, "46% 50%", 37],
 ];
 export const VERA = 150;
 const LUCIA = CLIPS.reduce((a, c) => a + c[3], 0);
-const FINAL = 135;
+const FINAL = 130; // музыка — 19,3 с; финальные плашки и лайк — на долях
 export const SHORT_TOTAL = VERA + LUCIA + FINAL;
 
 export const Short: React.FC = () => {
   let at = VERA;
   return (
     <AbsoluteFill style={{ background: INK }}>
+      <Audio src={staticFile("music.wav")} />
       <Sequence durationInFrames={VERA}>
         <OffthreadVideo src={staticFile("vera2.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <Plaque top={1180} delay={6} lines={["Я в шоке: даже героиня GTA 6", "доказывает, что сила и мышцы —", "новая роскошь. Смотрите"]} />
@@ -99,11 +100,11 @@ export const Short: React.FC = () => {
       <Sequence from={at} durationInFrames={FINAL} premountFor={30}>
         <Full src="lucia-gym.mp4" at={511.5} pos="36% 50%" /><Flash />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 55%, #120A1Ecc 100%)" }} />
-        <Chip text="Главная роль" icon="check_mark_button_3d.png" delay={10} x={80} y={1480} />
-        <Chip text="Голос" icon="check_mark_button_3d.png" delay={18} x={600} y={1480} />
-        <Chip text="История" icon="check_mark_button_3d.png" delay={26} x={80} y={1610} />
-        <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={34} x={560} y={1610} color={PINK} />
-        <Like delay={48} />
+        <Chip text="Главная роль" icon="check_mark_button_3d.png" delay={2} x={80} y={1480} />
+        <Chip text="Голос" icon="check_mark_button_3d.png" delay={11} x={600} y={1480} />
+        <Chip text="История" icon="check_mark_button_3d.png" delay={21} x={80} y={1610} />
+        <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={30} x={560} y={1610} color={PINK} />
+        <Like delay={37} />
       </Sequence>
     </AbsoluteFill>
   );
