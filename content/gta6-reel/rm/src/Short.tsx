@@ -78,7 +78,8 @@ const CLIPS: [string, number, string, number][] = [
 export type Cfg = { music: string; vera: number; clips: [string, number, string, number][]; final: number; chips: number[]; like: number };
 export const VERA = 149; // 4,96 с — 10 долей при 125 BPM
 const LUCIA = CLIPS.reduce((a, c) => a + c[3], 0);
-export const CFG2: Cfg = { music: "music2.wav", vera: 149, clips: CLIPS, final: 159, chips: [1, 14, 29, 43], like: 58 };
+// трек 2: под Верой — тихая часть без баса (5,44–10,40 с трека), с первым кадром Лусии — припев с басом (10,40 с), дальше припев зациклен по тактам
+export const CFG2: Cfg = { music: "music2c.wav", vera: 149, clips: CLIPS, final: 159, chips: [1, 14, 29, 43], like: 58 };
 // трек 3 (живое исполнение): взрыв на 16,88 с трека совпадает с первым кадром Лусии (4,96 с ролика); склейки — каждые 2 удара (0,98 с)
 export const CFG3: Cfg = { music: "music3.wav", vera: 149, final: 95, // удар 16,68 с трека = 4,96 с ролика; дальше склейки по сетке ударов (первая через 1,18 с, потом каждые 0,98 с)
   chips: [0, 15, 29, 44], like: 59, clips: [
