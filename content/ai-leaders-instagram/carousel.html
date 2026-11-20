@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F4F9;--ink:#141826;--blue:#3D5BF2;--pale:#E3E8FD;--lime:#D7F55B;--muted:#5A6078;--red:#FF6B5B}
+html,body{margin:0}
+body{display:flex;flex-direction:column;gap:20px;background:#999}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);font-family:Manrope,sans-serif;color:var(--ink);box-sizing:border-box;padding:110px 80px 150px}
+.s.blue{background:var(--blue);color:#fff}
+.px{position:absolute;width:56px;height:56px}
+.tag{display:inline-block;font-weight:800;font-size:22px;letter-spacing:2px;padding:12px 20px;border-radius:999px;background:var(--lime);color:var(--ink)}
+.tag.pale{background:var(--pale);color:var(--blue)}
+h1{font-size:92px;line-height:1.02;letter-spacing:-2.5px;margin:34px 0 0;font-weight:800}
+h2{font-size:66px;line-height:1.05;letter-spacing:-1.5px;margin:30px 0 0;font-weight:800}
+.lead{font-size:32px;line-height:1.4;font-weight:600;color:var(--muted);margin-top:28px}
+.blue .lead{color:#DCE3FF}
+em{font-style:normal;color:var(--blue)}
+.blue em{color:var(--lime)}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--blue);font-size:52px;line-height:1}
+.blue .hand{color:var(--lime)}
+.card{background:#fff;border-radius:28px;padding:40px 40px;box-shadow:0 10px 30px rgba(20,24,38,.07)}
+.q{font-size:41px;font-weight:700;line-height:1.28}
+.who{font-size:26px;font-weight:700;color:var(--blue);margin-top:12px;display:flex;justify-content:space-between}
+.who span{color:var(--muted);font-weight:600}
+.stack{display:flex;flex-direction:column;gap:30px;margin-top:56px}
+.foot{position:absolute;left:80px;right:80px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700;color:var(--muted)}
+.foot img{height:32px}
+.blue .foot{color:#C9D3FF}
+.meter{display:flex;gap:10px;margin-top:18px}
+.meter i{flex:1;height:14px;border-radius:7px;background:var(--pale)}
+.meter i.on{background:var(--red)}
+.meter.calm i.on{background:#34C27A}
+.big{font-size:200px;font-weight:800;letter-spacing:-6px;line-height:.9}
+.list{margin-top:40px;display:flex;flex-direction:column;gap:18px}
+.li{display:flex;gap:20px;align-items:flex-start;font-size:32px;font-weight:600;line-height:1.35}
+.li b{font-weight:800}
+.dot{flex:none;width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.chip{font-size:36px;font-weight:700;padding:20px 30px;border-radius:999px;background:#fff;color:var(--ink)}
+.blue .chip{background:rgba(255,255,255,.14);color:#fff}
+.doc{position:absolute;right:70px;bottom:200px;width:360px;transform:rotate(5deg);border:6px solid #fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.doc img{width:100%;display:block}
+</style></head><body>
+
+<!-- 1 HOOK -->
+<div class="s blue" id="s1">
+ <div class="px" style="right:0;top:0;background:var(--lime)"></div><div class="px" style="right:56px;top:0;background:#7E95F7"></div><div class="px" style="right:0;top:56px;background:#7E95F7"></div>
+ <span class="tag">AI × YOUR JOB · 2026</span>
+ <h1 style="font-size:104px;margin-top:60px">17 AI leaders predicted the future of work this year.</h1>
+ <h2 style="margin-top:40px;color:var(--lime)">They don't agree. And few talked about women.</h2>
+ <div class="hand" style="position:absolute;left:80px;bottom:190px;font-size:60px">swipe for who said what →</div>
+ <div class="foot"><span>Miranna Intelligence</span><span>1/8</span></div>
+</div>
+
+<!-- 2 HARD SCENARIO -->
+<div class="s" id="s2">
+ <span class="tag" style="background:#FFE1DD;color:#C0392B">TEAM “BRACE YOURSELF”</span>
+ <h2>The hard scenario</h2>
+ <div class="stack">
+  <div class="card"><div class="q">“AI could displace half of all entry-level white-collar roles in the next 1–5 years”</div><div class="who">Dario Amodei · Anthropic<span>1–5 years</span></div><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="card"><div class="q">“AI and robots will be able to do everything. Work will become optional”</div><div class="who">Elon Musk<span>10–20 years</span></div><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+  <div class="card"><div class="q">Telesales, phone support and accounting will “disappear.” 20 turbulent years ahead.</div><div class="who">Bill Gates<span>20 years</span></div><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+ </div>
+ <div class="foot"><img src="logo_blue.png"><span>2/8</span></div>
+</div>
+
+<!-- 3 CALM DOWN -->
+<div class="s" id="s3">
+ <span class="tag" style="background:#D8F5E5;color:#1E8A52">TEAM “CALM DOWN”</span>
+ <h2>The optimists</h2>
+ <div class="stack">
+  <div class="card"><div class="q">“The narrative that AI is destroying jobs has it backwards”</div><div class="who">Jensen Huang · Nvidia<span>AI creates jobs</span></div><div class="meter calm"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="card"><div class="q">“The promised AI jobs apocalypse is turning into AI job abundance”</div><div class="who">Yann LeCun<span>no mass unemployment</span></div><div class="meter calm"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="card"><div class="q">“I don't think we will have the kind of jobs apocalypse that some companies in our industry are talking about”</div><div class="who">Sam Altman · OpenAI<span>changed his mind</span></div><div class="meter calm"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+ </div>
+ <div class="foot"><img src="logo_blue.png"><span>3/8</span></div>
+</div>
+
+<!-- 4 WHAT THEY AGREE ON -->
+<div class="s blue" id="s4">
+ <span class="tag">THE ONE THING THEY AGREE ON</span>
+ <h1 style="font-size:132px;margin-top:110px">AI takes tasks,<br><em>not jobs.</em></h1>
+ <div class="lead" style="font-size:40px;margin-top:40px">“I said ‘tasks’. That does not mean ‘jobs’” — Mustafa Suleyman, Microsoft AI</div>
+ <div style="margin-top:110px;font-size:30px;font-weight:800;letter-spacing:2px;color:var(--lime)">FIRST IN LINE</div>
+ <div class="chips"><span class="chip">Routine office work</span><span class="chip">Entry-level roles</span><span class="chip">Call centers</span><span class="chip">Accounting</span></div>
+ <div class="foot"><span>Miranna Intelligence</span><span>4/8</span></div>
+</div>
+
+<!-- 5 WHAT THEY SKIPPED -->
+<div class="s" id="s5">
+ <span class="tag pale">WHAT THEY SKIPPED</span>
+ <h2>The roles named most often employ many women.</h2>
+ <div class="chips"><span class="chip">Office support</span><span class="chip">Accounting</span><span class="chip">Call centers</span><span class="chip">HR</span><span class="chip">Marketing</span></div>
+ <div class="lead">Almost none of the speakers address this directly.</div>
+ <div style="display:flex;gap:24px;margin-top:70px">
+  <div class="card" style="flex:1"><div style="font-size:110px;font-weight:800;color:var(--blue);letter-spacing:-2px">16 pts</div><div style="font-size:30px;font-weight:600;line-height:1.35">Women are 16 percentage points less likely to use generative AI at work</div></div>
+  <div class="card" style="flex:1"><div style="font-size:110px;font-weight:800;color:var(--blue);letter-spacing:-2px">1.6×</div><div style="font-size:30px;font-weight:600;line-height:1.35">as likely as men to need to change occupations (McKinsey estimate)</div></div>
+ </div>
+ <div class="foot"><img src="logo_blue.png"><span>5/8</span></div>
+</div>
+
+<!-- 6 WHAT THEY SAID ABOUT WOMEN -->
+<div class="s" id="s6">
+ <span class="tag pale">THE RARE MOMENTS</span>
+ <h2>When AI leaders did talk about women</h2>
+ <div class="stack">
+  <div class="card"><div class="q">“We carry most of the mental load in the family”</div><div class="who">Daniela Amodei, recounting a founder of a moms' community</div></div>
+  <div class="card"><div class="q">“In my house, I'm responsible for the laundry.”</div><div class="who">Fei-Fei Li, “godmother of AI”</div></div>
+  <div class="card"><div class="q">“Women are more often strong in uniquely human skills — empathy and judgement”</div><div class="who">Aneesh Raman, Microsoft</div></div>
+ </div>
+ <div class="foot"><img src="logo_blue.png"><span>6/8</span></div>
+</div>
+
+<!-- 7 THE OPPORTUNITY -->
+<div class="s blue" id="s7">
+ <span class="tag">THE GOOD NEWS (WITH A CATCH)</span>
+ <h2 style="font-size:72px;margin-top:50px">If empathy, communication and judgment become more valuable, women could come out ahead.</h2>
+ <div style="margin-top:50px;font-size:26px;font-weight:800;letter-spacing:2px;color:var(--lime)">IT TAKES TWO THINGS</div>
+ <div class="list">
+  <div class="li"><span class="dot">1</span><span><b>Access to AI training</b>, not just for those with spare evenings</span></div>
+  <div class="li"><span class="dot">2</span><span><b>A fairer split of the work at home</b>, so there's time to learn</span></div>
+ </div>
+ <div class="lead" style="margin-top:44px;font-size:28px">“AI cannot decide which problems are worth solving, and it cannot take responsibility for the outcome” — Lisa Su, AMD</div>
+ <div class="foot"><span>Miranna Intelligence</span><span>7/8</span></div>
+</div>
+
+<!-- 8 CTA -->
+<div class="s" id="s8">
+ <span class="tag">FREE · 16 PAGES</span>
+ <h2 style="font-size:78px">All 17 voices, every quote linked to its source.</h2>
+ <div class="lead" style="width:560px">The full brief is free in our Cold Shower community on Telegram.</div>
+ <div style="margin-top:46px;display:inline-flex;align-items:center;gap:16px;background:var(--blue);color:#fff;font-weight:800;font-size:34px;padding:24px 36px;border-radius:999px">Link in bio</div>
+ <div class="hand" style="margin-top:50px;width:520px">save this for your next career chat ✦</div>
+ <div class="doc"><img src="pg-01.png"></div>
+ <div class="foot"><img src="logo_blue.png"><span>8/8</span></div>
+</div>
+</body></html>
