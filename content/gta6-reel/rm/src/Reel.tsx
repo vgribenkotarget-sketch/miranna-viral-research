@@ -18,12 +18,6 @@ const Bg: React.FC = () => {
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${INK} 0%, #2B0F45 55%, #4A1550 100%)` }}>
       <div style={{ position: "absolute", left: 540 - 520, top: sun, width: 1040, height: 1040, borderRadius: "50%",
         background: `radial-gradient(circle, ${ORANGE}55 0%, ${PINK}33 40%, transparent 70%)` }} />
-      {Array.from({ length: 14 }).map((_, i) => {
-        // плавное движение без скачков яркости: прозрачность растёт непрерывно, линия появляется у горизонта почти невидимой
-        const y = 1500 + ((i * 34 + f * 0.8) % 476);
-        const op = interpolate(y, [1500, 1920], [0.02, 0.32], { extrapolateRight: "clamp" });
-        return <div key={i} style={{ position: "absolute", left: 0, right: 0, top: y, height: 2, background: PINK, opacity: op }} />;
-      })}
     </AbsoluteFill>
   );
 };
