@@ -47,11 +47,19 @@ bg += rng.normal(0, 0.008, bg.shape).astype(np.float32)
 yy, xx = np.mgrid[0:H, 0:W]; vig = 1.25 - 1.1 * (((xx - W / 2) / W) ** 2 * 2.2 + ((yy - H * 0.45) / H) ** 2 * 2.6)
 bg *= np.clip(vig, 0.35, 1)[..., None]
 
-M1 = np.maximum(mask_text("ЧЁРНАЯ", font("Manrope-ExtraBold.ttf", 168), W // 2, 640),
-                mask_text("ПЯТНИЦА", font("Manrope-ExtraBold.ttf", 168), W // 2, 820))
+M1 = np.maximum(mask_text("BLACK", font("LiberationSans-Regular.ttf", 200), W // 2, 640),
+                mask_text("FRIDAY", font("LiberationSans-Regular.ttf", 200), W // 2, 830))
 M2 = mask_text("−60%", font("Unbounded-800.ttf", 230), W // 2, 1110, outline=9)
 M3 = mask_text("на все записи лекций", font("Manrope-ExtraBold.ttf", 76), W // 2, 1290)
 N1 = neon(M1, (215, 225, 255))
+# место под стикер-ссылку: неоновая рамка + рукописное «забрать лекции тут ↓»
+_r = Image.new("L", (W, H), 0); ImageDraw.Draw(_r).rounded_rectangle([230, 1560, 850, 1700], radius=70, outline=255, width=7)
+M4 = np.maximum(np.array(_r).astype(np.float32) / 255,
+                mask_text("забрать лекции тут", font("LiberationSans-Regular.ttf", 64), W // 2 - 30, 1475))
+_a = Image.new("L", (W, H), 0); _d = ImageDraw.Draw(_a)
+_d.line([(845, 1445), (845, 1515)], fill=255, width=6); _d.line([(820, 1490), (845, 1518), (870, 1490)], fill=255, width=6, joint="curve")
+M4 = np.maximum(M4, np.array(_a).astype(np.float32) / 255)
+N4 = neon(M4, (215, 225, 255))
 # крепёж: три тёмные планки и свисающий провод (как у настоящей вывески)
 for yb in (600, 730, 860):
     cv2.rectangle(bg, (150, yb), (930, yb + 9), (0.012, 0.012, 0.014), -1)
@@ -76,8 +84,8 @@ def flick(t, start, pattern):
 P = [(0.08, 1), (0.10, 0), (0.06, 1), (0.18, 0), (0.05, .6), (0.08, 0), (0.12, 1), (0.05, .3)]
 for i in range(int(6 * FPS)):
     t = i / FPS
-    a1, a2, a3 = flick(t, 0.5, P), flick(t, 1.9, P), flick(t, 2.5, P[:4])
-    fr = bg * (1 + 0.5 * a1 * cv2.GaussianBlur(M1, (0, 0), 120)[..., None] * 6) + N1 * a1 + N2 * a2 + N3 * a3
+    a1, a2, a3, a4 = flick(t, 0.5, P), flick(t, 1.9, P), flick(t, 2.5, P[:4]), flick(t, 3.2, P[:5])
+    fr = bg * (1 + 0.5 * a1 * cv2.GaussianBlur(M1, (0, 0), 120)[..., None] * 6) + N1 * a1 + N2 * a2 + N3 * a3 + N4 * a4
     fr = np.clip(fr, 0, 1)
     cv2.imwrite(f"{OUT}/{i + 1:04d}.png", (fr * 255).astype(np.uint8))
 print("ok")
