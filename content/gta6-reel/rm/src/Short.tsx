@@ -1,0 +1,93 @@
+// Короткая версия рилса (20.11.2026): Вера молча удивляется + плашка текста «от блогера» → Лусия (лицо, золотое платье, зал) → финал с плашками.
+import React from "react";
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, spring } from "remotion";
+import { loadFont } from "@remotion/fonts";
+
+loadFont({ family: "Man", url: staticFile("Manrope-ExtraBold.ttf"), weight: "800" });
+const PINK = "#FF4FA3", INK = "#120A1E";
+const pop = (f: number, d = 0) => spring({ frame: f - d, fps: 30, config: { damping: 14, stiffness: 160 } });
+
+// плашка как в обычном рилсе: белые блоки по строкам, чёрный текст
+const Plaque: React.FC<{ lines: string[]; top: number; delay?: number }> = ({ lines, top, delay = 0 }) => {
+  const f = useCurrentFrame(); const s = pop(f, delay);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", flexDirection: "column", alignItems: "center", gap: 0,
+      opacity: Math.min(1, s * 2), transform: `translateY(${(1 - s) * 30}px)` }}>
+      {lines.map((l, i) => (
+        <div key={i} style={{ background: "#fff", color: "#000", fontFamily: "Man", fontSize: 54, lineHeight: 1.18, padding: "8px 22px",
+          borderRadius: 14, marginTop: i ? -6 : 0 }}>{l}</div>
+      ))}
+    </div>
+  );
+};
+
+const Full: React.FC<{ src: string; at: number; pos?: string; zoom?: number }> = ({ src, at, pos = "50% 50%", zoom = 1.0 }) => {
+  const f = useCurrentFrame();
+  const z = (src.startsWith("gta6-launch") ? 1.25 : src.startsWith("gta6-") ? 1.12 : 1.0) * zoom + f * 0.0025; // у трейлеров кинорамка
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
+      <OffthreadVideo src={staticFile(src)} startFrom={Math.round(at * 30)} muted
+        style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${z})` }} />
+    </AbsoluteFill>
+  );
+};
+
+const Flash: React.FC = () => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ background: "#fff", opacity: interpolate(f, [0, 5], [0.55, 0], { extrapolateRight: "clamp" }) }} />;
+};
+
+const Chip: React.FC<{ text: string; icon: string; delay: number; x: number; y: number; color?: string }> = ({ text, icon, delay, x, y, color }) => {
+  const f = useCurrentFrame(); const s = pop(f, delay);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", gap: 14, padding: "16px 28px", borderRadius: 999,
+      background: color ?? "#fff", fontFamily: "Man", fontSize: 46, color: INK, opacity: Math.min(1, s * 2),
+      transform: `translateY(${(1 - s) * 40}px) scale(${0.8 + 0.2 * s})`, boxShadow: "0 12px 30px #0007" }}>
+      <Img src={staticFile(icon)} style={{ width: 52 }} />{text}
+    </div>
+  );
+};
+
+// клипы Лусии: [файл, секунда, позиция кадра, длительность в кадрах]
+const CLIPS: [string, number, string, number][] = [
+  ["gta6-launch.mp4", 25.6, "28% 50%", 36],
+  ["gta6-trailer2.mp4", 95.0, "52% 50%", 45],
+  ["lucia-gym.mp4", 181, "55% 50%", 36],
+  ["lucia-gym.mp4", 189, "55% 50%", 33],
+  ["lucia-gym.mp4", 329.5, "22% 50%", 36],
+  ["lucia-gym.mp4", 337.5, "38% 50%", 33],
+  ["gta6-trailer2.mp4", 96.3, "42% 50%", 36],
+  ["lucia-gym.mp4", 344.5, "46% 50%", 33],
+];
+export const VERA = 150;
+const LUCIA = CLIPS.reduce((a, c) => a + c[3], 0);
+const FINAL = 135;
+export const SHORT_TOTAL = VERA + LUCIA + FINAL;
+
+export const Short: React.FC = () => {
+  let at = VERA;
+  return (
+    <AbsoluteFill style={{ background: INK }}>
+      <Sequence durationInFrames={VERA}>
+        <OffthreadVideo src={staticFile("vera2.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <Plaque top={1180} delay={6} lines={["Я в шоке: даже героиня GTA", "доказывает, что сила и мышцы —", "новая роскошь. Смотрите 👇"]} />
+      </Sequence>
+      {CLIPS.map(([s, t, pos, d], i) => {
+        const from = at; at += d;
+        return (
+          <Sequence key={i} from={from} durationInFrames={d} premountFor={30}>
+            <Full src={s} at={t} pos={pos} /><Flash />
+          </Sequence>
+        );
+      })}
+      <Sequence from={at} durationInFrames={FINAL} premountFor={30}>
+        <Full src="lucia-gym.mp4" at={511.5} pos="36% 50%" /><Flash />
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 55%, #120A1Ecc 100%)" }} />
+        <Chip text="Главная роль" icon="check_mark_button_3d.png" delay={10} x={80} y={1480} />
+        <Chip text="Голос" icon="check_mark_button_3d.png" delay={18} x={600} y={1480} />
+        <Chip text="История" icon="check_mark_button_3d.png" delay={26} x={80} y={1610} />
+        <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={34} x={560} y={1610} color={PINK} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
