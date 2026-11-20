@@ -75,21 +75,28 @@ const CLIPS: [string, number, string, number][] = [
   ["gta6-trailer2.mp4", 96.3, "42% 50%", 44],
   ["lucia-gym.mp4", 344.5, "46% 50%", 28],
 ];
+export type Cfg = { music: string; vera: number; clips: [string, number, string, number][]; final: number; chips: number[]; like: number };
 export const VERA = 149; // 4,96 с — 10 долей при 125 BPM
 const LUCIA = CLIPS.reduce((a, c) => a + c[3], 0);
+export const CFG2: Cfg = { music: "music2.wav", vera: 149, clips: CLIPS, final: 159, chips: [1, 14, 29, 43], like: 58 };
+// трек 3 (живое исполнение): взрыв на 16,88 с трека совпадает с первым кадром Лусии (4,96 с ролика); склейки — каждые 2 удара (0,98 с)
+export const CFG3: Cfg = { music: "music3.wav", vera: 149, final: 95, chips: [0, 15, 29, 44], like: 59, clips: [
+  ["gta6-launch.mp4", 25.6, "28% 50%", 29], ["gta6-trailer2.mp4", 95.0, "52% 50%", 30], ["lucia-gym.mp4", 181, "55% 50%", 29],
+  ["lucia-gym.mp4", 329.5, "22% 50%", 30], ["gta6-trailer2.mp4", 96.3, "42% 50%", 29], ["lucia-gym.mp4", 337.5, "38% 50%", 30], ["lucia-gym.mp4", 344.5, "46% 50%", 29]] };
+export const total = (c: Cfg) => c.vera + c.clips.reduce((a, x) => a + x[3], 0) + c.final;
 const FINAL = 159; // музыка — 19,3 с; финальные плашки и лайк — на долях
 export const SHORT_TOTAL = VERA + LUCIA + FINAL;
 
-export const Short: React.FC = () => {
-  let at = VERA;
+export const Short: React.FC<{ cfg?: Cfg }> = ({ cfg = CFG2 }) => {
+  let at = cfg.vera;
   return (
     <AbsoluteFill style={{ background: INK }}>
-      <Audio src={staticFile("music2.wav")} />
-      <Sequence durationInFrames={VERA}>
+      <Audio src={staticFile(cfg.music)} />
+      <Sequence durationInFrames={cfg.vera}>
         <OffthreadVideo src={staticFile("vera2.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <Plaque top={1180} delay={6} lines={["Я в шоке: даже героиня GTA 6", "доказывает, что сила и мышцы —", "новая роскошь. Смотрите"]} />
       </Sequence>
-      {CLIPS.map(([s, t, pos, d], i) => {
+      {cfg.clips.map(([s, t, pos, d], i) => {
         const from = at; at += d;
         return (
           <Sequence key={i} from={from} durationInFrames={d} premountFor={30}>
@@ -97,14 +104,14 @@ export const Short: React.FC = () => {
           </Sequence>
         );
       })}
-      <Sequence from={at} durationInFrames={FINAL} premountFor={30}>
+      <Sequence from={at} durationInFrames={cfg.final} premountFor={30}>
         <Full src="lucia-gym.mp4" at={511.5} pos="36% 50%" /><Flash />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 55%, #120A1Ecc 100%)" }} />
-        <Chip text="Главная роль" icon="check_mark_button_3d.png" delay={1} x={80} y={1480} />
-        <Chip text="Голос" icon="check_mark_button_3d.png" delay={14} x={600} y={1480} />
-        <Chip text="История" icon="check_mark_button_3d.png" delay={29} x={80} y={1610} />
-        <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={43} x={560} y={1610} color={PINK} />
-        <Like delay={58} />
+        <Chip text="Главная роль" icon="check_mark_button_3d.png" delay={cfg.chips[0]} x={80} y={1480} />
+        <Chip text="Голос" icon="check_mark_button_3d.png" delay={cfg.chips[1]} x={600} y={1480} />
+        <Chip text="История" icon="check_mark_button_3d.png" delay={cfg.chips[2]} x={80} y={1610} />
+        <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={cfg.chips[3]} x={560} y={1610} color={PINK} />
+        <Like delay={cfg.like} />
       </Sequence>
     </AbsoluteFill>
   );
