@@ -127,7 +127,6 @@ const SLucia: React.FC = () => {
   return (
     <AbsoluteFill>
       <Bg />
-      <Chip text="GTA VI · Лусия" icon="video_game_3d.png" delay={0} y={150} color={PINK} />
       <Card top={300} w={900} h={1160} rot={-1.5}>
         {LUCIA.map(([s, at, pos], i) => (
           <Sequence key={i} from={i * per} durationInFrames={per} premountFor={30}>
@@ -135,7 +134,6 @@ const SLucia: React.FC = () => {
           </Sequence>
         ))}
       </Card>
-      <Chip text="Тело меняется от тренировок и еды" icon="flexed_biceps_3d_default.png" delay={45} y={1540} />
       <Img src={staticFile("joystick_3d.png")} style={{ position: "absolute", left: 40, top: 1380, width: 170, transform: `rotate(${-14 + Math.sin(f / 9) * 5}deg)` }} />
     </AbsoluteFill>
   );
@@ -155,17 +153,15 @@ const S1997: React.FC = () => (
   <AbsoluteFill>
     <Bg /><Timeline active={0} prev={0} /><Stars n={1} /><Year from={1997} to={1997} />
     <Card top={480} w={900} h={506}><Img src={staticFile("gta1-1997.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></Card>
-    <Sequence from={45} layout="none">
+    <Sequence from={22} layout="none">
       <div style={{ position: "absolute", left: 0, right: 0, top: 1050, display: "flex", justifyContent: "center", gap: 22 }}>
         {[["divine", "Divine"], ["katie", "Katie"], ["mikki", "Mikki"], ["ulrika", "Ulrika"]].map(([n, l], i) => (
           <div key={n} style={{ textAlign: "center" }}>
-            <ImgCard src={`w1997-${n}.png`} delay={i * 6} />
+            <ImgCard src={`w1997-${n}.png`} delay={i * 4} />
           </div>
         ))}
       </div>
     </Sequence>
-    <Chip text="Голос" ok={false} delay={110} x={110} y={1490} />
-    <Chip text="История" ok={false} delay={122} x={560} y={1490} />
   </AbsoluteFill>
 );
 const ImgCard: React.FC<{ src: string; delay: number }> = ({ src, delay }) => {
@@ -178,8 +174,6 @@ const S2000: React.FC = () => (
   <AbsoluteFill>
     <Bg /><Timeline active={1} prev={0} /><Stars n={2} /><Year from={1997} to={2000} />
     <Card top={470} w={640} h={960} rot={2}><Img src={staticFile("gta2-1999.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></Card>
-    <Chip text="Последние героини" icon="female_sign_3d.png" delay={20} y={1480} />
-    <Chip text="Дальше — пауза 26 лет" icon="cross_mark_3d.png" delay={45} y={1600} color={ORANGE} />
   </AbsoluteFill>
 );
 
@@ -187,12 +181,11 @@ const S3D: React.FC = () => (
   <AbsoluteFill>
     <Bg /><Timeline active={2} prev={1} /><Stars n={3} /><Year from={2000} to={"2001–2008"} />
     <Card top={460} w={760} h={760}><Img src={staticFile("gta3-2001.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></Card>
-    <Sequence from={40} layout="none">
+    <Sequence from={20} layout="none">
       <div style={{ position: "absolute", left: 0, right: 0, top: 1270, display: "flex", justifyContent: "center", gap: 18 }}>
-        {["claude", "tommy", "cj", "niko"].map((n, i) => <Face key={n} src={`m-${n}.png`} size={200} delay={i * 6} />)}
+        {["claude", "tommy", "cj", "niko"].map((n, i) => <Face key={n} src={`m-${n}.png`} size={200} delay={i * 4} />)}
       </div>
     </Sequence>
-    <Chip text="Главная роль" ok={false} delay={100} y={1560} />
   </AbsoluteFill>
 );
 
@@ -200,12 +193,11 @@ const S2013: React.FC = () => (
   <AbsoluteFill>
     <Bg /><Timeline active={3} prev={2} /><Stars n={4} /><Year from={2001} to={2013} />
     <Card top={470} w={940} h={529} rot={-2}><Img src={staticFile("gta5-2013.webp")} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></Card>
-    <Sequence from={30} layout="none">
+    <Sequence from={16} layout="none">
       <div style={{ position: "absolute", left: 0, right: 0, top: 1080, display: "flex", justifyContent: "center", gap: 24 }}>
-        {[["franklin", "Франклин"], ["michael", "Майкл"], ["trevor", "Тревор"]].map(([n, l], i) => <Face key={n} src={`m-${n}.png`} size={250} delay={i * 6} label={l} />)}
+        {[["franklin", "Франклин"], ["michael", "Майкл"], ["trevor", "Тревор"]].map(([n, l], i) => <Face key={n} src={`m-${n}.png`} size={250} delay={i * 4} label={l} />)}
       </div>
     </Sequence>
-    <Chip text="Главных героев: 3 · девушек: 0" delay={80} y={1480} color={ORANGE} />
   </AbsoluteFill>
 );
 
@@ -214,28 +206,28 @@ const S2026: React.FC = () => {
   return (
     <AbsoluteFill>
       <Bg /><Timeline active={4} prev={3} /><Stars n={5} /><Year from={2013} to={2026} />
-      <Sequence durationInFrames={60} layout="none">
+      <Sequence durationInFrames={40} layout="none">
         <Card top={450} w={720} h={1080} rot={1.5}><Img src={staticFile("gta6-2026.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></Card>
       </Sequence>
-      <Sequence from={60} layout="none">
+      <Sequence from={40} layout="none">
         <Card top={450} w={820} h={1000} rot={-1.5}>
           <Sequence durationInFrames={45} premountFor={30}><Clip src="lucia-gym.mp4" at={182} pos="55% 50%" /></Sequence>
           <Sequence from={45} premountFor={30}><Clip src="lucia-gym.mp4" at={512} pos="36% 50%" /></Sequence>
         </Card>
       </Sequence>
-      <Chip text="Главная роль" ok delay={70} x={90} y={1500} />
-      <Chip text="Голос" ok delay={80} x={590} y={1500} />
-      <Chip text="История" ok delay={90} x={90} y={1620} />
-      <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={100} x={560} y={1620} color={PINK} />
+      <Chip text="Главная роль" ok delay={45} x={90} y={1500} />
+      <Chip text="Голос" ok delay={53} x={590} y={1500} />
+      <Chip text="История" ok delay={61} x={90} y={1620} />
+      <Chip text="Штанга" icon="woman_lifting_weights_3d_default.png" delay={69} x={560} y={1620} color={PINK} />
       <Img src={staticFile("flexed_biceps_3d_default.png")} style={{ position: "absolute", right: 30, top: 1320, width: 190,
-        transform: `rotate(${10 + Math.sin(f / 7) * 8}deg) scale(${pop(f, 30, 110)})` }} />
+        transform: `rotate(${10 + Math.sin(f / 7) * 8}deg) scale(${pop(f, 30, 75)})` }} />
     </AbsoluteFill>
   );
 };
 
 // ---------- склейка ----------
 export const SCENES: [React.FC, number][] = [
-  [SVera, 140], [SLucia, 240], [S1997, 165], [S2000, 105], [S3D, 150], [S2013, 135], [S2026, 220],
+  [SVera, 140], [SLucia, 240], [S1997, 95], [S2000, 55], [S3D, 80], [S2013, 75], [S2026, 165],
 ];
 export const TOTAL = SCENES.reduce((a, [, d]) => a + d, 0);
 
