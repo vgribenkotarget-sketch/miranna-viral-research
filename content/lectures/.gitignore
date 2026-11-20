@@ -3,3 +3,4 @@ src/
 *.wav
 *.f32
 reels/*.mp4
+transcripts/
