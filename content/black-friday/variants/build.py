@@ -28,8 +28,9 @@ V["b"] = page("""body{background:radial-gradient(80% 50% at 50% 35%,#FFFFFF 0%,#
 f"""<svg style="position:absolute;left:0;top:0" width="1080" height="700"><path d="M540 -10 C520 200 600 330 545 520" stroke="#8A6A45" stroke-width="6" fill="none"/></svg>
 <div class="tag"><div class="hole"></div><div class="in">
  <div style="font:800 76px 'Unbounded';letter-spacing:.02em">BLACK<br>FRIDAY</div>
- <div style="font:800 170px 'Unbounded';letter-spacing:-.07em;margin-top:40px;color:#C2410C">−60%</div>
- <div style="font:700 54px 'Golos Text';margin-top:10px">на все записи<br>лекций</div>
+ <div style="font:700 56px 'Golos Text';margin-top:44px;line-height:1.2">3 записи лекций<br>врачей</div>
+ <div style="font:700 52px 'Golos Text';margin-top:26px">за</div>
+ <div style="font:800 140px 'Unbounded';letter-spacing:-.06em;color:#C2410C;line-height:1;margin-top:6px">1000 ₽</div>
 </div></div>{LINKSLOT('#8A6A45', 1560)}""")
 
 # C — круглый стикер-распродажа
