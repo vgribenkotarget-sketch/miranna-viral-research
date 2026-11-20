@@ -2,3 +2,6 @@ covers/
 src/
 *.mp4
 *.mov
+vera-selfie-raw.mp4
+*.png
+!rm/**
