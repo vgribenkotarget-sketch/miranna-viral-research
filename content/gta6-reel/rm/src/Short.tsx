@@ -77,7 +77,7 @@ const CLIPS: [string, number, string, number][] = [
 ];
 export type Txt = { plaque: string[]; chips: [string, string, string, string]; like: string };
 export const RU: Txt = { plaque: ["Я в шоке: даже героиня GTA 6", "доказывает, что сила и мышцы —", "новая роскошь. Смотрите"], chips: ["Главная роль", "Голос", "История", "Штанга"], like: "лайк" };
-export const EN: Txt = { plaque: ["Not me shook that even", "the GTA 6 heroine proves", "strength is the new luxury"], chips: ["Lead role", "Voice", "Story", "Lifts heavy"], like: "like" };
+export const EN: Txt = { plaque: ["Wait… even the GTA 6 heroine", "says strength is the new luxury"], chips: ["Lead role", "Voice", "Story", "Lifts heavy"], like: "like" };
 export type Cfg = { music: string; vera: number; clips: [string, number, string, number][]; final: number; chips: number[]; like: number; txt?: Txt };
 export const VERA = 149; // 4,96 с — 10 долей при 125 BPM
 const LUCIA = CLIPS.reduce((a, c) => a + c[3], 0);
