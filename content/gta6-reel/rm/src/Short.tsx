@@ -85,8 +85,8 @@ export const CFG3: Cfg = { music: "music3.wav", vera: 149, final: 95, // уда�
   chips: [0, 15, 29, 44], like: 59, clips: [
   ["gta6-launch.mp4", 25.6, "28% 50%", 35], ["gta6-trailer2.mp4", 95.0, "52% 50%", 29], ["lucia-gym.mp4", 181, "55% 50%", 30],
   ["lucia-gym.mp4", 329.5, "22% 50%", 29], ["gta6-trailer2.mp4", 96.3, "42% 50%", 30], ["lucia-gym.mp4", 337.5, "38% 50%", 29], ["lucia-gym.mp4", 344.5, "46% 50%", 30]] };
-// студийная запись трека 2: Вера — вступление «You should know I…» (0–3,0 с), Лусия — с первого слова припева «need someone to hold me close» (3,0 с)
-export const CFG2S: Cfg = { music: "music2s.wav", vera: 90, final: 77, chips: [0, 7, 14, 22], like: 29, clips: [
+// студийная запись трека 2: Вера — вступление «You should know I…» (0–2,4 с), Лусия — с взрыва припева на «need» (2,4 с по расшифровке Whisper)
+export const CFG2S: Cfg = { music: "music2s.wav", vera: 72, final: 95, chips: [0, 14, 29, 43], like: 58, clips: [
   ["gta6-launch.mp4", 25.6, "28% 50%", 43], ["gta6-trailer2.mp4", 95.0, "52% 50%", 43], ["lucia-gym.mp4", 181, "55% 50%", 29],
   ["lucia-gym.mp4", 329.5, "22% 50%", 29], ["gta6-trailer2.mp4", 96.3, "42% 50%", 29], ["lucia-gym.mp4", 344.5, "46% 50%", 29]] };
 export const total = (c: Cfg) => c.vera + c.clips.reduce((a, x) => a + x[3], 0) + c.final;
