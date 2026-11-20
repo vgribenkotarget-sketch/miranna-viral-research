@@ -1,0 +1,10 @@
+import React from "react";
+import { Composition } from "remotion";
+import { LectureClip, clipFrames } from "./Clip";
+import { TERMOSTAT, PENSIYA } from "./clips";
+export const RemotionRoot: React.FC = () => (
+  <>
+    <Composition id="Termostat" component={LectureClip} defaultProps={{ cfg: TERMOSTAT }} durationInFrames={clipFrames(TERMOSTAT)} fps={30} width={1080} height={1920} />
+    <Composition id="Pensiya" component={LectureClip} defaultProps={{ cfg: PENSIYA }} durationInFrames={clipFrames(PENSIYA)} fps={30} width={1080} height={1920} />
+  </>
+);
