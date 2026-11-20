@@ -85,6 +85,10 @@ export const CFG3: Cfg = { music: "music3.wav", vera: 149, final: 95, // уда�
   chips: [0, 15, 29, 44], like: 59, clips: [
   ["gta6-launch.mp4", 25.6, "28% 50%", 35], ["gta6-trailer2.mp4", 95.0, "52% 50%", 29], ["lucia-gym.mp4", 181, "55% 50%", 30],
   ["lucia-gym.mp4", 329.5, "22% 50%", 29], ["gta6-trailer2.mp4", 96.3, "42% 50%", 30], ["lucia-gym.mp4", 337.5, "38% 50%", 29], ["lucia-gym.mp4", 344.5, "46% 50%", 30]] };
+// студийная запись трека 2: Вера — вступление «You should know I…» (0–3,0 с), Лусия — с первого слова припева «need someone to hold me close» (3,0 с)
+export const CFG2S: Cfg = { music: "music2s.wav", vera: 90, final: 77, chips: [0, 7, 14, 22], like: 29, clips: [
+  ["gta6-launch.mp4", 25.6, "28% 50%", 43], ["gta6-trailer2.mp4", 95.0, "52% 50%", 43], ["lucia-gym.mp4", 181, "55% 50%", 29],
+  ["lucia-gym.mp4", 329.5, "22% 50%", 29], ["gta6-trailer2.mp4", 96.3, "42% 50%", 29], ["lucia-gym.mp4", 344.5, "46% 50%", 29]] };
 export const total = (c: Cfg) => c.vera + c.clips.reduce((a, x) => a + x[3], 0) + c.final;
 const FINAL = 159; // музыка — 19,3 с; финальные плашки и лайк — на долях
 export const SHORT_TOTAL = VERA + LUCIA + FINAL;
@@ -96,7 +100,7 @@ export const Short: React.FC<{ cfg?: Cfg }> = ({ cfg = CFG2 }) => {
       <Audio src={staticFile(cfg.music)} />
       <Sequence durationInFrames={cfg.vera}>
         <OffthreadVideo src={staticFile("vera2.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        <Plaque top={1180} delay={6} lines={["Я в шоке: даже героиня GTA 6", "доказывает, что сила и мышцы —", "новая роскошь. Смотрите"]} />
+        <Plaque top={1180} delay={2} lines={["Я в шоке: даже героиня GTA 6", "доказывает, что сила и мышцы —", "новая роскошь. Смотрите"]} />
       </Sequence>
       {cfg.clips.map(([s, t, pos, d], i) => {
         const from = at; at += d;
