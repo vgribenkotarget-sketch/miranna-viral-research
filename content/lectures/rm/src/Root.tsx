@@ -4,6 +4,8 @@ import { LectureClip, clipFrames } from "./Clip";
 import { TERMOSTAT, PENSIYA, RESTORAN, BERECH } from "./clips";
 import { TalkClip, talkFrames } from "./Talk";
 import { SOYUZNIK } from "./talks";
+import { QAClip, qaFrames } from "./QA";
+import { QA1, QA2, QA3, QA4 } from "./qa";
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="Termostat" component={LectureClip} defaultProps={{ cfg: TERMOSTAT }} durationInFrames={clipFrames(TERMOSTAT)} fps={30} width={1080} height={1920} />
@@ -11,5 +13,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Restoran" component={LectureClip} defaultProps={{ cfg: RESTORAN }} durationInFrames={clipFrames(RESTORAN)} fps={30} width={1080} height={1920} />
     <Composition id="Berech" component={LectureClip} defaultProps={{ cfg: BERECH }} durationInFrames={clipFrames(BERECH)} fps={30} width={1080} height={1920} />
     <Composition id="Soyuznik" component={TalkClip} defaultProps={{ cfg: SOYUZNIK }} durationInFrames={talkFrames(SOYUZNIK)} fps={30} width={1080} height={1920} />
+    <Composition id="QA1" component={QAClip} defaultProps={{ cfg: QA1 }} durationInFrames={qaFrames(QA1)} fps={30} width={1080} height={1350} />
+    <Composition id="QA2" component={QAClip} defaultProps={{ cfg: QA2 }} durationInFrames={qaFrames(QA2)} fps={30} width={1080} height={1350} />
+    <Composition id="QA3" component={QAClip} defaultProps={{ cfg: QA3 }} durationInFrames={qaFrames(QA3)} fps={30} width={1080} height={1350} />
+    <Composition id="QA4" component={QAClip} defaultProps={{ cfg: QA4 }} durationInFrames={qaFrames(QA4)} fps={30} width={1080} height={1350} />
   </>
 );

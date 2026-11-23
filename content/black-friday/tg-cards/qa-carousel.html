@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@import url(../stories-obmen/fonts.css);
+@font-face{font-family:Onest;font-weight:400;src:url(fonts/onest-400.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:500;src:url(fonts/onest-500.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:600;src:url(fonts/onest-600.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:700;src:url(fonts/onest-700.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:400;src:url(fonts/onest-lat-400.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+@font-face{font-family:Onest;font-weight:500;src:url(fonts/onest-lat-500.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+@font-face{font-family:Onest;font-weight:600;src:url(fonts/onest-lat-600.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+@font-face{font-family:Onest;font-weight:700;src:url(fonts/onest-lat-700.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+:root{--bg:#09090B;--card:#111116;--line:#26262F;--lime:#C9F241;--pink:#FF5CA8;--mut:#A4A5B4;--w:#FBFAF8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#333;font-family:Onest;color:var(--w);-webkit-font-smoothing:antialiased}
+.c{width:1080px;height:1350px;background:var(--bg);position:relative;overflow:hidden;margin-bottom:20px}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.logo{position:absolute;right:64px;top:64px;display:flex;align-items:center;gap:12px;font:600 34px Onest}
+.logo i{width:16px;height:16px;border-radius:50%;background:#3B66E8;display:block}
+.pinktag{display:inline-block;background:var(--pink);color:#2A0014;font:800 30px Unbounded;padding:14px 26px;border-radius:12px;transform:rotate(-3deg);letter-spacing:.02em}
+.ribbon{position:absolute;left:-40px;right:-40px;height:84px;background:var(--lime);color:#17210A;font:800 30px Unbounded;display:flex;align-items:center;gap:36px;white-space:nowrap;letter-spacing:.02em}
+/* лекции */
+.photo{position:absolute;left:0;right:0;top:0;height:540px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,0) 55%,var(--bg) 100%)}
+.num{position:absolute;left:56px;top:56px;background:#09090B;color:var(--lime);font:800 40px Unbounded;padding:12px 20px;border-radius:14px;z-index:2}
+.info{position:absolute;left:64px;right:64px;top:490px}
+.chips{display:flex;gap:14px;align-items:center}
+.lime{background:var(--lime);color:#17210A;font:800 26px Unbounded;padding:14px 24px;border-radius:999px;letter-spacing:.04em}
+.chip{background:var(--line);font:600 28px Onest;padding:14px 24px;border-radius:999px}
+h2{font:800 50px/1.08 Unbounded;letter-spacing:-.03em;margin-top:30px}
+.sub{font:400 30px/1.4 Onest;color:var(--mut);margin-top:22px}
+ul{list-style:none;margin-top:28px}
+li{font:500 29px/1.35 Onest;color:#E4E4EA;padding-left:40px;position:relative;margin-top:14px}
+li:before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:4px;background:var(--pink)}
+
+.full{position:absolute;inset:0}.full img{width:100%;height:100%;object-fit:cover}
+.full:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,0) 35%,rgba(9,9,11,.92) 78%,var(--bg) 100%)}
+.ov{position:absolute;left:64px;right:64px;bottom:64px;z-index:2}
+.nm{font:700 44px Onest;margin-top:26px}
+.tt{font:800 60px/1.08 Unbounded;letter-spacing:-.03em;margin-top:18px}
+.lbl{font:700 30px Onest;color:var(--lime);letter-spacing:.14em}
+.big{position:absolute;left:64px;right:64px;top:170px}
+.big li{font:600 46px/1.2 Onest;color:var(--w);padding-left:56px;margin-top:40px}
+.big li:before{top:19px;width:22px;height:22px;border-radius:6px}
+.mini{flex:1;height:330px;border-radius:24px;overflow:hidden;position:relative;border:2px solid var(--line)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(4,4,6,.9) 100%)}
+.mini em{position:absolute;left:18px;bottom:18px;font:700 28px Onest;color:var(--lime);font-style:normal;z-index:2}
+.m{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px 30px;font:700 36px/1.25 Onest}
+.m span{display:block;font:700 24px Onest;color:var(--pink);letter-spacing:.12em;margin-bottom:12px}
+.chat{background:#1F1F23;border:2px solid #2E2E36;border-radius:24px;padding:22px 26px;display:flex;gap:18px;margin-top:18px}
+.av{width:56px;height:56px;flex:none;border-radius:12px;background:#3B66E8;display:flex;align-items:center;justify-content:center;font:700 28px Onest}
+.who{font:500 22px Onest;color:var(--mut)} .q{font:600 34px/1.25 Onest;margin-top:6px}
+.brand{display:flex;align-items:center;gap:12px;font:600 30px Onest}.brand i{width:14px;height:14px;border-radius:50%;background:#3B66E8;display:block}</style></head><body><div class="c" id="q0">
+ <div class="brand" style="position:absolute;left:64px;top:64px"><i></i>Miranna · Биохакинг-клуб</div>
+ <div class="u" style="position:absolute;left:64px;top:140px;font-size:82px;line-height:1.02">Спросили врачей<br>в чате — <span style="color:var(--lime)">отвечают</span><br><span style="color:var(--lime)">на видео</span></div>
+ <div style="position:absolute;left:64px;right:64px;top:470px"><div class="chat"><div class="av">О</div><div><div class="who">От Ольга для всех</div><div class="q">Почему стресс влияет на вес?</div></div></div><div class="chat"><div class="av">М</div><div><div class="who">От Мария для всех</div><div class="q">Гормоны отсрочат менопаузу? Это навсегда?</div></div></div><div class="chat"><div class="av">А</div><div><div class="who">От Аня для всех</div><div class="q">Почему после сeкса я чувствую вину?</div></div></div><div class="chat"><div class="av">К</div><div><div class="who">От Катя для всех</div><div class="q">К кому идти с болью?</div></div></div></div>
+ <div style="position:absolute;left:64px;right:64px;bottom:64px;display:flex;justify-content:space-between;align-items:center">
+  <span style="font:700 36px Onest">Включите звук и листайте</span>
+  <span style="background:var(--lime);color:#17210A;width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 52px Onest">→</span></div>
+</div>
+<div class="c" id="q5">
+ <div class="ribbon" style="top:0;height:76px;font-size:26px">★ ЧЁРНАЯ ПЯТНИЦА ★ ДО 30 НОЯБРЯ ★ ЧЁРНАЯ ПЯТНИЦА ★ ДО 30 НОЯБРЯ ★ ЧЁРНАЯ ПЯТНИЦА ★</div>
+ <div class="brand" style="position:absolute;left:64px;top:130px"><i></i>Miranna · Биохакинг-клуб</div>
+ <div class="u" style="position:absolute;left:64px;top:210px;font-size:84px;line-height:1.03">Ещё больше<br>ответов —<br>в записях лекций</div>
+ <div style="position:absolute;left:64px;right:64px;top:540px;font:500 40px/1.35 Onest;color:#E4E4EA">Эндокринолог, гинеколог и сeксолог: три полные лекции, ответы на вопросы участниц и материалы врачей.</div>
+ <div style="position:absolute;left:40px;right:40px;top:820px;height:300px;background:var(--lime);border-radius:36px;color:#17210A;padding:40px 48px">
+  <div style="font:700 36px Onest">3 лекции + материалы · до 30 ноября</div>
+  <div style="display:flex;align-items:flex-end;gap:26px;margin-top:14px"><div class="u" style="font-size:140px;line-height:1">1000 ₽</div><s style="font:600 44px Onest;opacity:.55;margin-bottom:22px">2530 ₽</s></div></div>
+ <div style="position:absolute;left:64px;right:64px;bottom:70px;font:700 40px Onest;display:flex;align-items:center;gap:18px">Ссылка в шапке профиля <span style="color:var(--lime);font-size:52px">↑</span></div>
+</div></body></html>
