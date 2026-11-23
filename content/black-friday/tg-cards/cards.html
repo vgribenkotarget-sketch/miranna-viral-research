@@ -11,7 +11,7 @@
 :root{--bg:#09090B;--card:#111116;--line:#26262F;--lime:#C9F241;--pink:#FF5CA8;--mut:#A4A5B4;--w:#FBFAF8}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#333;font-family:Onest;color:var(--w);-webkit-font-smoothing:antialiased}
-.c{width:1080px;height:1350px;background:var(--bg);position:relative;overflow:hidden;margin-bottom:20px}
+.c{width:1080px;height:1080px;background:var(--bg);position:relative;overflow:hidden;margin-bottom:20px}
 .u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
 .logo{position:absolute;right:64px;top:64px;display:flex;align-items:center;gap:12px;font:600 34px Onest}
 .logo i{width:16px;height:16px;border-radius:50%;background:#3B66E8;display:block}
@@ -31,87 +31,58 @@ h2{font:800 50px/1.08 Unbounded;letter-spacing:-.03em;margin-top:30px}
 ul{list-style:none;margin-top:28px}
 li{font:500 29px/1.35 Onest;color:#E4E4EA;padding-left:40px;position:relative;margin-top:14px}
 li:before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:4px;background:var(--pink)}
+
+.full{position:absolute;inset:0}.full img{width:100%;height:100%;object-fit:cover}
+.full:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,0) 35%,rgba(9,9,11,.92) 78%,var(--bg) 100%)}
+.ov{position:absolute;left:64px;right:64px;bottom:64px;z-index:2}
+.nm{font:700 44px Onest;margin-top:26px}
+.tt{font:800 60px/1.08 Unbounded;letter-spacing:-.03em;margin-top:18px}
+.lbl{font:700 30px Onest;color:var(--lime);letter-spacing:.14em}
+.big{position:absolute;left:64px;right:64px;top:250px}
+.big li{font:600 62px/1.18 Onest;color:var(--w);padding-left:66px;margin-top:56px}
+.big li:before{top:26px;width:28px;height:28px;border-radius:6px}
+.mini{flex:1;height:340px;border-radius:24px;overflow:hidden;position:relative;border:2px solid var(--line)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(4,4,6,.9) 100%)}
+.mini em{position:absolute;left:18px;bottom:18px;font:700 28px Onest;color:var(--lime);font-style:normal;z-index:2}
+.m{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px 30px;font:700 36px/1.25 Onest}
+.m span{display:block;font:700 24px Onest;color:var(--pink);letter-spacing:.12em;margin-bottom:12px}
 </style></head><body>
-
-<!-- 1. обложка -->
 <div class="c" id="c1">
- <div class="ribbon" style="top:0">★ ТРИ ЛЕКЦИИ ЗА 1000 ₽ ★ ЧЁРНАЯ ПЯТНИЦА ★ ДО 30 НОЯБРЯ ★ ТРИ ЛЕКЦИИ ЗА 1000 ₽ ★</div>
- <div style="position:absolute;left:64px;top:150px;display:flex;align-items:center;gap:12px;font:600 34px Onest"><i style="width:16px;height:16px;border-radius:50%;background:#3B66E8;display:block"></i>Miranna · Биохакинг-клуб</div>
- <div style="position:absolute;left:64px;top:250px"><span class="pinktag">ТОЛЬКО ДО 30 НОЯБРЯ</span></div>
- <div class="u" style="position:absolute;left:64px;top:340px;font-size:112px;line-height:1">Три лекции<br>с врачами<br>за <span style="color:var(--lime)">1000 ₽</span></div>
- <div style="position:absolute;left:64px;top:720px;display:flex;align-items:center;gap:26px">
-  <s style="font:500 44px Onest;color:var(--mut)">2530 ₽</s>
-  <span style="background:var(--pink);color:#2A0014;font:700 30px Onest;padding:12px 24px;border-radius:999px">выгода 1530 ₽ · скидка 60%</span>
- </div>
- <div style="position:absolute;left:64px;right:64px;top:850px;display:flex;gap:22px">
-  <div class="mini"><img src="img/sokolova.png" style="object-position:50% 20%"><b>Евгения Соколова</b><em>эндокринолог</em></div>
-  <div class="mini" style="margin-top:30px"><img src="img/valeria.jpg" style="object-position:50% 15%"><b>Валерия Метальникова</b><em>гинеколог</em></div>
-  <div class="mini"><img src="img/angelina.png" style="object-position:50% 25%"><b>Ангелина Прыткова</b><em>сексолог</em></div>
- </div>
- <style>.mini{flex:1;height:420px;border-radius:24px;overflow:hidden;position:relative;border:2px solid var(--line)}
- .mini img{width:100%;height:100%;object-fit:cover}
- .mini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(4,4,6,.92) 100%)}
- .mini b{position:absolute;left:20px;right:16px;bottom:56px;font:700 28px/1.15 Onest;z-index:2}
- .mini em{position:absolute;left:20px;bottom:20px;font:600 26px Onest;color:var(--lime);font-style:normal;z-index:2}</style>
-</div>
-
-<!-- 2-4. лекции -->
-<div class="c" id="c2">
- <div class="photo"><img src="img/sokolova.png" style="object-position:50% 22%"></div><div class="num">01</div>
- <div class="info">
-  <div class="chips"><span class="lime">ЭНДОКРИНОЛОГ</span><span class="chip">Евгения Соколова, главный врач «Клиники Фомина»</span></div>
-  <h2>Почему вес встал: что реально держит килограммы после 30 — и как их сдвинуть</h2>
-  <div class="sub">Почему вес не уходит, даже когда кажется, что вы едите немного, — и что с этим по шагам делает врач.</div>
-  <ul><li>Как отличить отёки, стресс и нарушения насыщения от «просто переедаю»</li>
-  <li>Пошаговый алгоритм: что проверять и корректировать в первую очередь</li>
-  <li>Силовые после 30 — сколько нужно и почему без них вес не держится</li></ul>
+ <div class="ribbon" style="top:0;height:72px;font-size:26px">★ ЧЁРНАЯ ПЯТНИЦА ★ ДО 30 НОЯБРЯ ★ ЧЁРНАЯ ПЯТНИЦА ★ ДО 30 НОЯБРЯ ★ ЧЁРНАЯ ПЯТНИЦА ★</div>
+ <div class="u" style="position:absolute;left:64px;top:120px;font-size:112px;line-height:1">Три лекции<br>с врачами<br>за <span style="color:var(--lime)">1000 ₽</span></div>
+ <div style="position:absolute;left:64px;top:480px"><s style="font:600 46px Onest;color:var(--mut)">2530 ₽</s></div>
+ <div style="position:absolute;left:64px;right:64px;bottom:56px;display:flex;gap:20px">
+  <div class="mini"><img src="img/sokolova.png" style="object-position:50% 20%"><em>эндокринолог</em></div>
+  <div class="mini"><img src="img/valeria.jpg" style="object-position:50% 12%"><em>гинеколог</em></div>
+  <div class="mini"><img src="img/angelina.png" style="object-position:50% 22%"><em>сексолог</em></div>
  </div>
 </div>
-<div class="c" id="c3">
- <div class="photo"><img src="img/valeria.jpg" style="object-position:50% 12%"></div><div class="num">02</div>
- <div class="info">
-  <div class="chips"><span class="lime">ГИНЕКОЛОГ</span><span class="chip">Валерия Метальникова, клиника «Наше время»</span></div>
-  <h2>Перименопауза: что стоит знать уже в 35. Что делать заранее и когда рассматривать МГТ</h2>
-  <div class="sub">Что происходит с циклом, сном и самочувствием после 35 и что делать заранее.</div>
-  <ul><li>Что можно делать уже сейчас, даже если ничего не беспокоит</li>
-  <li>Нерегулярный цикл, бессонница, приливы — что за этим может стоять</li>
-  <li>МГТ без мифов: «вызывает рак?», «повышает риск тромбозов?» — разбор</li></ul>
+<div class="c" id="c2"><div class="full"><img src="img/sokolova.png" style="object-position:50% 20%"></div><div class="num">01</div>
+ <div class="ov"><span class="lime" style="font-size:30px">ЭНДОКРИНОЛОГ</span><div class="nm">Евгения Соколова</div><div class="tt">Почему вес встал после 30 — и как его сдвинуть</div></div></div>
+<div class="c" id="c3"><div class="num" style="position:absolute">01</div>
+ <div style="position:absolute;left:180px;top:66px"><div class="lbl">ЧТО ОБСУДИЛИ</div><div style="font:600 32px Onest;color:var(--mut);margin-top:6px">Евгения Соколова · эндокринолог</div></div>
+ <ul class="big"><li>Почему вес стоит, хотя вы едите немного</li><li>Как отличить отёки, стресс и переедание</li><li>Сколько силовых нужно после 30</li></ul></div>
+<div class="c" id="c4"><div class="full"><img src="img/valeria.jpg" style="object-position:50% 10%"></div><div class="num">02</div>
+ <div class="ov"><span class="lime" style="font-size:30px">ГИНЕКОЛОГ</span><div class="nm">Валерия Метальникова</div><div class="tt">Перименопауза: что стоит знать уже в 35</div></div></div>
+<div class="c" id="c5"><div class="num" style="position:absolute">02</div>
+ <div style="position:absolute;left:180px;top:66px"><div class="lbl">ЧТО ОБСУДИЛИ</div><div style="font:600 32px Onest;color:var(--mut);margin-top:6px">Валерия Метальникова · гинеколог</div></div>
+ <ul class="big"><li>Что делать уже сейчас, если ничего не беспокоит</li><li>Какие анализы правда нужны</li><li>МГТ без мифов: рак и тромбозы</li></ul></div>
+<div class="c" id="c6"><div class="full"><img src="img/angelina.png" style="object-position:50% 18%"></div><div class="num">03</div>
+ <div class="ov"><span class="lime" style="font-size:30px">СЕКСОЛОГ</span><div class="nm">Ангелина Прыткова</div><div class="tt">Я тебя люблю, но секса не хочу</div></div></div>
+<div class="c" id="c7"><div class="num" style="position:absolute">03</div>
+ <div style="position:absolute;left:180px;top:66px"><div class="lbl">ЧТО ОБСУДИЛИ</div><div style="font:600 32px Onest;color:var(--mut);margin-top:6px">Ангелина Прыткова · сексолог</div></div>
+ <ul class="big"><li>Желание пропало или вы просто устали</li><li>Как стресс и гормоны влияют на желание</li><li>Как сказать партнёру, чего хочется</li></ul></div>
+<div class="c" id="c8">
+ <div class="lbl" style="position:absolute;left:64px;top:64px">И ЭТО ТОЖЕ ВНУТРИ</div>
+ <div class="u" style="position:absolute;left:64px;top:112px;font-size:64px;line-height:1.05">Материалы к каждой встрече</div>
+ <div style="position:absolute;left:64px;right:64px;top:300px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <div class="m"><span>ГИНЕКОЛОГ</span>Дневник цикла и самочувствия</div>
+  <div class="m"><span>ГИНЕКОЛОГ</span>Как говорить с врачом, чтобы быть услышанной</div>
+  <div class="m"><span>СЕКСОЛОГ</span>Моя карта удовольствия</div>
+  <div class="m"><span>ЭНДОКРИНОЛОГ</span>Когда и к какому врачу идти</div>
  </div>
-</div>
-<div class="c" id="c4">
- <div class="photo"><img src="img/angelina.png" style="object-position:50% 20%"></div><div class="num">03</div>
- <div class="info">
-  <div class="chips"><span class="lime">СЕКСОЛОГ</span><span class="chip">Ангелина Прыткова, врач-сексолог</span></div>
-  <h2>Я тебя люблю, но секса не хочу. Как получать удовольствие, когда секс стал ещё одной обязанностью</h2>
-  <div class="sub">Что выключает желание и как говорить об этом с партнёром без обид и оправданий.</div>
-  <ul><li>Как устроены возбуждение и оргазм и почему одного проникновения мало</li>
-  <li>Стресс, недосып, лекарства, гормоны — и когда пора к врачу</li>
-  <li>Конкретные фразы: попросить о другом, объяснить, отказать без вины</li></ul>
- </div>
-</div>
-
-<!-- 5. материалы + цена -->
-<div class="c" id="c5">
- <div style="position:absolute;left:64px;top:80px;font:700 26px Onest;color:var(--lime);letter-spacing:.16em">И ЭТО ТОЖЕ ВНУТРИ</div>
- <div class="u" style="position:absolute;left:64px;top:130px;font-size:72px;line-height:1.04">Материалы<br>к каждой встрече</div>
- <div style="position:absolute;left:64px;right:64px;top:300px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
-  <div class="m"><span>ОТ ГИНЕКОЛОГА</span>Чек-лист и дневник «35+: цикл, сон и самочувствие»</div>
-  <div class="m"><span>ОТ ГИНЕКОЛОГА</span>Памятка «Как разговаривать с врачом, чтобы быть услышанной»</div>
-  <div class="m"><span>ОТ СЕКСОЛОГА</span>Чек-лист «Моя карта сексуального удовольствия»</div>
-  <div class="m"><span>ОТ ЭНДОКРИНОЛОГА</span>Чек-лист «Когда и к какому врачу идти»</div>
- </div>
- <div style="position:absolute;left:64px;right:64px;top:690px;font:500 30px/1.4 Onest;color:var(--mut)">+ презентации всех трёх врачей в PDF</div>
- <div style="position:absolute;left:40px;right:40px;bottom:40px;height:540px;background:var(--lime);border-radius:36px;color:#17210A;padding:44px 48px">
-  <div class="u" style="font-size:44px">Сколько это стоит</div>
-  <div class="r"><span>Почему вес встал · эндокринолог</span><span>750 ₽</span></div>
-  <div class="r"><span>Перименопауза после 35 · гинеколог</span><span>890 ₽</span></div>
-  <div class="r"><span>Я тебя люблю, но секса не хочу · сексолог</span><span>890 ₽</span></div>
-  <div class="r" style="font-weight:700"><span>Вместе по отдельности</span><s>2530 ₽</s></div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;border-top:3px solid #17210A;padding-top:20px">
-   <div style="font:800 30px Unbounded;line-height:1.25">Пак на Чёрную<br>пятницу · до 30.11</div><div class="u" style="font-size:96px;line-height:.9;white-space:nowrap">1000 ₽</div></div>
- </div>
- <style>.m{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 28px;font:700 28px/1.3 Onest;min-height:150px}
- .m span{display:block;font:700 22px Onest;color:var(--pink);letter-spacing:.12em;margin-bottom:12px}
- .r{display:flex;justify-content:space-between;font:500 30px Onest;padding:16px 0;border-bottom:1.5px solid rgba(23,33,10,.25)}</style>
+ <div style="position:absolute;left:40px;right:40px;bottom:40px;height:190px;background:var(--lime);border-radius:32px;color:#17210A;display:flex;align-items:center;justify-content:space-between;padding:0 48px">
+  <div style="font:700 34px/1.25 Onest">+ презентации врачей<br>Ссылка в посте ↓</div><div class="u" style="font-size:110px;white-space:nowrap">1000 ₽</div></div>
 </div>
 </body></html>

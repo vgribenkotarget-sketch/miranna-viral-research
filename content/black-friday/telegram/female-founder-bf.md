@@ -1,5 +1,5 @@
 # Пост Female Founder — Чёрная пятница (Telegram, без маскировки)
-Заход как в «Холодном душе». Ссылка вшита в «Забрать три лекции за 1000 ₽». Карточки: ../tg-cards/card-1..5.png (альбом).
+Заход как в «Холодном душе». Ссылка вшита в «Забрать три лекции за 1000 ₽». Слайды 1080x1080: ../tg-cards/card-1..8.png.
 Ссылка: https://club.miranna.io/black-friday?utm_source=tg_female_founder&utm_medium=tg_female_founder&utm_campaign=tg_female_founder&utm_content=tg_female_founder
 
 ---

@@ -6,5 +6,5 @@ const { chromium } = require(path.join(execFileSync('npm', ['root', '-g']).toStr
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 1400 } });
 await p.goto('file://' + path.join(dir, 'cards.html')); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
-for (const n of [1,2,3,4,5]) await p.locator('#c' + n).screenshot({ path: path.join(dir, `card-${n}.png`) });
+for (const n of [1,2,3,4,5,6,7,8]) await p.locator('#c' + n).screenshot({ path: path.join(dir, `card-${n}.png`) });
 await b.close();
