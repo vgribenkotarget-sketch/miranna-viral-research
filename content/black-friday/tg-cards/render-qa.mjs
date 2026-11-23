@@ -6,5 +6,5 @@ const { chromium } = require(path.join(execFileSync('npm', ['root', '-g']).toStr
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 1500 } });
 await p.goto('file://' + path.join(dir, 'qa-carousel.html')); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
-for (const n of [0,5]) await p.locator('#q' + n).screenshot({ path: path.join(dir, `qa-slide-${n}.png`) });
+for (const n of [5]) await p.locator('#q' + n).screenshot({ path: path.join(dir, `qa-slide-${n}.png`) });
 await b.close();
