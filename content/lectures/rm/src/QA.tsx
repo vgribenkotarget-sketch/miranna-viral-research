@@ -16,7 +16,7 @@ const FPS = 30;
 export type QACfg = {
   n: number; total: number; src: string; srcFrom: number; srcW: number; srcH: number;
   face: [number, number, number]; // квадрат с лицом в исходнике: x, y, сторона
-  who: string; role: string; asker: string; time: string; question: string;
+  who: string; role: string; lecture: string; asker: string; time: string; question: string;
   segs: [number, number][]; caps: [number, string][];
 };
 export const qaFrames = (c: QACfg) => Math.round(c.segs.reduce((a, [s, e]) => a + e - s, 0) * FPS) + 15;
@@ -103,7 +103,7 @@ export const QAClip: React.FC<{ cfg: QACfg }> = ({ cfg: c }) => {
       </div>
       <Caption c={c} />
       <div style={{ position: "absolute", left: 56, right: 56, bottom: 46, display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "On", fontSize: 27, color: MUT }}>
-        <span>Полные лекции — в записи</span><span style={{ color: PINK, fontFamily: "On6" }}>−60% до 30 ноября</span>
+        <span style={{ fontSize: 24 }}>Лекция: «{c.lecture}»</span><span style={{ color: PINK, fontFamily: "On6", fontSize: 24, flex: "none", marginLeft: 20 }}>−60% до 30 ноября</span>
       </div>
     </AbsoluteFill>
   );
