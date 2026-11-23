@@ -1,5 +1,6 @@
 # Посев: канал Ангелины Прытковой (t.me/dr_pangy), вебинар 04
 Пишется от лица Ангелины, в стиле её канала: короткие абзацы, 🐆 🟡 ♥️ 👉🏼, «с~кс» с тильдой (как у неё), вопрос к подписчикам в конце.
+Ссылка «Холодный душ» (инвайт, дали для этого посева): https://t.me/+2XoKLYIhqpk2NjRi
 Ссылка «Регистрация»:
 https://club.miranna.io/kak-snizit-risk-raka?utm_source=tg_posev_dr_pangy&utm_medium=tg_posev_dr_pangy&utm_campaign=tg_posev_dr_pangy&utm_content=tg_posev_dr_pangy
 
@@ -27,3 +28,5 @@ https://club.miranna.io/kak-snizit-risk-raka?utm_source=tg_posev_dr_pangy&utm_me
 👉🏼 [Регистрация](https://club.miranna.io/kak-snizit-risk-raka?utm_source=tg_posev_dr_pangy&utm_medium=tg_posev_dr_pangy&utm_campaign=tg_posev_dr_pangy&utm_content=tg_posev_dr_pangy)
 
 А вы ещё читаете такие новости или уже перестали им верить?
+
+❄️ А если хочется больше о женском здоровье без воды и мифов — заглядывайте в бесплатное сообщество клуба [«Холодный душ»](https://t.me/+2XoKLYIhqpk2NjRi)
