@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@import url(../stories-obmen/fonts.css);
+@font-face{font-family:Onest;font-weight:400;src:url(fonts/onest-400.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:500;src:url(fonts/onest-500.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:600;src:url(fonts/onest-600.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:700;src:url(fonts/onest-700.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:400;src:url(fonts/onest-lat-400.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+@font-face{font-family:Onest;font-weight:500;src:url(fonts/onest-lat-500.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+@font-face{font-family:Onest;font-weight:600;src:url(fonts/onest-lat-600.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+@font-face{font-family:Onest;font-weight:700;src:url(fonts/onest-lat-700.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+:root{--bg:#09090B;--card:#111116;--line:#26262F;--lime:#C9F241;--pink:#FF5CA8;--mut:#A4A5B4;--w:#FBFAF8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#333;font-family:Onest;color:var(--w);-webkit-font-smoothing:antialiased}
+.c{width:1080px;height:1920px;background:var(--bg);position:relative;overflow:hidden;margin-bottom:20px}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.logo{position:absolute;right:64px;top:64px;display:flex;align-items:center;gap:12px;font:600 34px Onest}
+.logo i{width:16px;height:16px;border-radius:50%;background:#3B66E8;display:block}
+.pinktag{display:inline-block;background:var(--pink);color:#2A0014;font:800 30px Unbounded;padding:14px 26px;border-radius:12px;transform:rotate(-3deg);letter-spacing:.02em}
+.ribbon{position:absolute;left:-40px;right:-40px;height:84px;background:var(--lime);color:#17210A;font:800 30px Unbounded;display:flex;align-items:center;gap:36px;white-space:nowrap;letter-spacing:.02em}
+/* лекции */
+.photo{position:absolute;left:0;right:0;top:0;height:540px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,0) 55%,var(--bg) 100%)}
+.num{position:absolute;left:56px;top:56px;background:#09090B;color:var(--lime);font:800 40px Unbounded;padding:12px 20px;border-radius:14px;z-index:2}
+.info{position:absolute;left:64px;right:64px;top:490px}
+.chips{display:flex;gap:14px;align-items:center}
+.lime{background:var(--lime);color:#17210A;font:800 26px Unbounded;padding:14px 24px;border-radius:999px;letter-spacing:.04em}
+.chip{background:var(--line);font:600 28px Onest;padding:14px 24px;border-radius:999px}
+h2{font:800 50px/1.08 Unbounded;letter-spacing:-.03em;margin-top:30px}
+.sub{font:400 30px/1.4 Onest;color:var(--mut);margin-top:22px}
+ul{list-style:none;margin-top:28px}
+li{font:500 29px/1.35 Onest;color:#E4E4EA;padding-left:40px;position:relative;margin-top:14px}
+li:before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:4px;background:var(--pink)}
+
+.full{position:absolute;inset:0}.full img{width:100%;height:100%;object-fit:cover}
+.full:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,0) 35%,rgba(9,9,11,.92) 78%,var(--bg) 100%)}
+.ov{position:absolute;left:64px;right:64px;bottom:64px;z-index:2}
+.nm{font:700 44px Onest;margin-top:26px}
+.tt{font:800 60px/1.08 Unbounded;letter-spacing:-.03em;margin-top:18px}
+.lbl{font:700 30px Onest;color:var(--lime);letter-spacing:.14em}
+.big{position:absolute;left:64px;right:64px;top:170px}
+.big li{font:600 46px/1.2 Onest;color:var(--w);padding-left:56px;margin-top:40px}
+.big li:before{top:19px;width:22px;height:22px;border-radius:6px}
+.mini{flex:1;height:330px;border-radius:24px;overflow:hidden;position:relative;border:2px solid var(--line)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(4,4,6,.9) 100%)}
+.mini em{position:absolute;left:18px;bottom:18px;font:700 28px Onest;color:var(--lime);font-style:normal;z-index:2}
+.m{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px 30px;font:700 36px/1.25 Onest}
+.m span{display:block;font:700 24px Onest;color:var(--pink);letter-spacing:.12em;margin-bottom:12px}
+
+.slot{position:absolute;left:190px;right:190px;height:150px;border:5px dashed rgba(251,250,248,.55);border-radius:80px;display:flex;align-items:center;justify-content:center;font:600 30px Onest;color:rgba(251,250,248,.55)}
+.full{position:absolute;inset:0}.full img{width:100%;height:100%;object-fit:cover}
+.full:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,.35) 0%,rgba(9,9,11,0) 18%,rgba(9,9,11,0) 45%,rgba(9,9,11,.92) 75%,var(--bg) 100%)}
+.ov{position:absolute;left:64px;right:64px;bottom:300px;z-index:2}
+.nm{font:700 50px Onest;margin-top:28px}
+.tt{font:800 72px/1.06 Unbounded;letter-spacing:-.03em;margin-top:20px}
+.lbl{font:700 32px Onest;color:var(--lime);letter-spacing:.14em}
+.big{list-style:none;position:absolute;left:64px;right:64px;top:440px}
+.big li{font:600 56px/1.2 Onest;color:var(--w);padding-left:64px;margin-top:46px;position:relative}
+.big li:before{content:"";position:absolute;left:0;top:22px;width:26px;height:26px;border-radius:6px;background:var(--pink)}
+.mini{flex:1;height:470px;border-radius:26px;overflow:hidden;position:relative;border:2px solid var(--line)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(4,4,6,.9) 100%)}
+.mini em{position:absolute;left:18px;bottom:20px;font:700 30px Onest;color:var(--lime);font-style:normal;z-index:2}
+.m{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:32px;font:700 40px/1.25 Onest;min-height:250px}
+.m span{display:block;font:700 26px Onest;color:var(--pink);letter-spacing:.12em;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;font:600 32px Onest}
+.brand i{width:14px;height:14px;border-radius:50%;background:#3B66E8;display:block}
+</style></head><body>
+<div class="c" id="s1">
+ <div class="ribbon" style="top:210px;height:80px;font-size:28px">★ ТРИ ЛЕКЦИИ ЗА 1000 ₽ ★ ЧЁРНАЯ ПЯТНИЦА ★ ДО 30 НОЯБРЯ ★ ТРИ ЛЕКЦИИ ЗА 1000 ₽ ★</div>
+ <div class="brand" style="position:absolute;left:64px;top:340px"><i></i>Miranna · Биохакинг-клуб</div>
+ <svg width="240" height="240" viewBox="0 0 240 240" style="position:absolute;right:44px;top:330px;transform:rotate(-12deg)">
+ <defs><path id="cp" d="M120,120 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"/></defs>
+ <text style="font:800 19px Unbounded;fill:#FF5CA8"><textPath href="#cp" textLength="640" lengthAdjust="spacing">ЧЁРНАЯ ПЯТНИЦА • ДО 30 НОЯБРЯ • </textPath></text>
+ <text x="120" y="128" text-anchor="middle" style="font:800 46px Unbounded;fill:#C9F241">−60%</text>
+ <text x="120" y="160" text-anchor="middle" style="font:700 22px Onest;fill:#A4A5B4;letter-spacing:3px">ВЫГОДА</text></svg>
+ <div style="position:absolute;left:64px;top:420px"><span class="pinktag" style="font-size:30px">ТОЛЬКО ДО 30 НОЯБРЯ</span></div>
+ <div class="u" style="position:absolute;left:64px;top:520px;font-size:112px;line-height:1">Три лекции<br>с врачами<br>за <span style="color:var(--lime)">1000 ₽</span></div>
+ <div style="position:absolute;left:64px;top:885px;display:flex;align-items:center;gap:22px">
+  <s style="font:600 46px Onest;color:var(--mut)">2530 ₽</s>
+  <span style="background:var(--pink);color:#2A0014;font:700 32px Onest;padding:12px 26px;border-radius:999px">выгода 1530 ₽ · скидка 60%</span></div>
+ <div style="position:absolute;left:64px;right:64px;top:1010px;display:flex;gap:20px">
+  <div class="mini"><img src="img/sokolova.png" style="object-position:50% 20%"><em>эндокринолог</em></div>
+  <div class="mini" style="margin-top:-26px"><img src="img/valeria.jpg" style="object-position:50% 12%"><em>гинеколог</em></div>
+  <div class="mini"><img src="img/angelina.png" style="object-position:50% 22%"><em>сeксолог</em></div></div>
+ <div class="slot" style="top:1560px">место для ссылки</div>
+</div>
+<div class="c" id="s2"><div class="full"><img src="img/sokolova.png" style="object-position:50% 22%"></div>
+ <div class="num" style="top:230px">01</div>
+ <div class="brand" style="position:absolute;right:56px;top:236px;z-index:3;background:rgba(9,9,11,.7);padding:12px 24px;border-radius:999px;font-size:30px"><i></i>Miranna · Биохакинг-клуб</div>
+ <div class="ov"><span class="lime" style="font-size:32px">ЭНДОКРИНОЛОГ</span><div class="nm">Евгения Соколова</div><div class="tt">Почему вес встал после 30 — и как его сдвинуть</div></div></div>
+<div class="c" id="s3"><div class="num" style="position:absolute;top:240px">01</div>
+ <div style="position:absolute;left:190px;top:244px"><div class="lbl">ЧТО ОБСУДИЛИ</div><div style="font:600 34px Onest;color:var(--mut);margin-top:8px">Евгения Соколова · эндокринолог</div></div>
+ <ul class="big"><li>Что кроме калорий удерживает вес: отёки, стресс, насыщение</li><li>Три сценария застоя веса — какой из них про вас</li><li>С чего начинает врач и что проверять бессмысленно</li><li>Зачем нужны силовые и как начинать после 30</li><li>Два реальных клинических кейса</li></ul>
+</div>
+<div class="c" id="s4"><div class="full"><img src="img/valeria.jpg" style="object-position:50% 12%"></div>
+ <div class="num" style="top:230px">02</div>
+ <div class="brand" style="position:absolute;right:56px;top:236px;z-index:3;background:rgba(9,9,11,.7);padding:12px 24px;border-radius:999px;font-size:30px"><i></i>Miranna · Биохакинг-клуб</div>
+ <div class="ov"><span class="lime" style="font-size:32px">ГИНЕКОЛОГ</span><div class="nm">Валерия Метальникова</div><div class="tt">Перименопауза: что стоит знать уже в 35</div></div></div>
+<div class="c" id="s5"><div class="num" style="position:absolute;top:240px">02</div>
+ <div style="position:absolute;left:190px;top:244px"><div class="lbl">ЧТО ОБСУДИЛИ</div><div style="font:600 34px Onest;color:var(--mut);margin-top:8px">Валерия Метальникова · гинеколог</div></div>
+ <ul class="big"><li>Что делать уже сейчас, даже если ничего не беспокоит</li><li>Нерегулярный цикл, бессонница, приливы — что за этим стоит</li><li>Почему нет универсального списка анализов «на перименопаузу»</li><li>МГТ без мифов: «гормоны вызывают рак?» и «а тромбозы?»</li><li>Как подготовиться к приёму и выйти с планом</li></ul>
+</div>
+<div class="c" id="s6"><div class="full"><img src="img/angelina.png" style="object-position:50% 20%"></div>
+ <div class="num" style="top:230px">03</div>
+ <div class="brand" style="position:absolute;right:56px;top:236px;z-index:3;background:rgba(9,9,11,.7);padding:12px 24px;border-radius:999px;font-size:30px"><i></i>Miranna · Биохакинг-клуб</div>
+ <div class="ov"><span class="lime" style="font-size:32px">СEКСОЛОГ</span><div class="nm">Ангелина Прыткова</div><div class="tt">Я тебя люблю, но сeкса не хочу</div></div></div>
+<div class="c" id="s7"><div class="num" style="position:absolute;top:240px">03</div>
+ <div style="position:absolute;left:190px;top:244px"><div class="lbl">ЧТО ОБСУДИЛИ</div><div style="font:600 34px Onest;color:var(--mut);margin-top:8px">Ангелина Прыткова · сeксолог</div></div>
+ <ul class="big"><li>Как отличить снижение либидо от усталости и напряжения в паре</li><li>Как устроены возбуждение и удовольствие</li><li>Как влияют стресс, недосып, лекарства и гормоны</li><li>Готовые фразы: попросить о другом и отказать без оправданий</li><li>Как убрать давление «обязательного» сeкса</li></ul>
+</div>
+<div class="c" id="s8">
+ <div class="lbl" style="position:absolute;left:64px;top:240px">И ЭТО ТОЖЕ ВНУТРИ</div>
+ <div style="position:absolute;right:56px;top:226px"><span class="pinktag" style="font-size:26px">ДО 30 НОЯБРЯ</span></div>
+ <div class="u" style="position:absolute;left:64px;top:300px;font-size:76px;line-height:1.05">Материалы<br>к каждой встрече</div>
+ <div style="position:absolute;left:64px;right:64px;top:520px;display:grid;grid-template-columns:1fr 1fr;gap:22px">
+  <div class="m"><span>ГИНЕКОЛОГ</span>Дневник цикла и самочувствия</div>
+  <div class="m"><span>ГИНЕКОЛОГ</span>Как говорить с врачом, чтобы быть услышанной</div>
+  <div class="m"><span>СEКСОЛОГ</span>Моя карта удовольствия</div>
+  <div class="m"><span>ЭНДОКРИНОЛОГ</span>Когда и к какому врачу идти</div></div>
+ <div style="position:absolute;left:64px;top:1095px;font:600 36px Onest;color:var(--mut)">+ презентации всех трёх врачей</div>
+ <div style="position:absolute;left:40px;right:40px;top:1180px;height:330px;background:var(--lime);border-radius:36px;color:#17210A;padding:40px 48px">
+  <div style="font:700 36px Onest">Три лекции + материалы</div>
+  <div style="display:flex;align-items:flex-end;gap:26px;margin-top:10px"><div class="u" style="font-size:150px;line-height:1;white-space:nowrap">1000 ₽</div><s style="font:600 44px Onest;opacity:.55;margin-bottom:22px">2530 ₽</s></div></div>
+ <div class="slot" style="top:1570px">место для ссылки</div>
+</div>
+</body></html>
