@@ -60,8 +60,9 @@ li:before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;bo
 .big li:before{content:"";position:absolute;left:0;top:22px;width:26px;height:26px;border-radius:6px;background:var(--pink)}
 .mini{flex:1;height:470px;border-radius:26px;overflow:hidden;position:relative;border:2px solid var(--line)}
 .mini img{width:100%;height:100%;object-fit:cover}
-.mini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(4,4,6,.9) 100%)}
-.mini em{position:absolute;left:18px;bottom:20px;font:700 30px Onest;color:var(--lime);font-style:normal;z-index:2}
+.mini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(4,4,6,.95) 78%)}
+.mini em{position:absolute;left:18px;bottom:170px;font:700 26px Onest;color:var(--lime);font-style:normal;z-index:2}
+.mini b{position:absolute;left:18px;right:14px;bottom:20px;height:140px;display:flex;align-items:flex-end;font:700 30px/1.15 Onest;z-index:2}
 .m{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:32px;font:700 40px/1.25 Onest;min-height:250px}
 .m span{display:block;font:700 26px Onest;color:var(--pink);letter-spacing:.12em;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:12px;font:600 32px Onest}
@@ -70,21 +71,23 @@ li:before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;bo
 <div class="c" id="s1">
  <div class="ribbon" style="top:210px;height:80px;font-size:28px">★ ТРИ ЛЕКЦИИ ЗА 1000 ₽ ★ ЧЁРНАЯ ПЯТНИЦА ★ ДО 30 НОЯБРЯ ★ ТРИ ЛЕКЦИИ ЗА 1000 ₽ ★</div>
  <div class="brand" style="position:absolute;left:64px;top:340px"><i></i>Miranna · Биохакинг-клуб</div>
- <svg width="240" height="240" viewBox="0 0 240 240" style="position:absolute;right:44px;top:330px;transform:rotate(-12deg)">
+ <svg width="240" height="240" viewBox="0 0 240 240" style="position:absolute;right:30px;top:300px;transform:rotate(-12deg) scale(.8)">
  <defs><path id="cp" d="M120,120 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"/></defs>
  <text style="font:800 19px Unbounded;fill:#FF5CA8"><textPath href="#cp" textLength="640" lengthAdjust="spacing">ЧЁРНАЯ ПЯТНИЦА • ДО 30 НОЯБРЯ • </textPath></text>
  <text x="120" y="128" text-anchor="middle" style="font:800 46px Unbounded;fill:#C9F241">−60%</text>
  <text x="120" y="160" text-anchor="middle" style="font:700 22px Onest;fill:#A4A5B4;letter-spacing:3px">ВЫГОДА</text></svg>
  <div style="position:absolute;left:64px;top:420px"><span class="pinktag" style="font-size:30px">ТОЛЬКО ДО 30 НОЯБРЯ</span></div>
- <div class="u" style="position:absolute;left:64px;top:520px;font-size:112px;line-height:1">Три лекции<br>с врачами<br>за <span style="color:var(--lime)">1000 ₽</span></div>
- <div style="position:absolute;left:64px;top:885px;display:flex;align-items:center;gap:22px">
+ <div class="u" style="position:absolute;left:64px;top:545px;font-size:112px;line-height:1">Три лекции<br>с врачами<br>за <span style="color:var(--lime)">1000 ₽</span></div>
+ <div style="position:absolute;left:64px;top:905px;display:flex;align-items:center;gap:22px">
   <s style="font:600 46px Onest;color:var(--mut)">2530 ₽</s>
   <span style="background:var(--pink);color:#2A0014;font:700 32px Onest;padding:12px 26px;border-radius:999px">выгода 1530 ₽ · скидка 60%</span></div>
  <div style="position:absolute;left:64px;right:64px;top:1010px;display:flex;gap:20px">
-  <div class="mini"><img src="img/sokolova.png" style="object-position:50% 20%"><em>эндокринолог</em></div>
-  <div class="mini" style="margin-top:-26px"><img src="img/valeria.jpg" style="object-position:50% 12%"><em>гинеколог</em></div>
-  <div class="mini"><img src="img/angelina.png" style="object-position:50% 22%"><em>сeксолог</em></div></div>
- <div class="slot" style="top:1560px">место для ссылки</div>
+  <div class="mini"><img src="img/sokolova.png" style="object-position:50% 20%"><em>эндокринолог</em><b>Почему вес встал после 30</b></div>
+  <div class="mini"><img src="img/valeria.jpg" style="object-position:50% 12%"><em>гинеколог</em><b>Перименопауза: что знать уже в 35</b></div>
+  <div class="mini"><img src="img/angelina.png" style="object-position:50% 22%"><em>сeксолог</em><b>Я тебя люблю, но сeкса не хочу</b></div></div>
+ <div style="position:absolute;left:64px;right:64px;top:1515px;display:flex;align-items:center;justify-content:space-between;font:700 38px Onest">
+  <span>Что внутри каждой лекции</span><span style="background:var(--lime);color:#17210A;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 50px Onest">→</span></div>
+ <div class="slot" style="top:1630px">место для ссылки</div>
 </div>
 <div class="c" id="s2"><div class="full"><img src="img/sokolova.png" style="object-position:50% 22%"></div>
  <div class="num" style="top:230px">01</div>

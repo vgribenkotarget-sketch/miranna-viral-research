@@ -18,14 +18,15 @@ css = '''
 .big li:before{content:"";position:absolute;left:0;top:22px;width:26px;height:26px;border-radius:6px;background:var(--pink)}
 .mini{flex:1;height:470px;border-radius:26px;overflow:hidden;position:relative;border:2px solid var(--line)}
 .mini img{width:100%;height:100%;object-fit:cover}
-.mini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(4,4,6,.9) 100%)}
-.mini em{position:absolute;left:18px;bottom:20px;font:700 30px Onest;color:var(--lime);font-style:normal;z-index:2}
+.mini:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(4,4,6,.95) 78%)}
+.mini em{position:absolute;left:18px;bottom:170px;font:700 26px Onest;color:var(--lime);font-style:normal;z-index:2}
+.mini b{position:absolute;left:18px;right:14px;bottom:20px;height:140px;display:flex;align-items:flex-end;font:700 30px/1.15 Onest;z-index:2}
 .m{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:32px;font:700 40px/1.25 Onest;min-height:250px}
 .m span{display:block;font:700 26px Onest;color:var(--pink);letter-spacing:.12em;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:12px;font:600 32px Onest}
 .brand i{width:14px;height:14px;border-radius:50%;background:#3B66E8;display:block}
 '''
-badge = re.search(r'<svg width="240".*?</svg>', s, re.S).group(0).replace('right:44px;top:130px', 'right:44px;top:330px')
+badge = re.search(r'<svg width="240".*?</svg>', s, re.S).group(0).replace('right:44px;top:130px;transform:rotate(-12deg)', 'right:30px;top:300px;transform:rotate(-12deg) scale(.8)')
 
 
 def sx(t):  # маскировка для Instagram: латинская e
@@ -41,15 +42,17 @@ body = f'''<div class="c" id="s1">
  <div class="brand" style="position:absolute;left:64px;top:340px"><i></i>Miranna · Биохакинг-клуб</div>
  {badge}
  <div style="position:absolute;left:64px;top:420px"><span class="pinktag" style="font-size:30px">ТОЛЬКО ДО 30 НОЯБРЯ</span></div>
- <div class="u" style="position:absolute;left:64px;top:520px;font-size:112px;line-height:1">Три лекции<br>с врачами<br>за <span style="color:var(--lime)">1000 ₽</span></div>
- <div style="position:absolute;left:64px;top:885px;display:flex;align-items:center;gap:22px">
+ <div class="u" style="position:absolute;left:64px;top:545px;font-size:112px;line-height:1">Три лекции<br>с врачами<br>за <span style="color:var(--lime)">1000 ₽</span></div>
+ <div style="position:absolute;left:64px;top:905px;display:flex;align-items:center;gap:22px">
   <s style="font:600 46px Onest;color:var(--mut)">2530 ₽</s>
   <span style="background:var(--pink);color:#2A0014;font:700 32px Onest;padding:12px 26px;border-radius:999px">выгода 1530 ₽ · скидка 60%</span></div>
  <div style="position:absolute;left:64px;right:64px;top:1010px;display:flex;gap:20px">
-  <div class="mini"><img src="img/sokolova.png" style="object-position:50% 20%"><em>эндокринолог</em></div>
-  <div class="mini" style="margin-top:-26px"><img src="img/valeria.jpg" style="object-position:50% 12%"><em>гинеколог</em></div>
-  <div class="mini"><img src="img/angelina.png" style="object-position:50% 22%"><em>{sx("сексолог")}</em></div></div>
- <div class="slot" style="top:1560px">место для ссылки</div>
+  <div class="mini"><img src="img/sokolova.png" style="object-position:50% 20%"><em>эндокринолог</em><b>Почему вес встал после 30</b></div>
+  <div class="mini"><img src="img/valeria.jpg" style="object-position:50% 12%"><em>гинеколог</em><b>Перименопауза: что знать уже в 35</b></div>
+  <div class="mini"><img src="img/angelina.png" style="object-position:50% 22%"><em>{sx("сексолог")}</em><b>{sx("Я тебя люблю, но секса не хочу")}</b></div></div>
+ <div style="position:absolute;left:64px;right:64px;top:1515px;display:flex;align-items:center;justify-content:space-between;font:700 38px Onest">
+  <span>Что внутри каждой лекции</span><span style="background:var(--lime);color:#17210A;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 50px Onest">→</span></div>
+ <div class="slot" style="top:1630px">место для ссылки</div>
 </div>
 '''
 n = 2
