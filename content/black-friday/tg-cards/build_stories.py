@@ -52,7 +52,6 @@ body = f'''<div class="c" id="s1">
   <div class="mini"><img src="img/angelina.png" style="object-position:50% 22%"><em>{sx("сексолог")}</em><b>{sx("Я тебя люблю, но секса не хочу")}</b></div></div>
  <div style="position:absolute;left:64px;right:64px;top:1515px;display:flex;align-items:center;justify-content:space-between;font:700 38px Onest">
   <span>Что внутри каждой лекции</span><span style="background:var(--lime);color:#17210A;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 50px Onest">→</span></div>
- <div class="slot" style="top:1630px">место для ссылки</div>
 </div>
 '''
 n = 2
@@ -80,7 +79,6 @@ body += f'''<div class="c" id="s{n}">
  <div style="position:absolute;left:40px;right:40px;top:1180px;height:330px;background:var(--lime);border-radius:36px;color:#17210A;padding:40px 48px">
   <div style="font:700 36px Onest">Три лекции + материалы</div>
   <div style="display:flex;align-items:flex-end;gap:26px;margin-top:10px"><div class="u" style="font-size:150px;line-height:1;white-space:nowrap">1000 ₽</div><s style="font:600 44px Onest;opacity:.55;margin-bottom:22px">2530 ₽</s></div></div>
- <div class="slot" style="top:1570px">место для ссылки</div>
 </div>
 '''
 text = re.sub(r'<[^>]+>', ' ', body).lower()
