@@ -17,11 +17,11 @@ for i in range(9):
     im = im.crop((l, t, im.width - r, im.height - b))
     im = im.resize((w, round(im.height * w / im.width)))
     fr = Image.new("RGBA", (1080, 1920), (0, 0, 0, 255))
-    fr.alpha_composite(hdr, (0, 520))
-    fr.alpha_composite(im, ((1080 - w) // 2, 800 + dy))
+    fr.alpha_composite(hdr, (0, 545))
+    fr.alpha_composite(im, ((1080 - w) // 2, 810 + dy))
     fr.convert("RGB").save(S / f"s{i + 1}.png")
 post = Image.open(C / "post.png").convert("RGBA")
-ov = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); ov.alpha_composite(post, ((1080 - post.width) // 2, 1200))
+ov = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); ov.alpha_composite(post, ((1080 - post.width) // 2, 1150))
 ov.save(S / "post_ov.png")
 
 args = ["ffmpeg", "-loglevel", "error", "-y", "-i", str(D / "clips" / "intro.mp4"), "-i", str(S / "post_ov.png")]
