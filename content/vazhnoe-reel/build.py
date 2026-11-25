@@ -31,8 +31,8 @@ text_block(d, ["я сказала им, что боюсь после 35", "по�
 grain(hero, 5).save(OUT / "00.png")
 # 2) нарезка
 CAP = "«себя и свою энергию»"
-slides = [("14-car", "box"), ("16-picnic", "box"), ("11-pottery", "box"), ("04-pier", "box"), ("13-jump", "full"),
-          ("15-karaoke", "box"), ("17-bike", "box"), ("06-mountain", "full"), ("07-hammock", "box"), ("12-party", "box")]
+slides = [("14-car", "box"), ("16-picnic", "box"), ("21-pottery-side", "box"), ("04-pier", "box"), ("13-jump", "full"),
+          ("23-karaoke-side", "box"), ("22-bike-side", "box"), ("06-mountain", "full"), ("07-hammock", "box"), ("12-party", "box")]
 for i, (n, mode) in enumerate(slides, 1):
     src = Image.open(G / f"{n}.png").convert("RGB")
     if mode == "full":
