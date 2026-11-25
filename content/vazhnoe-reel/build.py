@@ -31,8 +31,8 @@ text_block(d, ["я сказала им, что боюсь после 35", "по�
 grain(hero, 5).save(OUT / "00.png")
 # 2) нарезка
 CAP = "«себя и свою энергию»"
-slides = [("14-car", "box"), ("16-picnic", "box"), ("21-pottery-side", "box"), ("04-pier", "box"), ("13-jump", "full"),
-          ("23-karaoke-side", "box"), ("22-bike-side", "box"), ("06-mountain", "full"), ("07-hammock", "box"), ("12-party", "box")]
+slides = [("14-car", "box"), ("16-picnic", "box"), ("21-pottery-side", "box"), ("13-jump", "full"), ("04-pier", "box"),
+          ("23-karaoke-side", "box"), ("22-bike-side", "box"), ("06-mountain", "full"), ("12-party", "box")]
 for i, (n, mode) in enumerate(slides, 1):
     src = Image.open(G / f"{n}.png").convert("RGB")
     if mode == "full":
@@ -42,12 +42,13 @@ for i, (n, mode) in enumerate(slides, 1):
         fr = Image.new("RGB", (W, H), (8, 8, 8)); ph = cover(src, W, 810); fr.paste(ph, (0, 520)); d = ImageDraw.Draw(fr)
         text_block(d, [CAP], 1372, 36, (255, 255, 255))
     grain(fr, 6).save(OUT / f"{i:02d}.png")
-cuts = [0, 5.33, 5.90, 6.47, 7.03, 7.40, 8.03, 8.63, 9.25, 10.20, 10.83, 12.13]
+# тайминги по второму референсу (ref2.mp4, ролик тренда со звуком): склейки по кадрам 130,144,159,181,213,244,274,314,363 при 30 к/с
+cuts = [0, 4.333, 4.800, 5.300, 6.033, 7.100, 8.133, 9.133, 10.467, 12.100, 12.745]
 lst = OUT / "list.txt"
 with open(lst, "w") as fh:
-    for i in range(11):
+    for i in range(len(cuts) - 1):
         fh.write(f"file '{OUT}/{i:02d}.png'\nduration {cuts[i+1]-cuts[i]:.3f}\n")
-    fh.write(f"file '{OUT}/10.png'\n")
+    fh.write(f"file '{OUT}/{len(cuts)-2:02d}.png'\n")
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf", "fps=30,format=yuv420p",
                 "-c:v", "libx264", "-crf", "17", str(D / "vazhnoe.mp4")], check=True)
 print("ok")
