@@ -22,3 +22,14 @@
 15. Упала с дорожки в полном зале, и слетели шорты; запись до сих пор на камерах. Там же, Stylist.
 16. Первая йога — громко пукнула в тишине. https://mamamia.com.au/embarrassing-gym-stories
 17. Чихнула на дорожке с закрытыми глазами и улетела лицом вперёд. Fox News, там же.
+
+## В ролике (gym.mp4) — пересказ реальных историй
+1. Эллипс «сломан» — надо было встать. Fox News (r/xxfitness): https://www.foxnews.com/lifestyle/14-hilariously-embarrassing-gym-stories-that-will-make-you-cringe
+2. Стринги прилипли к леггинсам на 20 минут. Fox News, там же.
+3. «Глухонемая, что ли?» — «Да». https://t-j.ru/new-people-at-gym/ (Полина Потапова)
+4. Схватилась за скамью — улетела в ряд из 8 велотренажёров. Fox News, там же.
+5. Волосы намотало на валики тренажёра. https://www.nbcnews.com/health/health-news/owie-readers-share-their-weirdest-gym-injuries-flna1C9441435
+6. Телефон провалился в дорожку, ушла навсегда. https://www.buzzfeed.com/hannahdobro/humiliating-moments-caused-permanent-shame
+7. Крутила руками педали тренажёра для ног 10 минут. Buzzfeed, там же.
+8. Дважды упала с гребного, начальник увидел голой. https://boards.straightdope.com/t/in-which-mrs-drysdale-goes-to-the-gym/171168
+9. Упала с дорожки, и шорты упали. https://stylist.co.uk/fitness-health/workouts/embarrassing-gym-moments/584227
