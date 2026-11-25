@@ -4,7 +4,7 @@ python3.13 build.py -> flying.mp4 (без звука), flying-so-zvukom.mp4"""
 import subprocess, pathlib
 from PIL import Image, ImageDraw, ImageFont
 D = pathlib.Path(__file__).parent
-TXT = ["Блин. Не верится, что у нас", "уже есть летающие машины,", "а эндометриоз до сих пор", "диагностируют в среднем", "почти 7 лет"]
+TXT = ["Блин. Не верится, что у нас", "уже есть летающие машины,", "а женщин до сих пор", "полноценно не включили", "в клинические исследования"]
 f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 40)
 im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y = 1130
 for ln in TXT:
