@@ -68,8 +68,30 @@ function card(s, x, y, w, h, fill = WHITE, opt = {}) {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: p(x), y: p(y), w: p(w), h: p(h), rectRadius: p(opt.r ?? 20), fill: { color: fill },
     line: opt.line ? { color: opt.line, width: 1 } : { type: 'none' }, shadow: fill === WHITE && opt.shadow !== false ? shadow() : undefined });
 }
+// ---------- замер текста по метрикам шрифтов: текст не должен выходить за коробку ----------
+const ot = require('opentype.js');
+const FONTFILE = { [F]: 'GolosText-Regular', [FM]: 'GolosText-Medium', [FS]: 'GolosText-SemiBold', [FX]: 'GolosText-ExtraBold', [FN]: 'Unbounded-Bold', [FNX]: 'Unbounded-ExtraBold' };
+const FONTS = {};
+const font = (face) => FONTS[face] || (FONTS[face] = (() => { const b = fs.readFileSync(path.join(D, 'fonts', FONTFILE[face] + '.ttf')); return ot.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); })());
+function measure(text, face, sizePt, width, ls) {
+  const px = sizePt / 0.75, f = font(face); const W = width * 0.94; // запас: PowerPoint и LibreOffice переносят чуть по-разному
+  const paras = Array.isArray(text) ? text.reduce((acc, r) => { acc[acc.length - 1] += r.text; if (r.options && r.options.breakLine) acc.push(''); return acc; }, ['']) : String(text).split('\n');
+  let lines = 0, maxWord = 0;
+  for (const para of paras) {
+    let cur = 0, n = 1;
+    for (const w of para.split(' ')) {
+      const ww = f.getAdvanceWidth(w, px), sp = f.getAdvanceWidth(' ', px); maxWord = Math.max(maxWord, ww);
+      if (cur && cur + sp + ww > W) { n++; cur = ww; } else cur += (cur ? sp : 0) + ww;
+    }
+    lines += n;
+  }
+  return { h: lines * px * 1.2 * ls, fitsWords: maxWord <= W };
+}
 function T(s, text, x, y, w, h, o = {}) {
-  s.addText(text, { x: p(x), y: p(y), w: p(w), h: p(h), isTextBox: true, margin: 0, fontFace: o.font || F, fontSize: o.size || 13.5, color: o.color || INK,
+  const face = Array.isArray(text) && text.some((r) => r.options && r.options.fontFace === FX) ? FX : (o.font || F);
+  let size = o.size || 13.5; const ls = o.ls || 1.12; const min = o.min || 10;
+  while (size > min) { const m = measure(text, face, size, w, ls); if (m.h <= h && m.fitsWords) break; size -= 0.5; }
+  s.addText(text, { x: p(x), y: p(y), w: p(w), h: p(h), isTextBox: true, margin: 0, fontFace: o.font || F, fontSize: size, color: o.color || INK,
     bold: o.bold, italic: o.italic, align: o.align || 'left', valign: o.valign || 'top', lineSpacingMultiple: o.ls || 1.12, charSpacing: o.cs, paraSpaceAfter: o.psa, fit: 'none' });
 }
 async function ic(s, name, x, y, d = 40, bg = PALE, fg = BLUE) {
@@ -123,13 +145,13 @@ const PLAN = [
 ];
 async function plan(n) {
   const s = slide(C, 'План', n);
-  const W = 278, H = 118, G = 18, X0 = 56, Y0 = 150;
+  const W = 278, H = 150, G = 18, X0 = 56, Y0 = 146;
   for (let i = 0; i < 12; i++) {
     const x = X0 + (i % 4) * (W + G), y = Y0 + Math.floor(i / 4) * (H + G);
-    if (i === 11) { card(s, x, y, W, H, LIME); ill(s, 'clipboard', x + W / 2 - 46, y + 13, 92); continue; }
+    if (i === 11) { card(s, x, y, W, H, LIME); ill(s, 'clipboard', x + W / 2 - 55, y + 20, 110); continue; }
     card(s, x, y, W, H);
     await ic(s, PLAN[i][1], x + 20, y + 20, 36);
-    T(s, PLAN[i][0], x + 20, y + 64, W - 40, H - 72, { font: FS, size: 12.5 });
+    T(s, PLAN[i][0], x + 20, y + 70, W - 40, H - 88, { font: FS, size: 13 });
   }
 }
 
