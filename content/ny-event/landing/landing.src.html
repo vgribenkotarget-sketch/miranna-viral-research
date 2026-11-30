@@ -165,7 +165,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .dc b{font-size:20px;line-height:1.25}
 .dc span{color:var(--mut);font-size:16px}
 .dc.big{background:var(--blue);color:#fff;border:0;justify-content:space-between}
-.dc.big b{font-size:clamp(52px,5.4vw,80px);line-height:1;color:var(--lime);white-space:nowrap}
+.dc.big b{font-size:clamp(44px,4.4vw,64px);line-height:1;color:var(--lime);white-space:nowrap}
 .dc.big b small{font-size:.35em;color:#fff;margin-left:6px}
 .dc.big span{color:#DCE5FF;font-size:18px}
 .dnote{margin-top:22px;font-weight:700;font-size:16px}
@@ -173,18 +173,34 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .nom .dr img{width:34px!important;height:34px!important;margin:0!important;background:#fff;border-radius:50%;padding:4px}
 .c-b .dr{background:rgba(255,255,255,.14)}
 @media(max-width:980px){.dhead{grid-template-columns:1fr;gap:12px}.dgrid{grid-template-columns:1fr}}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.free{display:inline-flex;align-items:center;background:var(--red);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:10px 16px;transform:rotate(-2deg);box-shadow:0 8px 18px rgba(229,72,77,.3)}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.doc{background:var(--bg);border-radius:28px;overflow:hidden;border:1.5px solid var(--line);display:flex;flex-direction:column}
+.doc img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 15%;display:block}
+.dt{padding:18px 20px 22px}
+.dt b{display:block;font:800 20px/1.15 Unbounded;letter-spacing:-.02em}
+.dt .sp{display:inline-block;margin-top:8px;background:var(--lime);border-radius:8px;padding:3px 10px;font-weight:800;font-size:14px}
+.dt ul{margin:12px 0 0;padding-left:18px;font-size:15px;line-height:1.45;color:#33364A}
+.dt li{margin-bottom:6px}
+.anti .ah{font:800 clamp(34px,4.4vw,60px)/1 Unbounded!important;color:var(--red);letter-spacing:-.03em;margin-top:0}
+.anti .asub{font:800 clamp(18px,1.8vw,24px)/1.2 'Golos Text';margin-top:8px;flex:none}
+.anti{background:linear-gradient(120deg,#FFF0F0,#fff 60%)}
+@media(max-width:1100px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.team{grid-template-columns:1fr}}
 </style></head><body>
 
 <header class="bar"><div class="w">
  <a class="logo" href="#top"><i>M</i>Miranna <span>· Биохакинг-клуб</span></a>
- <span class="d">17 декабря · 18:30 МСК · онлайн</span>
+ <span class="d">17 декабря · 18:30 МСК · онлайн · бесплатно</span>
  <a class="btn p" href="#reg">Зарегистрироваться</a>
 </div></header>
 
 <main id="top">
 <section class="hero"><svg class="garland" id="gar" aria-hidden="true"></svg><div class="snow" aria-hidden="true"></div><div class="w">
  <div>
-  <span class="chip"><b>❄ Новогоднее шоу</b>17 декабря, 18:30 МСК</span>
+  <div class="chips"><span class="chip"><b>❄ Новогоднее шоу</b>17 декабря, 18:30 МСК</span><span class="free">Бесплатно · вход свободный</span></div>
   <h1 class="u">Главные события 2026&nbsp;года в&nbsp;женском здоровье</h1>
   <p class="h1s">и что они значат для вас</p>
   <p class="lead">Новогодняя премия Биохакинг-клуба Miranna. Награды получают события года, а вручают их профильные врачи: каждый за 10–15 минут разберёт свою тему и расскажет самое важное, что стоит знать каждой женщине.</p>
@@ -220,17 +236,22 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </div></section>
 
-<section class="sec docs"><div class="w">
+<section class="sec docs" id="docs"><div class="w">
  <div class="dhead">
-  <div><span class="kick">Кто ведёт</span><h2 class="u">Девять тем — девять разборов от&nbsp;профильных врачей</h2></div>
-  <p class="sub">Шоу ведут практикующие врачи. Каждый говорит только о своей специальности и только на языке доказательной медицины — без запугивания и без рекламы «чудо-средств».</p>
+  <div><span class="kick">Кто ведёт</span><h2 class="u">Врачи, которым доверяют участницы клуба</h2></div>
+  <p class="sub">Практикующие врачи, которые уже выступали в Биохакинг-клубе. Каждый говорит только о своей специальности и только на языке доказательной медицины — без запугивания и «чудо-средств».</p>
+ </div>
+ <div class="team">
+  <article class="doc"><img src="ph/sokolova.jpg" alt="Евгения Соколова"><div class="dt"><b>Евгения Соколова</b><span class="sp">эндокринолог</span><ul><li>Главный врач «Клиники Фомина»: 100+ врачей, 35&nbsp;000 пациентов в год</li><li>Международный эксперт Европейской ассоциации по изучению диабета (EASD)</li><li>Руководит магистратурой Public Health Sciences в ИТМО</li></ul></div></article>
+  <article class="doc"><img src="ph/metalnikova.jpg" alt="Валерия Метальникова"><div class="dt"><b>Валерия Метальникова</b><span class="sp">гинеколог</span><ul><li>Клиника доказательной медицины «Наше время»</li><li>Опыт в экстренной гинекологии Первой градской и роддоме ГКБ №&nbsp;52</li><li>5 лет ведёт блог о женском здоровье «Врач маминой подруги»</li></ul></div></article>
+  <article class="doc"><img src="ph/shilo.jpg" alt="Полина Шило"><div class="dt"><b>Полина Шило</b><span class="sp">онколог</span><ul><li>Победитель рейтинга Forbes «30 до 30», ASCO Merit Award</li><li>Исполнительный директор Высшей школы онкологии</li><li>Автор «Нестрашной книги о раке»</li></ul></div></article>
+  <article class="doc"><img src="ph/prytkova.jpg" alt="Ангелина Прыткова"><div class="dt"><b>Ангелина Прыткова</b><span class="sp">сексолог, специалист по тазовому дну</span><ul><li>Клиника «Наше время», 6 лет практики</li><li>Член Ассоциации специалистов по хронической тазовой боли</li><li>Пишет книгу о тазовом дне для «Эксмо»</li></ul></div></article>
  </div>
  <div class="dgrid">
-  <div class="dc big"><b class="u">10–15<small> мин</small></b><span>на каждую тему: главное, что важно знать каждой женщине</span></div>
-  <div class="dc"><img src="ic/stethoscope.png" alt=""><b>Только профильные специалисты</b><span>Гинеколог-эндокринолог, эндокринолог, кардиолог, гематолог, дерматолог-косметолог, репродуктолог и другие</span></div>
+  <div class="dc big"><b class="u">10–15<small>&nbsp;мин</small></b><span>на каждую тему: главное, что важно знать каждой женщине</span></div>
+  <div class="dc"><img src="ic/stethoscope.png" alt=""><b>И приглашённые специалисты</b><span>Кардиолог, гематолог, репродуктолог, дерматолог-косметолог — имена объявим ближе к шоу</span></div>
   <div class="dc"><img src="ic/microphone_3d.png" alt=""><b>Ответы на ваши вопросы</b><span>Спросите врача о своей ситуации прямо в эфире — можно анонимно</span></div>
  </div>
- <p class="dnote">Имена врачей объявим ближе к шоу — зарегистрированные узнают первыми.</p>
 </div></section>
 
 <section class="sec noms" id="noms"><div class="w">
@@ -270,19 +291,19 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script>
 {
 const N=[
+ {n:'Бум года',dr:'эндокринолог',t:'Оземпик и аналоги',ic:'rocket_3d.png',c:'c-v',d:'Препараты для снижения веса — главный хит года. Что важно знать женщинам: эффект, планирование беременности и мода на «микродозинг».'},
+ {n:'Соблазн года',dr:'дерматолог-косметолог',t:'Уколы красоты',ic:'sparkles_3d.png',c:'c-p',d:'Полинуклеотиды, экзосомы, биостимуляторы. Что из «регенерации» доказано, что маркетинг и почему уколы на дому — плохая идея.'},
+ {n:'Новая норма года',dr:'гематолог',t:'Ферритин: 30 вместо 15',ic:'drop_of_blood_3d.png',c:'c-l',d:'Американское общество гематологов подняло порог дефицита железа. Почему уставшие женщины с «нормальными» анализами могут быть в дефиците.'},
+ {n:'Пауза года',dr:'репродуктолог',t:'Заморозка яйцеклеток',ic:'snowflake_3d.png',c:'c-i',d:'Всё больше женщин откладывают материнство «на потом». Что на самом деле даёт заморозка яйцеклеток и о чём важно знать заранее.'},
  {n:'Реабилитация года',dr:'гинеколог-эндокринолог',t:'Гормональная терапия в&nbsp;менопаузе',ic:'sunrise_3d.png',c:'c-p',d:'Её годами боялись. В 2026-м FDA сняло с препаратов «чёрные» предупреждения, а ACOG выпустила новое руководство по менопаузе. Что это значит для нас.'},
  {n:'Ребрендинг года',dr:'эндокринолог',t:'СПКЯ теперь PMOS',ic:'label_3d.png',c:'c-w',d:'Синдром поликистозных яичников получил новое имя. Почему это не про кисты, а про обмен веществ — и что меняется для каждой восьмой женщины.'},
  {n:'Признание года',dr:'гинеколог',t:'Вакцина от ВПЧ',ic:'syringe_3d.png',c:'c-b',d:'Вакцинацию от ВПЧ поручено включить в национальный календарь, а тест на ВПЧ уже входит в бесплатную диспансеризацию. Кому и когда это важно.'},
- {n:'Новая норма года',dr:'гематолог',t:'Ферритин: 30 вместо 15',ic:'drop_of_blood_3d.png',c:'c-l',d:'Американское общество гематологов подняло порог дефицита железа. Почему уставшие женщины с «нормальными» анализами могут быть в дефиците.'},
- {n:'Главная роль года',dr:'кардиолог',t:'Сердце',ic:'red_heart_3d.png',c:'c-i',d:'Главная угроза женскому здоровью — не то, чего мы боимся больше всего. Почему кардиологи призывают смотреть на сердце женщины по-новому.'},
- {n:'Бум года',dr:'эндокринолог',t:'Оземпик и аналоги',ic:'rocket_3d.png',c:'c-v',d:'Препараты для снижения веса — главный хит года. Что важно знать женщинам: эффект, планирование беременности и мода на «микродозинг».'},
- {n:'Соблазн года',dr:'дерматолог-косметолог',t:'Уколы красоты',ic:'sparkles_3d.png',c:'c-p',d:'Полинуклеотиды, экзосомы, биостимуляторы. Что из «регенерации» доказано, что маркетинг и почему уколы на дому — плохая идея.'},
- {n:'Пауза года',dr:'репродуктолог',t:'Заморозка яйцеклеток',ic:'snowflake_3d.png',c:'c-i',d:'Всё больше женщин откладывают материнство «на потом». Что на самом деле даёт заморозка яйцеклеток и о чём важно знать заранее.'}
+ {n:'Главная роль года',dr:'кардиолог',t:'Сердце',ic:'red_heart_3d.png',c:'c-i',d:'Главная угроза женскому здоровью — не то, чего мы боимся больше всего. Почему кардиологи призывают смотреть на сердце женщины по-новому.'}
 ];
 const aw=x=>`<span class="aw">${x}</span>`;
 const g=document.getElementById('grid');
-g.innerHTML=N.map((x,i)=>`<article class="nom ${x.c}"><div class="top">${aw(x.n)}<img src="ic/${x.ic}" alt=""></div><h3>${x.t}</h3><p>${x.d}</p><div class="dr"><img src="${IC['stethoscope.png']}" alt=""><span>Разбирает <b>${x.dr}</b><br>10–15 минут</span></div></article>`).join('')+
-`<article class="nom anti"><img src="ic/prohibited_3d.png" alt=""><div class="l">${aw('Антипремия года')}<h3>Тренды, которые не работают</h3><p>Каждый врач шоу добавит сюда по одному тренду из своей сферы. Пептиды, «кортизоловое лицо», тестостерон «для энергии», домашние тесты на «гормональный дисбаланс» — кто попадёт в шорт-лист?</p></div><div class="stamp">НЕ<br>РАБОТАЕТ</div></article>`;
+g.innerHTML=N.map((x,i)=>`<article class="nom ${x.c}"><div class="top">${aw(x.n)}<img src="ic/${x.ic}" alt=""></div><h3>${x.t}</h3><p>${x.d}</p><div class="dr"><img src="${IC['stethoscope.png']}" alt=""><span>Разбирает <b>${x.dr}</b></span></div></article>`).join('')+
+`<article class="nom anti"><img src="ic/prohibited_3d.png" alt=""><div class="l"><h3 class="ah">Антипремия года</h3><p class="asub">Тренды, которые не работают</p><p>Каждый врач шоу добавит сюда по одному тренду из своей сферы. Пептиды, «кортизоловое лицо», тестостерон «для энергии», домашние тесты на «гормональный дисбаланс» — кто попадёт в шорт-лист?</p></div><div class="stamp">НЕ<br>РАБОТАЕТ</div></article>`;
 const tp=document.getElementById('tape');const s=N.map(x=>`<span>${x.n}</span>`).join('')+'<span>Антипремия года</span>';tp.innerHTML=s+s;
 const cf=document.getElementById('conf');const cols=['#3D6AE8','#D4FF3A','#FDB8F6','#F2B93B','#A9D8FF'];let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
 cf.innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${(r()*96).toFixed(1)}%;top:${(r()*92).toFixed(1)}%;background:${cols[i%5]};transform:rotate(${Math.round(r()*180)}deg);animation-delay:${(r()*3).toFixed(2)}s"></i>`).join('');
