@@ -189,6 +189,19 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .anti{background:linear-gradient(120deg,#FFF0F0,#fff 60%)}
 @media(max-width:1100px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.team{grid-template-columns:1fr}}
+
+.crit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.cr{background:var(--bg);border:1.5px solid var(--line);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.cr img{width:60px;height:60px}
+.cr b{font-size:19px;line-height:1.25}
+.cr span{color:var(--mut);font-size:15px}
+.proof{margin-top:22px;background:var(--blue);color:#fff;border-radius:28px;padding:24px 28px}
+.pl{font-weight:700;font-size:16px;color:#DCE5FF}
+.pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px}
+.pr b{display:block;font:800 clamp(26px,2.6vw,36px)/1.05 Unbounded;color:var(--lime);letter-spacing:-.02em}
+.pr span{display:block;font-size:15px;line-height:1.35;margin-top:6px;color:#E6E8F2}
+@media(max-width:1100px){.crit,.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.crit{grid-template-columns:1fr}}
 </style></head><body>
 
 <header class="bar"><div class="w">
@@ -238,18 +251,27 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="sec docs" id="docs"><div class="w">
  <div class="dhead">
-  <div><span class="kick">Кто ведёт</span><h2 class="u">Врачи, которым доверяют участницы клуба</h2></div>
-  <p class="sub">Практикующие врачи, которые уже выступали в Биохакинг-клубе. Каждый говорит только о своей специальности и только на языке доказательной медицины — без запугивания и «чудо-средств».</p>
+  <div><span class="kick">Кто ведёт</span><h2 class="u">Каждую тему разбирает врач, которому можно доверять</h2></div>
+  <p class="sub">Мы приглашаем сильнейших специалистов по каждой теме: практикующих врачей, которые знают и мировую науку, и то, с чем женщины приходят на приём.</p>
  </div>
- <div class="team">
-  <article class="doc"><img src="ph/sokolova.jpg" alt="Евгения Соколова"><div class="dt"><b>Евгения Соколова</b><span class="sp">эндокринолог</span><ul><li>Главный врач «Клиники Фомина»: 100+ врачей, 35&nbsp;000 пациентов в год</li><li>Международный эксперт Европейской ассоциации по изучению диабета (EASD)</li><li>Руководит магистратурой Public Health Sciences в ИТМО</li></ul></div></article>
-  <article class="doc"><img src="ph/metalnikova.jpg" alt="Валерия Метальникова"><div class="dt"><b>Валерия Метальникова</b><span class="sp">гинеколог</span><ul><li>Клиника доказательной медицины «Наше время»</li><li>Опыт в экстренной гинекологии Первой градской и роддоме ГКБ №&nbsp;52</li><li>5 лет ведёт блог о женском здоровье «Врач маминой подруги»</li></ul></div></article>
-  <article class="doc"><img src="ph/shilo.jpg" alt="Полина Шило"><div class="dt"><b>Полина Шило</b><span class="sp">онколог</span><ul><li>Победитель рейтинга Forbes «30 до 30», ASCO Merit Award</li><li>Исполнительный директор Высшей школы онкологии</li><li>Автор «Нестрашной книги о раке»</li></ul></div></article>
-  <article class="doc"><img src="ph/prytkova.jpg" alt="Ангелина Прыткова"><div class="dt"><b>Ангелина Прыткова</b><span class="sp">сексолог, специалист по тазовому дну</span><ul><li>Клиника «Наше время», 6 лет практики</li><li>Член Ассоциации специалистов по хронической тазовой боли</li><li>Пишет книгу о тазовом дне для «Эксмо»</li></ul></div></article>
+ <div class="crit">
+  <div class="cr"><img src="ic/stethoscope.png" alt=""><b>Практикующие врачи</b><span>Каждый день работают с пациентками по своей специальности</span></div>
+  <div class="cr"><img src="ic/hospital_3d.png" alt=""><b>Ведущие клиники и научные центры</b><span>Руководят отделениями, клиниками и образовательными программами для врачей</span></div>
+  <div class="cr"><img src="ic/microscope.png" alt=""><b>Мировые рекомендации и исследования</b><span>Говорят на языке данных: что доказано, а что пока нет</span></div>
+  <div class="cr"><img src="ic/books_3d.png" alt=""><b>Объясняют сложное просто</b><span>Авторы книг, лекций и блогов о здоровье — без запугивания и стыда</span></div>
+ </div>
+ <div class="proof">
+  <p class="pl">Такой уровень у врачей, которые уже выступали в Биохакинг-клубе:</p>
+  <div class="pr">
+   <div><b>Forbes</b><span>победитель рейтинга «30 до 30»</span></div>
+   <div><b>35&nbsp;000</b><span>пациентов в год в клинике, которой руководит спикер</span></div>
+   <div><b>EASD</b><span>международный эксперт по диабету</span></div>
+   <div><b>ASCO</b><span>награда Американского общества клинической онкологии</span></div>
+  </div>
  </div>
  <div class="dgrid">
   <div class="dc big"><b class="u">10–15<small>&nbsp;мин</small></b><span>на каждую тему: главное, что важно знать каждой женщине</span></div>
-  <div class="dc"><img src="ic/stethoscope.png" alt=""><b>И приглашённые специалисты</b><span>Кардиолог, гематолог, репродуктолог, дерматолог-косметолог — имена объявим ближе к шоу</span></div>
+  <div class="dc"><img src="ic/glowing_star_3d.png" alt=""><b>Имена — скоро</b><span>Представим врачей шоу ближе к 17 декабря. Зарегистрированные узнают первыми</span></div>
   <div class="dc"><img src="ic/microphone_3d.png" alt=""><b>Ответы на ваши вопросы</b><span>Спросите врача о своей ситуации прямо в эфире — можно анонимно</span></div>
  </div>
 </div></section>
