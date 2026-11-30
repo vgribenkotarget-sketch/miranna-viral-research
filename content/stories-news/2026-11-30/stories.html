@@ -1,0 +1,59 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Рубрика «Новости» в сторис, 30.11.2026. Единый шаблон рубрики: светлый фон, синяя плашка «Новости», крупное фото/иллюстрация,
+   заголовок + одна строка. Низ кадра свободен под стикер-ссылку. */
+:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A;--pink:#FDB8F6;--mut:#55586A}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#888}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;
+ background:radial-gradient(60% 35% at 100% 0%,#E3EAFF 0%,transparent 70%),radial-gradient(60% 40% at 0% 100%,#FDE6F8 0%,transparent 70%),#F7F7FB}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.top{position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--blue);color:#fff;border-radius:999px;padding:12px 26px;font:800 28px 'Golos Text'}
+.pill i{width:14px;height:14px;border-radius:50%;background:var(--lime);display:block}
+.date{font:700 28px 'Golos Text';color:var(--mut)}
+.wrap{position:absolute;left:80px;right:80px}
+.photo{position:absolute;left:80px;right:80px;border-radius:40px;overflow:hidden;box-shadow:0 26px 60px rgba(30,30,80,.18)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.h{font-family:Unbounded;font-weight:800;letter-spacing:-.025em;line-height:1.08}
+.l{font:500 40px/1.38 'Golos Text';color:#33364A;margin-top:26px}
+.l b{color:var(--ink)}
+.src{font:600 26px 'Golos Text';color:var(--mut);margin-top:22px}
+</style></head><body>
+
+<!-- 1. анонс рубрики -->
+<div class="s" id="s1">
+ <div class="top"><div class="pill"><i></i>Новая рубрика</div><img src="logo.png" style="width:64px;border-radius:16px"></div>
+ <img src="ic/newspaper_3d.png" style="position:absolute;right:70px;top:300px;width:330px;transform:rotate(10deg)">
+ <div class="wrap" style="top:640px">
+  <div class="u" style="font-size:124px;line-height:1">Новости</div>
+  <div class="l" style="font-size:46px;margin-top:36px">Каждый день — актуальные и значимые новости о&nbsp;женском здоровье со&nbsp;всего мира</div>
+ </div>
+ <div class="wrap" style="top:1300px;display:flex;align-items:center;gap:24px">
+  <div class="u" style="font-size:56px;color:var(--blue)">Первая новость</div>
+  <div style="width:110px;height:110px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 58px 'Golos Text'">→</div>
+ </div>
+</div>
+
+<!-- 2. Кейт Миддлтон -->
+<div class="s" id="s2">
+ <div class="top"><div class="pill"><i></i>Новости</div><span class="date">30 ноября</span></div>
+ <div class="photo" style="top:250px;height:760px"><img src="kate1.jpg" style="object-position:50% 25%"></div>
+ <div class="wrap" style="top:1070px">
+  <div class="h" style="font-size:64px">Кейт Миддлтон впервые подробно рассказала о&nbsp;раке</div>
+  <div class="l">В документальном фильме BBC «Heal» принцесса Уэльская вспоминает лечение: <b>«Это было очень тёмное время»</b></div>
+ </div>
+</div>
+
+<!-- 3. Кальций -->
+<div class="s" id="s3">
+ <div class="top"><div class="pill"><i></i>Новости</div><span class="date">30 ноября</span></div>
+ <div class="photo" style="top:250px;height:700px;background:radial-gradient(60% 60% at 50% 45%,#FFFFFF 0%,#DCE5FF 100%)">
+  <img src="ic/glass_of_milk_3d.png" style="position:absolute;left:150px;top:150px;width:400px;height:auto;object-fit:contain">
+  <img src="ic/cheese_wedge_3d.png" style="position:absolute;right:120px;top:330px;width:300px;height:auto;object-fit:contain;transform:rotate(-8deg)">
+  <img src="ic/leafy_green_3d.png" style="position:absolute;right:250px;top:90px;width:200px;height:auto;object-fit:contain;transform:rotate(14deg)">
+ </div>
+ <div class="wrap" style="top:1010px">
+  <div class="h" style="font-size:64px">Больше кальция в&nbsp;еде — реже симптомы депрессии у&nbsp;женщин</div>
+  <div class="l">Японские учёные изучили питание 10&nbsp;316 человек: у&nbsp;женщин с&nbsp;самым высоким кальцием в&nbsp;рационе шансы на&nbsp;симптомы депрессии <b>на&nbsp;28% ниже</b></div>
+ </div>
+</div>
+</body></html>
