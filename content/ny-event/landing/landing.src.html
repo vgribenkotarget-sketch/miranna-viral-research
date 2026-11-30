@@ -65,7 +65,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .tape{background:var(--ink);color:#fff;overflow:hidden;transform:rotate(-1.2deg);margin:-14px -2% 0;position:relative;z-index:3}
 .tape .t{display:flex;gap:36px;white-space:nowrap;padding:16px 0;font:800 20px Unbounded;animation:run 40s linear infinite;width:max-content}
 .tape .t span{display:inline-flex;align-items:center;gap:36px}
-.tape .t span::after{content:'✦';color:var(--lime)}
+.tape .t span::after{content:'❄';color:var(--lime)}
 @keyframes run{to{transform:translateX(-50%)}}
 /* формат */
 .sec{padding-block:88px}
@@ -83,9 +83,13 @@ h2{font-size:clamp(30px,3.8vw,50px);margin-top:16px;max-width:18em}
 .nom{position:relative;border-radius:30px;padding:26px 26px 0;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s;box-shadow:0 1px 0 rgba(20,21,28,.04)}
 .nom:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 26px 50px rgba(40,40,90,.16)}
 .nom .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.nom::after{content:'';position:absolute;right:22px;top:-8px;width:14px;height:44px;background:linear-gradient(180deg,#E5484D,#C42F35);border-radius:0 0 4px 4px;opacity:.0}
 .nom .no{font:800 14px 'Golos Text';letter-spacing:.06em;text-transform:uppercase;opacity:.7}
-.nom img{width:78px;height:78px;margin:-6px -6px 0 0}
-.nom h3{font:800 clamp(22px,1.9vw,26px)/1.08 Unbounded;letter-spacing:-.025em;margin-top:10px}
+.nom .top>img{width:58px;height:58px;margin:-4px -6px 0 0;flex:none}
+.aw{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:rgba(255,255,255,.8);color:var(--ink);border-radius:999px;padding:5px 11px;font-weight:800;font-size:13px;white-space:nowrap}
+.aw img{width:22px!important;height:22px!important;margin:0!important}
+.nom .no{margin:18px 0 22px;font-size:12px}
+.nom h3{hyphens:auto;overflow-wrap:break-word;font:800 clamp(19px,1.55vw,23px)/1.1 Unbounded;letter-spacing:-.025em;margin-top:10px}
 .nom .tp{display:inline-block;align-self:flex-start;margin-top:14px;background:rgba(255,255,255,.75);border-radius:10px;padding:5px 11px;font-weight:800;font-size:15px}
 .nom p{font-size:16px;line-height:1.5;margin-top:14px;flex:1}
 .nom .who{display:flex;align-items:center;gap:12px;margin:22px -26px 0;padding:16px 26px;border-top:2px dashed rgba(20,21,28,.18)}
@@ -103,7 +107,7 @@ h2{font-size:clamp(30px,3.8vw,50px);margin-top:16px;max-width:18em}
 .anti h3{color:var(--red);font-size:clamp(28px,3.2vw,42px)}
 .anti .tp{background:#FDE8E8}
 .anti img{width:120px;height:120px;margin:0}
-.anti .who{margin:20px 0 0;padding:16px 0 0;border-color:rgba(229,72,77,.35)}
+.anti .aw{background:#FDE8E8}
 .anti .stamp{flex:none;border:4px solid var(--red);color:var(--red);border-radius:16px;padding:10px 18px;font:800 18px/1.15 Unbounded;transform:rotate(-8deg);text-align:center}
 /* регистрация */
 .reg{background:var(--blue);color:#fff;position:relative;overflow:hidden}
@@ -137,6 +141,21 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:980px){.hero .w,.reg .w{grid-template-columns:1fr}.stage{max-width:440px}.fmt{grid-template-columns:1fr}}
 @media(max-width:640px){.bar .d,.logo span{display:none}.bar .btn{padding:0 16px;font-size:14px}.grid{grid-template-columns:1fr}.anti{flex-direction:column;align-items:flex-start;gap:16px;padding:26px}.anti .stamp{align-self:flex-end}.sec{padding-block:64px}form{padding:24px}.cd div{min-width:72px}.cd b{font-size:24px}.hero{padding-block:36px 56px}}
 @media(prefers-reduced-motion:reduce){.tape .t,.conf i{animation:none}.nom:hover{transform:none}html{scroll-behavior:auto}}
+
+.hero{padding-top:84px}
+.garland{position:absolute;left:0;top:0;width:100%;height:70px;z-index:2;pointer-events:none}
+.bulb{animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{0%{opacity:.45}100%{opacity:1}}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(150,170,255,.6);animation:snow var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes snow{0%{transform:translate(0,-20px)}100%{transform:translate(var(--x),110vh)}}
+.hero .w,.reg .w{position:relative;z-index:2}
+.reg .snow i{background:rgba(255,255,255,.85);box-shadow:none}
+.gift{background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.5);border-radius:18px;padding:14px 16px;align-items:flex-start!important;font-weight:500!important;font-size:16px!important;line-height:1.4}
+.gift img{width:52px!important;height:52px!important}
+.gift b{display:block;font-size:19px;color:var(--lime)}
+.noms{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.9) 0 2px,transparent 3px) 0 0/90px 90px,radial-gradient(circle at 70% 70%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px) 0 0/130px 130px,linear-gradient(180deg,var(--bg) 0%,#E9EEFF 100%)}
+@media(prefers-reduced-motion:reduce){.snow i,.bulb{animation:none}}
 </style></head><body>
 
 <header class="bar"><div class="w">
@@ -146,9 +165,9 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="w">
+<section class="hero"><svg class="garland" id="gar" aria-hidden="true"></svg><div class="snow" aria-hidden="true"></div><div class="w">
  <div>
-  <span class="chip"><b>Новогоднее шоу</b>17 декабря, 18:30 МСК</span>
+  <span class="chip"><b>❄ Новогоднее шоу</b>17 декабря, 18:30 МСК</span>
   <h1 class="u">Главные события 2026&nbsp;года в&nbsp;женском здоровье</h1>
   <p class="h1s">и что они значат для вас</p>
   <p class="lead">Новогодняя премия Биохакинг-клуба Miranna. Награды получают не люди, а события года: врачи вручают номинации и объясняют, что изменилось и что это значит для каждой из нас.</p>
@@ -164,8 +183,10 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="env e3"><small>Новогодняя премия · 2026</small><strong>Событие года в&nbsp;женском здоровье</strong></div>
   <img class="trophy" src="ic/trophy_3d.png" alt="">
   <img class="pop" src="ic/party_popper_3d.png" alt="" style="right:2%;bottom:6%;transform:rotate(-12deg)">
+  <img class="pop" src="ic/christmas_tree_3d.png" alt="" style="left:-4%;top:8%;width:30%;z-index:0">
   <img class="pop" src="ic/wrapped_gift_3d.png" alt="" style="left:2%;bottom:2%;width:22%">
-  <img class="pop" src="ic/sparkles_3d.png" alt="" style="right:6%;top:2%;width:14%">
+  <img class="pop" src="ic/bell_3d.png" alt="" style="right:4%;top:24%;width:13%;transform:rotate(14deg)">
+  <img class="pop" src="ic/glowing_star_3d.png" alt="" style="right:10%;top:0;width:14%">
  </div>
 </div></section>
 
@@ -185,30 +206,31 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="sec noms" id="noms"><div class="w">
  <span class="kick">Номинации 2026</span>
  <h2 class="u">Кто получит премию года</h2>
- <p class="sub">Врачей, которые вручат каждую номинацию, объявим ближе к шоу.</p>
+ <p class="sub">Каждую номинацию вручит профильный врач — имена объявим ближе к шоу.</p>
  <div class="grid" id="grid"></div>
 </div></section>
 
-<section class="sec reg" id="reg"><div class="w">
+<section class="sec reg" id="reg"><div class="snow" aria-hidden="true"></div><div class="w">
  <div>
   <h2 class="u">Займите место в зале</h2>
   <p class="sub">Участие бесплатное. Ссылку на эфир пришлём на почту накануне шоу.</p>
   <div class="facts">
    <div><img src="ic/calendar_3d.png" alt="">17 декабря, 18:30 по Москве</div>
    <div><img src="ic/microphone_3d.png" alt="">Онлайн, вопросы врачам в эфире</div>
-   <div><img src="ic/wrapped_gift_3d.png" alt="">Бесплатно</div>
+   <div><img src="ic/christmas_tree_3d.png" alt="">Бесплатно</div>
+   <div class="gift"><img src="ic/wrapped_gift_3d.png" alt=""><span><b>Подарок под ёлку</b>Всем зарегистрированным пришлём на почту промокод −50% на любую лекцию клуба</span></div>
   </div>
  </div>
  <form id="f" novalidate>
   <div class="fields">
    <h3>Регистрация на шоу</h3>
-   <p class="fs">Займёт меньше минуты</p>
+   <p class="fs">Займёт меньше минуты. Промокод −50% придёт на почту</p>
    <div id="g-name"><label for="name">Как вас зовут</label><input type="text" id="name" name="name" autocomplete="given-name" required><div class="err">Напишите, пожалуйста, имя</div></div>
    <div id="g-email"><label for="email">Электронная почта</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" required><div class="err">Проверьте адрес почты</div></div>
    <div id="g-ok"><label class="ck"><input type="checkbox" id="agree" required><span>Согласна на обработку персональных данных и получение письма со ссылкой на эфир</span></label><div class="err">Нужно ваше согласие</div></div>
    <button class="btn p" type="submit">Зарегистрироваться бесплатно</button>
   </div>
-  <div class="ok" role="status"><img src="ic/party_popper_3d.png" alt=""><h3>Вы в списке гостей!</h3><p>Ссылку на эфир пришлём на почту накануне 17 декабря.</p></div>
+  <div class="ok" role="status"><img src="ic/party_popper_3d.png" alt=""><h3>Вы в списке гостей!</h3><p>Ссылку на эфир и промокод −50% на любую лекцию клуба пришлём на почту.</p></div>
  </form>
 </div></section>
 </main>
@@ -218,22 +240,30 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script>
 {
 const N=[
- {n:'Реабилитация года',t:'Гормональная терапия в менопаузе',ic:'sunrise_3d.png',c:'c-p',d:'Её годами боялись. В 2026-м FDA сняло с препаратов «чёрные» предупреждения, а ACOG выпустила новое руководство по менопаузе. Что это значит для нас.'},
+ {n:'Реабилитация года',t:'Гормональная терапия в&nbsp;менопаузе',ic:'sunrise_3d.png',c:'c-p',d:'Её годами боялись. В 2026-м FDA сняло с препаратов «чёрные» предупреждения, а ACOG выпустила новое руководство по менопаузе. Что это значит для нас.'},
  {n:'Ребрендинг года',t:'СПКЯ теперь PMOS',ic:'label_3d.png',c:'c-w',d:'Синдром поликистозных яичников получил новое имя. Почему это не про кисты, а про обмен веществ — и что меняется для каждой восьмой женщины.'},
  {n:'Признание года',t:'Вакцина от ВПЧ',ic:'syringe_3d.png',c:'c-b',d:'Вакцинацию от ВПЧ поручено включить в национальный календарь, а тест на ВПЧ уже входит в бесплатную диспансеризацию. Кому и когда это важно.'},
  {n:'Новая норма года',t:'Ферритин: 30 вместо 15',ic:'drop_of_blood_3d.png',c:'c-l',d:'Американское общество гематологов подняло порог дефицита железа. Почему уставшие женщины с «нормальными» анализами могут быть в дефиците.'},
  {n:'Главная роль года',t:'Сердце',ic:'red_heart_3d.png',c:'c-i',d:'Главная угроза женскому здоровью — не то, чего мы боимся больше всего. Почему кардиологи призывают смотреть на сердце женщины по-новому.'},
  {n:'Бум года',t:'Оземпик и аналоги',ic:'rocket_3d.png',c:'c-v',d:'Препараты для снижения веса — главный хит года. Что важно знать женщинам: эффект, планирование беременности и мода на «микродозинг».'},
- {n:'Соблазн года',t:'Инъекционная косметология',ic:'sparkles_3d.png',c:'c-p',d:'Полинуклеотиды, экзосомы, биостимуляторы. Что из «регенерации» доказано, что маркетинг и почему уколы на дому — плохая идея.'},
+ {n:'Соблазн года',t:'Уколы красоты',ic:'sparkles_3d.png',c:'c-p',d:'Полинуклеотиды, экзосомы, биостимуляторы. Что из «регенерации» доказано, что маркетинг и почему уколы на дому — плохая идея.'},
  {n:'Пауза года',t:'Заморозка яйцеклеток',ic:'snowflake_3d.png',c:'c-i',d:'Всё больше женщин откладывают материнство «на потом». Что на самом деле даёт заморозка яйцеклеток и о чём важно знать заранее.'}
 ];
-const who='<div class="who"><i>?</i><span><b>Вручает врач</b>имя объявим скоро</span></div>';
+const aw=x=>`<span class="aw">${x}</span>`;
 const g=document.getElementById('grid');
-g.innerHTML=N.map((x,i)=>`<article class="nom ${x.c}"><div class="top"><span class="no">Номинация ${String(i+1).padStart(2,'0')}</span><img src="ic/${x.ic}" alt=""></div><h3>${x.n}</h3><span class="tp">${x.t}</span><p>${x.d}</p>${who}</article>`).join('')+
-`<article class="nom anti"><img src="ic/prohibited_3d.png" alt=""><div class="l"><span class="no">Номинация 09 · особая</span><h3>Антипремия года</h3><span class="tp">Тренды, которые не работают</span><p>Каждый врач шоу добавит сюда по одному тренду из своей сферы. Пептиды, «кортизоловое лицо», тестостерон «для энергии», домашние тесты на «гормональный дисбаланс» — кто попадёт в шорт-лист?</p><div class="who"><i style="background:var(--red)">?</i><span><b>Вручают все врачи шоу</b>по одному тренду от каждого</span></div></div><div class="stamp">НЕ<br>РАБОТАЕТ</div></article>`;
+g.innerHTML=N.map((x,i)=>`<article class="nom ${x.c}"><div class="top">${aw(x.n)}<img src="ic/${x.ic}" alt=""></div><h3>${x.t}</h3><p>${x.d}</p><span class="no">Номинация ${String(i+1).padStart(2,'0')}</span></article>`).join('')+
+`<article class="nom anti"><img src="ic/prohibited_3d.png" alt=""><div class="l">${aw('Антипремия года')}<h3>Тренды, которые не работают</h3><p>Каждый врач шоу добавит сюда по одному тренду из своей сферы. Пептиды, «кортизоловое лицо», тестостерон «для энергии», домашние тесты на «гормональный дисбаланс» — кто попадёт в шорт-лист?</p></div><div class="stamp">НЕ<br>РАБОТАЕТ</div></article>`;
 const tp=document.getElementById('tape');const s=N.map(x=>`<span>${x.n}</span>`).join('')+'<span>Антипремия года</span>';tp.innerHTML=s+s;
 const cf=document.getElementById('conf');const cols=['#3D6AE8','#D4FF3A','#FDB8F6','#F2B93B','#A9D8FF'];let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
 cf.innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${(r()*96).toFixed(1)}%;top:${(r()*92).toFixed(1)}%;background:${cols[i%5]};transform:rotate(${Math.round(r()*180)}deg);animation-delay:${(r()*3).toFixed(2)}s"></i>`).join('');
+
+const gar=document.getElementById('gar');
+const drawG=()=>{const W=gar.clientWidth;const n=Math.max(8,Math.round(W/70));const cs=['#E5484D','#F2B93B','#3D6AE8','#D4FF3A','#FDB8F6'];
+ let d=`M0 10`;let b='';for(let i=0;i<n;i++){const x0=i*W/n,x1=(i+1)*W/n,xm=(x0+x1)/2;d+=` Q${xm} 46 ${x1} 10`;
+ const bx=xm,by=28;b+=`<line x1="${bx}" y1="${by}" x2="${bx}" y2="${by+8}" stroke="#14151C" stroke-width="2"/><ellipse class="bulb" style="animation-delay:${(i%5)*.35}s" cx="${bx}" cy="${by+18}" rx="7" ry="11" fill="${cs[i%5]}"/><rect x="${bx-4}" y="${by+4}" width="8" height="6" rx="1.5" fill="#5A5D6E"/>`}
+ gar.innerHTML=`<path d="${d}" fill="none" stroke="#14151C" stroke-width="2"/>${b}`};
+const gro=new ResizeObserver(drawG);gro.observe(gar);
+document.querySelectorAll('.snow').forEach(sn=>{let h='';for(let i=0;i<40;i++){h+=`<i style="left:${(r()*100).toFixed(1)}%;--s:${(3+r()*5).toFixed(1)}px;--d:${(9+r()*10).toFixed(1)}s;--dl:-${(r()*18).toFixed(1)}s;--x:${(r()*60-30).toFixed(0)}px"></i>`}sn.innerHTML=h});
 const T=Date.UTC(2026,11,17,15,30);const pad=v=>String(v).padStart(2,'0');
 const tick=()=>{let ms=T-Date.now();if(ms<=0){document.getElementById('cdl').textContent='Шоу уже идёт или прошло';ms=0}
  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;
