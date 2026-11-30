@@ -1,86 +1,70 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="../rubric-fonts/oswald.css">
-<style>
-/* Рубрика «Новости дня» — отдельный узнаваемый стиль, не похожий на обычные сторис Miranna:
-   газетная бумага с растром, шапка с датой и номером выпуска, узкий Oswald заглавными, красный редакционный акцент,
-   фото в чёрной рамке со сдвинутой тенью (как вырезка). Низ кадра — место под стикер-ссылку. */
-:root{--paper:#F3EEE3;--ink:#16140F;--red:#E0262D;--mut:#5E584C}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Рубрика «Новости дня» — свой узнаваемый шаблон при фирменных шрифтах (Unbounded + Golos Text):
+   синий фон Miranna с тонкой сеткой, картинка в арке с белой рамкой, заголовок на белом листе снизу.
+   «Новости дня» — маленькая подпись, главный акцент — заголовок. Низ листа — место под стикер-ссылку. */
+:root{--ink:#14151C;--blue:#3D6AE8;--blue2:#2C52C9;--lime:#D4FF3A;--pink:#FDB8F6;--mut:#55586A}
 *{margin:0;padding:0;box-sizing:border-box}body{background:#888}
 .s{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;
- background:radial-gradient(circle,rgba(22,20,15,.07) 1.2px,transparent 1.6px) 0 0/9px 9px,var(--paper)}
-.mast{position:absolute;left:70px;right:70px;top:130px}
-.mast .rule{height:10px;border-top:4px solid var(--ink);border-bottom:1.5px solid var(--ink)}
-.mast .row{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 0 10px}
-.mast .t{font:700 104px/0.9 Oswald;text-transform:uppercase;letter-spacing:-.01em}
-.mast .t span{color:var(--red)}
-.mast .meta{text-align:right;font:500 26px/1.35 Oswald;text-transform:uppercase;letter-spacing:.04em}
-.mast .sub{display:flex;justify-content:space-between;font:600 22px 'Golos Text';letter-spacing:.06em;text-transform:uppercase;padding:10px 0;border-top:1.5px solid var(--ink);border-bottom:4px solid var(--ink)}
-.wrap{position:absolute;left:70px;right:70px}
-.cat{display:inline-block;background:var(--red);color:#fff;font:700 30px Oswald;text-transform:uppercase;letter-spacing:.06em;padding:6px 18px}
-.clip{position:absolute;left:70px;right:84px;border:6px solid var(--ink);background:#fff;box-shadow:14px 14px 0 var(--ink);overflow:hidden}
-.clip>img.ph{width:100%;height:100%;object-fit:cover;display:block}
-.clip>img{height:auto}
-.hl{font:700 82px/0.98 Oswald;text-transform:uppercase;letter-spacing:-.005em}
-.hl em{font-style:normal;color:var(--red)}
-.lede{font:500 38px/1.38 'Golos Text';margin-top:24px;color:#2B2720}
-.lede b{font-weight:800}
-.next{display:inline-flex;align-items:center;gap:14px;margin-top:34px;font:700 40px Oswald;text-transform:uppercase;letter-spacing:.03em;border-bottom:5px solid var(--red);padding-bottom:4px}
-.cut{position:absolute;background:#fff;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:12px 12px 14px}
-.cut .im{height:200px;overflow:hidden;display:flex;background:#EDE6D6}
-.cut b{display:block;font:700 30px Oswald;text-transform:uppercase;margin-top:10px}
+ background:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px) 0 0/90px 90px,linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px) 0 0/90px 90px,radial-gradient(60% 40% at 50% 25%,#5B83F0 0%,transparent 70%),var(--blue)}
+.top{position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;align-items:center;color:#fff;font:600 28px 'Golos Text'}
+.top .l{display:flex;align-items:center;gap:12px;opacity:.92}
+.top .l i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:block}
+.top .r{opacity:.8}
+.arch{position:absolute;left:50%;transform:translateX(-50%);border-radius:420px 420px 36px 36px;border:12px solid #fff;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(10,20,80,.35)}
+.arch>img.ph{width:100%;height:100%;object-fit:cover;display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:64px 64px 0 0;padding:60px 80px 0}
+.cat{display:inline-block;background:var(--lime);border-radius:999px;padding:8px 20px;font:700 26px 'Golos Text'}
+.hl{font-family:Unbounded;font-weight:800;letter-spacing:-.025em;font-size:60px;line-height:1.08;margin-top:22px}
+.hl em{font-style:normal;color:var(--blue)}
+.lede{font:500 36px/1.4 'Golos Text';margin-top:22px;color:#33364A}
+.lede b{font-weight:800;color:var(--ink)}
+.mini{position:absolute;border-radius:200px 200px 24px 24px;border:8px solid #fff;overflow:hidden;box-shadow:0 20px 44px rgba(10,20,80,.3);display:flex}
+.mini span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:4px 14px;font:700 22px 'Golos Text';white-space:nowrap}
 </style></head><body>
-
-<!-- 1. анонс -->
 <div class="s" id="s1">
- <div class="mast"><div class="rule"></div><div class="row"><div class="t">Новости <span>дня</span></div><div class="meta">30.11.2026<br>Выпуск №1</div></div><div class="sub"><span>Miranna</span><span>Здоровье · Well-being · Культура</span></div></div>
- <div class="cut" style="left:70px;top:520px;width:300px;transform:rotate(-5deg)"><div class="im"><img src="ic/glass_of_milk_3d.png" style="width:60%;height:auto;margin:auto"></div><b>Здоровье</b></div>
- <div class="cut" style="left:390px;top:490px;width:320px;transform:rotate(2deg);z-index:2"><div class="im"><img src="kate1.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%"></div><b>Well-being</b></div>
- <div class="cut" style="left:730px;top:530px;width:280px;transform:rotate(6deg)"><div class="im"><img src="ic/books_3d.png" style="width:60%;height:auto;margin:auto"></div><b>Культура</b></div>
- <div class="wrap" style="top:900px">
-  <div class="cat">Новая рубрика</div>
-  <div class="hl" style="font-size:96px;margin-top:22px">Друзья, у&nbsp;нас <em>новая рубрика</em></div>
-  <div class="lede" style="font-size:42px">Мы ежедневно мониторим новости из сферы женского здоровья, well-being и&nbsp;культуры и&nbsp;будем делиться с&nbsp;вами самыми значимыми из&nbsp;них</div>
-  <div class="next">Первая новость →</div>
+ <div class="top"><span class="l"><i></i>Новости дня</span><span class="r">30 ноября</span></div>
+ <div class="mini" style="left:90px;top:330px;width:280px;height:380px;transform:rotate(-6deg);background:#E7EEFF"><img src="ic/glass_of_milk_3d.png" style="width:65%;margin:auto;height:auto"><span>Здоровье</span></div>
+ <div class="mini" style="left:400px;top:270px;width:300px;height:430px;z-index:2"><img src="kate1.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%"><span>Well-being</span></div>
+ <div class="mini" style="left:720px;top:330px;width:280px;height:380px;transform:rotate(6deg);background:#FDE6F8"><img src="ic/books_3d.png" style="width:62%;margin:auto;height:auto"><span>Культура</span></div>
+ <div class="sheet" style="top:880px">
+  <span class="cat">Новая рубрика</span>
+  <div class="hl" style="font-size:74px">Друзья, у&nbsp;нас <em>новая рубрика</em></div>
+  <div class="lede" style="font-size:40px">Мы ежедневно мониторим новости из сферы женского здоровья, well-being и&nbsp;культуры и&nbsp;будем делиться с&nbsp;вами самыми значимыми из&nbsp;них</div>
+  <div class="hl" style="font-size:46px;color:var(--blue);margin-top:40px">Первая новость →</div>
  </div>
 </div>
-
-<!-- 2. Кейт -->
 <div class="s" id="s2">
- <div class="mast"><div class="rule"></div><div class="row"><div class="t">Новости <span>дня</span></div><div class="meta">30.11.2026<br>Выпуск №1</div></div><div class="sub"><span>Miranna</span><span>Новость 1 из 3</span></div></div>
- <div class="clip" style="top:500px;height:640px"><img class="ph" src="kate1.jpg" style="object-position:50% 25%"></div>
- <div class="wrap" style="top:1200px">
-  <div><span class="cat">Здоровье</span></div>
-  <div class="hl" style="margin-top:20px">«Я то приходила в&nbsp;сознание, то&nbsp;<em>теряла его</em>»</div>
+ <div class="top"><span class="l"><i></i>Новости дня</span><span class="r">30 ноября · 1/3</span></div>
+ <div class="arch" style="top:250px;width:780px;height:760px"><img class="ph" src="kate1.jpg" style="object-position:50% 22%"></div>
+ <div class="sheet" style="top:1060px">
+  <span class="cat">Здоровье</span>
+  <div class="hl">«Я то приходила в&nbsp;сознание, то&nbsp;<em>теряла его</em>»</div>
   <div class="lede">Кейт Миддлтон впервые подробно рассказала о&nbsp;раке — и&nbsp;о&nbsp;человеке, который <b>просто держал её за&nbsp;руку</b></div>
  </div>
 </div>
-
-<!-- 3. кальций -->
 <div class="s" id="s3">
- <div class="mast"><div class="rule"></div><div class="row"><div class="t">Новости <span>дня</span></div><div class="meta">30.11.2026<br>Выпуск №1</div></div><div class="sub"><span>Miranna</span><span>Новость 2 из 3</span></div></div>
- <div class="clip" style="top:500px;height:600px;background:#E7EEFF">
-  <img src="ic/glass_of_milk_3d.png" style="position:absolute;left:120px;top:120px;width:360px">
-  <img src="ic/cheese_wedge_3d.png" style="position:absolute;right:110px;top:270px;width:290px;transform:rotate(-8deg)">
-  <img src="ic/leafy_green_3d.png" style="position:absolute;right:240px;top:60px;width:190px;transform:rotate(14deg)">
+ <div class="top"><span class="l"><i></i>Новости дня</span><span class="r">30 ноября · 2/3</span></div>
+ <div class="arch" style="top:250px;width:780px;height:760px;background:radial-gradient(60% 60% at 50% 50%,#fff,#DCE5FF)">
+  <img src="ic/glass_of_milk_3d.png" style="position:absolute;left:110px;top:240px;width:330px">
+  <img src="ic/cheese_wedge_3d.png" style="position:absolute;right:80px;top:390px;width:270px;transform:rotate(-8deg)">
+  <img src="ic/leafy_green_3d.png" style="position:absolute;right:210px;top:150px;width:180px;transform:rotate(14deg)">
  </div>
- <div class="wrap" style="top:1160px">
-  <div><span class="cat">Исследование</span></div>
-  <div class="hl" style="margin-top:20px">Этот минерал связан с&nbsp;настроением — <em>но&nbsp;только у&nbsp;женщин</em></div>
+ <div class="sheet" style="top:1060px">
+  <span class="cat">Исследование</span>
+  <div class="hl">Этот минерал связан с&nbsp;настроением — <em>но&nbsp;только у&nbsp;женщин</em></div>
   <div class="lede">У&nbsp;женщин, которые получают с&nbsp;едой больше <b>кальция</b>, шансы на&nbsp;симптомы депрессии <b>на&nbsp;28% ниже</b>. У&nbsp;мужчин связи не&nbsp;нашли</div>
  </div>
 </div>
-
-<!-- 4. марши -->
 <div class="s" id="s4">
- <div class="mast"><div class="rule"></div><div class="row"><div class="t">Новости <span>дня</span></div><div class="meta">30.11.2026<br>Выпуск №1</div></div><div class="sub"><span>Miranna</span><span>Новость 3 из 3</span></div></div>
- <div class="clip" style="top:500px;height:600px;background:var(--red)">
-  <div style="position:absolute;left:60px;top:70px;font:700 150px/0.9 Oswald;color:#fff;text-transform:uppercase;letter-spacing:-.01em">Ни одной<br>меньше</div>
-  <img src="ic/key_3d.png" style="position:absolute;right:60px;bottom:50px;width:250px;transform:rotate(-20deg)">
-  <img src="ic/old_key_3d.png" style="position:absolute;right:250px;bottom:30px;width:190px;transform:rotate(25deg)">
+ <div class="top"><span class="l"><i></i>Новости дня</span><span class="r">30 ноября · 3/3</span></div>
+ <div class="arch" style="top:250px;width:780px;height:760px;background:radial-gradient(60% 60% at 50% 50%,#FFF3FB,#FDB8F6)">
+  <div style="position:absolute;left:0;right:0;top:210px;text-align:center;font:800 76px/1.02 Unbounded;letter-spacing:-.03em">Ни одной<br>меньше</div>
+  <img src="ic/key_3d.png" style="position:absolute;right:120px;bottom:70px;width:220px;transform:rotate(-20deg)">
+  <img src="ic/old_key_3d.png" style="position:absolute;left:150px;bottom:60px;width:180px;transform:rotate(25deg)">
  </div>
- <div class="wrap" style="top:1160px">
-  <div><span class="cat">Общество</span></div>
-  <div class="hl" style="margin-top:20px">Почему в&nbsp;Риме на&nbsp;марш вышли <em>с&nbsp;ключами</em></div>
+ <div class="sheet" style="top:1060px">
+  <span class="cat">Общество</span>
+  <div class="hl">Почему в&nbsp;Риме на&nbsp;марш вышли <em>с&nbsp;ключами</em></div>
   <div class="lede">Тысячи людей в&nbsp;Италии, Франции и&nbsp;Австрии вышли против насилия над женщинами. Ключи — знак того, что <b>чаще всего насилие происходит дома</b></div>
  </div>
 </div>
