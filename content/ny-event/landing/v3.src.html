@@ -209,14 +209,18 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .orn .ball{position:relative;border-radius:50%;margin-top:-2px;box-shadow:inset -8px -10px 18px rgba(20,21,60,.22)}
 .orn .ball::before{content:'';position:absolute;left:50%;top:-9px;width:14px;height:11px;transform:translateX(-50%);background:#C9CDE0;border-radius:3px}
 @keyframes swing{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}
+.statue{position:absolute;left:50%;bottom:0;height:104%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 26px 30px rgba(40,40,90,.25))}
+.statue img{height:100%;width:auto;display:block;transform:translateY(40px) scale(.94);opacity:0;transition:transform 1.1s cubic-bezier(.25,1.3,.4,1),opacity .6s}
+.statue.open img{transform:none;opacity:1}
+.statue::after{content:'';position:absolute;left:50%;bottom:-2%;width:150%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(40,40,90,.18),transparent);z-index:-1}
 .gift-box{position:absolute;left:4%;right:4%;bottom:6%;top:12%;cursor:pointer;border:0;background:none;padding:0;z-index:2}
 .gift-box:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:20px}
 .gift-box svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 26px 30px rgba(40,40,90,.22))}
 #lid{transform-box:view-box;transform-origin:32px 154px;transition:transform .9s cubic-bezier(.25,1.3,.4,1)}
 #prize{transition:transform 1s .2s cubic-bezier(.25,1.3,.4,1)}
-.gift-box.open #lid{transform:translate(-4px,-62px) rotate(-7deg)}
-.gift-box.open #prize{transform:translateY(-104px)}
-.gtag{position:absolute;right:-2%;top:58%;width:42%;background:#fff;border-radius:12px;padding:14px 14px 12px 26px;transform:rotate(8deg);box-shadow:0 14px 26px rgba(40,40,90,.16);z-index:4;clip-path:polygon(12% 0,100% 0,100% 100%,12% 100%,0 50%)}
+.gift-box.open #lid{transform:translate(-6px,-6px) rotate(-62deg)}
+.gift-box.open #prize{transform:translateY(-238px)}
+.gtag{position:absolute;right:-2%;top:56%;width:38%;background:#fff;border-radius:12px;padding:14px 14px 12px 26px;transform:rotate(8deg);box-shadow:0 14px 26px rgba(40,40,90,.16);z-index:4;clip-path:polygon(12% 0,100% 0,100% 100%,12% 100%,0 50%)}
 .gtag small{display:block;font:700 11px 'Golos Text';letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .gtag strong{display:block;font:800 clamp(14px,1.4vw,17px)/1.15 Unbounded;margin-top:4px}
 .conf i{opacity:0;animation:none}
@@ -251,29 +255,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="conf" id="conf" aria-hidden="true"></div>
   <img class="pop" src="ic/christmas_tree_3d.png" alt="" aria-hidden="true" style="left:-2%;bottom:8%;width:28%;z-index:0">
   <img class="pop" src="ic/glowing_star_3d.png" alt="" aria-hidden="true" style="right:4%;top:6%;width:13%">
-  <button class="gift-box" id="gb" type="button" aria-label="Открыть подарок">
-   <svg viewBox="0 0 320 300" aria-hidden="true">
-    <defs>
-     <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B83F0"/><stop offset="1" stop-color="#2C52C9"/></linearGradient>
-     <linearGradient id="gLid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E91F3"/><stop offset="1" stop-color="#3D6AE8"/></linearGradient>
-     <linearGradient id="gRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9E62C"/><stop offset=".5" stop-color="#E4FF72"/><stop offset="1" stop-color="#B9E62C"/></linearGradient>
-     <clipPath id="inside"><rect x="0" y="0" width="320" height="152"/></clipPath>
-    </defs>
-    <ellipse cx="160" cy="286" rx="128" ry="10" fill="rgba(40,40,90,.14)"/>
-    <g clip-path="url(#inside)"><image id="prize" href="ic/trophy_3d.png" x="105" y="150" width="110" height="110"/></g>
-    <rect x="44" y="148" width="232" height="134" rx="12" fill="url(#gBody)"/>
-    <rect x="148" y="148" width="24" height="134" fill="url(#gRib)"/>
-    <rect x="44" y="148" width="232" height="12" fill="rgba(0,0,0,.10)"/>
-    <g id="lid">
-     <rect x="32" y="112" width="256" height="42" rx="10" fill="url(#gLid)"/>
-     <rect x="146" y="112" width="28" height="42" fill="url(#gRib)"/>
-     <path d="M160 112 C 118 70, 86 84, 100 108 C 110 124, 146 116, 160 112 Z" fill="#FDB8F6" stroke="#E07FD3" stroke-width="3"/>
-     <path d="M160 112 C 202 70, 234 84, 220 108 C 210 124, 174 116, 160 112 Z" fill="#FDB8F6" stroke="#E07FD3" stroke-width="3"/>
-     <path d="M156 114 L136 150 L148 146 L154 156 Z M164 114 L184 150 L172 146 L166 156 Z" fill="#F59BE9"/>
-     <circle cx="160" cy="112" r="12" fill="#F59BE9" stroke="#E07FD3" stroke-width="3"/>
-    </g>
-   </svg>
-  </button>
+  <div class="statue" id="gb"><img src="ic/statuette.png" alt="Статуэтка Новогодней премии Биохакинг-клуба — золотая фигура в белом халате врача"></div>
   <div class="gtag" aria-hidden="true"><small>Новогодняя премия · 2026</small><strong>Событие года в&nbsp;женском здоровье</strong></div>
  </div>
 </div></section>
@@ -373,8 +355,8 @@ let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
 const cf=document.getElementById('conf'),gb=document.getElementById('gb');const cc=['#3D6AE8','#D4FF3A','#FDB8F6','#F2B93B','#A9D8FF'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const burst=()=>{cf.classList.remove('go');cf.innerHTML=Array.from({length:40},(_,i)=>{const a=r()*Math.PI*2,d=110+r()*190;return `<i style="left:50%;top:50%;background:${cc[i%5]};--tx:${(Math.cos(a)*d).toFixed(0)}px;--ty:${(Math.sin(a)*d-110).toFixed(0)}px;--r:${Math.round(r()*720)}deg"></i>`}).join('');void cf.offsetWidth;cf.classList.add('go')};
-gb.addEventListener('click',()=>{if(gb.classList.toggle('open')&&!reduce)burst()});
-if(reduce)gb.classList.add('open');else setTimeout(()=>{gb.classList.add('open');burst()},1100);
+gb.addEventListener('click',()=>{if(!reduce)burst()});
+if(reduce)gb.classList.add('open');else setTimeout(()=>{gb.classList.add('open');setTimeout(burst,500)},400);
 
 const orns=document.getElementById('orns');const oc=['#3D6AE8','#FDB8F6','#D4FF3A','#F2B93B','#3D6AE8','#FDB8F6'];
 const op=[2,7,60,67,92,97];orns.innerHTML=op.map((x,i)=>{const len=30+((i*37)%5)*16,sz=30+((i*13)%3)*12;return `<div class="orn" style="left:${x}%;animation-delay:-${(i*0.7).toFixed(1)}s;animation-duration:${3.4+(i%3)*.7}s"><div class="str" style="height:${len}px"></div><div class="ball" style="width:${sz}px;height:${sz}px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55) 0,transparent 38%),${oc[i]}"></div></div>`}).join('');
