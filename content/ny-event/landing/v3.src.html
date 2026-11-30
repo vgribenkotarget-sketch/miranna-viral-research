@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Новогоднее шоу Биохакинг-клуба Miranna — главные события 2026 года в женском здоровье</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Лендинг новогоднего шоу. Референс: церемония наград (конверты номинаций, сцена с софитами) + блочные цвета «итогов года».
+   Цвета бренда Miranna: синий #3D6AE8, лайм #D4FF3A, розовый #FDB8F6; светлый «снежный» фон, золотая фольга как праздничный акцент. */
+:root{--ink:#14151C;--mut:#5A5D6E;--bg:#F6F7FF;--blue:#3D6AE8;--blue2:#2C52C9;--lime:#D4FF3A;--pink:#FDB8F6;--lilac:#E6DEFF;--ice:#DCE8FF;--gold1:#F2B93B;--gold2:#FFE6A1;--red:#E5484D;--card:#fff;--line:#E3E6F3}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.55 'Golos Text',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.u{font-family:Unbounded,'Golos Text',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.04}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:800 17px 'Golos Text',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 14px 30px rgba(61,106,232,.32)}
+.btn.p:hover{background:var(--blue2);transform:translateY(-2px)}
+.btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.g:hover{border-color:var(--ink)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* верхняя панель */
+.bar{position:sticky;top:0;z-index:20;background:rgba(246,247,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,21,28,.06)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none}
+.logo img{width:32px;height:32px;border-radius:9px}
+.logo span{color:var(--mut);font-weight:600}
+.bar .btn{min-height:44px;padding:0 20px;font-size:15px}
+.bar .d{font-weight:700;font-size:15px;color:var(--mut);white-space:nowrap}
+/* герой */
+.hero{position:relative;overflow:hidden;padding-block:56px 72px;background:
+ radial-gradient(42% 50% at 85% 18%,rgba(253,184,246,.55) 0%,transparent 70%),
+ radial-gradient(40% 50% at 70% 85%,rgba(212,255,58,.35) 0%,transparent 70%),
+ radial-gradient(50% 60% at 0% 0%,rgba(220,232,255,.9) 0%,transparent 70%),var(--bg)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-weight:700;font-size:15px}
+.chip b{background:var(--lime);border-radius:999px;padding:4px 12px;font-weight:800}
+h1{font-size:clamp(34px,4.6vw,62px);margin-top:22px}
+.h1s{font:800 clamp(22px,2.4vw,32px)/1.15 Unbounded;letter-spacing:-.02em;color:var(--blue);margin-top:12px}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:#33364A;margin-top:22px;max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cd{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.cd div{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 14px;min-width:84px;text-align:center}
+.cd b{display:block;font:800 30px Unbounded;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd span{font-size:13px;color:var(--mut);font-weight:600}
+.cdl{font-size:14px;color:var(--mut);margin-top:10px;font-weight:600}
+/* сцена: стопка конвертов-номинаций и кубок */
+.stage{position:relative;aspect-ratio:1/1.05;max-width:560px;width:100%;justify-self:center}
+.spot{position:absolute;inset:-6% 4% auto 4%;height:78%;background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(255,255,255,.95) 175deg,rgba(255,255,255,.95) 185deg,transparent 200deg);filter:blur(6px);opacity:.9}
+.env{position:absolute;width:56%;aspect-ratio:1.45;border-radius:22px;box-shadow:0 30px 60px rgba(40,40,90,.22);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.env::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%)}
+.env small{font:700 12px 'Golos Text';letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.env strong{font:800 clamp(17px,2vw,24px)/1.08 Unbounded}
+.e1{left:0;top:36%;background:var(--pink);transform:rotate(-10deg)}
+.e2{right:0;top:36%;background:var(--lime);transform:rotate(9deg)}
+.e3{left:20%;top:56%;width:62%;background:linear-gradient(120deg,#C9B8FF,#A9D8FF 35%,#FFD6E8 65%,#FFE9B8);transform:rotate(-2deg);z-index:2}
+.trophy{position:absolute;left:50%;top:0;width:44%;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 24px 30px rgba(140,90,0,.3))}
+.pop{position:absolute;width:20%;z-index:4}
+.conf{position:absolute;inset:0;pointer-events:none;z-index:1}
+.conf i{position:absolute;width:10px;height:18px;border-radius:3px;opacity:.9}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0)}100%{transform:translateY(16px) rotate(30deg)}}
+.conf i{animation:fall 3.2s ease-in-out infinite alternate}
+/* бегущая строка */
+.tape{background:var(--ink);color:#fff;overflow:hidden;transform:rotate(-1.2deg);margin:-14px -2% 0;position:relative;z-index:3}
+.tape .t{display:flex;gap:36px;white-space:nowrap;padding:16px 0;font:800 20px Unbounded;animation:run 40s linear infinite;width:max-content}
+.tape .t span{display:inline-flex;align-items:center;gap:36px}
+.tape .t span::after{content:'❄';color:var(--lime)}
+@keyframes run{to{transform:translateX(-50%)}}
+/* формат */
+.sec{padding-block:88px}
+.kick{display:inline-block;font-weight:800;font-size:15px;background:var(--lilac);border-radius:999px;padding:6px 14px}
+h2{font-size:clamp(30px,3.8vw,50px);margin-top:16px;max-width:18em}
+.sub{font-size:19px;color:var(--mut);margin-top:14px;max-width:40em}
+.fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.fm{background:#fff;border-radius:28px;padding:26px;border:1.5px solid var(--line);display:flex;gap:18px;align-items:flex-start}
+.fm img{width:64px;height:64px;flex:none}
+.fm b{display:block;font-size:20px;line-height:1.25}
+.fm p{font-size:16px;color:var(--mut);margin-top:6px}
+/* номинации */
+.noms{background:linear-gradient(180deg,var(--bg) 0%,#EEF1FF 100%)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.nom{position:relative;border-radius:30px;padding:26px 26px 0;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s;box-shadow:0 1px 0 rgba(20,21,28,.04)}
+.nom:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 26px 50px rgba(40,40,90,.16)}
+.nom .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.nom::after{content:'';position:absolute;right:22px;top:-8px;width:14px;height:44px;background:linear-gradient(180deg,#E5484D,#C42F35);border-radius:0 0 4px 4px;opacity:.0}
+.nom .no{font:800 14px 'Golos Text';letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.nom .top>img{width:58px;height:58px;margin:-4px -6px 0 0;flex:none}
+.aw{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:rgba(255,255,255,.8);color:var(--ink);border-radius:999px;padding:5px 11px;font-weight:800;font-size:13px;white-space:nowrap}
+.aw img{width:22px!important;height:22px!important;margin:0!important}
+.nom .no{margin:18px 0 22px;font-size:12px}
+.nom h3{hyphens:auto;overflow-wrap:break-word;font:800 clamp(19px,1.55vw,23px)/1.1 Unbounded;letter-spacing:-.025em;margin-top:10px}
+.nom .tp{display:inline-block;align-self:flex-start;margin-top:14px;background:rgba(255,255,255,.75);border-radius:10px;padding:5px 11px;font-weight:800;font-size:15px}
+.nom p{font-size:16px;line-height:1.5;margin-top:14px;flex:1}
+.nom .who{display:flex;align-items:center;gap:12px;margin:22px -26px 0;padding:16px 26px;border-top:2px dashed rgba(20,21,28,.18)}
+.nom .who i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 18px Unbounded;font-style:normal}
+.nom .who span{font-size:14px;line-height:1.3;font-weight:600}
+.nom .who span b{display:block;font-size:15px}
+.c-w{background:#fff;border:1.5px solid var(--line)}
+.c-b{background:var(--blue);color:#fff}.c-b .tp{background:rgba(255,255,255,.18)}.c-b .who{border-color:rgba(255,255,255,.35)}.c-b .who i{background:var(--lime);color:var(--ink)}
+.c-l{background:var(--lime)}
+.c-p{background:var(--pink)}
+.c-v{background:var(--lilac)}
+.c-i{background:var(--ice)}
+.anti{grid-column:1/-1;background:#fff;border:2.5px solid var(--red);flex-direction:row;gap:34px;padding:30px 34px;align-items:center}
+.anti .l{flex:1}
+.anti h3{color:var(--red);font-size:clamp(28px,3.2vw,42px)}
+.anti .tp{background:#FDE8E8}
+.anti img{width:120px;height:120px;margin:0}
+.anti .aw{background:#FDE8E8}
+.anti .stamp{flex:none;border:4px solid var(--red);color:var(--red);border-radius:16px;padding:10px 18px;font:800 18px/1.15 Unbounded;transform:rotate(-8deg);text-align:center}
+/* регистрация */
+.reg{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.reg::before{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:70px solid rgba(255,255,255,.08)}
+.reg .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;position:relative}
+.reg h2{color:#fff}
+.reg .sub{color:#DCE5FF}
+.facts{display:grid;gap:12px;margin-top:28px}
+.facts div{display:flex;gap:14px;align-items:center;font-weight:700;font-size:18px}
+.facts img{width:40px;height:40px}
+form{background:#fff;color:var(--ink);border-radius:32px;padding:34px;box-shadow:0 40px 80px rgba(10,20,80,.35)}
+form h3{font:800 26px/1.1 Unbounded;letter-spacing:-.02em}
+form .fs{font-size:15px;color:var(--mut);margin-top:8px}
+label{display:block;font-weight:700;font-size:15px;margin-top:18px}
+input[type=text],input[type=email]{display:block;width:100%;margin-top:8px;font:16px 'Golos Text';padding:15px 16px;border:1.5px solid #C9CEE0;border-radius:14px;background:#fff;color:var(--ink)}
+input[type=text]:focus,input[type=email]:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(61,106,232,.18)}
+.err{display:none;color:#C0262B;font-size:14px;margin-top:6px;font-weight:600}
+.bad .err{display:block}.bad input{border-color:#C0262B}
+.ck{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-weight:500;font-size:14px;line-height:1.45;color:var(--mut)}
+.ck input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--blue)}
+form .btn{width:100%;margin-top:22px}
+.ok{display:none;text-align:center;padding:20px 0}
+.ok img{width:96px}
+.ok h3{margin-top:12px}
+.ok p{color:var(--mut);margin-top:10px}
+form.done .fields{display:none}form.done .ok{display:block}
+/* подвал */
+footer{padding-block:40px;font-size:14px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.hero .w,.reg .w{grid-template-columns:1fr}.stage{max-width:440px}.fmt{grid-template-columns:1fr}}
+@media(max-width:640px){.bar .d,.logo span{display:none}.bar .btn{padding:0 16px;font-size:14px}.grid{grid-template-columns:1fr}.anti{flex-direction:column;align-items:flex-start;gap:16px;padding:26px}.anti .stamp{align-self:flex-end}.sec{padding-block:64px}form{padding:24px}.cd div{min-width:72px}.cd b{font-size:24px}.hero{padding-block:36px 56px}}
+@media(prefers-reduced-motion:reduce){.tape .t,.conf i{animation:none}.nom:hover{transform:none}html{scroll-behavior:auto}}
+
+.hero{padding-top:96px}
+.garland{position:absolute;left:0;top:0;width:100%;height:70px;z-index:2;pointer-events:none}
+.bulb{animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{0%{opacity:.45}100%{opacity:1}}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(150,170,255,.6);animation:snow var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes snow{0%{transform:translate(0,-20px)}100%{transform:translate(var(--x),110vh)}}
+.hero .w,.reg .w{position:relative;z-index:2}
+.reg .snow i{background:rgba(255,255,255,.85);box-shadow:none}
+.gift{background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.5);border-radius:18px;padding:14px 16px;align-items:flex-start!important;font-weight:500!important;font-size:16px!important;line-height:1.4}
+.gift img{width:52px!important;height:52px!important}
+.gift b{display:block;font-size:19px;color:var(--lime)}
+.noms{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.9) 0 2px,transparent 3px) 0 0/90px 90px,radial-gradient(circle at 70% 70%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px) 0 0/130px 130px,linear-gradient(180deg,var(--bg) 0%,#E9EEFF 100%)}
+@media(prefers-reduced-motion:reduce){.snow i,.bulb{animation:none}}
+
+.docs{background:#fff}
+.dhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.dgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;margin-top:40px}
+.dc{border-radius:28px;padding:26px;background:var(--bg);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.dc img{width:64px;height:64px}
+.dc b{font-size:20px;line-height:1.25}
+.dc span{color:var(--mut);font-size:16px}
+.dc.big{background:var(--blue);color:#fff;border:0;justify-content:space-between}
+.dc.big b{font-size:clamp(44px,4.4vw,64px);line-height:1;color:var(--lime);white-space:nowrap}
+.dc.big b small{font-size:.35em;color:#fff;margin-left:6px}
+.dc.big span{color:#DCE5FF;font-size:18px}
+.dnote{margin-top:22px;font-weight:700;font-size:16px}
+.nom .dr{display:flex;align-items:center;gap:10px;margin:18px -26px 0;padding:14px 26px;background:rgba(255,255,255,.55);font-size:14px;line-height:1.3}
+.nom .dr img{width:34px!important;height:34px!important;margin:0!important;background:#fff;border-radius:50%;padding:4px}
+.c-b .dr{background:rgba(255,255,255,.14)}
+@media(max-width:980px){.dhead{grid-template-columns:1fr;gap:12px}.dgrid{grid-template-columns:1fr}}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.free{display:inline-flex;align-items:center;background:var(--red);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:10px 16px;transform:rotate(-2deg);box-shadow:0 8px 18px rgba(229,72,77,.3)}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.doc{background:var(--bg);border-radius:28px;overflow:hidden;border:1.5px solid var(--line);display:flex;flex-direction:column}
+.doc img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 15%;display:block}
+.dt{padding:18px 20px 22px}
+.dt b{display:block;font:800 20px/1.15 Unbounded;letter-spacing:-.02em}
+.dt .sp{display:inline-block;margin-top:8px;background:var(--lime);border-radius:8px;padding:3px 10px;font-weight:800;font-size:14px}
+.dt ul{margin:12px 0 0;padding-left:18px;font-size:15px;line-height:1.45;color:#33364A}
+.dt li{margin-bottom:6px}
+.anti .ah{font:800 clamp(34px,4.4vw,60px)/1 Unbounded!important;color:var(--red);letter-spacing:-.03em;margin-top:0}
+.anti .asub{font:800 clamp(18px,1.8vw,24px)/1.2 'Golos Text';margin-top:8px;flex:none}
+.anti{background:linear-gradient(120deg,#FFF0F0,#fff 60%)}
+@media(max-width:1100px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.team{grid-template-columns:1fr}}
+
+.crit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.cr{background:var(--bg);border:1.5px solid var(--line);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.cr img{width:60px;height:60px}
+.cr b{font-size:19px;line-height:1.25}
+.cr span{color:var(--mut);font-size:15px}
+.proof{margin-top:22px;background:var(--blue);color:#fff;border-radius:28px;padding:24px 28px}
+.pl{font-weight:700;font-size:16px;color:#DCE5FF}
+.pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px}
+.pr b{display:block;font:800 clamp(26px,2.6vw,36px)/1.05 Unbounded;color:var(--lime);letter-spacing:-.02em}
+.pr span{display:block;font-size:15px;line-height:1.35;margin-top:6px;color:#E6E8F2}
+@media(max-width:1100px){.crit,.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.crit{grid-template-columns:1fr}}
+
+#orns{position:absolute;left:0;right:0;top:0;height:0;z-index:3}
+.orn{position:absolute;top:0;transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate;pointer-events:none}
+.orn .str{width:2px;margin:0 auto;background:#B9BFD6}
+.orn .ball{position:relative;border-radius:50%;margin-top:-2px;box-shadow:inset -8px -10px 18px rgba(20,21,60,.22)}
+.orn .ball::before{content:'';position:absolute;left:50%;top:-9px;width:14px;height:11px;transform:translateX(-50%);background:#C9CDE0;border-radius:3px}
+@keyframes swing{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}
+.gift-box{position:absolute;left:4%;right:4%;bottom:6%;top:12%;cursor:pointer;border:0;background:none;padding:0;z-index:2}
+.gift-box:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:20px}
+.gift-box svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 26px 30px rgba(40,40,90,.22))}
+#lid{transform-box:view-box;transform-origin:32px 154px;transition:transform .9s cubic-bezier(.25,1.3,.4,1)}
+#prize{transition:transform 1s .2s cubic-bezier(.25,1.3,.4,1)}
+.gift-box.open #lid{transform:translate(-4px,-62px) rotate(-7deg)}
+.gift-box.open #prize{transform:translateY(-104px)}
+.gtag{position:absolute;right:-2%;top:58%;width:42%;background:#fff;border-radius:12px;padding:14px 14px 12px 26px;transform:rotate(8deg);box-shadow:0 14px 26px rgba(40,40,90,.16);z-index:4;clip-path:polygon(12% 0,100% 0,100% 100%,12% 100%,0 50%)}
+.gtag small{display:block;font:700 11px 'Golos Text';letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.gtag strong{display:block;font:800 clamp(14px,1.4vw,17px)/1.15 Unbounded;margin-top:4px}
+.conf i{opacity:0;animation:none}
+.conf.go i{animation:burst 1.4s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r))}}
+.cd div{position:relative;overflow:hidden;padding:0 0 8px!important;width:88px;border-radius:14px!important;box-shadow:0 10px 22px rgba(40,40,90,.08)}
+.cd div::before{content:'';display:block;height:20px;background:var(--blue);margin-bottom:6px}
+.cd div::after{content:'';position:absolute;left:16px;right:16px;top:4px;height:12px;background:radial-gradient(circle,#fff 0 4px,transparent 5px) 0 0/28px 12px repeat-x}
+@media(max-width:640px){.orn:nth-child(-n+4){display:none}.gtag{right:0;width:46%}.cd{gap:8px}.cd div{width:calc(25% - 6px);min-width:0!important}}
+@media(prefers-reduced-motion:reduce){.orn{animation:none}#lid,#prize{transition:none}}
+</style></head><body>
+
+<header class="bar"><div class="w">
+ <a class="logo" href="#top"><img src="ic/logo.png" alt="">Miranna <span>· Биохакинг-клуб</span></a>
+ <span class="d">17 декабря · 18:30 МСК · онлайн · бесплатно</span>
+ <a class="btn p" href="#reg">Зарегистрироваться</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div id="orns" aria-hidden="true"></div><div class="snow" aria-hidden="true"></div><div class="w">
+ <div>
+  <div class="chips"><span class="chip"><b>❄ Новогоднее шоу</b>17 декабря, 18:30 МСК</span><span class="free">Бесплатно · вход свободный</span></div>
+  <h1 class="u">Главные события 2026&nbsp;года в&nbsp;женском здоровье</h1>
+  <p class="h1s">и что они значат для вас</p>
+  <p class="lead">Новогодняя премия Биохакинг-клуба Miranna. Награды получают события года, а вручают их профильные врачи: каждый за 10–15 минут разберёт свою тему и расскажет самое важное, что стоит знать каждой женщине.</p>
+  <div class="cta"><a class="btn p" href="#reg">Зарегистрироваться бесплатно</a><a class="btn g" href="#noms">Смотреть номинации</a></div>
+  <div class="cd" id="cd" aria-label="До начала шоу"><div><b id="cd-d">—</b><span>дней</span></div><div><b id="cd-h">—</b><span>часов</span></div><div><b id="cd-m">—</b><span>минут</span></div><div><b id="cd-s">—</b><span>секунд</span></div></div>
+  <p class="cdl" id="cdl">до начала шоу</p>
+ </div>
+ <div class="stage">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="conf" id="conf" aria-hidden="true"></div>
+  <img class="pop" src="ic/christmas_tree_3d.png" alt="" aria-hidden="true" style="left:-2%;bottom:8%;width:28%;z-index:0">
+  <img class="pop" src="ic/glowing_star_3d.png" alt="" aria-hidden="true" style="right:4%;top:6%;width:13%">
+  <button class="gift-box" id="gb" type="button" aria-label="Открыть подарок">
+   <svg viewBox="0 0 320 300" aria-hidden="true">
+    <defs>
+     <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B83F0"/><stop offset="1" stop-color="#2C52C9"/></linearGradient>
+     <linearGradient id="gLid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E91F3"/><stop offset="1" stop-color="#3D6AE8"/></linearGradient>
+     <linearGradient id="gRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9E62C"/><stop offset=".5" stop-color="#E4FF72"/><stop offset="1" stop-color="#B9E62C"/></linearGradient>
+     <clipPath id="inside"><rect x="0" y="0" width="320" height="152"/></clipPath>
+    </defs>
+    <ellipse cx="160" cy="286" rx="128" ry="10" fill="rgba(40,40,90,.14)"/>
+    <g clip-path="url(#inside)"><image id="prize" href="ic/trophy_3d.png" x="105" y="150" width="110" height="110"/></g>
+    <rect x="44" y="148" width="232" height="134" rx="12" fill="url(#gBody)"/>
+    <rect x="148" y="148" width="24" height="134" fill="url(#gRib)"/>
+    <rect x="44" y="148" width="232" height="12" fill="rgba(0,0,0,.10)"/>
+    <g id="lid">
+     <rect x="32" y="112" width="256" height="42" rx="10" fill="url(#gLid)"/>
+     <rect x="146" y="112" width="28" height="42" fill="url(#gRib)"/>
+     <path d="M160 112 C 118 70, 86 84, 100 108 C 110 124, 146 116, 160 112 Z" fill="#FDB8F6" stroke="#E07FD3" stroke-width="3"/>
+     <path d="M160 112 C 202 70, 234 84, 220 108 C 210 124, 174 116, 160 112 Z" fill="#FDB8F6" stroke="#E07FD3" stroke-width="3"/>
+     <path d="M156 114 L136 150 L148 146 L154 156 Z M164 114 L184 150 L172 146 L166 156 Z" fill="#F59BE9"/>
+     <circle cx="160" cy="112" r="12" fill="#F59BE9" stroke="#E07FD3" stroke-width="3"/>
+    </g>
+   </svg>
+  </button>
+  <div class="gtag" aria-hidden="true"><small>Новогодняя премия · 2026</small><strong>Событие года в&nbsp;женском здоровье</strong></div>
+ </div>
+</div></section>
+
+<div style="overflow:hidden;padding-block:10px"><div class="tape" aria-hidden="true"><div class="t" id="tape"></div></div></div>
+
+<section class="sec"><div class="w">
+ <span class="kick">Формат</span>
+ <h2 class="u">Итоги года — как церемония вручения премии</h2>
+ <p class="sub">Только то, что уже повлияло на женское здоровье: официальные решения, новые рекомендации, изменения в доступности.</p>
+ <div class="fmt">
+  <div class="fm"><img src="ic/trophy_3d.png" alt=""><div><b>9 номинаций</b><p>От Оземпика до уколов красоты и ферритина — главные сюжеты 2026 года.</p></div></div>
+  <div class="fm"><img src="ic/microphone_3d.png" alt=""><div><b>10–15 минут на каждую тему</b><p>Не просто вручение: профильный врач подробно разбирает событие года — что изменилось и что это значит для нас.</p></div></div>
+  <div class="fm"><img src="ic/confetti_ball_3d.png" alt=""><div><b>Ваши вопросы в эфире</b><p>Спросите врача о том, что волнует именно вас — можно анонимно.</p></div></div>
+ </div>
+</div></section>
+
+<section class="sec docs" id="docs"><div class="w">
+ <div class="dhead">
+  <div><span class="kick">Кто ведёт</span><h2 class="u">Каждую тему разбирает врач, которому можно доверять</h2></div>
+  <p class="sub">Мы приглашаем сильнейших специалистов по каждой теме: практикующих врачей, которые знают и мировую науку, и то, с чем женщины приходят на приём.</p>
+ </div>
+ <div class="crit">
+  <div class="cr"><img src="ic/stethoscope.png" alt=""><b>Практикующие врачи</b><span>Каждый день работают с пациентками по своей специальности</span></div>
+  <div class="cr"><img src="ic/hospital_3d.png" alt=""><b>Ведущие клиники и научные центры</b><span>Руководят отделениями, клиниками и образовательными программами для врачей</span></div>
+  <div class="cr"><img src="ic/microscope.png" alt=""><b>Мировые рекомендации и исследования</b><span>Говорят на языке данных: что доказано, а что пока нет</span></div>
+  <div class="cr"><img src="ic/books_3d.png" alt=""><b>Объясняют сложное просто</b><span>Авторы книг, лекций и блогов о здоровье — без запугивания и стыда</span></div>
+ </div>
+ <div class="proof">
+  <p class="pl">Такой уровень у врачей, которые уже выступали в Биохакинг-клубе:</p>
+  <div class="pr">
+   <div><b>Forbes</b><span>победитель рейтинга «30 до 30»</span></div>
+   <div><b>35&nbsp;000</b><span>пациентов в год в клинике, которой руководит спикер</span></div>
+   <div><b>EASD</b><span>международный эксперт по диабету</span></div>
+   <div><b>ASCO</b><span>награда Американского общества клинической онкологии</span></div>
+  </div>
+ </div>
+ <div class="dgrid">
+  <div class="dc big"><b class="u">10–15<small>&nbsp;мин</small></b><span>на каждую тему: главное, что важно знать каждой женщине</span></div>
+  <div class="dc"><img src="ic/glowing_star_3d.png" alt=""><b>Имена — скоро</b><span>Представим врачей шоу ближе к 17 декабря. Зарегистрированные узнают первыми</span></div>
+  <div class="dc"><img src="ic/microphone_3d.png" alt=""><b>Ответы на ваши вопросы</b><span>Спросите врача о своей ситуации прямо в эфире — можно анонимно</span></div>
+ </div>
+</div></section>
+
+<section class="sec noms" id="noms"><div class="w">
+ <span class="kick">Номинации 2026</span>
+ <h2 class="u">Кто получит премию года</h2>
+ <p class="sub">Каждая номинация — отдельный разбор от врача по его специальности.</p>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec reg" id="reg"><div class="snow" aria-hidden="true"></div><div class="w">
+ <div>
+  <h2 class="u">Займите место в зале</h2>
+  <p class="sub">Участие бесплатное. Ссылку на эфир пришлём на почту накануне шоу.</p>
+  <div class="facts">
+   <div><img src="ic/calendar_3d.png" alt="">17 декабря, 18:30 по Москве</div>
+   <div><img src="ic/microphone_3d.png" alt="">Онлайн, вопросы врачам в эфире</div>
+   <div><img src="ic/christmas_tree_3d.png" alt="">Бесплатно</div>
+   <div class="gift"><img src="ic/wrapped_gift_3d.png" alt=""><span><b>Подарок под ёлку</b>Всем зарегистрированным пришлём на почту промокод −50% на любую лекцию клуба</span></div>
+  </div>
+ </div>
+ <form id="f" novalidate>
+  <div class="fields">
+   <h3>Регистрация на шоу</h3>
+   <p class="fs">Займёт меньше минуты. Промокод −50% придёт на почту</p>
+   <div id="g-name"><label for="name">Как вас зовут</label><input type="text" id="name" name="name" autocomplete="given-name" required><div class="err">Напишите, пожалуйста, имя</div></div>
+   <div id="g-email"><label for="email">Электронная почта</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" required><div class="err">Проверьте адрес почты</div></div>
+   <div id="g-ok"><label class="ck"><input type="checkbox" id="agree" required><span>Согласна на обработку персональных данных и получение письма со ссылкой на эфир</span></label><div class="err">Нужно ваше согласие</div></div>
+   <button class="btn p" type="submit">Зарегистрироваться бесплатно</button>
+  </div>
+  <div class="ok" role="status"><img src="ic/party_popper_3d.png" alt=""><h3>Вы в списке гостей!</h3><p>Ссылку на эфир и промокод −50% на любую лекцию клуба пришлём на почту.</p></div>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="w"><span>Miranna · Биохакинг-клуб · club.miranna.io</span><span>Образовательное мероприятие. Не заменяет консультацию врача.</span></div></footer>
+
+<script>
+{
+const N=[
+ {n:'Бум года',dr:'эндокринолог',t:'Оземпик и аналоги',ic:'rocket_3d.png',c:'c-v',d:'Препараты для снижения веса — главный хит года. Что важно знать женщинам: эффект, планирование беременности и мода на «микродозинг».'},
+ {n:'Соблазн года',dr:'дерматолог-косметолог',t:'Уколы красоты',ic:'sparkles_3d.png',c:'c-p',d:'Полинуклеотиды, экзосомы, биостимуляторы. Что из «регенерации» доказано, что маркетинг и почему уколы на дому — плохая идея.'},
+ {n:'Новая норма года',dr:'гематолог',t:'Ферритин: 30 вместо 15',ic:'drop_of_blood_3d.png',c:'c-l',d:'Американское общество гематологов подняло порог дефицита железа. Почему уставшие женщины с «нормальными» анализами могут быть в дефиците.'},
+ {n:'Пауза года',dr:'репродуктолог',t:'Заморозка яйцеклеток',ic:'snowflake_3d.png',c:'c-i',d:'Всё больше женщин откладывают материнство «на потом». Что на самом деле даёт заморозка яйцеклеток и о чём важно знать заранее.'},
+ {n:'Реабилитация года',dr:'гинеколог-эндокринолог',t:'Гормональная терапия в&nbsp;менопаузе',ic:'sunrise_3d.png',c:'c-p',d:'Её годами боялись. В 2026-м FDA сняло с препаратов «чёрные» предупреждения, а ACOG выпустила новое руководство по менопаузе. Что это значит для нас.'},
+ {n:'Ребрендинг года',dr:'эндокринолог',t:'СПКЯ теперь PMOS',ic:'label_3d.png',c:'c-w',d:'Синдром поликистозных яичников получил новое имя. Почему это не про кисты, а про обмен веществ — и что меняется для каждой восьмой женщины.'},
+ {n:'Признание года',dr:'гинеколог',t:'Вакцина от ВПЧ',ic:'syringe_3d.png',c:'c-b',d:'Вакцинацию от ВПЧ поручено включить в национальный календарь, а тест на ВПЧ уже входит в бесплатную диспансеризацию. Кому и когда это важно.'},
+ {n:'Главная роль года',dr:'кардиолог',t:'Сердце',ic:'red_heart_3d.png',c:'c-i',d:'Главная угроза женскому здоровью — не то, чего мы боимся больше всего. Почему кардиологи призывают смотреть на сердце женщины по-новому.'}
+];
+const aw=x=>`<span class="aw">${x}</span>`;
+const g=document.getElementById('grid');
+g.innerHTML=N.map((x,i)=>`<article class="nom ${x.c}"><div class="top">${aw(x.n)}<img src="ic/${x.ic}" alt=""></div><h3>${x.t}</h3><p>${x.d}</p><div class="dr"><img src="${IC['stethoscope.png']}" alt=""><span>Разбирает <b>${x.dr}</b></span></div></article>`).join('')+
+`<article class="nom anti"><img src="ic/prohibited_3d.png" alt=""><div class="l"><h3 class="ah">Антипремия года</h3><p class="asub">Тренды, которые не работают</p><p>Каждый врач шоу добавит сюда по одному тренду из своей сферы. Пептиды, «кортизоловое лицо», тестостерон «для энергии», домашние тесты на «гормональный дисбаланс» — кто попадёт в шорт-лист?</p></div><div class="stamp">НЕ<br>РАБОТАЕТ</div></article>`;
+const tp=document.getElementById('tape');const s=N.map(x=>`<span>${x.n}</span>`).join('')+'<span>Антипремия года</span>';tp.innerHTML=s+s;
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const cf=document.getElementById('conf'),gb=document.getElementById('gb');const cc=['#3D6AE8','#D4FF3A','#FDB8F6','#F2B93B','#A9D8FF'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const burst=()=>{cf.classList.remove('go');cf.innerHTML=Array.from({length:40},(_,i)=>{const a=r()*Math.PI*2,d=110+r()*190;return `<i style="left:50%;top:50%;background:${cc[i%5]};--tx:${(Math.cos(a)*d).toFixed(0)}px;--ty:${(Math.sin(a)*d-110).toFixed(0)}px;--r:${Math.round(r()*720)}deg"></i>`}).join('');void cf.offsetWidth;cf.classList.add('go')};
+gb.addEventListener('click',()=>{if(gb.classList.toggle('open')&&!reduce)burst()});
+if(reduce)gb.classList.add('open');else setTimeout(()=>{gb.classList.add('open');burst()},1100);
+
+const orns=document.getElementById('orns');const oc=['#3D6AE8','#FDB8F6','#D4FF3A','#F2B93B','#3D6AE8','#FDB8F6'];
+const op=[2,7,60,67,92,97];orns.innerHTML=op.map((x,i)=>{const len=30+((i*37)%5)*16,sz=30+((i*13)%3)*12;return `<div class="orn" style="left:${x}%;animation-delay:-${(i*0.7).toFixed(1)}s;animation-duration:${3.4+(i%3)*.7}s"><div class="str" style="height:${len}px"></div><div class="ball" style="width:${sz}px;height:${sz}px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55) 0,transparent 38%),${oc[i]}"></div></div>`}).join('');
+document.querySelectorAll('.snow').forEach(sn=>{let h='';for(let i=0;i<40;i++){h+=`<i style="left:${(r()*100).toFixed(1)}%;--s:${(3+r()*5).toFixed(1)}px;--d:${(9+r()*10).toFixed(1)}s;--dl:-${(r()*18).toFixed(1)}s;--x:${(r()*60-30).toFixed(0)}px"></i>`}sn.innerHTML=h});
+const T=Date.UTC(2026,11,17,15,30);const pad=v=>String(v).padStart(2,'0');
+const tick=()=>{let ms=T-Date.now();if(ms<=0){document.getElementById('cdl').textContent='Шоу уже идёт или прошло';ms=0}
+ const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;
+ document.getElementById('cd-d').textContent=d;document.getElementById('cd-h').textContent=pad(h);document.getElementById('cd-m').textContent=pad(m);document.getElementById('cd-s').textContent=pad(sc)};
+tick();setInterval(tick,1000);
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();
+ const nm=document.getElementById('name').value.trim(),em=document.getElementById('email').value.trim(),ag=document.getElementById('agree').checked;
+ const set=(id,bad)=>document.getElementById(id).classList.toggle('bad',bad);
+ set('g-name',!nm);set('g-email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em));set('g-ok',!ag);
+ const first=f.querySelector('.bad input');if(first){first.focus();return}
+ f.classList.add('done');});
+}
+</script>
+</body></html>
