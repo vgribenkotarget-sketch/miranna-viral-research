@@ -17,17 +17,23 @@
 .l{font:500 40px/1.38 'Golos Text';color:#33364A;margin-top:26px}
 .l b{color:var(--ink)}
 .src{font:600 26px 'Golos Text';color:var(--mut);margin-top:22px}
+.nc{position:absolute;width:260px;background:#fff;border-radius:26px;padding:12px 12px 16px;box-shadow:0 20px 44px rgba(30,30,80,.16)}
+.nc .im{height:200px;border-radius:18px;overflow:hidden;background:#E3EAFF;display:flex}
+.nc b{display:block;font:800 26px Unbounded;letter-spacing:-.02em;margin:12px 6px 0}
+.nc.big{width:400px;z-index:2}.nc b{white-space:nowrap}.nc.big .im{height:320px}
 </style></head><body>
 
 <!-- 1. анонс рубрики -->
 <div class="s" id="s1">
  <div class="top"><div class="pill"><i></i>Новая рубрика</div><img src="logo.png" style="width:64px;border-radius:16px"></div>
- <img src="ic/newspaper_3d.png" style="position:absolute;right:70px;top:290px;width:300px;transform:rotate(10deg)">
- <div class="wrap" style="top:560px">
+ <div class="nc" style="left:70px;top:310px;width:240px;transform:rotate(-7deg)"><div class="im"><img src="ic/glass_of_milk_3d.png" style="width:60%;height:auto;margin:auto"></div><b>Здоровье</b></div>
+ <div class="nc" style="left:760px;top:300px;width:240px;transform:rotate(7deg)"><div class="im" style="background:#FDE6F8"><img src="ic/books_3d.png" style="width:60%;height:auto;margin:auto"></div><b>Культура</b></div>
+ <div class="nc big" style="left:340px;top:250px;transform:rotate(-1deg)"><div class="im"><img src="kate1.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%"></div><b>Well-being</b></div>
+ <div class="wrap" style="top:760px">
   <div class="u" style="font-size:84px;line-height:1.05">Друзья, у&nbsp;нас новая рубрика</div>
   <div class="l" style="font-size:46px;margin-top:40px">Мы ежедневно мониторим новости из сферы женского здоровья, well-being и&nbsp;культуры и&nbsp;будем делиться с&nbsp;вами самыми значимыми из&nbsp;них</div>
  </div>
- <div class="wrap" style="top:1340px;display:flex;align-items:center;gap:24px">
+ <div class="wrap" style="top:1420px;display:flex;align-items:center;gap:24px">
   <div class="u" style="font-size:56px;color:var(--blue)">Первая новость</div>
   <div style="width:110px;height:110px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 58px 'Golos Text'">→</div>
  </div>
