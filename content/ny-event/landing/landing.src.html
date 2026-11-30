@@ -156,6 +156,23 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .gift b{display:block;font-size:19px;color:var(--lime)}
 .noms{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.9) 0 2px,transparent 3px) 0 0/90px 90px,radial-gradient(circle at 70% 70%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px) 0 0/130px 130px,linear-gradient(180deg,var(--bg) 0%,#E9EEFF 100%)}
 @media(prefers-reduced-motion:reduce){.snow i,.bulb{animation:none}}
+
+.docs{background:#fff}
+.dhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.dgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;margin-top:40px}
+.dc{border-radius:28px;padding:26px;background:var(--bg);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.dc img{width:64px;height:64px}
+.dc b{font-size:20px;line-height:1.25}
+.dc span{color:var(--mut);font-size:16px}
+.dc.big{background:var(--blue);color:#fff;border:0;justify-content:space-between}
+.dc.big b{font-size:clamp(52px,5.4vw,80px);line-height:1;color:var(--lime);white-space:nowrap}
+.dc.big b small{font-size:.35em;color:#fff;margin-left:6px}
+.dc.big span{color:#DCE5FF;font-size:18px}
+.dnote{margin-top:22px;font-weight:700;font-size:16px}
+.nom .dr{display:flex;align-items:center;gap:10px;margin:18px -26px 0;padding:14px 26px;background:rgba(255,255,255,.55);font-size:14px;line-height:1.3}
+.nom .dr img{width:34px!important;height:34px!important;margin:0!important;background:#fff;border-radius:50%;padding:4px}
+.c-b .dr{background:rgba(255,255,255,.14)}
+@media(max-width:980px){.dhead{grid-template-columns:1fr;gap:12px}.dgrid{grid-template-columns:1fr}}
 </style></head><body>
 
 <header class="bar"><div class="w">
@@ -170,7 +187,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <span class="chip"><b>❄ Новогоднее шоу</b>17 декабря, 18:30 МСК</span>
   <h1 class="u">Главные события 2026&nbsp;года в&nbsp;женском здоровье</h1>
   <p class="h1s">и что они значат для вас</p>
-  <p class="lead">Новогодняя премия Биохакинг-клуба Miranna. Награды получают не люди, а события года: врачи вручают номинации и объясняют, что изменилось и что это значит для каждой из нас.</p>
+  <p class="lead">Новогодняя премия Биохакинг-клуба Miranna. Награды получают события года, а вручают их профильные врачи: каждый за 10–15 минут разберёт свою тему и расскажет самое важное, что стоит знать каждой женщине.</p>
   <div class="cta"><a class="btn p" href="#reg">Зарегистрироваться бесплатно</a><a class="btn g" href="#noms">Смотреть номинации</a></div>
   <div class="cd" id="cd" aria-label="До начала шоу"><div><b id="cd-d">—</b><span>дней</span></div><div><b id="cd-h">—</b><span>часов</span></div><div><b id="cd-m">—</b><span>минут</span></div><div><b id="cd-s">—</b><span>секунд</span></div></div>
   <p class="cdl" id="cdl">до начала шоу</p>
@@ -198,15 +215,28 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <p class="sub">Только то, что уже повлияло на женское здоровье: официальные решения, новые рекомендации, изменения в доступности.</p>
  <div class="fmt">
   <div class="fm"><img src="ic/trophy_3d.png" alt=""><div><b>9 номинаций</b><p>От гормональной терапии до заморозки яйцеклеток — главные сюжеты 2026 года.</p></div></div>
-  <div class="fm"><img src="ic/microphone_3d.png" alt=""><div><b>Вручают врачи</b><p>Каждую номинацию объявляет и разбирает профильный врач на основе доказательной медицины.</p></div></div>
+  <div class="fm"><img src="ic/microphone_3d.png" alt=""><div><b>10–15 минут на каждую тему</b><p>Не просто вручение: профильный врач подробно разбирает событие года — что изменилось и что это значит для нас.</p></div></div>
   <div class="fm"><img src="ic/confetti_ball_3d.png" alt=""><div><b>Ваши вопросы в эфире</b><p>Спросите врача о том, что волнует именно вас — можно анонимно.</p></div></div>
  </div>
+</div></section>
+
+<section class="sec docs"><div class="w">
+ <div class="dhead">
+  <div><span class="kick">Кто ведёт</span><h2 class="u">Девять тем — девять разборов от&nbsp;профильных врачей</h2></div>
+  <p class="sub">Шоу ведут практикующие врачи. Каждый говорит только о своей специальности и только на языке доказательной медицины — без запугивания и без рекламы «чудо-средств».</p>
+ </div>
+ <div class="dgrid">
+  <div class="dc big"><b class="u">10–15<small> мин</small></b><span>на каждую тему: главное, что важно знать каждой женщине</span></div>
+  <div class="dc"><img src="ic/stethoscope.png" alt=""><b>Только профильные специалисты</b><span>Гинеколог-эндокринолог, эндокринолог, кардиолог, гематолог, дерматолог-косметолог, репродуктолог и другие</span></div>
+  <div class="dc"><img src="ic/microphone_3d.png" alt=""><b>Ответы на ваши вопросы</b><span>Спросите врача о своей ситуации прямо в эфире — можно анонимно</span></div>
+ </div>
+ <p class="dnote">Имена врачей объявим ближе к шоу — зарегистрированные узнают первыми.</p>
 </div></section>
 
 <section class="sec noms" id="noms"><div class="w">
  <span class="kick">Номинации 2026</span>
  <h2 class="u">Кто получит премию года</h2>
- <p class="sub">Каждую номинацию вручит профильный врач — имена объявим ближе к шоу.</p>
+ <p class="sub">Каждая номинация — отдельный разбор от врача по его специальности.</p>
  <div class="grid" id="grid"></div>
 </div></section>
 
@@ -240,18 +270,18 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script>
 {
 const N=[
- {n:'Реабилитация года',t:'Гормональная терапия в&nbsp;менопаузе',ic:'sunrise_3d.png',c:'c-p',d:'Её годами боялись. В 2026-м FDA сняло с препаратов «чёрные» предупреждения, а ACOG выпустила новое руководство по менопаузе. Что это значит для нас.'},
- {n:'Ребрендинг года',t:'СПКЯ теперь PMOS',ic:'label_3d.png',c:'c-w',d:'Синдром поликистозных яичников получил новое имя. Почему это не про кисты, а про обмен веществ — и что меняется для каждой восьмой женщины.'},
- {n:'Признание года',t:'Вакцина от ВПЧ',ic:'syringe_3d.png',c:'c-b',d:'Вакцинацию от ВПЧ поручено включить в национальный календарь, а тест на ВПЧ уже входит в бесплатную диспансеризацию. Кому и когда это важно.'},
- {n:'Новая норма года',t:'Ферритин: 30 вместо 15',ic:'drop_of_blood_3d.png',c:'c-l',d:'Американское общество гематологов подняло порог дефицита железа. Почему уставшие женщины с «нормальными» анализами могут быть в дефиците.'},
- {n:'Главная роль года',t:'Сердце',ic:'red_heart_3d.png',c:'c-i',d:'Главная угроза женскому здоровью — не то, чего мы боимся больше всего. Почему кардиологи призывают смотреть на сердце женщины по-новому.'},
- {n:'Бум года',t:'Оземпик и аналоги',ic:'rocket_3d.png',c:'c-v',d:'Препараты для снижения веса — главный хит года. Что важно знать женщинам: эффект, планирование беременности и мода на «микродозинг».'},
- {n:'Соблазн года',t:'Уколы красоты',ic:'sparkles_3d.png',c:'c-p',d:'Полинуклеотиды, экзосомы, биостимуляторы. Что из «регенерации» доказано, что маркетинг и почему уколы на дому — плохая идея.'},
- {n:'Пауза года',t:'Заморозка яйцеклеток',ic:'snowflake_3d.png',c:'c-i',d:'Всё больше женщин откладывают материнство «на потом». Что на самом деле даёт заморозка яйцеклеток и о чём важно знать заранее.'}
+ {n:'Реабилитация года',dr:'гинеколог-эндокринолог',t:'Гормональная терапия в&nbsp;менопаузе',ic:'sunrise_3d.png',c:'c-p',d:'Её годами боялись. В 2026-м FDA сняло с препаратов «чёрные» предупреждения, а ACOG выпустила новое руководство по менопаузе. Что это значит для нас.'},
+ {n:'Ребрендинг года',dr:'эндокринолог',t:'СПКЯ теперь PMOS',ic:'label_3d.png',c:'c-w',d:'Синдром поликистозных яичников получил новое имя. Почему это не про кисты, а про обмен веществ — и что меняется для каждой восьмой женщины.'},
+ {n:'Признание года',dr:'гинеколог',t:'Вакцина от ВПЧ',ic:'syringe_3d.png',c:'c-b',d:'Вакцинацию от ВПЧ поручено включить в национальный календарь, а тест на ВПЧ уже входит в бесплатную диспансеризацию. Кому и когда это важно.'},
+ {n:'Новая норма года',dr:'гематолог',t:'Ферритин: 30 вместо 15',ic:'drop_of_blood_3d.png',c:'c-l',d:'Американское общество гематологов подняло порог дефицита железа. Почему уставшие женщины с «нормальными» анализами могут быть в дефиците.'},
+ {n:'Главная роль года',dr:'кардиолог',t:'Сердце',ic:'red_heart_3d.png',c:'c-i',d:'Главная угроза женскому здоровью — не то, чего мы боимся больше всего. Почему кардиологи призывают смотреть на сердце женщины по-новому.'},
+ {n:'Бум года',dr:'эндокринолог',t:'Оземпик и аналоги',ic:'rocket_3d.png',c:'c-v',d:'Препараты для снижения веса — главный хит года. Что важно знать женщинам: эффект, планирование беременности и мода на «микродозинг».'},
+ {n:'Соблазн года',dr:'дерматолог-косметолог',t:'Уколы красоты',ic:'sparkles_3d.png',c:'c-p',d:'Полинуклеотиды, экзосомы, биостимуляторы. Что из «регенерации» доказано, что маркетинг и почему уколы на дому — плохая идея.'},
+ {n:'Пауза года',dr:'репродуктолог',t:'Заморозка яйцеклеток',ic:'snowflake_3d.png',c:'c-i',d:'Всё больше женщин откладывают материнство «на потом». Что на самом деле даёт заморозка яйцеклеток и о чём важно знать заранее.'}
 ];
 const aw=x=>`<span class="aw">${x}</span>`;
 const g=document.getElementById('grid');
-g.innerHTML=N.map((x,i)=>`<article class="nom ${x.c}"><div class="top">${aw(x.n)}<img src="ic/${x.ic}" alt=""></div><h3>${x.t}</h3><p>${x.d}</p><span class="no">Номинация ${String(i+1).padStart(2,'0')}</span></article>`).join('')+
+g.innerHTML=N.map((x,i)=>`<article class="nom ${x.c}"><div class="top">${aw(x.n)}<img src="ic/${x.ic}" alt=""></div><h3>${x.t}</h3><p>${x.d}</p><div class="dr"><img src="${IC['stethoscope.png']}" alt=""><span>Разбирает <b>${x.dr}</b><br>10–15 минут</span></div></article>`).join('')+
 `<article class="nom anti"><img src="ic/prohibited_3d.png" alt=""><div class="l">${aw('Антипремия года')}<h3>Тренды, которые не работают</h3><p>Каждый врач шоу добавит сюда по одному тренду из своей сферы. Пептиды, «кортизоловое лицо», тестостерон «для энергии», домашние тесты на «гормональный дисбаланс» — кто попадёт в шорт-лист?</p></div><div class="stamp">НЕ<br>РАБОТАЕТ</div></article>`;
 const tp=document.getElementById('tape');const s=N.map(x=>`<span>${x.n}</span>`).join('')+'<span>Антипремия года</span>';tp.innerHTML=s+s;
 const cf=document.getElementById('conf');const cols=['#3D6AE8','#D4FF3A','#FDB8F6','#F2B93B','#A9D8FF'];let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
