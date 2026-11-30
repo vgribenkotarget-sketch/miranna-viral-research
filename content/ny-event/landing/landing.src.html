@@ -243,7 +243,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <h2 class="u">Итоги года — как церемония вручения премии</h2>
  <p class="sub">Только то, что уже повлияло на женское здоровье: официальные решения, новые рекомендации, изменения в доступности.</p>
  <div class="fmt">
-  <div class="fm"><img src="ic/trophy_3d.png" alt=""><div><b>9 номинаций</b><p>От Оземпика и уколов красоты до ферритина и заморозки яйцеклеток — главные сюжеты 2026 года.</p></div></div>
+  <div class="fm"><img src="ic/trophy_3d.png" alt=""><div><b>9 номинаций</b><p>От Оземпика до уколов красоты и ферритина — главные сюжеты 2026 года.</p></div></div>
   <div class="fm"><img src="ic/microphone_3d.png" alt=""><div><b>10–15 минут на каждую тему</b><p>Не просто вручение: профильный врач подробно разбирает событие года — что изменилось и что это значит для нас.</p></div></div>
   <div class="fm"><img src="ic/confetti_ball_3d.png" alt=""><div><b>Ваши вопросы в эфире</b><p>Спросите врача о том, что волнует именно вас — можно анонимно.</p></div></div>
  </div>
@@ -326,7 +326,7 @@ const aw=x=>`<span class="aw">${x}</span>`;
 const g=document.getElementById('grid');
 g.innerHTML=N.map((x,i)=>`<article class="nom ${x.c}"><div class="top">${aw(x.n)}<img src="ic/${x.ic}" alt=""></div><h3>${x.t}</h3><p>${x.d}</p><div class="dr"><img src="${IC['stethoscope.png']}" alt=""><span>Разбирает <b>${x.dr}</b></span></div></article>`).join('')+
 `<article class="nom anti"><img src="ic/prohibited_3d.png" alt=""><div class="l"><h3 class="ah">Антипремия года</h3><p class="asub">Тренды, которые не работают</p><p>Каждый врач шоу добавит сюда по одному тренду из своей сферы. Пептиды, «кортизоловое лицо», тестостерон «для энергии», домашние тесты на «гормональный дисбаланс» — кто попадёт в шорт-лист?</p></div><div class="stamp">НЕ<br>РАБОТАЕТ</div></article>`;
-const tp=document.getElementById('tape');const s=['Оземпик и аналоги','Уколы красоты','Ферритин: 30 вместо 15','Заморозка яйцеклеток','Антипремия года'].map(x=>`<span>${x}</span>`).join('');tp.innerHTML=s+s;
+const tp=document.getElementById('tape');const s=N.map(x=>`<span>${x.n}</span>`).join('')+'<span>Антипремия года</span>';tp.innerHTML=s+s;
 const cf=document.getElementById('conf');const cols=['#3D6AE8','#D4FF3A','#FDB8F6','#F2B93B','#A9D8FF'];let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
 cf.innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${(r()*96).toFixed(1)}%;top:${(r()*92).toFixed(1)}%;background:${cols[i%5]};transform:rotate(${Math.round(r()*180)}deg);animation-delay:${(r()*3).toFixed(2)}s"></i>`).join('');
 
