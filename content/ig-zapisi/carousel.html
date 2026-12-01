@@ -41,20 +41,26 @@
 .pc{background:#fff;border-radius:26px;padding:10px 10px 16px;box-shadow:0 16px 36px rgba(40,40,80,.10);text-align:center}
 .pc img{width:100%;height:330px;object-fit:cover;border-radius:18px;display:block}
 .pc b{display:block;font:700 22px 'Golos Text';margin-top:12px;color:var(--blue)}
+.cov{display:flex;flex-direction:column;gap:22px}
+.cq{align-self:flex-start;border-radius:30px;padding:22px 32px;font:800 42px/1.15 'Golos Text';box-shadow:0 16px 36px rgba(40,40,80,.10);max-width:780px}
+.cq b{display:block;font:700 26px 'Golos Text';color:var(--blue);margin-bottom:6px}
+.qwall{position:absolute;left:20px;right:20px;top:360px;bottom:205px;display:flex;flex-wrap:wrap;gap:18px 14px;align-content:flex-start;justify-content:center;overflow:hidden;
+ -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+.qb{border-radius:24px 24px 24px 6px;padding:12px 20px;font:600 25px/1.2 'Golos Text';box-shadow:0 10px 24px rgba(60,20,70,.10);white-space:nowrap}
 </style></head><body>
 
-<!-- 1. обложка -->
+<!-- 1. обложка: без фото — 4 вопроса, на которые отвечают врачи -->
 <div class="s" id="s1" style="background:radial-gradient(60% 40% at 100% 0%,#E6EDFF 0%,transparent 70%),#F6F7FC">
  <div class="top"><img src="logo.png"><span class="cnt">1 / 8</span></div>
  <div class="wrap" style="top:150px"><span class="kick" style="background:var(--blue)">Записи Биохакинг-клуба</span>
-  <div class="u" style="font-size:70px;line-height:1.03;margin-top:26px"><span style="color:var(--blue)">4 лекции с&nbsp;врачами,</span> которые стоит посмотреть каждой женщине</div></div>
- <div class="wrap" style="top:640px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
-  <div class="pc"><img src="ph/sokolova.png" style="object-position:50% 18%"><b>Эндокринолог</b></div>
-  <div class="pc"><img src="ph/valeria.jpg" style="object-position:50% 12%"><b>Гинеколог</b></div>
-  <div class="pc"><img src="ph/angelina.png" style="object-position:50% 20%"><b>Сeксолог</b></div>
-  <div class="pc"><img src="ph/polina-1.jpg" style="object-position:55% 30%"><b>Онколог</b></div>
+  <div class="u" style="font-size:64px;line-height:1.04;margin-top:24px"><span style="color:var(--blue)">4 лекции с&nbsp;врачами,</span> которые стоит посмотреть каждой женщине</div></div>
+ <div class="wrap cov" style="top:540px">
+  <div class="cq" style="background:var(--lime);transform:rotate(-1.5deg)"><b>Эндокринолог</b>Почему вес встал после&nbsp;30?</div>
+  <div class="cq" style="background:#FDCFF2;transform:rotate(1.2deg);margin-left:60px"><b>Гинеколог</b>Перименопауза — это уже про&nbsp;меня?</div>
+  <div class="cq" style="background:#D3E0FC;transform:rotate(-1deg);margin-left:10px"><b>Сeксолог</b>Почему пропадает желание?</div>
+  <div class="cq" style="background:#E3DAFF;transform:rotate(1.4deg);margin-left:20px"><b>Онколог</b>Какие обследования правда нужны?</div>
  </div>
- <div class="wrap" style="top:1150px;background:var(--ink);color:#fff;border-radius:28px;padding:26px 34px;display:flex;justify-content:space-between;align-items:center;font:600 30px 'Golos Text'"><span>Вес · перименопауза · желание · онкориск</span><span style="color:var(--lime)">→</span></div>
+ <div class="next">→</div>
 </div>
 
 <!-- 2. Соколова -->
@@ -123,12 +129,10 @@
 <!-- 7. вопросы из чата -->
 <div class="s pink" id="s7">
  <div class="top"><img src="logo.png"><span class="cnt">7 / 8</span></div>
- <div class="wrap" style="top:150px"><div class="u" style="font-size:58px;line-height:1.05">Ответы врачей на&nbsp;вопросы участниц</div></div>
- <div class="wrap" style="top:400px">
-  <div class="qa"><div class="q">Почему стресс влияет на вес?</div><div class="a"><b>Эндокринолог:</b> кортизол мешает инсулину работать. А недоспавший человек съедает на 300–400 ккал в день больше</div></div>
-  <div class="qa"><div class="q">АМГ низкий. Это уже перименопауза?</div><div class="a"><b>Гинеколог:</b> если вы на гормональной контрацепции — не обязательно. Она сама снижает уровень АМГ, поэтому на ней этот показатель оценивать не очень релевантно</div></div>
-  <div class="qa"><div class="q">Кому идти, если больно во время сeкса?</div><div class="a"><b>Сeксолог:</b> к тазовому терапевту. Никакая боль — не норма</div></div>
- </div>
+ <div class="wrap" style="top:150px"><div class="u" style="font-size:58px;line-height:1.05">Вопросы участниц врачам</div>
+  <div style="font:500 32px/1.35 'Golos Text';color:#4A3A55;margin-top:16px">Вот лишь часть того, о&nbsp;чём спрашивали на&nbsp;встречах</div></div>
+ <div class="qwall"><div class="qb" style="background:#E3F7A0;transform:rotate(-2deg)">Почему стресс влияет на вес?</div><div class="qb" style="background:#fff;transform:rotate(1.5deg)">Мне 38. Как готовиться к перименопаузе?</div><div class="qb" style="background:#D3E0FC;transform:rotate(-1deg)">Больно во время сeкса. К кому идти?</div><div class="qb" style="background:#fff;transform:rotate(2deg)">Что входит в КПТ?</div><div class="qb" style="background:#E3F7A0;transform:rotate(0.5deg)">Вес дошёл до цифры и не уходит. Что делать?</div><div class="qb" style="background:#D3E0FC;transform:rotate(-1.5deg)">Помогают ли БАДы для либидо?</div><div class="qb" style="background:#E3DAFF;transform:rotate(1deg)">Мне уже пора делать маммографию?</div><div class="qb" style="background:#fff;transform:rotate(-2.2deg)">У мамы перименопауза в 42. А у меня?</div><div class="qb" style="background:#E3F7A0;transform:rotate(-2deg)">Протеиновый батончик — нормальный перекус?</div><div class="qb" style="background:#D3E0FC;transform:rotate(1.5deg)">Что важно в лубрикантах?</div><div class="qb" style="background:#fff;transform:rotate(-1deg)">Что делать, если МГТ противопоказана?</div><div class="qb" style="background:#fff;transform:rotate(2deg)">АМГ низкий. Это перименопауза?</div><div class="qb" style="background:#D3E0FC;transform:rotate(0.5deg)">Почему после сeкса я чувствую вину?</div><div class="qb" style="background:#E3F7A0;transform:rotate(-1.5deg)">Как выбрать своего врача?</div><div class="qb" style="background:#E3DAFF;transform:rotate(1deg)">Вакцина от ВПЧ работает после 30?</div><div class="qb" style="background:#E3DAFF;transform:rotate(-2.2deg)">Почему опухоли бывают бессимптомными?</div><div class="qb" style="background:#D3E0FC;transform:rotate(-2deg)">Раздражение или инфекция? Как понять</div></div>
+ <div class="wrap" style="bottom:70px;background:var(--ink);color:#fff;border-radius:30px;padding:30px 36px;font:700 36px/1.25 'Golos Text'">Ответы врачей на&nbsp;все вопросы участниц — <span style="color:var(--lime)">в&nbsp;записях лекций</span></div>
 </div>
 
 <!-- 8. финал -->
