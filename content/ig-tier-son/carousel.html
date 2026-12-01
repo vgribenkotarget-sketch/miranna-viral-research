@@ -1,0 +1,109 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Карусель «Тир-лист: способы уснуть» — 1080×1350, 6 слайдов. Опора — международные рекомендации по сну (источники на слайде 6). Без дозировок. */
+:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A;--pink:#FDB8F6;--mut:#55586A;--S:#D4FF3A;--A:#A9C2FF;--B:#FDC7F2;--C:#E3E1EA;--D:#FF8A8A}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#888}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;
+ background:radial-gradient(60% 40% at 100% 0%,#E6EDFF 0%,transparent 70%),#F6F7FC}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.top{position:absolute;left:70px;right:70px;top:60px;display:flex;justify-content:space-between;align-items:center}
+.top img{width:56px;border-radius:14px}
+.cnt{font:700 26px 'Golos Text';background:rgba(255,255,255,.85);border-radius:999px;padding:8px 20px}
+.wrap{position:absolute;left:70px;right:70px}
+.kick{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:10px 22px;font:600 26px 'Golos Text'}
+/* таблица */
+.tier{display:grid;grid-template-columns:110px 1fr;gap:10px;margin-bottom:10px}
+.tier .l{border-radius:18px;display:flex;align-items:center;justify-content:center;font:800 54px Unbounded}
+.tier .r{background:#fff;border-radius:18px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:118px;box-shadow:0 10px 26px rgba(40,40,80,.06)}
+.chip{background:#F1F2F8;border-radius:14px;padding:10px 16px;font:700 25px/1.2 'Golos Text'}
+/* слайд уровня */
+.big{position:absolute;left:70px;top:160px;width:190px;height:190px;border-radius:40px;display:flex;align-items:center;justify-content:center;font:800 120px Unbounded}
+.ttl{position:absolute;left:300px;right:70px;top:178px}
+.ttl .h{font-size:52px;line-height:1.06}
+.ttl .p{font:600 28px 'Golos Text';color:var(--mut);margin-top:12px}
+.card{background:#fff;border-radius:34px;padding:32px 38px;margin-bottom:22px;box-shadow:0 14px 34px rgba(40,40,80,.08)}
+.card .q{font:800 38px/1.2 'Golos Text'}
+.card .a{font:500 29px/1.4 'Golos Text';color:#2A2C38;margin-top:12px}
+.card .src{font:600 22px 'Golos Text';color:var(--blue);margin-top:14px}
+</style></head><body>
+
+<!-- 1. обложка: вся таблица -->
+<div class="s" id="s1">
+ <div class="top"><img src="logo.png"><span class="cnt">1 / 6</span></div>
+ <div class="wrap" style="top:150px"><span class="kick">Тир-лист</span>
+  <div class="u" style="font-size:72px;line-height:1.03;margin-top:22px">Способы уснуть: <span style="color:var(--blue)">что работает</span></div>
+  <div style="font:600 28px 'Golos Text';color:var(--mut);margin-top:14px">По международным рекомендациям по сну. Листайте →</div></div>
+ <div class="wrap" style="top:530px">
+  <div class="tier"><div class="l" style="background:var(--S)">S</div><div class="r"><span class="chip">Вставать в одно время</span><span class="chip">Утренний свет</span><span class="chip">КПТ при бессоннице</span></div></div>
+  <div class="tier"><div class="l" style="background:var(--A)">A</div><div class="r"><span class="chip">Прохладная тёмная спальня</span><span class="chip">Кофе до обеда</span></div></div>
+  <div class="tier"><div class="l" style="background:var(--B)">B</div><div class="r"><span class="chip">Не спится 20 минут — встать</span><span class="chip">Телефон не в постели</span></div></div>
+  <div class="tier"><div class="l" style="background:var(--C)">C</div><div class="r"><span class="chip">Мелатонин «каждый вечер»</span></div></div>
+  <div class="tier"><div class="l" style="background:var(--D)">D</div><div class="r"><span class="chip">Бокал «чтобы уснуть»</span><span class="chip">Снотворное без врача</span><span class="chip">«Отосплюсь в выходные»</span></div></div>
+ </div>
+</div>
+
+<!-- 2. S -->
+<div class="s" id="s2">
+ <div class="top"><img src="logo.png"><span class="cnt">2 / 6</span></div>
+ <div class="big" style="background:var(--S)">S</div>
+ <div class="ttl"><div class="u h">Основа, без которой остальное не работает</div></div>
+ <div class="wrap" style="top:440px">
+  <div class="card"><div class="q">Вставать в одно и то же время</div><div class="a">Даже в выходные. Стабильный подъём настраивает внутренние часы сильнее, чем время отбоя</div></div>
+  <div class="card"><div class="q">Дневной свет утром</div><div class="a">Свет — главный сигнал для внутренних часов. Прогулка или окно в первый час после подъёма</div></div>
+  <div class="card"><div class="q">Если бессонница месяцами — КПТ-И</div><div class="a">Когнитивно-поведенческая терапия бессонницы — первая линия лечения хронической бессонницы, а не таблетки</div><div class="src">Американская коллегия врачей, 2016</div></div>
+ </div>
+</div>
+
+<!-- 3. A -->
+<div class="s" id="s3">
+ <div class="top"><img src="logo.png"><span class="cnt">3 / 6</span></div>
+ <div class="big" style="background:var(--A)">A</div>
+ <div class="ttl"><div class="u h">Сильно помогает</div></div>
+ <div class="wrap" style="top:440px">
+  <div class="card"><div class="q">Прохладная, тёмная и тихая спальня</div><div class="a">Базовое правило гигиены сна во всех рекомендациях: шторы, маска, беруши, проветрить перед сном</div></div>
+  <div class="card"><div class="q">Кофе — до обеда</div><div class="a">В исследовании кофеин даже за 6 часов до сна сокращал сон больше чем на час. Люди этого почти не замечали</div><div class="src">Drake и соавт., Journal of Clinical Sleep Medicine, 2013</div></div>
+ </div>
+</div>
+
+<!-- 4. B и C -->
+<div class="s" id="s4">
+ <div class="top"><img src="logo.png"><span class="cnt">4 / 6</span></div>
+ <div class="big" style="background:var(--B)">B</div>
+ <div class="ttl"><div class="u h">Полезно, но&nbsp;не&nbsp;волшебно</div></div>
+ <div class="wrap" style="top:410px">
+  <div class="card"><div class="q">Не спится 20 минут — встать</div><div class="a">Уйти в другую комнату и заняться спокойным делом, вернуться, когда клонит в сон. Так постель снова связывается со сном</div></div>
+  <div class="card"><div class="q">Телефон не в постели</div><div class="a">Данные про «синий свет» неоднозначны. Но лента точно не даёт уснуть вовремя</div></div>
+ </div>
+ <div class="wrap" style="top:960px;display:flex;gap:26px;align-items:flex-start">
+  <div style="flex:none;width:120px;height:120px;border-radius:30px;background:var(--C);display:flex;align-items:center;justify-content:center;font:800 70px Unbounded">C</div>
+  <div class="card" style="margin:0;flex:1"><div class="q">Мелатонин «каждый вечер»</div><div class="a">Помогает в основном при смене часовых поясов. При хронической бессоннице рекомендации его не советуют. Обсудите с врачом</div></div>
+ </div>
+</div>
+
+<!-- 5. D -->
+<div class="s" id="s5">
+ <div class="top"><img src="logo.png"><span class="cnt">5 / 6</span></div>
+ <div class="big" style="background:var(--D)">D</div>
+ <div class="ttl"><div class="u h">Кажется, что помогает. Но нет</div></div>
+ <div class="wrap" style="top:440px">
+  <div class="card"><div class="q">Бокал вина «чтобы уснуть»</div><div class="a">Засыпаешь быстрее, но вторая половина ночи становится беспокойной, а сон — менее восстанавливающим</div></div>
+  <div class="card"><div class="q">Снотворное без врача</div><div class="a">У таких препаратов есть привыкание и побочные эффекты. Подбирает только врач</div></div>
+  <div class="card"><div class="q">«Отосплюсь в выходные»</div><div class="a">Исследования показывают: сон в выходные не отменяет последствий недосыпа в будни</div></div>
+ </div>
+</div>
+
+<!-- 6. финал -->
+<div class="s" id="s6" style="background:radial-gradient(60% 45% at 100% 0%,#F4FFB8 0%,transparent 70%),#E3F7A0">
+ <div class="top"><img src="logo.png"><span class="cnt">6 / 6</span></div>
+ <div class="wrap" style="top:190px"><div class="u" style="font-size:76px;line-height:1.03">А что из D было у&nbsp;вас?</div>
+  <div style="font:500 36px/1.4 'Golos Text';margin-top:28px;color:#2A2C38">Пишите в комментариях. И сохраните, чтобы не искать вечером, когда снова не спится</div></div>
+ <div class="wrap" style="top:820px;background:#fff;border-radius:30px;padding:28px 34px;font:500 22px/1.5 'Golos Text';color:var(--mut)">
+  <b style="color:var(--ink);font-size:24px">Источники</b><br>
+  American Academy of Sleep Medicine — рекомендации по фармакотерапии бессонницы (2017)<br>
+  American College of Physicians — лечение хронической бессонницы (2016)<br>
+  Drake C. и соавт. Кофеин за 0, 3 и 6 часов до сна. J Clin Sleep Med, 2013<br>
+  Ebrahim I. и соавт. Алкоголь и сон. Alcohol Clin Exp Res, 2013<br>
+  Depner C. и соавт. Сон в выходные и недосып. Current Biology, 2019
+ </div>
+ <div class="wrap" style="top:1210px;font:600 24px 'Golos Text';color:#2A2C38">Образовательный материал. При проблемах со сном обратитесь к врачу</div>
+</div>
+</body></html>
