@@ -1,0 +1,78 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* «Новости дня» v2 — газетный коллаж: мятая серая бумага, газетная шапка, вырезка-заметка на скотче,
+   ч/б стикеры-вырезки с белой каймой и синие «лучи» Miranna. Для серьёзных новостей — без стикеров с людьми. */
+@font-face{font-family:'OS';font-weight:700;src:url(fonts2/OldStandard-Bold.ttf)}
+@font-face{font-family:'OS';font-weight:400;src:url(fonts2/OldStandard-Regular.ttf)}
+:root{--ink:#1B1B1B;--blue:#3D6AE8;--lime:#D4FF3A;--paper:#F4F1EA;--mut:#5A5853}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#777}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;background:#D2D0CA}
+.bg{position:absolute;inset:0}
+.mast{position:absolute;left:70px;right:70px;top:150px;text-align:center}
+.mast .t{font:700 104px/1 'OS';white-space:nowrap;letter-spacing:-.01em}
+.mast .r{display:flex;justify-content:space-between;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:14px;padding:9px 4px;font:400 24px 'OS';letter-spacing:.14em}
+.clip{position:absolute;left:70px;right:70px;background:var(--paper);padding:56px 56px 50px;box-shadow:0 18px 40px rgba(0,0,0,.22);
+ clip-path:polygon(0 1%,4% 0,12% .8%,22% 0,35% .6%,48% 0,61% .9%,74% .2%,86% 1%,100% 0,99.4% 20%,100% 42%,99.2% 63%,100% 84%,99.5% 100%,85% 99.2%,70% 100%,55% 99.3%,40% 100%,25% 99.1%,10% 100%,0 99.4%,.6% 78%,0 55%,.8% 33%)}
+.tape{position:absolute;width:190px;height:58px;background:rgba(255,255,240,.55);box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:3}
+.cat{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:8px 22px;font:700 26px 'Golos Text'}
+.hl{font:700 76px/1.02 'OS';margin-top:24px;letter-spacing:-.01em}
+.lede{font:500 37px/1.42 'Golos Text';margin-top:28px;color:#2C2B28}
+.lede b{font-weight:800}
+.src{font:400 28px 'OS';color:var(--mut);margin-top:30px;border-top:2px solid #C9C5BB;padding-top:18px;font-style:italic}
+.quote{position:absolute;background:#fff;padding:34px 40px;box-shadow:0 14px 30px rgba(0,0,0,.2);font:700 54px/1.1 'OS'}
+.sticker{position:absolute;filter:drop-shadow(0 16px 20px rgba(0,0,0,.35))}
+.rays{position:absolute}
+.num{font:700 26px 'Golos Text'}
+</style></head><body>
+
+<!-- 1/3 — серьёзная новость: без стикеров -->
+<div class="s" id="s1">
+ <svg class="bg" width="1080" height="1920"><filter id="c1"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="3" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c1)"/></svg>
+ <div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ОБЩЕСТВО</span><span>1 ДЕКАБРЯ 2026</span><span class="num">1/3</span></div></div>
+ <div class="tape" style="left:120px;top:388px;transform:rotate(-8deg)"></div><div class="tape" style="right:120px;top:388px;transform:rotate(7deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(-1deg)">
+  <span class="cat">Общество</span>
+  <div class="hl">Дело сестёр Хачатурян закрыто спустя 8&nbsp;лет</div>
+  <div class="lede">Следственный комитет прекратил уголовное преследование Крестины, Ангелины и&nbsp;Марии Хачатурян по&nbsp;реабилитирующим основаниям. Их действия признаны <b>необходимой обороной</b>, у&nbsp;сестёр появилось право на&nbsp;реабилитацию.</div>
+  <div class="lede" style="font-size:33px;margin-top:20px">Следствие установило, что отец годами избивал дочерей и&nbsp;подвергал их сексуальному насилию.</div>
+  <div class="lede" style="font-size:33px;margin-top:20px">Родственники отца собираются обжаловать решение.</div>
+  <div class="src">«Коммерсантъ», «Ведомости»</div>
+ </div>
+ <div class="quote" style="left:110px;right:110px;top:1470px;transform:rotate(1.5deg);font-size:44px">«Может стать импульсом» вернуться к&nbsp;закону о&nbsp;домашнем насилии
+  <div style="font:500 28px/1.35 'Golos Text';margin-top:14px;color:#5A5853">Татьяна Москалькова, представитель Госдумы в&nbsp;Конституционном суде</div></div>
+</div>
+
+<!-- 2/3 — исследование: стикер-вырезка + лучи -->
+<div class="s" id="s2">
+ <svg class="bg" width="1080" height="1920"><filter id="c2"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="11" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c2)"/></svg>
+ <div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>НАУКА</span><span>1 ДЕКАБРЯ 2026</span><span class="num">2/3</span></div></div>
+ <div class="tape" style="left:110px;top:388px;transform:rotate(-6deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(1deg);padding-right:56px">
+  <span class="cat">Исследование</span>
+  <div class="hl">Генетический риск подростковой депрессии связан с&nbsp;ранними месячными</div>
+  <div class="lede">Учёные изучили данные <b>более 550&nbsp;тысяч человек</b> и&nbsp;нашли 66 генетических вариантов. У&nbsp;девочек с&nbsp;высоким риском месячные начинаются раньше.</div>
+  <div class="lede" style="font-size:33px;margin-top:20px;max-width:560px">Это ассоциация, а&nbsp;не&nbsp;доказанная причина.</div>
+  <div class="src" style="max-width:560px">Журнал Nature Genetics</div>
+ </div>
+ <svg class="rays" width="520" height="520" viewBox="-260 -260 520 520" style="left:160px;top:1330px;z-index:4">
+  <g stroke="#1B1B1B" stroke-width="3"><path d="M 0 -30 L 26 -240 L -26 -240 Z" transform="rotate(-70)" fill="#3D6AE8"/><path d="M 0 -30 L 26 -240 L -26 -240 Z" transform="rotate(-45)" fill="#D4FF3A"/><path d="M 0 -30 L 26 -240 L -26 -240 Z" transform="rotate(-20)" fill="#3D6AE8"/></g></svg>
+ <div style="position:absolute;right:70px;top:1290px;width:450px;background:#fff;padding:16px 16px 54px;transform:rotate(4deg);box-shadow:0 18px 30px rgba(0,0,0,.3);z-index:5">
+  <img src="ic/scientist.jpg" style="width:100%;display:block;filter:contrast(1.08)">
+  <div style="font:400 24px 'OS';font-style:italic;color:#5A5853;margin-top:12px">Архивное фото</div></div>
+ <div class="tape" style="right:210px;top:1270px;transform:rotate(-4deg);z-index:6"></div>
+</div>
+
+<!-- 3/3 — серьёзная новость: цитата вместо стикера -->
+<div class="s" id="s3">
+ <svg class="bg" width="1080" height="1920"><filter id="c3"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="21" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c3)"/></svg>
+ <div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ОБЩЕСТВО</span><span>1 ДЕКАБРЯ 2026</span><span class="num">3/3</span></div></div>
+ <div class="tape" style="right:130px;top:388px;transform:rotate(6deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(-1deg)">
+  <span class="cat">Общество</span>
+  <div class="hl" style="font-size:66px">Женщина, обвинившая Рассела Брэнда, требует убрать из&nbsp;судов «мифы&nbsp;об&nbsp;изнасиловании»</div>
+  <div class="lede">Сайма Афзал отказалась от&nbsp;анонимности. На&nbsp;допросе адвокат спрашивал её, почему она «не&nbsp;убежала». В&nbsp;Великобритании судьи теперь <b>обязаны предупреждать присяжных</b> о&nbsp;таких мифах.</div>
+  <div class="src">BBC, The Guardian</div>
+ </div>
+ <div class="quote" style="left:110px;top:1420px;transform:rotate(-2deg)">«Почему вы не&nbsp;убежали?»
+  <div style="font:500 28px/1.35 'Golos Text';margin-top:14px;color:#5A5853">Это пример «мифа об&nbsp;изнасиловании»: <br>будто настоящая жертва обязательно сопротивляется</div></div>
+</div>
+</body></html>

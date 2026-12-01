@@ -8,3 +8,11 @@
    BBC: https://www.bbc.co.uk/news/articles/crx270jgdpjvo · The Guardian: https://www.theguardian.com/society/2026/nov/30/woman-who-alleges-russell-brand-raped-her-criticises-use-of-myths-in-court
 
 Ссылку-стикер на источник можно ставить внизу белого листа.
+
+## Формат v2 (газетный коллаж)
+- news-0-intro.mp4 — первая сторис: газета пролистывается и открывается на «Новости сегодня →» (Remotion, ../intro).
+- news-1..3.png — новости; news.html + render-news.mjs.
+- Фото (Wikimedia Commons, без ограничений авторских прав):
+  - June Dally Watkins Modelling School, Sydney, ca. 1952 — photonegative by Peter Godwin (State Library of NSW, «No known copyright restrictions»).
+  - MO Women — Scientist (Missouri State Archives, «No known copyright restrictions»).
+- Серьёзные новости (Хачатурян, Брэнд) — без стикеров с людьми, только вырезки и цитаты.
