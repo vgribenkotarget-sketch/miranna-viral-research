@@ -1,6 +1,6 @@
 import { Composition } from "remotion";
-import { Reel } from "./Composition";
+import { Reel, TOTAL } from "./Composition";
 
 export const RemotionRoot: React.FC = () => (
-  <Composition id="Reel" component={Reel} durationInFrames={792} fps={30} width={1080} height={1920} />
+  <Composition id="Reel" component={Reel} durationInFrames={TOTAL} fps={30} width={1080} height={1920} />
 );

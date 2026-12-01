@@ -6,6 +6,7 @@
 - `bar.py` — убирает красную плашку: inpaint + сильное размытие полосы (замыленная плашка).
 - `src/Composition.tsx` — Remotion: заголовок «как у обычного человека» — белый Golos Text на полупрозрачной тёмной
   плашке поверх размытой полосы; фразы — Golos Text 800, белые с тенью, на месте старых подписей. Звук исходника.
+- Сцены укорочены под длину фраз (2–2,8 с), итог ~20 с; подписи в безопасной зоне (по 130 px с боков).
 - Итог: `miranna-kilian-novyi-god.mp4` (1080×1920, 30 fps).
 
-Пересборка: кадры исходника → `python3 clean.py` → `python3 bar.py` → `ffmpeg … clean.mp4` в `public/` → `npx remotion render Reel out.mp4`.
+Пересборка: кадры исходника → `python3 clean.py` → `python3 bar.py` → `ffmpeg … clean.mp4` и дорожка `audio.m4a` в `public/` → `npx remotion render Reel out.mp4`.

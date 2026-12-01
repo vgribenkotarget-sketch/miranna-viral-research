@@ -1,51 +1,50 @@
 import "./fonts.css";
-import { AbsoluteFill, Sequence, interpolate, useCurrentFrame, Easing, staticFile } from "remotion";
-import { Video } from "@remotion/media";
+import { AbsoluteFill, Series, interpolate, useCurrentFrame, useVideoConfig, Easing, staticFile } from "remotion";
+import { Video, Audio } from "@remotion/media";
 
-
-// Склейки исходника (сек) и центр по вертикали, где стояла старая подпись (в px 1080×1920)
-type Line = { from: number; to: number; y: number; text: React.ReactNode };
-const s = (t: number) => Math.round(t * 30);
+// Сцены исходника: start — где начинается кадр в чистом видео (сек), dur — сколько держим (сек),
+// y — центр подписи (на месте старой подписи), text — фраза. Время подобрано по длине фразы.
+type Scene = { start: number; dur: number; y: number; text: React.ReactNode };
 const NB = (t: string) => <span style={{ whiteSpace: "nowrap" }}>{t}</span>;
-const LINES: Line[] = [
-  { from: 0, to: 3.1, y: 590, text: (<>Новые {NB("гирлянды-сосульки")} {NB("на ВБ.")} Блин, купить или распутать старые?</>) },
-  { from: 3.1, to: 6.08, y: 950, text: "А шторы перед Новым годом надо стирать?" },
-  { from: 6.08, to: 10.62, y: 1160, text: "Если завтра спорт и ПП, сколько успею скинуть до НГ?" },
-  { from: 10.62, to: 13.86, y: 610, text: "Надо успеть на ёлку с\u00a0ребёнком, пока он снова не подхватил вирус" },
-  { from: 13.86, to: 17.13, y: 1160, text: (<>В этом году точно сделаю {NB("ПП-оливье")}. По-любому.</>) },
-  { from: 17.13, to: 20.1, y: 1180, text: "Где найти костюм снежинки на\u00a0116\u00a0см за три дня до утренника?" },
-  { from: 20.1, to: 23.24, y: 1260, text: "Воспитателю купить подарок отдельно или хватит общего от всей группы?" },
-  { from: 23.24, to: 26.4, y: 1230, text: "*ля, ещё же корпоратив" },
+export const SCENES: Scene[] = [
+  { start: 0, dur: 2.8, y: 590, text: (<>Новые {NB("гирлянды-сосульки")} {NB("на ВБ.")} Блин, купить или распутать старые?</>) },
+  { start: 3.105, dur: 2.0, y: 950, text: "А шторы перед Новым годом надо стирать?" },
+  { start: 6.077, dur: 2.6, y: 1160, text: "Если завтра спорт и ПП, сколько успею скинуть до НГ?" },
+  { start: 10.619, dur: 2.8, y: 610, text: "Надо успеть на ёлку с ребёнком, пока он снова не подхватил вирус" },
+  { start: 13.858, dur: 2.3, y: 1160, text: (<>В этом году точно сделаю {NB("ПП-оливье")}. По-любому.</>) },
+  { start: 17.13, dur: 2.8, y: 1180, text: "Где найти костюм снежинки на 116 см за три дня до утренника?" },
+  { start: 20.102, dur: 2.8, y: 1260, text: "Воспитателю купить подарок отдельно или хватит общего от всей группы?" },
+  { start: 23.241, dur: 2.2, y: 1230, text: "*ля, ещё же корпоратив" },
 ];
+export const TOTAL = SCENES.reduce((a, s) => a + Math.round(s.dur * 30), 0);
 
-const Caption: React.FC<{ line: Line }> = ({ line }) => {
+const Caption: React.FC<{ y: number; text: React.ReactNode }> = ({ y, text }) => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [0, 8], [0, 1], { extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
+  const p = interpolate(f, [0, 6], [0, 1], { extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
   return (
-    <AbsoluteFill>
-      <div
-        style={{
-          position: "absolute", left: 70, right: 70, top: line.y, transform: `translateY(calc(-50% + ${(1 - p) * 24}px))`,
-          opacity: p, textAlign: "center", color: "#fff",
-          fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 58, lineHeight: 1.18, letterSpacing: "-0.01em",
-          textShadow: "0 2px 4px rgba(0,0,0,.75), 0 0 26px rgba(0,0,0,.6), 0 0 60px rgba(0,0,0,.45)",
-          textWrap: "balance",
-        }}
-      >
-        {line.text}
-      </div>
-    </AbsoluteFill>
+    <div
+      style={{
+        // безопасная зона Reels: по 130 px с каждой стороны, текст переносится, а не уходит к краям
+        position: "absolute", left: 130, right: 130, top: y, transform: `translateY(calc(-50% + ${(1 - p) * 20}px))`,
+        opacity: p, textAlign: "center", color: "#fff",
+        fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 56, lineHeight: 1.18, letterSpacing: "-0.01em",
+        textShadow: "0 2px 4px rgba(0,0,0,.75), 0 0 26px rgba(0,0,0,.6), 0 0 60px rgba(0,0,0,.45)",
+        textWrap: "balance",
+      }}
+    >
+      {text}
+    </div>
   );
 };
 
-// Заголовок «как у обычного человека»: замыленная полоса из bar.py + полупрозрачная тёмная плашка, простой белый текст
+// Заголовок «как у обычного человека»: замыленная полоса (bar.py) + полупрозрачная тёмная плашка, белый текст
 const Title: React.FC = () => (
   <div
     style={{
-      position: "absolute", left: 30, right: 30, top: 128, height: 170,
-      background: "rgba(0,0,0,0.30)", borderRadius: 30,
-      display: "flex", alignItems: "center", justifyContent: "center", padding: "0 40px",
-      color: "#fff", fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 58, lineHeight: 1.12, textAlign: "center",
+      position: "absolute", left: 100, right: 100, top: 138, height: 150,
+      background: "rgba(0,0,0,0.30)", borderRadius: 28,
+      display: "flex", alignItems: "center", justifyContent: "center", padding: "0 36px",
+      color: "#fff", fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 50, lineHeight: 1.12, textAlign: "center",
       textShadow: "0 2px 6px rgba(0,0,0,.45)", textWrap: "balance",
     }}
   >
@@ -53,14 +52,24 @@ const Title: React.FC = () => (
   </div>
 );
 
-export const Reel: React.FC = () => (
-  <AbsoluteFill style={{ background: "#000" }}>
-    <Video src={staticFile("clean.mp4")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-    {LINES.map((l, i) => (
-      <Sequence key={i} from={s(l.from)} durationInFrames={s(l.to) - s(l.from)} premountFor={30}>
-        <Caption line={l} />
-      </Sequence>
-    ))}
-    <Title />
-  </AbsoluteFill>
-);
+export const Reel: React.FC = () => {
+  const { durationInFrames } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Series>
+        {SCENES.map((s, i) => (
+          <Series.Sequence key={i} durationInFrames={Math.round(s.dur * 30)} premountFor={30}>
+            <AbsoluteFill>
+              <Video src={staticFile("clean.mp4")} muted trimBefore={Math.round(s.start * 30) + 2}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <Caption y={s.y} text={s.text} />
+            </AbsoluteFill>
+          </Series.Sequence>
+        ))}
+      </Series>
+      <Audio src={staticFile("audio.m4a")}
+        volume={(f) => interpolate(f, [durationInFrames - 18, durationInFrames - 1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      <Title />
+    </AbsoluteFill>
+  );
+};
