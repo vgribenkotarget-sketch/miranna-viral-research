@@ -4,6 +4,7 @@ import { LectureClip, clipFrames } from "./Clip";
 import { TERMOSTAT, PENSIYA, RESTORAN, BERECH, VPCH, FLUORO } from "./clips";
 import { TalkClip, talkFrames } from "./Talk";
 import { SOYUZNIK } from "./talks";
+import { TierReel, tierFrames, TIER_VES } from "./Tier";
 import { QAClip, qaFrames } from "./QA";
 import { QA1, QA2, QA4 } from "./qa";
 export const RemotionRoot: React.FC = () => (
@@ -18,5 +19,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="QA1" component={QAClip} defaultProps={{ cfg: QA1 }} durationInFrames={qaFrames(QA1)} fps={30} width={1080} height={1350} />
     <Composition id="QA2" component={QAClip} defaultProps={{ cfg: QA2 }} durationInFrames={qaFrames(QA2)} fps={30} width={1080} height={1350} />
     <Composition id="QA4" component={QAClip} defaultProps={{ cfg: QA4 }} durationInFrames={qaFrames(QA4)} fps={30} width={1080} height={1350} />
+    <Composition id="TierVes" component={TierReel} defaultProps={{ cfg: TIER_VES }} durationInFrames={tierFrames(TIER_VES)} fps={30} width={1080} height={1920} />
   </>
 );
