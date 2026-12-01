@@ -49,7 +49,7 @@ const VoiceBubble: React.FC<{ c: VoiceCfg }> = ({ c }) => {
   const prog = Math.min(1, Math.max(0, (t - T0) / c.dur));
   const bars = 34;
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 470, transform: `translateY(${-120 * (k ?? 0)}px) rotate(-1deg)`,
+    <div style={{ position: "absolute", left: 60, right: 60, top: 400, transform: `translateY(${-120 * (k ?? 0)}px) rotate(-1deg)`,
       background: "#fff", borderRadius: 34, padding: "26px 30px", boxShadow: "0 22px 50px rgba(20,21,28,.14)", display: "flex", gap: 24, alignItems: "center" }}>
       <div style={{ width: 96, height: 96, flex: "none", borderRadius: "50%", background: BLUE, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
         fontFamily: "Unbounded", fontWeight: 800, fontSize: 34 }}>{c.initials}</div>
@@ -85,8 +85,8 @@ const Captions: React.FC<{ c: VoiceCfg }> = ({ c }) => {
   const s = Math.floor(f / 2) * 2;
   const a = interpolate(local, [0, 4], [0.6, 1], { extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: 70, right: 70, top: 760, display: "flex", justifyContent: "center" }}>
-      <div style={{ background: LIME, color: INK, fontFamily: "Golos", fontWeight: 800, fontSize: 56, lineHeight: 1.18, textAlign: "center", padding: "16px 28px", borderRadius: 22,
+    <div style={{ position: "absolute", left: 70, right: 70, top: 640, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: LIME, color: INK, fontFamily: "Golos", fontWeight: 800, fontSize: 64, lineHeight: 1.15, textAlign: "center", padding: "18px 32px", borderRadius: 22,
         transform: `rotate(${wob(cur[2], s, 0.6)}deg) scale(${a})`, boxShadow: "0 12px 30px rgba(20,21,28,.12)" }}>{cur[2]}</div>
     </div>
   );
@@ -109,25 +109,25 @@ export const VoiceReel: React.FC<{ cfg: VoiceCfg }> = ({ cfg: c }) => {
       <div style={{ position: "absolute", left: 70, right: 70, top: 120, display: "flex", justifyContent: "space-between", fontFamily: "Golos", fontWeight: 800, fontSize: 26, letterSpacing: ".16em", color: BLUE }}>
         <span>VOICE NOTES FROM DOCTORS</span><span>#{c.num}</span>
       </div>
-      <div style={{ position: "absolute", left: 70, right: 70, top: 178, fontFamily: "Unbounded", fontWeight: 800, fontSize: 62, lineHeight: 1.08, color: INK }}>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 172, fontFamily: "Unbounded", fontWeight: 800, fontSize: 66, lineHeight: 1.08, color: INK }}>
         {c.hook.map((l, i) => <div key={i} style={{ color: i === c.hook.length - 1 ? BLUE : INK }}>{l}</div>)}
       </div>
       {!ended && <VoiceBubble c={c} />}
       {!ended && <Captions c={c} />}
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
         <Defs />
-        <path d="M 40 1792 L 1040 1792" stroke="rgba(20,21,28,.12)" strokeWidth={6} strokeLinecap="round" />
+        <path d="M 40 1832 L 1040 1832" stroke="rgba(20,21,28,.12)" strokeWidth={6} strokeLinecap="round" />
         {showProp && (
-          <g transform={`translate(${250 + wob("px", step, 1.2)} ${1250 - 220 * kp}) rotate(${-12 * kp + wob("pr", step, 0.5)})`}>{PROPS[cue.prop!]}</g>
+          <g transform={`translate(${230 + wob("px", step, 1.2)} ${1330 - 220 * kp}) scale(1.4) rotate(${-12 * kp + wob("pr", step, 0.5)})`}>{PROPS[cue.prop!]}</g>
         )}
-        <Girl x={720} foot={1790} scale={0.78} pose={pose} outfit={OUTFIT} mood={mood} look={cue.look ?? -6} handR={ended ? undefined : <Phone />} />
+        <Girl x={700} foot={1830} scale={1.08} pose={pose} outfit={OUTFIT} mood={mood} look={cue.look ?? -6} handR={ended ? undefined : <Phone />} />
       </svg>
       {/* ending: her reply + the summary card */}
       {ended && (
         <>
-          <div style={{ position: "absolute", left: 70, right: 300, top: 560, background: BLUE, color: "#fff", fontFamily: "Golos", fontWeight: 800, fontSize: 48, lineHeight: 1.2,
+          <div style={{ position: "absolute", left: 70, right: 260, top: 380, background: BLUE, color: "#fff", fontFamily: "Golos", fontWeight: 800, fontSize: 48, lineHeight: 1.2,
             padding: "26px 32px", borderRadius: "34px 34px 34px 8px", transform: `translateY(${-120 * (drop(f, endF + 2) ?? 0)}px) rotate(-1.5deg)` }}>{c.reply}</div>
-          <div style={{ position: "absolute", left: 70, right: 70, top: 860, background: INK, color: "#fff", borderRadius: 34, padding: "30px 36px",
+          <div style={{ position: "absolute", left: 70, right: 70, top: 600, background: INK, color: "#fff", borderRadius: 34, padding: "30px 36px",
             transform: `translateY(${-160 * (drop(f, endF + 14) ?? 1)}px)` , opacity: f >= endF + 14 ? 1 : 0 }}>
             <div style={{ fontFamily: "Golos", fontWeight: 500, fontSize: 28, color: LIME }}>Full summary · {c.full}</div>
             <div style={{ fontFamily: "Unbounded", fontWeight: 800, fontSize: 40, marginTop: 10 }}>{c.book}</div>
