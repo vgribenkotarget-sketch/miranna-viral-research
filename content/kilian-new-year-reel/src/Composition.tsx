@@ -25,7 +25,7 @@ const Caption: React.FC<{ y: number; text: React.ReactNode }> = ({ y, text }) =>
       // безопасная зона Reels: по 130 px с каждой стороны, текст переносится, а не уходит к краям
       position: "absolute", left: 130, right: 130, top: y, transform: "translateY(-50%)",
       textAlign: "center", color: "#fff",
-      fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 56, lineHeight: 1.18, letterSpacing: "-0.01em",
+      fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 52, lineHeight: 1.18, letterSpacing: "-0.01em",
       textShadow: "0 2px 4px rgba(0,0,0,.75), 0 0 26px rgba(0,0,0,.6), 0 0 60px rgba(0,0,0,.45)",
       textWrap: "balance",
     }}
@@ -34,14 +34,15 @@ const Caption: React.FC<{ y: number; text: React.ReactNode }> = ({ y, text }) =>
   </div>
 );
 
+// Заголовок ниже шапки Instagram (ник + аудио перекрывают верх ~200 px), но выше голов.
 // Заголовок «как у обычного человека»: замыленная полоса (bar.py) + полупрозрачная тёмная плашка, белый текст
 const Title: React.FC = () => (
   <div
     style={{
-      position: "absolute", left: 100, right: 100, top: 138, height: 150,
-      background: "rgba(0,0,0,0.30)", borderRadius: 28,
+      position: "absolute", left: 100, right: 100, top: 214, height: 122,
+      background: "rgba(20,20,24,0.42)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderRadius: 28,
       display: "flex", alignItems: "center", justifyContent: "center", padding: "0 36px",
-      color: "#fff", fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 50, lineHeight: 1.12, textAlign: "center",
+      color: "#fff", fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 44, lineHeight: 1.12, textAlign: "center",
       textShadow: "0 2px 6px rgba(0,0,0,.45)", textWrap: "balance",
     }}
   >
@@ -66,6 +67,8 @@ export const Reel: React.FC = () => {
       </Series>
       <Audio src={staticFile("audio.m4a")}
         volume={(f) => interpolate(f, [durationInFrames - 18, durationInFrames - 1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      {/* мягкое затемнение под шапкой Instagram: прячет остаток замыленной полосы на месте старой плашки */}
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.5) 0px, rgba(0,0,0,.35) 180px, rgba(0,0,0,0) 300px)" }} />
       <Title />
     </AbsoluteFill>
   );
