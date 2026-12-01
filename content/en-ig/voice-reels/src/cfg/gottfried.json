@@ -12,6 +12,8 @@
  "set": "kitchen",
  "total": 4,
  "next": "Do you really need to lift after 30?",
+ "cover": "covers/gottfried.jpg",
+ "bin": 120,
  "audio": "audio/gottfried.wav",
  "dur": 30.52,
  "chunks": [
@@ -119,50 +121,42 @@
  "cues": [
   {
    "t": 0,
-   "mood": "skeptic",
-   "act": "nod",
-   "x": 380
+   "mood": "smile",
+   "beat": "eatCake",
+   "x": 400
   },
   {
    "t": 6.3,
-   "mood": "tired",
-   "act": "eat",
-   "x": 700,
-   "prop": "scale"
-  },
-  {
-   "t": 9.24,
-   "mood": "tired",
-   "act": "eat",
-   "x": 700,
-   "prop": "moon"
+   "mood": "skeptic",
+   "beat": "scale",
+   "x": 400
   },
   {
    "t": 14.78,
-   "mood": "wide",
-   "act": "shrug",
-   "x": 700
+   "mood": "skeptic",
+   "beat": "binCake",
+   "x": 290
   },
   {
    "t": 19.53,
    "mood": "happy",
-   "act": "nod",
-   "x": 380,
+   "beat": "listen",
+   "x": 330,
    "prop": "check"
   },
   {
    "t": 24.37,
    "mood": "skeptic",
-   "act": "read",
-   "x": 380,
+   "beat": "manual",
+   "x": 330,
    "paper": "MALE MANUAL?"
   },
   {
    "t": 27.89,
    "mood": "happy",
-   "act": "jump",
-   "x": 380,
-   "prop": "bolt"
+   "beat": "salad",
+   "x": 430,
+   "paper": "MALE MANUAL?"
   }
  ]
 }

@@ -4,7 +4,7 @@
   "you had kids?"
  ],
  "who": "Dr. Sarah McKay",
- "book": "The Woman's Brain",
+ "book": "The Women's Brain Book",
  "full": "13:48",
  "initials": "SM",
  "reply": "Not losing my mind. Just need sleep 😴",
@@ -12,6 +12,7 @@
  "set": "desk",
  "total": 4,
  "next": "Why are women afraid of HRT?",
+ "cover": "covers/mckay.jpg",
  "audio": "audio/mckay.wav",
  "dur": 26.4,
  "chunks": [
@@ -65,32 +66,34 @@
   {
    "t": 0,
    "mood": "wide",
-   "act": "search",
-   "x": 330
+   "beat": "searchKeys",
+   "x": 330,
+   "prop": "question"
   },
   {
    "t": 3.88,
-   "mood": "skeptic",
-   "act": "nod",
-   "x": 330
+   "mood": "happy",
+   "beat": "foundKeys",
+   "x": 330,
+   "prop": "check"
   },
   {
    "t": 13.49,
    "mood": "tired",
-   "act": "type",
-   "x": 560
+   "beat": "yawnCoffee",
+   "x": 420
   },
   {
-   "t": 19.69,
-   "mood": "sad",
-   "act": "shrug",
-   "x": 560
+   "t": 17.31,
+   "mood": "tired",
+   "beat": "multitask",
+   "x": 430
   },
   {
    "t": 22.18,
    "mood": "happy",
-   "act": "nod",
-   "x": 330,
+   "beat": "closeWalk",
+   "x": 430,
    "prop": "brain"
   }
  ]

@@ -2,7 +2,7 @@
 
 Ep. 1 · out/ep1-gottfried.mp4 — "Women, Food, and Hormones" (Dr. Sara Gottfried)
 Ep. 2 · out/ep2-sims-roar.mp4 — "Roar" (Dr. Stacy T. Sims)
-Ep. 3 · out/ep3-mckay-womans-brain.mp4 — "The Woman's Brain" (Dr. Sarah McKay)
+Ep. 3 · out/ep3-mckay-womens-brain-book.mp4 — "The Women's Brain Book" (Dr. Sarah McKay)
 Ep. 4 · out/ep4-estrogen-matters.mp4 — "Estrogen Matters" (Dr. Avrum Bluming & Dr. Carol Tavris)
 Spare: Pleasure Gap (Katherine Rowland — journalist, not a doctor, so outside this series).
 
@@ -27,7 +27,7 @@ Voice notes from doctors · Ep. 3 🎧
 
 "Mom brain"? Neuroscientist Dr. Sarah McKay says lab tests tell a different story: the fog is more about sleep, divided attention and stereotypes than a shrinking brain.
 
-Full summary of "The Woman's Brain" is in Miranna. Link in bio.
+Full summary of "The Women's Brain Book" is in Miranna. Link in bio.
 Ep. 4 next: why are women afraid of HRT?
 
 ## Ep. 4 caption

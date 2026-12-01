@@ -12,6 +12,7 @@
  "set": "gym",
  "total": 4,
  "next": "Forgetful since you had kids?",
+ "cover": "covers/sims.jpg",
  "audio": "audio/sims.wav",
  "dur": 27.35,
  "chunks": [
@@ -70,34 +71,33 @@
   {
    "t": 0,
    "mood": "skeptic",
-   "act": "nod",
-   "x": 300
+   "beat": "pinkCurl",
+   "x": 330
   },
   {
    "t": 5.24,
-   "mood": "wide",
-   "act": "shrug",
-   "x": 300,
+   "mood": "skeptic",
+   "beat": "inspectPink",
+   "x": 330,
    "prop": "question"
   },
   {
    "t": 8.63,
    "mood": "smile",
-   "act": "lift",
-   "x": 420,
-   "prop": "muscle"
+   "beat": "tossPink",
+   "x": 330
   },
   {
    "t": 13.83,
    "mood": "wide",
-   "act": "lift",
-   "x": 420
+   "beat": "pickHeavy",
+   "x": 480
   },
   {
    "t": 18.21,
    "mood": "happy",
-   "act": "lift",
-   "x": 420,
+   "beat": "heavySquat",
+   "x": 480,
    "prop": "bolt"
   }
  ]

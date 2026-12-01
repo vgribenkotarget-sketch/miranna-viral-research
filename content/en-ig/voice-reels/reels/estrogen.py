@@ -13,11 +13,15 @@ CHUNKS = [
  (501.44, 504.80, "and find a doctor who looks at the full evidence,"), (505.64, 508.20, "not a single study from 2002."),
 ]
 CUES = [
-
- dict(t=32.85, mood="skeptic", act="nod", x=380),
- dict(t=76.92, mood="wide", act="read", x=330, paper="HRT PANIC!"),
- dict(t=87.08, mood="sad", act="read", x=330, paper="HRT PANIC!"),
- dict(t=494.70, mood="smile", act="nod", x=380, prop="book"),
- dict(t=501.44, mood="happy", act="nod", x=380, prop="check"),
+ dict(t=32.85, mood="skeptic", beat="listen", x=250),
+ dict(t=37.40, mood="wide", beat="listen", x=250, prop="cal"),
+ dict(t=76.92, mood="wide", beat="readPanic", x=250, paper="HRT PANIC!"),
+ dict(t=81.72, mood="wide", beat="rain", x=250, paper="HRT PANIC!"),
+ dict(t=87.08, mood="sad", beat="readPanic", x=250, paper="HRT PANIC!"),
+ dict(t=92.88, mood="wide", beat="readPanic", x=250, paper="HRT PANIC!", prop="down70"),
+ dict(t=494.70, mood="skeptic", beat="crumple", x=250, paper="HRT PANIC!"),
+ dict(t=498.16, mood="smile", beat="writeQs", x=250),
 ]
 set = "sofa"; total = 4
+cover = "covers/estrogen.jpg"; bin = 420
+NOTES = [(498.30, "my symptoms"), (499.90, "my absolute risks"), (501.60, "the full evidence")]

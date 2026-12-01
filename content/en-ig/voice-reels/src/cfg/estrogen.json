@@ -11,6 +11,22 @@
  "num": 4,
  "set": "sofa",
  "total": 4,
+ "cover": "covers/estrogen.jpg",
+ "bin": 420,
+ "notes": [
+  [
+   30.0,
+   "my symptoms"
+  ],
+  [
+   31.6,
+   "my absolute risks"
+  ],
+  [
+   33.3,
+   "the full evidence"
+  ]
+ ],
  "audio": "audio/estrogen.wav",
  "dur": 39.95,
  "chunks": [
@@ -89,36 +105,57 @@
   {
    "t": 0,
    "mood": "skeptic",
-   "act": "nod",
-   "x": 380
+   "beat": "listen",
+   "x": 250
+  },
+  {
+   "t": 4.55,
+   "mood": "wide",
+   "beat": "listen",
+   "x": 250,
+   "prop": "cal"
   },
   {
    "t": 6.17,
    "mood": "wide",
-   "act": "read",
-   "x": 330,
+   "beat": "readPanic",
+   "x": 250,
+   "paper": "HRT PANIC!"
+  },
+  {
+   "t": 10.97,
+   "mood": "wide",
+   "beat": "rain",
+   "x": 250,
    "paper": "HRT PANIC!"
   },
   {
    "t": 16.33,
    "mood": "sad",
-   "act": "read",
-   "x": 330,
+   "beat": "readPanic",
+   "x": 250,
    "paper": "HRT PANIC!"
   },
   {
-   "t": 26.4,
-   "mood": "smile",
-   "act": "nod",
-   "x": 380,
-   "prop": "book"
+   "t": 22.13,
+   "mood": "wide",
+   "beat": "readPanic",
+   "x": 250,
+   "paper": "HRT PANIC!",
+   "prop": "down70"
   },
   {
-   "t": 33.14,
-   "mood": "happy",
-   "act": "nod",
-   "x": 380,
-   "prop": "check"
+   "t": 26.4,
+   "mood": "skeptic",
+   "beat": "crumple",
+   "x": 250,
+   "paper": "HRT PANIC!"
+  },
+  {
+   "t": 29.86,
+   "mood": "smile",
+   "beat": "writeQs",
+   "x": 250
   }
  ]
 }

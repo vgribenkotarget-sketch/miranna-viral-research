@@ -1,7 +1,8 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate } from "remotion";
 import { BLUE, CREAM, Cut, Defs, INK, LIME, useStep, wob, drop } from "./kit";
 import { Girl, POSE, type Mood, type Pose } from "./girl";
+import { BEATS, Bin, QNote, type Cue2 } from "./beats";
 
 /*
  * «Voice notes from doctors» — EN Instagram reel series 1080×1920.
@@ -12,15 +13,15 @@ import { Girl, POSE, type Mood, type Pose } from "./girl";
 
 export type Chunk = [number, number, string];
 export type Act = "phone" | "walk" | "eat" | "lift" | "read" | "type" | "search" | "jump" | "shrug" | "nod";
-export type Cue = { t: number; mood: Mood; act?: Act; x?: number; prop?: string; look?: number; paper?: string };
+export type Cue = Cue2 & { act?: Act };
 export type VoiceCfg = {
   audio: string; dur: number; hook: string[]; who: string; book: string; full: string; initials: string;
-  chunks: Chunk[]; cues: Cue[]; reply: string; num: number; total?: number; set?: string; next?: string;
+  chunks: Chunk[]; cues: Cue[]; reply: string; num: number; total?: number; set?: string; next?: string; cover?: string; bin?: number; notes?: [number, string][];
 };
 const FPS = 30, END = 4.2, T0 = 0.6;
 export const voiceFrames = (c: VoiceCfg) => Math.round((c.dur + END + T0) * FPS);
 const OUTFIT = { top: "url(#lilac)", bottom: "url(#jeans)", shoe: "url(#slipper)" };
-const FOOT = 1830, SC = 1.0;
+import { FOOT, SC } from "./beats";
 
 /* ---------- hand items ---------- */
 const Phone: React.FC = () => (
@@ -53,11 +54,13 @@ const PROPS: Record<string, React.ReactNode> = {
   bolt: (<g><Cut d="M 10 -80 L -46 10 L -4 10 L -20 80 L 46 -14 L 4 -14 Z" fill="url(#yellow)" /></g>),
   check: (<g><circle r={64} fill="url(#mint)" stroke={CREAM} strokeWidth={9} /><path d="M -28 0 L -6 24 L 32 -22" stroke="#fff" strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>),
   muscle: (<g><Cut d="M -60 40 Q -70 -20 -20 -40 Q 10 -80 40 -50 Q 70 -30 50 0 Q 80 20 60 50 Z" fill="url(#skin)" /></g>),
+  cal: (<g><Cut d="M -90 -80 L 90 -80 L 90 90 L -90 90 Z" fill="url(#paperW)" /><path d="M -90 -80 L 90 -80 L 90 -36 L -90 -36 Z" fill="#D8392F" /><text y={-46} textAnchor="middle" fontFamily="Unbounded" fontWeight={800} fontSize={28} fill="#fff">JULY</text><text y={46} textAnchor="middle" fontFamily="Unbounded" fontWeight={800} fontSize={52} fill={INK}>2002</text></g>),
+  down70: (<g><Cut d="M -100 -80 L 100 -80 L 100 90 L -100 90 Z" fill="url(#paperW)" /><path d="M -70 -50 L -10 0 L 20 -20 L 70 50" stroke="#D8392F" strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M 44 52 L 72 52 L 72 24" stroke="#D8392F" strokeWidth={12} fill="none" strokeLinecap="round" /><text x={-10} y={78} textAnchor="middle" fontFamily="Unbounded" fontWeight={800} fontSize={34} fill="#D8392F">−70%</text></g>),
   question: (<g><circle r={62} fill="#fff" stroke={CREAM} strokeWidth={9} /><text y={28} textAnchor="middle" fontFamily="Unbounded" fontWeight={800} fontSize={80} fill={BLUE}>?</text></g>),
 };
 
 /* ---------- sets ---------- */
-const Set: React.FC<{ kind?: string }> = ({ kind }) => {
+const Set: React.FC<{ kind?: string; laptop?: number }> = ({ kind, laptop = 1 }) => {
   if (kind === "kitchen") return (<g>
     <Cut d="M 600 1020 L 1000 1020 L 1000 1260 L 600 1260 Z" fill="url(#mint)" />
     <Cut d="M 620 1040 L 790 1040 L 790 1240 L 620 1240 Z" fill="url(#paperW)" edge={6} /><Cut d="M 810 1040 L 980 1040 L 980 1240 L 810 1240 Z" fill="url(#paperW)" edge={6} />
@@ -73,7 +76,8 @@ const Set: React.FC<{ kind?: string }> = ({ kind }) => {
   if (kind === "desk") return (<g>
     <Cut d="M 560 1420 L 1040 1420 L 1040 1460 L 560 1460 Z" fill="url(#wood)" />
     <path d="M 600 1460 L 600 1832 M 1000 1460 L 1000 1832" stroke="#855630" strokeWidth={18} />
-    <Cut d="M 670 1250 L 940 1250 L 920 1420 L 690 1420 Z" fill={INK} edge={7} /><path d="M 695 1270 L 915 1270 L 900 1400 L 710 1400 Z" fill="#9CC0F5" />
+    {laptop > 0.05 ? (<g transform={`translate(0 ${1420 * (1 - laptop)}) scale(1 ${laptop})`}><Cut d="M 670 1250 L 940 1250 L 920 1420 L 690 1420 Z" fill={INK} edge={7} /><path d="M 695 1270 L 915 1270 L 900 1400 L 710 1400 Z" fill="#9CC0F5" /></g>) : null}
+    <Cut d="M 650 1406 L 960 1406 L 960 1420 L 650 1420 Z" fill={INK} edge={5} />
     <Cut d="M 960 1300 L 1020 1300 L 1000 1420 L 980 1420 Z" fill="url(#yellow)" />
   </g>);
   if (kind === "sofa") return (<g>
@@ -178,53 +182,81 @@ export const VoiceReel: React.FC<{ cfg: VoiceCfg }> = ({ cfg: c }) => {
   const ended = f >= endF;
   const prevX = ci > 0 ? cues[ci - 1].x ?? 380 : cue.x ?? 380;
   const tgtX = cue.x ?? prevX;
-  const kx = Math.min(1, Math.max(0, (t - cue.t) / 1.2));
-  const x = ended ? tgtX : prevX + (tgtX - prevX) * kx;
-  const moving = !ended && tgtX !== prevX && kx < 1;
-  const A = ended ? act("jump", step, "happy") : act(moving ? "walk" : cue.act, step, cue.mood);
+  const walkDur = tgtX === prevX ? 0 : Math.max(0.5, Math.abs(tgtX - prevX) / 450);
+  const kx = walkDur ? Math.min(1, Math.max(0, (t - cue.t) / walkDur)) : 1;
+  let x = prevX + (tgtX - prevX) * kx;
+  const moving = !ended && kx < 1;
+  const lt = Math.max(0, t - cue.t - walkDur);
+  const beatFn = cue.beat ? BEATS[cue.beat] : undefined;
+  const B = !ended && !moving && beatFn ? beatFn({ lt, x, step, mood: cue.mood, cue: { ...cue, bin: c.bin } }) : undefined;
+  const A = ended ? act("nod", step, "happy") : moving ? act("walk", step, cue.mood) : B ? { pose: B.pose, mood: B.mood, handR: B.handR, handL: B.handL, dy: B.dy ?? 0 } : act(cue.act, step, cue.mood);
+  if (B?.dx) x += B.dx;
+  const endX = 800;
+  const gx = ended ? endX : x;
   const propAt = Math.round((T0 + cue.t) * FPS);
   const kp = drop(f, propAt) ?? 0;
-  const facing = moving && tgtX < prevX ? -1 : 1;
+  const facing = moving ? (tgtX < prevX ? -1 : 1) : B?.face ?? 1;
+  // laptop state persists after it was closed
+  const closedAt = cues.find((q) => q.beat === "closeWalk");
+  const laptop = B?.laptop ?? (closedAt && t > closedAt.t + 0.5 ? 0 : 1);
   return (
     <AbsoluteFill style={{ background: "linear-gradient(170deg,#F7F3EE 0%,#F4E9F3 55%,#E9EDFB 100%)" }}>
       <Sequence from={Math.round(T0 * FPS)}><Audio src={staticFile(c.audio)} /></Sequence>
       <Series c={c} />
-      <div style={{ position: "absolute", left: 56, right: 56, top: 196, fontFamily: "Unbounded", fontWeight: 800, fontSize: 64, lineHeight: 1.08, color: INK }}>
+      {!ended && <div style={{ position: "absolute", left: 56, right: 56, top: 196, fontFamily: "Unbounded", fontWeight: 800, fontSize: 64, lineHeight: 1.08, color: INK }}>
         {c.hook.map((l, i) => <div key={i} style={{ color: i === c.hook.length - 1 ? BLUE : INK }}>{l}</div>)}
-      </div>
+      </div>}
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
         <Defs />
-        <Set kind={c.set} />
+        {!ended && <Set kind={c.set} laptop={laptop} />}
+        {!ended && c.bin !== undefined && <Bin x={c.bin} />}
         <path d="M 40 1832 L 1040 1832" stroke="rgba(20,21,28,.12)" strokeWidth={6} strokeLinecap="round" />
+        {!ended && c.notes && t > (c.notes[0]?.[0] ?? 1e9) - 0.6 && <QNote lines={c.notes} t={t} step={step} />}
+        {!ended && B?.back}
         {!ended && cue.prop && PROPS[cue.prop] && (
           <g transform={`translate(${(x > 540 ? 220 : 860) + wob("px", step, 1.2)} ${1120 - 220 * kp}) scale(1.3) rotate(${-12 * kp + wob("pr", step, 0.5)})`}>{PROPS[cue.prop]}</g>
         )}
-        <g transform={`translate(${x} 0) scale(${facing} 1) translate(${-x} ${A.dy})`}>
-          <Girl x={x} foot={FOOT} scale={SC} pose={A.pose} outfit={OUTFIT} mood={A.mood} look={cue.look ?? -6} handR={A.handR} handL={A.handL} />
+        <g transform={`translate(${gx} 0) scale(${facing} 1) translate(${-gx} ${A.dy})`}>
+          <Girl x={gx} foot={FOOT} scale={SC} pose={A.pose} outfit={OUTFIT} mood={A.mood} look={ended ? -10 : B?.look ?? cue.look ?? -6} handR={A.handR} handL={A.handL} />
         </g>
-        {!ended && !moving && cue.act === "read" && <Paper line={cue.paper ?? "NEWS"} x={x} y={1290} />}
-        {!ended && cue.act === "search" && <g transform={`translate(${x + 260} ${1560 + wob("k", step, 4)}) rotate(${wob("kr", step, 10)})`}><Keys /></g>}
+        {!ended && B?.front}
+        {!ended && !B && !moving && cue.act === "read" && <Paper line={cue.paper ?? "NEWS"} x={x} y={1290} />}
       </svg>
       {!ended && <VoiceBubble c={c} />}
       {!ended && <Captions c={c} />}
-      {ended && (
-        <>
-          <div style={{ position: "absolute", left: 56, right: 220, top: 420, background: BLUE, color: "#fff", fontFamily: "Golos", fontWeight: 800, fontSize: 46, lineHeight: 1.2,
-            padding: "24px 30px", borderRadius: "34px 34px 34px 8px", transform: `translateY(${-120 * (drop(f, endF + 2) ?? 0)}px) rotate(-1.5deg)` }}>{c.reply}</div>
-          <div style={{ position: "absolute", left: 56, right: 56, top: 640, background: INK, color: "#fff", borderRadius: 34, padding: "28px 34px",
-            transform: `translateY(${-160 * (drop(f, endF + 12) ?? 1)}px)`, opacity: f >= endF + 12 ? 1 : 0 }}>
-            <div style={{ fontFamily: "Golos", fontWeight: 500, fontSize: 27, color: LIME }}>Full summary · {c.full}</div>
-            <div style={{ fontFamily: "Unbounded", fontWeight: 800, fontSize: 38, marginTop: 8 }}>{c.book}</div>
-            <div style={{ fontFamily: "Golos", fontWeight: 800, fontSize: 30, marginTop: 12 }}>▶ Listen in Miranna · link in bio</div>
-          </div>
-          {c.next && (
-            <div style={{ position: "absolute", left: 56, top: 900, fontFamily: "Golos", fontWeight: 800, fontSize: 32, color: INK, opacity: f >= endF + 30 ? 1 : 0,
-              background: "#fff", borderRadius: 22, padding: "16px 24px", transform: "rotate(1deg)", boxShadow: "0 10px 24px rgba(20,21,28,.1)" }}>
-              Next · Ep. {c.num + 1}: {c.next} →
-            </div>
-          )}
-        </>
-      )}
+      {ended && <Ending c={c} f={f} endF={endF} />}
     </AbsoluteFill>
+  );
+};
+
+/* ---------- ending: reply + the real book cover + where to listen ---------- */
+const Ending: React.FC<{ c: VoiceCfg; f: number; endF: number }> = ({ c, f, endF }) => {
+  const k1 = drop(f, endF + 2) ?? 1, k2 = drop(f, endF + 10) ?? 1, k3 = drop(f, endF + 18) ?? 1;
+  const seen = (d: number) => (f >= endF + d ? 1 : 0);
+  return (
+    <>
+      <div style={{ position: "absolute", left: 56, right: 56, top: 196, fontFamily: "Unbounded", fontWeight: 800, fontSize: 52, lineHeight: 1.1, color: INK }}>
+        The audio summary of this book is in <span style={{ color: BLUE }}>the Miranna app</span>
+      </div>
+      {c.cover && (
+        <div style={{ position: "absolute", left: 70, top: 470, width: 400, transform: `translateY(${-200 * k2}px) rotate(-4deg)`, opacity: seen(10),
+          borderRadius: 10, overflow: "hidden", boxShadow: "0 30px 60px rgba(20,21,28,.28)", border: "8px solid #fff" }}>
+          <Img src={staticFile(c.cover)} style={{ width: "100%", display: "block" }} />
+        </div>
+      )}
+      <div style={{ position: "absolute", left: 510, right: 56, top: 500, transform: `translateY(${-120 * k1}px) rotate(1.5deg)`, opacity: seen(2),
+        background: BLUE, color: "#fff", fontFamily: "Golos", fontWeight: 800, fontSize: 38, lineHeight: 1.2, padding: "22px 26px", borderRadius: "30px 30px 30px 8px" }}>{c.reply}</div>
+      <div style={{ position: "absolute", left: 510, right: 56, top: 760, opacity: seen(18), transform: `translateY(${-100 * k3}px)` }}>
+        <div style={{ fontFamily: "Golos", fontWeight: 500, fontSize: 28, color: "#55586A" }}>“{c.book}”</div>
+        <div style={{ fontFamily: "Golos", fontWeight: 800, fontSize: 28, color: INK, marginTop: 6 }}>{c.who}</div>
+        <div style={{ display: "inline-block", marginTop: 22, background: LIME, color: INK, fontFamily: "Golos", fontWeight: 800, fontSize: 32, padding: "14px 24px", borderRadius: 999 }}>▶ Listen · link in bio</div>
+      </div>
+      {c.next && (
+        <div style={{ position: "absolute", left: 56, right: 560, top: 1150, fontFamily: "Golos", fontWeight: 800, fontSize: 32, color: INK, opacity: seen(36),
+          background: "#fff", borderRadius: 22, padding: "16px 24px", transform: "rotate(-1deg)", boxShadow: "0 10px 24px rgba(20,21,28,.1)" }}>
+          Next · Ep. {c.num + 1}: {c.next} →
+        </div>
+      )}
+    </>
   );
 };

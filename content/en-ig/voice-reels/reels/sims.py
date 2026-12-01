@@ -10,10 +10,11 @@ CHUNKS = [
  (623.46, 626.90, "Heavy resistance training"), (627.42, 630.60, "activates fibers that decline fastest with age"), (630.64, 632.55, "and improves endurance."),
 ]
 CUES = [
- dict(t=21.40, mood="skeptic", act="nod", x=300),
- dict(t=26.64, mood="wide", act="shrug", x=300, prop="question"),
- dict(t=613.08, mood="smile", act="lift", x=420, prop="muscle"),
- dict(t=618.28, mood="wide", act="lift", x=420),
- dict(t=623.46, mood="happy", act="lift", x=420, prop="bolt"),
+ dict(t=21.40, mood="skeptic", beat="pinkCurl", x=330),
+ dict(t=26.64, mood="skeptic", beat="inspectPink", x=330, prop="question"),
+ dict(t=613.08, mood="smile", beat="tossPink", x=330),
+ dict(t=618.28, mood="wide", beat="pickHeavy", x=480),
+ dict(t=623.46, mood="happy", beat="heavySquat", x=480, prop="bolt"),
 ]
 set = "gym"; total = 4; next = "Forgetful since you had kids?"
+cover = "covers/sims.jpg"
