@@ -1,5 +1,5 @@
 import "./fonts.css";
-import { AbsoluteFill, Series, interpolate, useCurrentFrame, useVideoConfig, Easing, staticFile } from "remotion";
+import { AbsoluteFill, Series, interpolate, useVideoConfig, staticFile } from "remotion";
 import { Video, Audio } from "@remotion/media";
 
 // Сцены исходника: start — где начинается кадр в чистом видео (сек), dur — сколько держим (сек),
@@ -18,24 +18,21 @@ export const SCENES: Scene[] = [
 ];
 export const TOTAL = SCENES.reduce((a, s) => a + Math.round(s.dur * 30), 0);
 
-const Caption: React.FC<{ y: number; text: React.ReactNode }> = ({ y, text }) => {
-  const f = useCurrentFrame();
-  const p = interpolate(f, [0, 6], [0, 1], { extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
-  return (
-    <div
-      style={{
-        // безопасная зона Reels: по 130 px с каждой стороны, текст переносится, а не уходит к краям
-        position: "absolute", left: 130, right: 130, top: y, transform: `translateY(calc(-50% + ${(1 - p) * 20}px))`,
-        opacity: p, textAlign: "center", color: "#fff",
-        fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 56, lineHeight: 1.18, letterSpacing: "-0.01em",
-        textShadow: "0 2px 4px rgba(0,0,0,.75), 0 0 26px rgba(0,0,0,.6), 0 0 60px rgba(0,0,0,.45)",
-        textWrap: "balance",
-      }}
-    >
-      {text}
-    </div>
-  );
-};
+// Фраза появляется сразу со сменой кадра (как в референсе): без плавного входа, чтобы под ней не мелькал фон
+const Caption: React.FC<{ y: number; text: React.ReactNode }> = ({ y, text }) => (
+  <div
+    style={{
+      // безопасная зона Reels: по 130 px с каждой стороны, текст переносится, а не уходит к краям
+      position: "absolute", left: 130, right: 130, top: y, transform: "translateY(-50%)",
+      textAlign: "center", color: "#fff",
+      fontFamily: "'Golos Text'", fontWeight: 800, fontSize: 56, lineHeight: 1.18, letterSpacing: "-0.01em",
+      textShadow: "0 2px 4px rgba(0,0,0,.75), 0 0 26px rgba(0,0,0,.6), 0 0 60px rgba(0,0,0,.45)",
+      textWrap: "balance",
+    }}
+  >
+    {text}
+  </div>
+);
 
 // Заголовок «как у обычного человека»: замыленная полоса (bar.py) + полупрозрачная тёмная плашка, белый текст
 const Title: React.FC = () => (
