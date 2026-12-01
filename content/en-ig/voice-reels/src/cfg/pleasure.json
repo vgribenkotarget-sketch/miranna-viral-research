@@ -1,0 +1,102 @@
+{
+ "hook": [
+  "Too stressed",
+  "to be in the mood?"
+ ],
+ "who": "Katherine Rowland",
+ "book": "The Pleasure Gap",
+ "full": "8:48",
+ "initials": "PG",
+ "reply": "So it's my nervous system, not me. Noted 💜",
+ "num": 3,
+ "audio": "audio/pleasure.wav",
+ "dur": 30.65,
+ "chunks": [
+  [
+   0.08,
+   3.5,
+   "Arousal lives in the parasympathetic nervous system,"
+  ],
+  [
+   3.96,
+   6.6,
+   "the same system that runs digestion and rest."
+  ],
+  [
+   7.16,
+   9.4,
+   "If you are chronically activated by stress,"
+  ],
+  [
+   9.51,
+   12.61,
+   "you are physiologically unavailable for pleasure."
+  ],
+  [
+   12.73,
+   15.95,
+   "Regulating the nervous system comes first."
+  ],
+  [
+   16.07,
+   18.45,
+   "Duty sex has a compound cost."
+  ],
+  [
+   18.99,
+   22.35,
+   "Every act without genuine desire"
+  ],
+  [
+   22.35,
+   25.95,
+   "trains your nervous system to disengage."
+  ],
+  [
+   26.51,
+   27.55,
+   "You are not lazy."
+  ],
+  [
+   27.57,
+   28.87,
+   "You are not broken."
+  ],
+  [
+   29.35,
+   30.6,
+   "You are conditioned."
+  ]
+ ],
+ "cues": [
+  {
+   "t": 0,
+   "mood": "tired",
+   "pose": "hold",
+   "prop": "bolt"
+  },
+  {
+   "t": 7.16,
+   "mood": "tired",
+   "pose": "hold",
+   "prop": "moon"
+  },
+  {
+   "t": 12.73,
+   "mood": "skeptic",
+   "pose": "hold"
+  },
+  {
+   "t": 16.07,
+   "mood": "sad",
+   "pose": "hold",
+   "prop": "heart"
+  },
+  {
+   "t": 26.51,
+   "mood": "smile",
+   "pose": "hold",
+   "prop": "check"
+  }
+ ]
+}

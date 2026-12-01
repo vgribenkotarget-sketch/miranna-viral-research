@@ -1,0 +1,124 @@
+{
+ "hook": [
+  "Why are women",
+  "afraid of HRT?"
+ ],
+ "who": "Dr. Avrum Bluming & Dr. Carol Tavris",
+ "book": "Estrogen Matters",
+ "full": "8:29",
+ "initials": "EM",
+ "reply": "Okay. Writing down my questions for my doctor 📝",
+ "num": 4,
+ "set": "sofa",
+ "total": 4,
+ "audio": "audio/estrogen.wav",
+ "dur": 39.95,
+ "chunks": [
+  [
+   0.05,
+   3.49,
+   "Why are so many women afraid of hormone therapy?"
+  ],
+  [
+   4.55,
+   6.05,
+   "Look back at July 2002."
+  ],
+  [
+   6.17,
+   8.95,
+   "The media fallout was an avalanche"
+  ],
+  [
+   8.99,
+   10.15,
+   "of terrifying headlines."
+  ],
+  [
+   10.97,
+   14.95,
+   "“HRT linked to breast cancer.”"
+  ],
+  [
+   16.33,
+   19.63,
+   "Millions of women, already frightened,"
+  ],
+  [
+   19.63,
+   21.95,
+   "dropped their prescriptions immediately."
+  ],
+  [
+   22.13,
+   25.15,
+   "Prescriptions fell by up to 70%"
+  ],
+  [
+   25.43,
+   26.3,
+   "in a very short time."
+  ],
+  [
+   26.4,
+   29.1,
+   "If you are navigating menopause:"
+  ],
+  [
+   29.86,
+   31.5,
+   "review your symptoms,"
+  ],
+  [
+   31.56,
+   32.9,
+   "look at the absolute risks,"
+  ],
+  [
+   33.14,
+   36.5,
+   "and find a doctor who looks at the full evidence,"
+  ],
+  [
+   37.34,
+   39.9,
+   "not a single study from 2002."
+  ]
+ ],
+ "cues": [
+  {
+   "t": 0,
+   "mood": "skeptic",
+   "act": "nod",
+   "x": 380
+  },
+  {
+   "t": 6.17,
+   "mood": "wide",
+   "act": "read",
+   "x": 330,
+   "paper": "HRT PANIC!"
+  },
+  {
+   "t": 16.33,
+   "mood": "sad",
+   "act": "read",
+   "x": 330,
+   "paper": "HRT PANIC!"
+  },
+  {
+   "t": 26.4,
+   "mood": "smile",
+   "act": "nod",
+   "x": 380,
+   "prop": "book"
+  },
+  {
+   "t": 33.14,
+   "mood": "happy",
+   "act": "nod",
+   "x": 380,
+   "prop": "check"
+  }
+ ]
+}

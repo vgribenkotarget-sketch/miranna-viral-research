@@ -13,11 +13,13 @@ CHUNKS = [
  (403.60, 404.70, "A female body"), (404.70, 406.55, "on a male operating manual."), (407.12, 408.06, "Change the manual"), (408.06, 409.60, "and the body responds."),
 ]
 CUES = [
- dict(t=32.90, mood="skeptic", pose="hold", look=-6),
- dict(t=61.72, mood="tired", pose="hold", prop="scale"),
- dict(t=64.66, mood="tired", pose="hold", prop="moon"),
- dict(t=70.20, mood="wide", pose="hold", look=0),
- dict(t=398.76, mood="happy", pose="hold", prop="check"),
- dict(t=403.60, mood="skeptic", pose="hold", prop="book"),
- dict(t=407.12, mood="happy", pose="hold", prop="bolt"),
+
+ dict(t=32.90, mood="skeptic", act="nod", x=380),
+ dict(t=61.72, mood="tired", act="eat", x=700, prop="scale"),
+ dict(t=64.66, mood="tired", act="eat", x=700, prop="moon"),
+ dict(t=70.20, mood="wide", act="shrug", x=700),
+ dict(t=398.76, mood="happy", act="nod", x=380, prop="check"),
+ dict(t=403.60, mood="skeptic", act="read", x=380, paper="MALE MANUAL?"),
+ dict(t=407.12, mood="happy", act="jump", x=380, prop="bolt"),
 ]
+set = "kitchen"; total = 4; next = "Do you really need to lift after 30?"

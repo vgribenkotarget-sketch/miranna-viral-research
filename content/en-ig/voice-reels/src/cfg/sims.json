@@ -1,0 +1,104 @@
+{
+ "hook": [
+  "Do you really need",
+  "to lift after 30?"
+ ],
+ "who": "Dr. Stacy T. Sims",
+ "book": "Roar",
+ "full": "11:32",
+ "initials": "SS",
+ "reply": "Grabbing the heavy dumbbells 💪",
+ "num": 2,
+ "set": "gym",
+ "total": 4,
+ "next": "Forgetful since you had kids?",
+ "audio": "audio/sims.wav",
+ "dur": 27.35,
+ "chunks": [
+  [
+   0.08,
+   3.0,
+   "For years, sports nutrition and training"
+  ],
+  [
+   3.06,
+   5.22,
+   "were designed by men, for men,"
+  ],
+  [
+   5.24,
+   8.5,
+   "then simply shrunk and pinked for women."
+  ],
+  [
+   8.63,
+   11.5,
+   "Strength training is not optional,"
+  ],
+  [
+   11.81,
+   13.75,
+   "especially not after 30,"
+  ],
+  [
+   13.83,
+   16.15,
+   "when women begin losing muscle"
+  ],
+  [
+   16.19,
+   18.05,
+   "about 3% per decade."
+  ],
+  [
+   18.21,
+   21.65,
+   "Heavy resistance training"
+  ],
+  [
+   22.17,
+   25.35,
+   "activates fibers that decline fastest with age"
+  ],
+  [
+   25.39,
+   27.3,
+   "and improves endurance."
+  ]
+ ],
+ "cues": [
+  {
+   "t": 0,
+   "mood": "skeptic",
+   "act": "nod",
+   "x": 300
+  },
+  {
+   "t": 5.24,
+   "mood": "wide",
+   "act": "shrug",
+   "x": 300,
+   "prop": "question"
+  },
+  {
+   "t": 8.63,
+   "mood": "smile",
+   "act": "lift",
+   "x": 420,
+   "prop": "muscle"
+  },
+  {
+   "t": 13.83,
+   "mood": "wide",
+   "act": "lift",
+   "x": 420
+  },
+  {
+   "t": 18.21,
+   "mood": "happy",
+   "act": "lift",
+   "x": 420,
+   "prop": "bolt"
+  }
+ ]
+}

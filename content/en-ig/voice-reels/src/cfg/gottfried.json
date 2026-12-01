@@ -9,6 +9,9 @@
  "initials": "SG",
  "reply": "So it's not me. It's the manual 📖",
  "num": 1,
+ "set": "kitchen",
+ "total": 4,
+ "next": "Do you really need to lift after 30?",
  "audio": "audio/gottfried.wav",
  "dur": 30.52,
  "chunks": [
@@ -117,43 +120,48 @@
   {
    "t": 0,
    "mood": "skeptic",
-   "pose": "hold",
-   "look": -6
+   "act": "nod",
+   "x": 380
   },
   {
    "t": 6.3,
    "mood": "tired",
-   "pose": "hold",
+   "act": "eat",
+   "x": 700,
    "prop": "scale"
   },
   {
    "t": 9.24,
    "mood": "tired",
-   "pose": "hold",
+   "act": "eat",
+   "x": 700,
    "prop": "moon"
   },
   {
    "t": 14.78,
    "mood": "wide",
-   "pose": "hold",
-   "look": 0
+   "act": "shrug",
+   "x": 700
   },
   {
    "t": 19.53,
    "mood": "happy",
-   "pose": "hold",
+   "act": "nod",
+   "x": 380,
    "prop": "check"
   },
   {
    "t": 24.37,
    "mood": "skeptic",
-   "pose": "hold",
-   "prop": "book"
+   "act": "read",
+   "x": 380,
+   "paper": "MALE MANUAL?"
   },
   {
    "t": 27.89,
    "mood": "happy",
-   "pose": "hold",
+   "act": "jump",
+   "x": 380,
    "prop": "bolt"
   }
  ]
