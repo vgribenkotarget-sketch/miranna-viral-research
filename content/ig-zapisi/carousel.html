@@ -38,18 +38,23 @@
 .qa .a{font:500 28px/1.38 'Golos Text';color:#2A2C38;margin-top:12px}
 .qa .a b{font-weight:700;color:var(--blue)}
 .next{position:absolute;right:70px;bottom:70px;width:96px;height:96px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 54px 'Golos Text'}
+.pc{background:#fff;border-radius:26px;padding:10px 10px 16px;box-shadow:0 16px 36px rgba(40,40,80,.10);text-align:center}
+.pc img{width:100%;height:330px;object-fit:cover;border-radius:18px;display:block}
+.pc b{display:block;font:700 22px 'Golos Text';margin-top:12px;color:var(--blue)}
 </style></head><body>
 
 <!-- 1. обложка -->
-<div class="s cream" id="s1">
+<div class="s" id="s1" style="background:radial-gradient(60% 40% at 100% 0%,#E6EDFF 0%,transparent 70%),#F6F7FC">
  <div class="top"><img src="logo.png"><span class="cnt">1 / 8</span></div>
- <div class="wrap" style="top:170px"><span class="kick">Записи Биохакинг-клуба</span>
-  <div class="u" style="font-size:80px;line-height:1.02;margin-top:30px">4 лекции с&nbsp;врачами, которые стоит посмотреть каждой женщине</div></div>
- <img class="av" src="ph/sokolova.png" style="left:70px;top:820px;object-position:50% 20%">
- <img class="av" src="ph/valeria.jpg" style="left:300px;top:860px;object-position:50% 15%">
- <img class="av" src="ph/angelina.png" style="left:530px;top:820px;object-position:50% 20%">
- <img class="av" src="ph/polina-1.jpg" style="left:760px;top:860px;object-position:55% 25%">
- <div class="wrap" style="top:1130px;font:700 34px 'Golos Text'">Эндокринолог, гинеколог, сeксолог и онколог →</div>
+ <div class="wrap" style="top:150px"><span class="kick" style="background:var(--blue)">Записи Биохакинг-клуба</span>
+  <div class="u" style="font-size:70px;line-height:1.03;margin-top:26px"><span style="color:var(--blue)">4 лекции с&nbsp;врачами,</span> которые стоит посмотреть каждой женщине</div></div>
+ <div class="wrap" style="top:640px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+  <div class="pc"><img src="ph/sokolova.png" style="object-position:50% 18%"><b>Эндокринолог</b></div>
+  <div class="pc"><img src="ph/valeria.jpg" style="object-position:50% 12%"><b>Гинеколог</b></div>
+  <div class="pc"><img src="ph/angelina.png" style="object-position:50% 20%"><b>Сeксолог</b></div>
+  <div class="pc"><img src="ph/polina-1.jpg" style="object-position:55% 30%"><b>Онколог</b></div>
+ </div>
+ <div class="wrap" style="top:1150px;background:var(--ink);color:#fff;border-radius:28px;padding:26px 34px;display:flex;justify-content:space-between;align-items:center;font:600 30px 'Golos Text'"><span>Вес · перименопауза · желание · онкориск</span><span style="color:var(--lime)">→</span></div>
 </div>
 
 <!-- 2. Соколова -->
