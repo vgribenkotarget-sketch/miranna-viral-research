@@ -1,4 +1,4 @@
-// Рилс «Tier list: похудение после 30» — голос эндокринолога Евгении Соколовой из записи лекции (вебинар 01).
+// Рилс «Tier list от эндокринолога: как худеть после 30» — голос эндокринолога Евгении Соколовой из записи лекции (вебинар 01).
 // Куски записи идут подряд; по ходу речи карточки падают в ряды S / A / D. 1080x1920, 30 к/с.
 import React from "react";
 import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, spring, Img } from "remotion";
@@ -46,7 +46,7 @@ const Captions: React.FC<{ c: TierCfg }> = ({ c }) => {
   const it = items[cur];
   const sp = spring({ frame: (t - it.t) * FPS, fps: FPS, config: { damping: 16, stiffness: 220 } });
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 1500, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 60, right: 60, top: 1530, display: "flex", justifyContent: "center" }}>
       <div style={{ fontFamily: "Man", fontSize: 58, lineHeight: 1.2, color: INK, textAlign: "center", background: "#fff",
         padding: "18px 30px", borderRadius: 26, boxShadow: "0 16px 40px rgba(20,21,28,.12)", transform: `scale(${0.92 + 0.08 * sp})`, opacity: Math.min(1, sp * 2) }}>
         {it.txt}
@@ -58,7 +58,7 @@ const Captions: React.FC<{ c: TierCfg }> = ({ c }) => {
 const Board: React.FC<{ c: TierCfg }> = ({ c }) => {
   const f = useCurrentFrame();
   return (
-    <div style={{ position: "absolute", left: 40, right: 40, top: 790, borderRadius: 28, overflow: "hidden", background: "#fff", boxShadow: "0 24px 60px rgba(20,21,28,.14)" }}>
+    <div style={{ position: "absolute", left: 40, right: 40, top: 830, borderRadius: 28, overflow: "hidden", background: "#fff", boxShadow: "0 24px 60px rgba(20,21,28,.14)" }}>
       {ROWS.map((r, ri) => {
         const cards = c.cards.filter((x) => x.tier === r.k);
         return (
@@ -99,23 +99,23 @@ export const TierReel: React.FC<{ cfg: TierCfg }> = ({ cfg: c }) => {
   return (
     <AbsoluteFill style={{ background: BG }}>
       {/* заголовок */}
-      <div style={{ position: "absolute", left: 60, right: 60, top: 150, transform: `translateY(${(1 - intro) * 40}px)`, opacity: intro }}>
-        <div style={{ fontFamily: "Unb", fontSize: 96, color: BLUE, lineHeight: 1, letterSpacing: "-0.02em" }}>Tier list:</div>
-        <div style={{ fontFamily: "Unb", fontSize: 70, color: INK, lineHeight: 1.08, marginTop: 14, letterSpacing: "-0.02em" }}>похудение после 30</div>
-        <div style={{ fontFamily: "Man", fontSize: 36, color: INK, opacity: 0.7, marginTop: 18 }}>от S до D — по лекции эндокринолога</div>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 130, transform: `translateY(${(1 - intro) * 40}px)`, opacity: intro }}>
+        <div style={{ fontFamily: "Unb", fontSize: 96, color: BLUE, lineHeight: 1, letterSpacing: "-0.02em" }}>Tier list</div>
+        <div style={{ fontFamily: "Unb", fontSize: 52, color: BLUE, lineHeight: 1.1, marginTop: 8, letterSpacing: "-0.02em" }}>от эндокринолога:</div>
+        <div style={{ fontFamily: "Unb", fontSize: 70, color: INK, lineHeight: 1.08, marginTop: 10, letterSpacing: "-0.02em" }}>как худеть после 30</div>
       </div>
       {/* спикер */}
       {c.segs.map((x, i) => {
         const from = Math.round(at * FPS); const dur = Math.round((x.e - x.s) * FPS); at += x.e - x.s;
         return (
           <Sequence key={i} from={from} durationInFrames={dur} premountFor={30}>
-            <div style={{ position: "absolute", left: 60, top: 430, border: "7px solid #fff", borderRadius: "50%", boxShadow: "0 18px 40px rgba(20,21,28,.22)" }}>
+            <div style={{ position: "absolute", left: 60, top: 480, border: "7px solid #fff", borderRadius: "50%", boxShadow: "0 18px 40px rgba(20,21,28,.22)" }}>
               <SpeakerTile seg={x} />
             </div>
           </Sequence>
         );
       })}
-      <div style={{ position: "absolute", left: 400, top: 520 }}>
+      <div style={{ position: "absolute", left: 400, top: 570 }}>
         <div style={{ fontFamily: "Man", fontSize: 46, color: INK }}>Евгения Соколова</div>
         <div style={{ fontFamily: "Man", fontSize: 34, color: BLUE, marginTop: 6 }}>врач-эндокринолог</div>
       </div>
