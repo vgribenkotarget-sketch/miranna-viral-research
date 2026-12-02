@@ -8,3 +8,7 @@
 - s_tube.png — «Vacutainer 01.jpg» (Public domain)
 - s_snow.png — «SnowflakesWilsonBentley.jpg» (Public domain)
 - s_pills.png — «Pills in blister pack.jpg» (CC0)
+
+## Шары (v2, однотонные)
+- p_c_*.png — перекрашенные варианты одного матового шара с фото «blue-ornament-lights» (Burst by Shopify, бесплатная лицензия, без указания автора)
+- p_ice.png — «blue-snowflake-christmas-ornament» (Burst by Shopify)
