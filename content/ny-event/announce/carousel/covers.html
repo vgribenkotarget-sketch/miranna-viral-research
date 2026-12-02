@@ -1,0 +1,103 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Анонс-закреп «Новогодний спешл: Итоги года» — карусель 1080×1350, 7 слайдов. Эстетика лендинга v8: золотое 2026, шары с темами. */
+:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A;--pink:#FDB8F6;--mut:#55586A;
+ --gold:linear-gradient(180deg,#FFF1BF 0%,#F4C95A 30%,#C8922A 58%,#F7D980 80%,#D9A43C 100%)}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#888}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;
+ background:radial-gradient(45% 35% at 0% 10%,#FFD9F3 0%,transparent 70%),radial-gradient(45% 35% at 100% 70%,#D6E2FF 0%,transparent 70%),radial-gradient(50% 30% at 60% 100%,#F1FFC2 0%,transparent 70%),#F7F6FC}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.top{position:absolute;left:70px;right:70px;top:60px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.top img{width:56px;border-radius:14px}
+.cnt{font:700 26px 'Golos Text';background:rgba(255,255,255,.8);border-radius:999px;padding:8px 20px}
+.wrap{position:absolute;left:70px;right:70px}
+.kick{display:inline-block;font:700 26px 'Golos Text';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.y{font:800 280px/.8 Unbounded;letter-spacing:-.07em;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 30px rgba(190,140,40,.25))}
+.orn{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;z-index:3}
+.orn i{display:block;width:2px;background:#C3C7DC}
+.ball{position:relative;border-radius:50%;display:grid;place-items:center;box-shadow:inset -10px -14px 24px rgba(20,21,60,.22),inset 8px 10px 18px rgba(255,255,255,.35),0 18px 30px rgba(40,40,90,.18)}
+.ball::before{content:'';position:absolute;left:50%;top:-12px;width:24%;height:14px;transform:translateX(-50%);border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#B98A2E,#F6DB8E,#C9973A)}
+.ball::after{content:'';position:absolute;left:20%;top:14%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(2px);transform:rotate(-30deg)}
+.ball img{width:52%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.lab{margin-top:10px;background:#fff;border-radius:999px;padding:6px 16px;font:700 22px 'Golos Text';box-shadow:0 6px 16px rgba(40,40,90,.12);white-space:nowrap}
+.info{background:#fff;border-radius:36px;padding:30px 36px;box-shadow:0 20px 50px rgba(40,40,90,.12)}
+.chip{display:inline-block;background:var(--lime);border-radius:999px;padding:10px 24px;font:800 30px 'Golos Text'}
+.next{position:absolute;right:70px;bottom:70px;width:96px;height:96px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 54px 'Golos Text'}
+.card{background:#fff;border-radius:34px;padding:26px 32px;box-shadow:0 16px 40px rgba(40,40,90,.08)}
+.card .n{font:800 26px Unbounded;color:var(--blue)}
+.card b{display:block;font:800 38px/1.15 'Golos Text';margin-top:8px}
+.card span{display:block;font:500 29px/1.35 'Golos Text';color:#3A3D4D;margin-top:10px}
+.ev{display:flex;gap:26px;align-items:flex-start;border-radius:34px;padding:26px 30px}
+.ev .ball{width:110px;height:110px;flex:none;margin-top:12px}
+.ev .k{font:700 22px 'Golos Text';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ev b{display:block;font:800 36px/1.12 'Golos Text';margin-top:4px}
+.ev p{font:500 26px/1.35 'Golos Text';color:#2E3140;margin-top:8px}
+.ev .dr{display:inline-block;margin-top:12px;background:rgba(255,255,255,.75);border-radius:999px;padding:6px 16px;font:600 23px 'Golos Text'}
+.ev .dr em{font-style:normal;font-weight:800}
+.sp{display:flex;flex-wrap:wrap;gap:14px}
+.sp span{background:#fff;border-radius:999px;padding:12px 24px;font:700 28px 'Golos Text';box-shadow:0 8px 20px rgba(40,40,90,.08)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.st{background:var(--ink);color:#fff;border-radius:30px;padding:26px 28px}
+.st b{display:block;font:800 52px/1 Unbounded;color:var(--lime);letter-spacing:-.03em}
+.st span{display:block;font:500 25px/1.3 'Golos Text';color:#D9DBE6;margin-top:10px}
+</style><style>
+.tk{position:absolute;left:60px;right:60px;top:420px;height:820px;background:#fff;border-radius:44px;box-shadow:0 30px 70px rgba(40,40,90,.16);overflow:hidden}
+.tk .stub{position:absolute;left:0;right:0;bottom:0;height:230px;background:var(--blue);color:#fff;padding:40px 50px}
+.tk .perf{position:absolute;left:30px;right:30px;bottom:228px;border-top:5px dashed #D5DAEA}
+.tk .hole{position:absolute;bottom:208px;width:44px;height:44px;border-radius:50%;background:#EEEDF7}
+.cal{display:flex;align-items:stretch;gap:0;border-radius:28px;overflow:hidden;box-shadow:0 12px 30px rgba(40,40,90,.12);width:max-content}
+.cal .m{background:var(--blue);color:#fff;font:800 30px Unbounded;padding:14px 26px;text-align:center}
+.cal .d{background:#fff;font:800 120px/1 Unbounded;padding:16px 26px;text-align:center;letter-spacing:-.04em}
+.one{position:absolute;left:70px;right:70px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.one .ball{width:260px;height:260px}
+.one .k{font:700 26px 'Golos Text';letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:56px}
+.one h2{font:800 76px/1.05 Unbounded;letter-spacing:-.03em;margin-top:18px}
+.one p{font:500 38px/1.35 'Golos Text';color:#3A3D4D;margin-top:26px;max-width:880px}
+.one .dr{margin-top:36px;background:#fff;border-radius:999px;padding:14px 30px;font:600 30px 'Golos Text';box-shadow:0 10px 24px rgba(40,40,90,.08)}
+.one .dr em{font-style:normal;font-weight:800}
+</style><style>
+.mini{display:inline-flex;gap:12px;flex-wrap:wrap}
+.mini span{background:#fff;border-radius:999px;padding:10px 20px;font:700 26px 'Golos Text';box-shadow:0 8px 20px rgba(40,40,90,.08)}
+.notif{background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-radius:40px;padding:30px 34px;box-shadow:0 24px 60px rgba(30,30,80,.18)}
+.stk2{position:absolute;border-radius:24px;padding:18px 30px;box-shadow:0 18px 40px rgba(10,20,80,.3);font:800 44px Unbounded;letter-spacing:-.02em}
+</style></head><body><div class="s" id="v1">
+ <div class="top"><img src="logo.png"></div>
+ <div class="orn" style="left:150px"><i style="height:230px"></i><div class="ball" style="width:130px;height:130px;background:radial-gradient(circle at 35% 30%,#7E9BFF,#3D6AE8)"><img src="ic/rocket_3d.png"></div></div><div class="orn" style="left:400px"><i style="height:120px"></i><div class="ball" style="width:100px;height:100px;background:radial-gradient(circle at 35% 30%,#FFE3F8,#F4A6E3)"><img src="ic/sparkles_3d.png"></div></div><div class="orn" style="left:640px"><i style="height:300px"></i><div class="ball" style="width:140px;height:140px;background:radial-gradient(circle at 35% 30%,#F4FFB8,#C6EE2E)"><img src="ic/drop_of_blood_3d.png"></div></div><div class="orn" style="left:870px"><i style="height:160px"></i><div class="ball" style="width:110px;height:110px;background:radial-gradient(circle at 35% 30%,#FFD1E8,#F27BB3)"><img src="ic/red_heart_3d.png"></div></div>
+ <div class="wrap" style="top:640px"><div class="u" style="font-size:118px;line-height:.95;letter-spacing:-.05em">Новогодний<br><span style="color:var(--blue)">спешл</span></div>
+  <div style="font:600 40px/1.3 'Golos Text';margin-top:34px">Итоги года в&nbsp;женском здоровье — с&nbsp;врачами</div>
+  <div class="mini" style="margin-top:40px"><span style="background:var(--lime)">● Онлайн</span><span>17 декабря · 18:30 МСК</span><span>Бесплатно</span></div></div>
+</div>
+<div class="s" id="v2" style="background:radial-gradient(55% 40% at 50% 38%,#FFF6D6 0%,transparent 70%),#F7F6FC">
+ <div class="top"><img src="logo.png"></div>
+ <div style="position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center">
+  <i style="display:block;width:3px;height:170px;background:#C3C7DC"></i>
+  <div class="ball" style="width:560px;height:560px;background:radial-gradient(circle at 35% 30%,#7E9BFF,#2B4FC4)"><div class="y" style="font-size:150px;filter:none">2026</div></div></div>
+ <div class="wrap" style="top:840px;text-align:center"><div class="kick">Биохакинг-клуб Miranna</div>
+  <div class="u" style="font-size:84px;line-height:1;margin-top:16px">Новогодний спешл</div>
+  <div style="font:500 36px/1.3 'Golos Text';color:#3A3D4D;margin-top:18px">Врачи подводят итоги года в&nbsp;женском здоровье</div>
+  <div class="mini" style="margin-top:34px;justify-content:center"><span style="background:var(--lime)">● Онлайн</span><span>17.12 · 18:30 МСК</span><span>Бесплатно</span></div></div>
+</div>
+<div class="s" id="v3" style="background:linear-gradient(160deg,#5B83F0,#3D6AE8 45%,#2B3FA8)">
+ <div class="top"><img src="logo.png"></div>
+ <div class="wrap" style="top:150px;color:#fff;text-align:center;font:300 160px/1 'Golos Text';letter-spacing:-.02em">18:30</div>
+ <div class="wrap" style="top:320px;color:#E3E9FF;text-align:center;font:600 36px 'Golos Text'">четверг, 17 декабря</div>
+ <div class="wrap notif" style="top:470px">
+  <div style="display:flex;align-items:center;gap:18px"><img src="logo.png" style="width:60px;border-radius:14px"><div style="font:700 28px 'Golos Text';color:var(--mut)">MIRANNA · приглашение</div><div style="margin-left:auto;font:600 26px 'Golos Text';color:var(--mut)">сейчас</div></div>
+  <div class="u" style="font-size:60px;line-height:1.05;margin-top:22px">Новогодний спешл 🎄</div>
+  <div style="font:500 34px/1.35 'Golos Text';color:#2E3140;margin-top:14px">Итоги года в&nbsp;женском здоровье — разбирают врачи. Онлайн, бесплатно</div>
+  <div style="display:flex;gap:16px;margin-top:28px"><div style="flex:1;text-align:center;background:var(--blue);color:#fff;border-radius:22px;padding:20px;font:800 32px 'Golos Text'">Пойду ✓</div><div style="flex:1;text-align:center;background:#ECEEF6;border-radius:22px;padding:20px;font:700 32px 'Golos Text'">Напомнить</div></div>
+ </div>
+ <div class="wrap notif" style="top:1010px;padding:24px 30px;opacity:.9;transform:scale(.94)">
+  <div style="font:700 26px 'Golos Text';color:var(--mut)">Календарь · 17 декабря</div><div style="font:700 32px 'Golos Text';margin-top:8px">Новогодний спешл Miranna · 18:30 МСК · онлайн</div></div>
+</div>
+<div class="s" id="v4" style="background:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px) 0 0/90px 90px,linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px) 0 0/90px 90px,radial-gradient(60% 45% at 50% 40%,#5B83F0 0%,transparent 70%),var(--blue)">
+ <div class="top"><img src="logo.png"></div>
+ <div class="wrap" style="top:300px;text-align:center"><div class="y" style="font-size:300px;opacity:.95">2026</div></div>
+ <div class="stk2" style="left:70px;top:200px;background:var(--lime);color:var(--ink);transform:rotate(-6deg);font-size:64px;padding:22px 36px">Новогодний</div>
+ <div class="stk2" style="left:380px;top:520px;background:#fff;color:var(--blue);transform:rotate(4deg);font-size:96px;padding:24px 44px">спешл</div>
+ <div class="stk2" style="left:90px;top:760px;background:#fff;color:var(--ink);transform:rotate(-3deg);font:800 40px/1.2 'Golos Text';padding:22px 30px">Итоги года в&nbsp;женском<br>здоровье — с&nbsp;врачами</div>
+ <div class="stk2" style="right:80px;top:960px;background:var(--pink);color:var(--ink);transform:rotate(5deg);font:800 34px 'Golos Text'">● онлайн</div>
+ <div class="wrap" style="bottom:80px;color:#fff;font:700 34px 'Golos Text'">17 декабря · 18:30 МСК · бесплатно</div>
+ <img src="ic/wrapped_gift_3d.png" style="position:absolute;right:60px;top:180px;width:180px;transform:rotate(12deg)">
+ <img src="ic/christmas_tree_3d.png" style="position:absolute;left:640px;top:960px;width:150px;transform:rotate(-8deg)">
+</div>
+</body></html>
