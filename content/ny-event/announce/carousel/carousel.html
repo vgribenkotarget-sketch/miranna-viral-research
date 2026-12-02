@@ -1,0 +1,142 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Анонс-закреп «Новогодний спешл: Итоги года» — карусель 1080×1350, 7 слайдов. Эстетика лендинга v8: золотое 2026, шары с темами. */
+:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A;--pink:#FDB8F6;--mut:#55586A;
+ --gold:linear-gradient(180deg,#FFF1BF 0%,#F4C95A 30%,#C8922A 58%,#F7D980 80%,#D9A43C 100%)}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#888}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;
+ background:radial-gradient(45% 35% at 0% 10%,#FFD9F3 0%,transparent 70%),radial-gradient(45% 35% at 100% 70%,#D6E2FF 0%,transparent 70%),radial-gradient(50% 30% at 60% 100%,#F1FFC2 0%,transparent 70%),#F7F6FC}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.top{position:absolute;left:70px;right:70px;top:60px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.top img{width:56px;border-radius:14px}
+.cnt{font:700 26px 'Golos Text';background:rgba(255,255,255,.8);border-radius:999px;padding:8px 20px}
+.wrap{position:absolute;left:70px;right:70px}
+.kick{display:inline-block;font:700 26px 'Golos Text';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.y{font:800 280px/.8 Unbounded;letter-spacing:-.07em;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 30px rgba(190,140,40,.25))}
+.orn{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;z-index:3}
+.orn i{display:block;width:2px;background:#C3C7DC}
+.ball{position:relative;border-radius:50%;display:grid;place-items:center;box-shadow:inset -10px -14px 24px rgba(20,21,60,.22),inset 8px 10px 18px rgba(255,255,255,.35),0 18px 30px rgba(40,40,90,.18)}
+.ball::before{content:'';position:absolute;left:50%;top:-12px;width:24%;height:14px;transform:translateX(-50%);border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#B98A2E,#F6DB8E,#C9973A)}
+.ball::after{content:'';position:absolute;left:20%;top:14%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(2px);transform:rotate(-30deg)}
+.ball img{width:52%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.lab{margin-top:10px;background:#fff;border-radius:999px;padding:6px 16px;font:700 22px 'Golos Text';box-shadow:0 6px 16px rgba(40,40,90,.12);white-space:nowrap}
+.info{background:#fff;border-radius:36px;padding:30px 36px;box-shadow:0 20px 50px rgba(40,40,90,.12)}
+.chip{display:inline-block;background:var(--lime);border-radius:999px;padding:10px 24px;font:800 30px 'Golos Text'}
+.next{position:absolute;right:70px;bottom:70px;width:96px;height:96px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 54px 'Golos Text'}
+.card{background:#fff;border-radius:34px;padding:26px 32px;box-shadow:0 16px 40px rgba(40,40,90,.08)}
+.card .n{font:800 26px Unbounded;color:var(--blue)}
+.card b{display:block;font:800 38px/1.15 'Golos Text';margin-top:8px}
+.card span{display:block;font:500 29px/1.35 'Golos Text';color:#3A3D4D;margin-top:10px}
+.ev{display:flex;gap:26px;align-items:flex-start;border-radius:34px;padding:26px 30px}
+.ev .ball{width:110px;height:110px;flex:none;margin-top:12px}
+.ev .k{font:700 22px 'Golos Text';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ev b{display:block;font:800 36px/1.12 'Golos Text';margin-top:4px}
+.ev p{font:500 26px/1.35 'Golos Text';color:#2E3140;margin-top:8px}
+.ev .dr{display:inline-block;margin-top:12px;background:rgba(255,255,255,.75);border-radius:999px;padding:6px 16px;font:600 23px 'Golos Text'}
+.ev .dr em{font-style:normal;font-weight:800}
+.sp{display:flex;flex-wrap:wrap;gap:14px}
+.sp span{background:#fff;border-radius:999px;padding:12px 24px;font:700 28px 'Golos Text';box-shadow:0 8px 20px rgba(40,40,90,.08)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.st{background:var(--ink);color:#fff;border-radius:30px;padding:26px 28px}
+.st b{display:block;font:800 52px/1 Unbounded;color:var(--lime);letter-spacing:-.03em}
+.st span{display:block;font:500 25px/1.3 'Golos Text';color:#D9DBE6;margin-top:10px}
+</style></head><body>
+
+<!-- 1. обложка -->
+<div class="s" id="s1">
+ <div class="top"><img src="logo.png"><span class="cnt">1 / 7</span></div>
+ <div class="orn" style="left:150px"><i style="height:120px"></i><div class="ball" style="width:120px;height:120px;background:radial-gradient(circle at 35% 30%,#7E9BFF,#3D6AE8)"><img src="ic/rocket_3d.png"></div><div class="lab">Оземпик</div></div>
+ <div class="orn" style="left:380px"><i style="height:160px"></i><div class="ball" style="width:96px;height:96px;background:radial-gradient(circle at 35% 30%,#FFE3F8,#F4A6E3)"><img src="ic/sparkles_3d.png"></div></div>
+ <div class="orn" style="left:610px"><i style="height:90px"></i><div class="ball" style="width:104px;height:104px;background:radial-gradient(circle at 35% 30%,#F4FFB8,#C6EE2E)"><img src="ic/drop_of_blood_3d.png"></div></div>
+ <div class="orn" style="left:820px"><i style="height:110px"></i><div class="ball" style="width:124px;height:124px;background:radial-gradient(circle at 35% 30%,#FFD1E8,#F27BB3)"><img src="ic/red_heart_3d.png"></div><div class="lab">Сердце</div></div>
+ <div class="wrap" style="top:360px;text-align:center"><div class="y">2026</div></div>
+ <div class="wrap" style="top:680px"><div class="kick">Новогодний спешл · Биохакинг-клуб Miranna</div>
+  <div class="u" style="font-size:72px;line-height:1.04;margin-top:18px">Итоги года в&nbsp;<span style="color:var(--blue)">женском здоровье</span></div>
+  <div style="font:500 34px/1.35 'Golos Text';color:#3A3D4D;margin-top:22px">8 главных событий 2026 года — разберут врачи</div></div>
+ <div class="wrap info" style="top:1060px;right:200px;display:flex;align-items:center;gap:26px">
+  <div><div class="u" style="font-size:46px">17 декабря</div><div style="font:600 28px 'Golos Text';color:var(--mut);margin-top:6px">18:30 МСК · онлайн</div></div>
+  <span class="chip" style="margin-left:auto">Бесплатно</span></div>
+ <div class="next">→</div>
+</div>
+
+<!-- 2. формат -->
+<div class="s" id="s2">
+ <div class="top"><img src="logo.png"><span class="cnt">2 / 7</span></div>
+ <div class="wrap" style="top:150px"><div class="kick">Что это за эфир</div>
+  <div class="u" style="font-size:62px;line-height:1.05;margin-top:16px">Итоги года — от&nbsp;врачей, а&nbsp;не&nbsp;из&nbsp;новостной ленты</div>
+  <div style="font:500 32px/1.35 'Golos Text';color:#3A3D4D;margin-top:22px">Только то, что уже повлияло на&nbsp;женское здоровье: официальные решения, новые рекомендации, изменения в&nbsp;доступности</div></div>
+ <div class="wrap" style="top:600px;display:flex;flex-direction:column;gap:18px">
+  <div class="card"><div class="n">01</div><b>8 главных событий года</b><span>От Оземпика до&nbsp;уколов красоты и&nbsp;ферритина. И&nbsp;отдельно — тренды, которые не&nbsp;работают</span></div>
+  <div class="card"><div class="n">02</div><b>10–15 минут на&nbsp;каждую тему</b><span>Профильный врач разбирает, что изменилось и&nbsp;что это значит для&nbsp;нас</span></div>
+  <div class="card"><div class="n">03</div><b>Ваши вопросы в&nbsp;эфире</b><span>Спросите врача о&nbsp;том, что волнует именно вас. Можно анонимно</span></div>
+ </div>
+</div>
+
+<!-- 3. программа 1 -->
+<div class="s" id="s3">
+ <div class="top"><img src="logo.png"><span class="cnt">3 / 7</span></div>
+ <div class="wrap" style="top:150px"><div class="kick">О чём поговорим · 1/2</div></div>
+ <div class="wrap" style="top:220px;display:flex;flex-direction:column;gap:20px">
+  <div class="ev" style="background:#E3DAFF"><div class="ball" style="background:radial-gradient(circle at 35% 30%,#7E9BFF,#3D6AE8)"><img src="ic/rocket_3d.png"></div><div><div class="k">Событие 01</div><b>Оземпик и&nbsp;аналоги</b><p>Главный хит года. Что важно знать женщинам: эффект, планирование беременности и&nbsp;мода на&nbsp;«микродозинг»</p><span class="dr">Разбирает <em>эндокринолог</em></span></div></div>
+  <div class="ev" style="background:#FDCFF2"><div class="ball" style="background:radial-gradient(circle at 35% 30%,#FFE3F8,#F4A6E3)"><img src="ic/sparkles_3d.png"></div><div><div class="k">Событие 02</div><b>Уколы красоты</b><p>Полинуклеотиды, экзосомы, биостимуляторы: что из&nbsp;«регенерации» доказано, а&nbsp;что маркетинг</p><span class="dr">Разбирает <em>дерматолог-косметолог</em></span></div></div>
+  <div class="ev" style="background:#E8F99F"><div class="ball" style="background:radial-gradient(circle at 35% 30%,#F4FFB8,#C6EE2E)"><img src="ic/drop_of_blood_3d.png"></div><div><div class="k">Событие 03</div><b>Ферритин: 30 вместо 15</b><p>Почему уставшие женщины с&nbsp;«нормальными» анализами могут быть в&nbsp;дефиците железа</p><span class="dr">Разбирает <em>гематолог</em></span></div></div>
+  <div class="ev" style="background:#D3E0FC"><div class="ball" style="background:radial-gradient(circle at 35% 30%,#E6EEFF,#9DB8F5)"><img src="ic/snowflake_3d.png"></div><div><div class="k">Событие 04</div><b>Заморозка яйцеклеток</b><p>Что она на&nbsp;самом деле даёт и&nbsp;о&nbsp;чём важно знать заранее</p><span class="dr">Разбирает <em>репродуктолог</em></span></div></div>
+ </div>
+</div>
+
+<!-- 4. программа 2 -->
+<div class="s" id="s4">
+ <div class="top"><img src="logo.png"><span class="cnt">4 / 7</span></div>
+ <div class="wrap" style="top:150px"><div class="kick">О чём поговорим · 2/2</div></div>
+ <div class="wrap" style="top:220px;display:flex;flex-direction:column;gap:20px">
+  <div class="ev" style="background:#FDCFF2"><div class="ball" style="background:radial-gradient(circle at 35% 30%,#FFF1C9,#F4C95A)"><img src="ic/sunrise_3d.png"></div><div><div class="k">Событие 05</div><b>Гормональная терапия в&nbsp;менопаузе</b><p>Её годами боялись. Что изменилось в&nbsp;2026-м и&nbsp;что это значит для&nbsp;нас</p><span class="dr">Разбирает <em>гинеколог-эндокринолог</em></span></div></div>
+  <div class="ev" style="background:#F1EEFF"><div class="ball" style="background:radial-gradient(circle at 35% 30%,#F3EEFF,#C9B8FF)"><img src="ic/label_3d.png"></div><div><div class="k">Событие 06</div><b>СПКЯ теперь PMOS</b><p>Синдром получил новое имя. Почему это не&nbsp;про&nbsp;кисты, а&nbsp;про&nbsp;обмен веществ</p><span class="dr">Разбирает <em>эндокринолог</em></span></div></div>
+  <div class="ev" style="background:#D3E0FC"><div class="ball" style="background:radial-gradient(circle at 35% 30%,#7E9BFF,#3D6AE8)"><img src="ic/syringe_3d.png"></div><div><div class="k">Событие 07</div><b>Вакцина от&nbsp;ВПЧ</b><p>Вакцинацию поручили включить в&nbsp;нацкалендарь. Кому и&nbsp;когда это важно</p><span class="dr">Разбирает <em>гинеколог</em></span></div></div>
+  <div class="ev" style="background:#E3DAFF"><div class="ball" style="background:radial-gradient(circle at 35% 30%,#FFD1E8,#F27BB3)"><img src="ic/red_heart_3d.png"></div><div><div class="k">Событие 08</div><b>Сердце</b><p>Почему кардиологи призывают смотреть на&nbsp;сердце женщины по-новому</p><span class="dr">Разбирает <em>кардиолог</em></span></div></div>
+ </div>
+</div>
+
+<!-- 5. антитренды -->
+<div class="s" id="s5" style="background:radial-gradient(60% 40% at 100% 0%,#2A2F4A 0%,transparent 70%),#14151C;color:#fff">
+ <div class="top"><img src="logo.png"><span class="cnt" style="background:rgba(255,255,255,.12);color:#fff">5 / 7</span></div>
+ <div class="wrap" style="top:150px"><div class="kick" style="color:#9EA2B8">И&nbsp;отдельно</div>
+  <div class="u" style="font-size:70px;line-height:1.04;margin-top:16px">Тренды, которые <span style="color:var(--lime)">не&nbsp;работают</span></div>
+  <div style="font:500 34px/1.35 'Golos Text';color:#C9CCDA;margin-top:22px">Что не&nbsp;стоит брать с&nbsp;собой в&nbsp;2027-й. Каждый врач эфира добавит в&nbsp;этот список по&nbsp;тренду из&nbsp;своей сферы</div></div>
+ <div class="wrap" style="top:700px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+  <span style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:999px;padding:16px 30px;font:700 36px 'Golos Text';transform:rotate(-1.5deg)">Уколы пептидов</span>
+  <span style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:999px;padding:16px 30px;font:700 36px 'Golos Text';transform:rotate(1deg);margin-left:60px">«Кортизоловое лицо»</span>
+  <span style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:999px;padding:16px 30px;font:700 36px 'Golos Text';transform:rotate(-1deg)">Тестостерон «для&nbsp;энергии»</span>
+  <span style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:999px;padding:16px 30px;font:700 36px 'Golos Text';transform:rotate(1.5deg);margin-left:40px">Домашние тесты на&nbsp;«гормоны»</span>
+ </div>
+ <div style="position:absolute;right:70px;bottom:90px;border:8px solid #FF5A5A;color:#FF5A5A;border-radius:24px;padding:10px 30px;font:800 54px/1.05 Unbounded;transform:rotate(-10deg);text-align:center">НЕ<br>РАБОТАЕТ</div>
+</div>
+
+<!-- 6. кто выступит -->
+<div class="s" id="s6">
+ <div class="top"><img src="logo.png"><span class="cnt">6 / 7</span></div>
+ <div class="wrap" style="top:150px"><div class="kick">Кто выступит</div>
+  <div class="u" style="font-size:52px;line-height:1.06;margin-top:16px">Каждую тему разбирает врач по&nbsp;своей специальности</div></div>
+ <div class="wrap sp" style="top:470px">
+  <span>Эндокринолог</span><span>Дерматолог-косметолог</span><span>Гематолог</span><span>Репродуктолог</span><span>Гинеколог-эндокринолог</span><span>Гинеколог</span><span>Кардиолог</span>
+ </div>
+ <div class="wrap" style="top:760px"><div style="font:700 30px 'Golos Text';margin-bottom:18px">Такой уровень у&nbsp;врачей, которые уже выступали в&nbsp;клубе:</div>
+  <div class="stats">
+   <div class="st"><b>Forbes</b><span>победитель рейтинга «30&nbsp;до&nbsp;30»</span></div>
+   <div class="st"><b>35&nbsp;000</b><span>пациентов в&nbsp;год в&nbsp;клинике, которой руководит спикер</span></div>
+   <div class="st"><b>EASD</b><span>международный эксперт по&nbsp;диабету</span></div>
+   <div class="st"><b>ASCO</b><span>награда Американского общества клинической онкологии</span></div>
+  </div></div>
+ <div class="wrap" style="bottom:56px;font:600 28px 'Golos Text';color:var(--blue)">Имена врачей эфира объявим совсем скоро</div>
+</div>
+
+<!-- 7. подарок + регистрация -->
+<div class="s" id="s7">
+ <div class="top"><img src="logo.png"><span class="cnt">7 / 7</span></div>
+ <div class="wrap" style="top:170px;text-align:center"><img src="ic/wrapped_gift_3d.png" style="width:230px;filter:drop-shadow(0 20px 30px rgba(40,40,90,.25))"></div>
+ <div class="wrap" style="top:430px;text-align:center"><div class="kick">Подарок каждой</div>
+  <div class="y" style="font-size:210px;margin-top:20px">−50%</div>
+  <div style="font:600 36px/1.35 'Golos Text';margin-top:24px">на&nbsp;следующую лекцию клуба — промокод всем, кто зарегистрируется на&nbsp;эфир</div></div>
+ <div class="wrap info" style="top:930px;display:flex;align-items:center;gap:26px">
+  <div><div class="u" style="font-size:46px">17 декабря</div><div style="font:600 28px 'Golos Text';color:var(--mut);margin-top:6px">18:30 МСК · онлайн · бесплатно</div></div></div>
+ <div class="wrap" style="top:1120px;background:var(--blue);color:#fff;border-radius:30px;padding:30px 36px;font:800 38px/1.2 'Golos Text'">Регистрация — по&nbsp;ссылке в&nbsp;шапке профиля <span style="color:var(--lime)">→</span></div>
+</div>
+</body></html>
