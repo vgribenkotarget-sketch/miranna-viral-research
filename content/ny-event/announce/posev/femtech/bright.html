@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A}
+html,body{width:1080px;height:1080px}
+body{position:relative;overflow:hidden;font-family:'Golos Text';color:var(--ink);
+ background:radial-gradient(700px 600px at 85% 20%,#FFC4F1,transparent 70%),radial-gradient(600px 500px at 10% 100%,#FF7FD0,transparent 70%),#FF9BE0}
+.abs{position:absolute}
+.U{font-family:Unbounded;font-weight:800;letter-spacing:-.035em}
+.pill{display:inline-block;border-radius:999px;padding:16px 28px;font:700 30px 'Golos Text'}
+.bb{position:absolute;top:0;display:flex;flex-direction:column;align-items:center}
+.bb i{display:block;width:3px;background:rgba(20,21,28,.55)}
+.ball{position:relative;border-radius:50%;margin-top:10px;display:grid;place-items:center;box-shadow:inset -12px -16px 26px rgba(20,21,60,.25),inset 10px 12px 20px rgba(255,255,255,.35),0 22px 36px rgba(120,20,90,.25)}
+.ball::before{content:'';position:absolute;left:50%;top:-14px;width:24%;height:16px;transform:translateX(-50%);border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#B98A2E,#F6DB8E,#C9973A)}
+.ball::after{content:'';position:absolute;left:20%;top:14%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.6);filter:blur(2px);transform:rotate(-30deg)}
+.ball img{width:52%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+</style></head><body>
+<div class="bb" style="left:640px"><i style="height:120px"></i><div class="ball" style="width:150px;height:150px;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.65) 0,transparent 42%),#3D6AE8"><img src="ic/red_heart_3d.png"></div></div>
+<div class="bb" style="left:800px"><i style="height:40px"></i><div class="ball" style="width:120px;height:120px;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.65) 0,transparent 42%),#D4FF3A"><img src="ic/microscope.png"></div></div>
+<div class="bb" style="left:920px"><i style="height:190px"></i><div class="ball" style="width:136px;height:136px;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.7) 0,transparent 42%),#fff"><img src="ic/drop_of_blood_3d.png"></div></div>
+<div class="bb" style="left:505px"><i style="height:50px"></i><div class="ball" style="width:110px;height:110px;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.65) 0,transparent 42%),#F2B93B"><img src="ic/syringe_3d.png"></div></div>
+<div class="abs U" style="left:72px;top:440px;width:940px;font-size:96px;line-height:1">Новогоднее<br>спешл-шоу</div>
+<div class="abs" style="left:72px;top:660px;font:700 40px Unbounded;letter-spacing:-.02em;color:var(--blue)">от Биохакинг-клуба Miranna</div>
+<div class="abs" style="left:72px;top:745px;width:760px;font:500 32px/1.38 'Golos Text'">Топовые врачи доказательной медицины коротко и&nbsp;по&nbsp;науке разберут главные события года в&nbsp;женском здоровье</div>
+<div class="abs" style="left:72px;top:925px;display:flex;gap:14px"><span class="pill" style="background:var(--ink);color:#fff">17 декабря · 18:30 МСК</span><span class="pill" style="background:var(--lime)">онлайн, бесплатно</span></div>
+<img class="abs" src="ic/sparkles_3d.png" style="left:72px;top:110px;width:120px">
+<img class="abs" src="ic/snowflake_3d.png" style="left:230px;top:250px;width:80px;opacity:.95">
+</body></html>
