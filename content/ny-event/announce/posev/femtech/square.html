@@ -1,39 +1,25 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A;--pink:#FDB8F6;--gold:linear-gradient(180deg,#FFF1BF 0%,#F4C95A 30%,#C8922A 58%,#F7D980 80%,#D9A43C 100%)}
+:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A}
 html,body{width:1080px;height:1080px}
 body{position:relative;overflow:hidden;font-family:'Golos Text';color:var(--ink);
- background:radial-gradient(520px 420px at 8% 30%,rgba(253,184,246,.55),transparent 70%),radial-gradient(560px 460px at 96% 38%,rgba(150,180,255,.5),transparent 70%),radial-gradient(500px 300px at 50% 78%,rgba(212,255,58,.25),transparent 70%),#F6F7FF}
+ background:radial-gradient(560px 480px at 82% 62%,rgba(150,180,255,.45),transparent 70%),radial-gradient(480px 420px at 6% 8%,rgba(253,184,246,.45),transparent 70%),#F6F7FF}
 .abs{position:absolute}
+.h{left:72px;top:96px;width:620px;font:800 84px/1.02 Unbounded;letter-spacing:-.035em}
+.s{left:72px;top:300px;width:560px;font:700 34px/1.15 Unbounded;letter-spacing:-.02em;color:var(--blue)}
+.b{left:72px;top:440px;width:500px;font:500 32px/1.38 'Golos Text'}
+.d{left:72px;top:690px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.d span{border-radius:999px;padding:16px 28px;font:700 30px 'Golos Text';background:#fff;box-shadow:0 12px 30px rgba(40,40,90,.1)}
+.d span.l{background:var(--lime)}
 .orn{position:absolute;top:0;display:flex;flex-direction:column;align-items:center}
 .orn i{display:block;width:2px;background:#C3C7DC}
 .orn b{display:block;border-radius:50%;margin-top:-2px;box-shadow:inset -7px -9px 16px rgba(20,21,60,.2)}
-.h{left:0;right:0;top:118px;white-space:nowrap;text-align:center;font:800 66px/1 Unbounded;letter-spacing:-.03em}
-.s{left:0;right:0;top:200px;text-align:center;font:700 36px/1.1 Unbounded;letter-spacing:-.02em;color:var(--blue)}
-.y{left:0;right:0;top:280px;text-align:center;font:800 320px/.8 Unbounded;letter-spacing:-.07em;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 30px rgba(190,140,40,.22))}
-.b{left:56px;top:560px;width:300px;font:500 27px/1.38 'Golos Text'}
-.b b{font-weight:700;color:var(--blue)}
-.c{left:722px;top:540px;width:304px;background:#fff;border-radius:28px;padding:26px 28px;box-shadow:0 20px 50px rgba(40,40,90,.12)}
-.c .d{white-space:nowrap;font:800 34px/1 Unbounded;letter-spacing:-.02em}
-.c .t{font:600 24px 'Golos Text';color:#5A5D6E;margin-top:12px}
-.c .f{display:inline-block;margin-top:18px;background:var(--lime);border-radius:999px;padding:8px 18px;font:700 22px 'Golos Text'}
-.tape{position:absolute;left:-40px;right:-40px;display:flex;justify-content:center;gap:22px;white-space:nowrap;font:800 23px/1 Unbounded;letter-spacing:-.01em}
-.tape span{display:inline-flex;align-items:center;gap:22px}
-.ta{top:880px;background:var(--lime);transform:rotate(-2.4deg);padding:20px 0;box-shadow:0 12px 30px rgba(40,40,90,.12);z-index:3}
-.ta span+span::before{content:'✦';color:var(--blue)}
-.tb{top:960px;background:var(--blue);color:#fff;transform:rotate(2.2deg);padding:18px 0;font-size:21px;z-index:2}
-.tb span+span::before{content:'❄';color:var(--pink)}
 </style></head><body>
-<div class="orn" style="left:40px"><i style="height:40px"></i><b style="width:40px;height:40px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),#3D6AE8"></b></div>
-<div class="orn" style="left:140px"><i style="height:30px"></i><b style="width:34px;height:34px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),#FDB8F6"></b></div>
-<div class="orn" style="left:900px"><i style="height:36px"></i><b style="width:36px;height:36px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),#F2B93B"></b></div>
-<div class="orn" style="left:1000px"><i style="height:36px"></i><b style="width:44px;height:44px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),#D4FF3A"></b></div>
+<div class="orn" style="left:860px"><i style="height:120px"></i><b style="width:56px;height:56px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),#3D6AE8"></b></div>
+<div class="orn" style="left:980px"><i style="height:60px"></i><b style="width:42px;height:42px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),#D4FF3A"></b></div>
 <div class="abs h">Новогоднее спешл-шоу</div>
 <div class="abs s">от Биохакинг-клуба Miranna</div>
-<div class="abs y">2026</div>
-<img class="abs" src="statuette.png" style="left:540px;top:330px;height:600px;transform:translateX(-50%);filter:drop-shadow(0 20px 30px rgba(40,40,90,.25));z-index:1">
-<div class="abs b">Топовые врачи доказательной медицины <b>коротко и&nbsp;по&nbsp;науке</b> разберут главные события года в&nbsp;женском здоровье</div>
-<div class="abs c"><div class="d">17 декабря</div><div class="t">18:30 МСК · онлайн</div><span class="f">Бесплатно</span></div>
-<div class="tape ta"><span>Оземпик</span><span>ферритин</span><span>сердце</span><span>заморозка яйцеклеток</span></div>
-<div class="tape tb"><span>гормональная терапия</span><span>вакцина от ВПЧ</span><span>и не только</span></div>
+<div class="abs b">Топовые врачи доказательной медицины коротко и&nbsp;по&nbsp;науке разберут главные события года в&nbsp;женском здоровье</div>
+<img class="abs" src="statuette.png" style="left:640px;top:250px;height:830px;filter:drop-shadow(0 24px 36px rgba(40,40,90,.25))">
+<div class="abs d"><span>17 декабря · 18:30 МСК</span><span class="l">онлайн, бесплатно</span></div>
 </body></html>
