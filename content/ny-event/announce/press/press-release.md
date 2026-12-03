@@ -61,7 +61,7 @@
 
 ### Информационные партнёры
 
-CHIPS journal, No Borders for Women [дополнить подтверждёнными партнёрами]
+CHIPS journal, No Borders for Women, Hairmates
 
 ### Контакты для СМИ
 
