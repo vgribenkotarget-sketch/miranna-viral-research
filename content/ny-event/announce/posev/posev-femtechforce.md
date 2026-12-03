@@ -5,7 +5,6 @@
 
 Ссылка «Регистрация»:
 https://club.miranna.io/ny-premiya-2026?utm_source=tg_posev_femtechforce&utm_medium=tg_posev_femtechforce&utm_campaign=tg_posev_femtechforce&utm_content=tg_posev_femtechforce
-Ссылка «Холодный душ»: https://t.me/holoddush
 
 ---
 
@@ -28,5 +27,3 @@ https://club.miranna.io/ny-premiya-2026?utm_source=tg_posev_femtechforce&utm_med
 🎁 Всем зарегистрированным — промокод −50% на следующую лекцию клуба и подарки от партнёров
 
 [Регистрация](https://club.miranna.io/ny-premiya-2026?utm_source=tg_posev_femtechforce&utm_medium=tg_posev_femtechforce&utm_campaign=tg_posev_femtechforce&utm_content=tg_posev_femtechforce)
-
-❄️ О женском здоровье без воды и мифов — в бесплатном сообществе [«Холодный душ»](https://t.me/holoddush)
