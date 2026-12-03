@@ -4,4 +4,4 @@ const { chromium } = require(path.join(execFileSync('npm', ['root', '-g']).toStr
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1080 } });
 await p.goto('file://' + path.join(dir, 'square.html')); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
-await p.screenshot({ path: path.join(dir, 'posev-ny-femtechforce-sq.png') }); await b.close();
+await p.screenshot({ path: path.join(dir, 'posev-ny-femtechforce.png') }); await b.close();
