@@ -38,7 +38,7 @@ S.append(f'''<div class="s" id="z2">{ph("p2","1300px auto","-110px -230px")}
  <div class="abs" style="left:60px;right:60px;bottom:90px">
   <div class="name" style="font-size:70px;white-space:nowrap">Полина Шадрова</div>
   <div class="role" style="margin-top:14px;font-size:34px;white-space:nowrap">врач акушер-гинеколог, кандидат медицинских наук</div>
-  <div style="margin-top:22px;font:600 38px/1.32 'Golos Text';color:#D4FF3A">Говорит о&nbsp;женском здоровье по&nbsp;науке — без&nbsp;демагогии и&nbsp;запугивания</div>
+  <div style="margin-top:22px;font:600 38px/1.32 'Golos Text';color:#D4FF3A">Говорит о&nbsp;женском здоровье по&nbsp;науке — понятно и&nbsp;без&nbsp;запугивания</div>
   <ul style="margin-top:18px">
    <li>Соавтор образовательного проекта «Академия амбулаторной гинекологии»</li>
    <li>Победитель конкурса «Твой ход»</li>
@@ -52,11 +52,14 @@ QUOTES = [
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@ask.the.gyn</div></div>''')
-S.append(f'''<div class="s" id="z6">{ph("p2","1300px auto","-110px -230px","filter:brightness(.85) saturate(1.2)")}{BADGE}
- <div class="abs" style="left:60px;right:60px;top:720px">
-  <div style="font:800 58px/1.08 Unbounded;letter-spacing:-.03em">17&nbsp;декабря Полина разберёт вакцину от&nbsp;ВПЧ на&nbsp;новогоднем спешл\u2011шоу</div>
-  <div style="margin-top:20px;font:500 36px/1.3 'Golos Text';opacity:.9">Биохакинг-клуба Miranna</div>
-  <div style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap"><span style="background:#fff;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">17 декабря · 18:30 МСК</span><span style="background:#D4FF3A;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">онлайн, бесплатно</span></div>
-  <div style="margin-top:34px;font:800 44px Unbounded;letter-spacing:-.02em">Регистрация — по&nbsp;ссылке в&nbsp;шапке профиля</div>
+S.append(f'''<div class="s" id="z6">{ph("p2","1300px auto","-110px -230px","filter:brightness(.85) saturate(1.2)")}
+ <div class="abs" style="left:60px;right:60px;bottom:80px">
+  <div style="font:800 54px/1.08 Unbounded;letter-spacing:-.03em">17&nbsp;декабря Полина разберёт вакцину от&nbsp;ВПЧ на&nbsp;новогоднем спешл\u2011шоу Биохакинг-клуба Miranna</div>
+  <ul style="margin-top:22px">
+   <li>Кому нужна вакцина</li>
+   <li>В&nbsp;каком возрасте её ставить</li>
+   <li>Какую вакцину выбрать и&nbsp;где её сделать</li></ul>
+  <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><span style="background:#fff;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">17 декабря · 18:30 МСК</span><span style="background:#D4FF3A;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">онлайн, бесплатно</span></div>
+  <div style="margin-top:30px;font:800 37px Unbounded;letter-spacing:-.02em;white-space:nowrap">Регистрация — по&nbsp;ссылке в&nbsp;шапке профиля</div>
  </div></div>''')
 (D/"carousel.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{''.join(S)}</body></html>")
