@@ -27,7 +27,7 @@ BADGE = '<div class="badge"><img src="statuette.png"><div>Спикер ново�
 def ph(img, size, pos, extra=""):
     return f'<div class="ph" style="background-image:url({img}.jpg);background-size:{size};background-position:{pos};{extra}"></div><div class="gr"></div>'
 S = []
-S.append(f'''<div class="s" id="z1">{ph("kimpad","1300px auto","-110px -330px")}{BADGE}
+S.append(f'''<div class="s" id="z1">{ph("p3pad","2200px auto","-680px -500px")}{BADGE}
  <div class="abs" style="left:60px;right:60px;top:760px">
   <div class="nick">@dr.ekaterinakim</div>
   <div class="name" style="margin-top:12px">Екатерина<br>Ким</div>
@@ -35,7 +35,7 @@ S.append(f'''<div class="s" id="z1">{ph("kimpad","1300px auto","-110px -330px")}
   <div style="margin-top:26px;font:600 44px/1.25 'Mont';max-width:900px">Оземпик — хит года. <span style="color:#FFB877">Что о&nbsp;нём важно знать женщинам</span></div>
  </div><div class="arrow">→</div></div>''')
 S.append(f'''<div class="s" id="z2" style="background:#141110">
- <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p2pad.jpg) no-repeat;background-size:1100px auto;background-position:-200px -230px"></div>
+ <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p3pad.jpg) no-repeat;background-size:1500px auto;background-position:-560px -120px"></div>
  <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 52%,rgba(18,15,14,.6) 62%,rgba(18,15,14,0) 78%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:90px;width:590px">
   <div class="nick">@dr.ekaterinakim</div>
@@ -45,7 +45,7 @@ S.append(f'''<div class="s" id="z2" style="background:#141110">
  <ul class="abs" style="left:60px;top:540px;width:590px"><li style="font-size:32px;padding:16px 0 16px 42px">Клиническая и&nbsp;преподавательская работа в&nbsp;Федеральном центре эндокринологии</li><li style="font-size:32px;padding:16px 0 16px 42px">Лектор и&nbsp;преподаватель</li><li style="font-size:32px;padding:16px 0 16px 42px">Спикер медицинских конгрессов</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор телеграм-канала «Карманный эндокринолог»</li></ul>
 </div>''')
 QUOTES = [
- ("p3pad","1350px auto","-240px -200px","— Препараты вроде Оземпика — это <mark>лекарства с&nbsp;показаниями</mark>: сахарный диабет 2&nbsp;типа и&nbsp;ожирение. Не&nbsp;способ сбросить пару килограммов и&nbsp;не&nbsp;«витамины для здоровья»."),
+ ("p1","1300px auto","-110px 0","— Препараты вроде Оземпика — это <mark>лекарства с&nbsp;показаниями</mark>, а&nbsp;не&nbsp;модный способ быстро сбросить пару килограммов."),
  ("s_pen","1080px auto","0 -110px","— Их назначает врач после обследования. <mark>Подбирать дозу по&nbsp;советам из&nbsp;соцсетей</mark> — плохая идея."),
  ("s_gym","1080px auto","0 -40px","— Лекарство не&nbsp;отменяет основы: <mark>питание, движение и&nbsp;сон</mark> всё равно работают на&nbsp;результат."),
  ("p2","1500px auto","-200px -60px","— Если вы <mark>планируете беременность</mark>, скажите об&nbsp;этом врачу заранее: это важно при таком лечении."),
@@ -53,7 +53,7 @@ QUOTES = [
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@dr.ekaterinakim</div></div>''')
-S.append(f'''<div class="s" id="z7">{ph("p2","1250px auto","-80px -60px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
+S.append(f'''<div class="s" id="z7">{ph("p1","1250px auto","-85px 0")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
  <div class="abs" style="left:60px;right:60px;bottom:80px">
   <div style="font:700 52px/1.12 'Mont';letter-spacing:-.01em">17&nbsp;декабря Екатерина разберёт Оземпик и&nbsp;аналоги на&nbsp;новогоднем спешл\u2011шоу Биохакинг-клуба Miranna</div>
   <ul style="margin-top:22px">
