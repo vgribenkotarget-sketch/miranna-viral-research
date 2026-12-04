@@ -55,7 +55,7 @@ for i,(img,sz,pos,q) in enumerate(QUOTES):
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@dr.ekaterinakim</div></div>''')
 S.append(f'''<div class="s" id="z7">{ph("p1","1250px auto","-85px 0")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
  <div class="abs" style="left:60px;right:60px;bottom:80px">
-  <div style="font:700 52px/1.12 'Mont';letter-spacing:-.01em">17&nbsp;декабря Екатерина разберёт Оземпик и&nbsp;аналоги на&nbsp;новогоднем спешл\u2011шоу Биохакинг-клуба Miranna</div>
+  <div style="font:700 52px/1.12 'Mont';letter-spacing:-.01em">17&nbsp;декабря Екатерина разберёт<br>Оземпик и&nbsp;аналоги на&nbsp;новогоднем<br>спешл\u2011шоу&nbsp;Miranna</div>
   <ul style="margin-top:22px">
    <li>Что важно знать женщинам о&nbsp;препаратах для снижения веса</li>
    <li>Как быть с&nbsp;планированием беременности</li>

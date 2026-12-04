@@ -54,7 +54,7 @@ for i,(img,sz,pos,q) in enumerate(QUOTES):
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@ask.the.gyn</div></div>''')
 S.append(f'''<div class="s" id="z6">{ph("p1","1250px auto","-140px -330px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 40%,rgba(18,15,14,.6) 48%,rgba(18,15,14,.93) 58%)"></div>
  <div class="abs" style="left:60px;right:60px;bottom:80px">
-  <div style="font:700 52px/1.12 'Mont';letter-spacing:-.01em">17&nbsp;декабря Полина разберёт вакцину от&nbsp;ВПЧ на&nbsp;новогоднем спешл\u2011шоу Биохакинг-клуба Miranna</div>
+  <div style="font:700 52px/1.12 'Mont';letter-spacing:-.01em">17&nbsp;декабря Полина разберёт вакцину от&nbsp;ВПЧ на&nbsp;новогоднем спешл\u2011шоу Miranna</div>
   <ul style="margin-top:22px">
    <li>Кому нужна вакцина</li>
    <li>В&nbsp;каком возрасте её ставить</li>

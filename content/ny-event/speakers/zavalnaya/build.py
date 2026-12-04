@@ -56,7 +56,7 @@ for i,(sz,pos,q) in enumerate(QUOTES):
 S.append(f'''<div class="s" id="z7">{ph("1080px auto","0 -40px","filter:brightness(.7)")}{BADGE}
  <div class="abs" style="left:60px;right:60px;top:720px">
   <div style="font:800 60px/1.08 Unbounded;letter-spacing:-.03em">17&nbsp;декабря Оксана разберёт СПКЯ на&nbsp;новогоднем спешл‑шоу</div>
-  <div style="margin-top:20px;font:500 36px/1.3 'Golos Text';opacity:.9">Биохакинг-клуба Miranna</div>
+  <div style="margin-top:20px;font:500 36px/1.3 'Golos Text';opacity:.9">Miranna</div>
   <div style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap"><span style="background:#fff;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">17 декабря · 18:30 МСК</span><span style="background:#D4FF3A;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">онлайн, бесплатно</span></div>
   <div style="margin-top:34px;font:800 44px Unbounded;letter-spacing:-.02em">Регистрация — по&nbsp;ссылке в&nbsp;шапке профиля</div>
  </div></div>''')
