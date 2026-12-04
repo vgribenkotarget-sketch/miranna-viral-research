@@ -35,7 +35,7 @@ S.append(f'''<div class="s" id="z1">{ph("p3","1300px auto","-200px -230px")}{BAD
   <div style="margin-top:26px;font:700 46px/1.22 'Golos Text';max-width:880px">Прививка от&nbsp;ВПЧ — <span style="color:#D4FF3A">не&nbsp;только для подростков</span></div>
  </div><div class="arrow">→</div></div>''')
 S.append(f'''<div class="s" id="z2" style="background:#15110E">
- <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p2.jpg) no-repeat;background-size:1150px auto;background-position:-330px -260px"></div>
+ <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p2.jpg) no-repeat;background-size:1150px auto;background-position:-250px -260px"></div>
  <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#15110E 0%,#15110E 52%,rgba(21,17,14,.6) 62%,rgba(21,17,14,0) 78%),linear-gradient(180deg,rgba(21,17,14,0) 70%,rgba(21,17,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:90px;width:590px">
   <div class="nick">@ask.the.gyn</div>
