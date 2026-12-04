@@ -6,7 +6,7 @@ FONTS = (D / "fonts.css").read_text()
 CSS = """*{margin:0;padding:0;box-sizing:border-box}
 body{background:#222}
 .s{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;font-family:'Golos Text';color:#fff;background:#2B2622}
-.ph{position:absolute;inset:0;background-repeat:no-repeat;filter:brightness(1.12) saturate(1.25) contrast(1.06)}
+.ph{position:absolute;inset:0;background-repeat:no-repeat}
 .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,14,.12) 0%,rgba(20,16,14,0) 18%,rgba(20,16,14,0) 42%,rgba(20,16,14,.82) 68%,rgba(20,16,14,.96) 100%)}
 .badge{position:absolute;left:50px;top:50px;display:flex;align-items:center;gap:16px;background:#D4FF3A;color:#14151C;border-radius:36px;padding:16px 34px 16px 18px;font:800 38px/1.1 Unbounded;border:4px solid #fff;letter-spacing:-.02em;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:5}
 .badge img{height:92px}
@@ -52,7 +52,7 @@ QUOTES = [
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@ask.the.gyn</div></div>''')
-S.append(f'''<div class="s" id="z6">{ph("p2","1300px auto","-110px -230px","filter:brightness(.85) saturate(1.2)")}
+S.append(f'''<div class="s" id="z6">{ph("p2","1300px auto","-110px -230px","filter:brightness(.92)")}
  <div class="abs" style="left:60px;right:60px;bottom:80px">
   <div style="font:800 54px/1.08 Unbounded;letter-spacing:-.03em">17&nbsp;декабря Полина разберёт вакцину от&nbsp;ВПЧ на&nbsp;новогоднем спешл\u2011шоу Биохакинг-клуба Miranna</div>
   <ul style="margin-top:22px">
