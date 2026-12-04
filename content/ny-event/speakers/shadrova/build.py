@@ -52,7 +52,7 @@ QUOTES = [
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@ask.the.gyn</div></div>''')
-S.append(f'''<div class="s" id="z6">{ph("p2","1300px auto","-110px -230px","filter:brightness(.92)")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,16,14,0) 30%,rgba(20,16,14,.75) 42%,rgba(20,16,14,.95) 58%)"></div>
+S.append(f'''<div class="s" id="z6">{ph("p1","1250px auto","-140px -330px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,16,14,0) 36%,rgba(20,16,14,.55) 46%,rgba(20,16,14,.9) 60%)"></div>
  <div class="abs" style="left:60px;right:60px;bottom:80px">
   <div style="font:800 54px/1.08 Unbounded;letter-spacing:-.03em">17&nbsp;декабря Полина разберёт вакцину от&nbsp;ВПЧ на&nbsp;новогоднем спешл\u2011шоу Биохакинг-клуба Miranna</div>
   <ul style="margin-top:22px">
