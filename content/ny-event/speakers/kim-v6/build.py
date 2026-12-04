@@ -10,37 +10,37 @@ body{background:#222}
 .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 0%,rgba(18,15,14,0) 52%,rgba(18,15,14,.7) 68%,rgba(18,15,14,.93) 82%,rgba(18,15,14,.97) 100%)}
 .badge{position:absolute;left:0;right:0;top:0;padding:48px 56px 90px;display:flex;align-items:center;gap:18px;color:#fff;font:600 34px/1.2 'Mont';letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(180deg,rgba(18,15,14,.7) 0%,rgba(18,15,14,.35) 60%,rgba(18,15,14,0) 100%);z-index:5}
 .badge img{height:74px}
-.badge small{display:block;font:500 28px 'Mont';letter-spacing:.04em;text-transform:none;color:#FF9A80;margin-top:6px}
+.badge small{display:block;font:500 28px 'Mont';letter-spacing:.04em;text-transform:none;color:#FFB877;margin-top:6px}
 .nick{font:500 34px 'Mont';opacity:.9}
 .name{font:700 104px/1 'Mont';letter-spacing:-.01em;text-transform:uppercase}
 .role{font:400 38px/1.25 'Mont';opacity:.92}
 .q{font:400 44px/1.38 'Mont'}
-.q mark{background:none;color:#FF9A80}
+.q mark{background:none;color:#FFB877}
 .hand{position:absolute;right:60px;bottom:56px;font:500 26px 'Mont';opacity:.75}
 .arrow{position:absolute;right:60px;bottom:70px;font:300 90px/1 'Mont'}
 .abs{position:absolute}
 ul{list-style:none}
 ul li{font:400 36px/1.3 'Mont';padding:16px 0 16px 46px;position:relative;border-bottom:1px solid rgba(255,255,255,.15)}
-ul li:before{content:'';position:absolute;left:0;top:24px;width:22px;height:22px;border-radius:50%;background:#FF9A80}
+ul li:before{content:'';position:absolute;left:0;top:24px;width:22px;height:22px;border-radius:50%;background:#FFB877}
 """
 BADGE = '<div class="badge"><img src="statuette.png"><div>Спикер новогоднего спешл-шоу<small>17 декабря · 18:30 МСК · онлайн</small></div></div>'
 def ph(img, size, pos, extra=""):
     return f'<div class="ph" style="background-image:url({img}.jpg);background-size:{size};background-position:{pos};{extra}"></div><div class="gr"></div>'
 S = []
-S.append(f'''<div class="s" id="z1">{ph("p1","1200px auto","-60px 0")}{BADGE}
+S.append(f'''<div class="s" id="z1">{ph("kimpad","1300px auto","-110px -330px")}{BADGE}
  <div class="abs" style="left:60px;right:60px;top:760px">
   <div class="nick">@dr.ekaterinakim</div>
   <div class="name" style="margin-top:12px">Екатерина<br>Ким</div>
   <div class="role" style="margin-top:22px">эндокринолог, диетолог, к.&nbsp;м.&nbsp;н.</div>
-  <div style="margin-top:26px;font:600 44px/1.25 'Mont';max-width:900px">Оземпик — хит года. <span style="color:#FF9A80">Что о&nbsp;нём важно знать женщинам</span></div>
+  <div style="margin-top:26px;font:600 44px/1.25 'Mont';max-width:900px">Оземпик — хит года. <span style="color:#FFB877">Что о&nbsp;нём важно знать женщинам</span></div>
  </div><div class="arrow">→</div></div>''')
 S.append(f'''<div class="s" id="z2" style="background:#141110">
- <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p2.jpg) no-repeat;background-size:1150px auto;background-position:-330px -120px"></div>
+ <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p2pad.jpg) no-repeat;background-size:1100px auto;background-position:-300px -230px"></div>
  <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 52%,rgba(18,15,14,.6) 62%,rgba(18,15,14,0) 78%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:90px;width:590px">
   <div class="nick">@dr.ekaterinakim</div>
   <div class="name" style="font-size:76px;margin-top:10px">Екатерина<br>Ким</div>
-  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:#FF9A80">Врач-эндокринолог, диетолог, кандидат медицинских наук.</div>
+  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:#FFB877">Врач-эндокринолог, диетолог, кандидат медицинских наук.</div>
  </div>
  <ul class="abs" style="left:60px;top:540px;width:590px"><li style="font-size:32px;padding:16px 0 16px 42px">Клиническая и&nbsp;преподавательская работа в&nbsp;Федеральном центре эндокринологии</li><li style="font-size:32px;padding:16px 0 16px 42px">Лектор и&nbsp;преподаватель</li><li style="font-size:32px;padding:16px 0 16px 42px">Спикер медицинских конгрессов</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор телеграм-канала «Карманный эндокринолог»</li></ul>
 </div>''')
@@ -60,7 +60,7 @@ S.append(f'''<div class="s" id="z7">{ph("p2","1250px auto","-80px -60px")}<div c
    <li>Что важно знать женщинам о&nbsp;препаратах для снижения веса</li>
    <li>Как быть с&nbsp;планированием беременности</li>
    <li>Что стоит за&nbsp;модой на&nbsp;«микродозинг»</li></ul>
-  <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><span style="background:#fff;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Mont'">17 декабря · 18:30 МСК</span><span style="background:#FF9A80;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Mont'">онлайн, бесплатно</span></div>
+  <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><span style="background:#fff;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Mont'">17 декабря · 18:30 МСК</span><span style="background:#FFB877;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Mont'">онлайн, бесплатно</span></div>
   <div style="margin-top:26px;font:600 38px/1.2 'Mont'">Регистрация — по&nbsp;ссылке в&nbsp;шапке профиля</div>
  </div></div>''')
 (D/"carousel.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{''.join(S)}</body></html>")
