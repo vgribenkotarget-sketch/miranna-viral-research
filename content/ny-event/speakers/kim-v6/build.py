@@ -37,13 +37,13 @@ S.append(f'''<div class="s" id="z1">{ph("p3pad","2200px auto","-680px -560px")}{
 S.append(f'''<div class="s" id="z2" style="background:#141110">
  <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p3pad.jpg) no-repeat;background-size:2300px auto;background-position:-870px -800px"></div>
  <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 52%,rgba(18,15,14,.6) 62%,rgba(18,15,14,0) 78%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
- <div class="abs" style="left:60px;top:90px;width:590px">
+ <div class="abs" style="left:60px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center"><div>
   <div class="nick">@dr.ekaterinakim</div>
   <div class="name" style="font-size:76px;margin-top:10px">Екатерина<br>Ким</div>
-  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:#FFB877">Врач-эндокринолог, диетолог, кандидат медицинских наук.</div>
+  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:#FFB877">Врач-эндокринолог,<br>диетолог, кандидат<br>медицинских наук.</div>
  </div>
- <ul class="abs" style="left:60px;top:540px;width:590px"><li style="font-size:32px;padding:16px 0 16px 42px">Клиническая и&nbsp;преподавательская работа в&nbsp;Федеральном центре эндокринологии</li><li style="font-size:32px;padding:16px 0 16px 42px">Лектор и&nbsp;преподаватель</li><li style="font-size:32px;padding:16px 0 16px 42px">Спикер медицинских конгрессов</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор телеграм-канала «Карманный эндокринолог»</li></ul>
-</div>''')
+ <ul style="margin-top:56px;width:560px"><li style="font-size:32px;padding:16px 0 16px 42px">Клиническая и&nbsp;преподавательская работа в&nbsp;Федеральном центре эндокринологии</li><li style="font-size:32px;padding:16px 0 16px 42px">Лектор и&nbsp;преподаватель</li><li style="font-size:32px;padding:16px 0 16px 42px">Спикер медицинских конгрессов</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор телеграм-канала «Карманный эндокринолог»</li></ul>
+ </div></div>''')
 QUOTES = [
  ("p1","1300px auto","-110px 0","— Препараты вроде Оземпика — это <mark>лекарства с&nbsp;показаниями</mark>, а&nbsp;не&nbsp;модный способ быстро сбросить пару килограммов."),
  ("s_pen","1080px auto","0 -110px","— Их назначает врач после обследования. <mark>Подбирать дозу по&nbsp;советам из&nbsp;соцсетей</mark> — плохая идея."),
