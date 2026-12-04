@@ -92,7 +92,6 @@ def story(k, c):
   <div style="font:600 60px/1.2 'Mont'">{c['head']}</div>
   <div style="font:400 42px/1.5 'Mont';margin-top:18px">{c['pts']}</div>
   <div class="ac" style="font:500 38px 'Mont';margin-top:28px">{DATE}</div>
-  <div style="font:600 40px 'Mont';margin-top:40px">Регистрация по&nbsp;ссылке 👇</div>
  </div></div>'''
 
 
