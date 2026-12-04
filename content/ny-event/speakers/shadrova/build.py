@@ -41,19 +41,10 @@ S.append(f'''<div class="s" id="z2" style="background:#15110E">
   <div class="nick">@ask.the.gyn</div>
   <div class="name" style="font-size:76px;margin-top:10px">Полина<br>Шадрова</div>
   <div style="margin-top:16px;font:500 32px/1.3 'Golos Text';opacity:.9">врач акушер-гинеколог</div>
-  <div style="margin-top:20px;font:700 34px/1.28 'Golos Text';color:#D4FF3A">Учит гинекологии молодых врачей и&nbsp;говорит с&nbsp;женщинами на&nbsp;языке науки</div>
+  <div style="margin-top:20px;font:700 34px/1.28 'Golos Text';color:#D4FF3A">Автор медицинских проектов для девушек и&nbsp;гинекологов</div>
  </div>
- <div class="abs" style="left:60px;top:520px;display:flex;gap:12px">
-  <div style="background:#D4FF3A;color:#14151C;border-radius:22px;padding:16px 20px;width:186px"><div style="font:800 40px/1 Unbounded;letter-spacing:-.03em">к.м.н.</div><div style="font:600 22px/1.2 'Golos Text';margin-top:8px">кандидат медицинских наук</div></div>
-  <div style="background:#D4FF3A;color:#14151C;border-radius:22px;padding:16px 20px;width:186px"><div style="font:800 40px/1 Unbounded;letter-spacing:-.03em">11</div><div style="font:600 22px/1.2 'Golos Text';margin-top:8px">научных публикаций</div></div>
-  <div style="background:#D4FF3A;color:#14151C;border-radius:22px;padding:16px 20px;width:186px"><div style="font:800 40px/1 Unbounded;letter-spacing:-.03em">30+</div><div style="font:600 22px/1.2 'Golos Text';margin-top:8px">бесплатных лекций для врачей</div></div>
- </div>
- <ul class="abs" style="left:60px;top:720px;width:600px">
-  <li style="font-size:28px;padding:11px 0 11px 40px">Соавтор просветительского проекта WomenHealth.pro и&nbsp;«Академии амбулаторной гинекологии»</li>
-  <li style="font-size:28px;padding:11px 0 11px 40px">Акушер-гинеколог и&nbsp;врач УЗИ в&nbsp;«Медицинском центре доктора Александровского»</li>
-  <li style="font-size:28px;padding:11px 0 11px 40px">Член международных обществ IUSTI, ISSVD, NAWH</li>
-  <li style="font-size:28px;padding:11px 0 11px 40px">Докладчик российских и&nbsp;международных конгрессов по&nbsp;женскому здоровью</li>
-  <li style="font-size:28px;padding:11px 0 11px 40px">Победитель конкурса «Твой ход» · автор блога «Гинеколог без демагогии»</li></ul>
+ <div class="abs" style="left:60px;top:520px;display:flex;gap:12px"><div style="background:#D4FF3A;color:#14151C;border-radius:22px;padding:16px 18px;width:186px"><div style="font:800 40px/1 Unbounded;letter-spacing:-.03em">к.м.н.</div><div style="font:600 21px/1.2 'Golos Text';margin-top:8px">кандидат медицинских наук</div></div><div style="background:#D4FF3A;color:#14151C;border-radius:22px;padding:16px 18px;width:186px"><div style="font:800 40px/1 Unbounded;letter-spacing:-.03em">200+</div><div style="font:600 21px/1.2 'Golos Text';margin-top:8px">спокойных беременностей с&nbsp;её ведением</div></div><div style="background:#D4FF3A;color:#14151C;border-radius:22px;padding:16px 18px;width:186px"><div style="font:800 40px/1 Unbounded;letter-spacing:-.03em">18,9K</div><div style="font:600 21px/1.2 'Golos Text';margin-top:8px">читают её&nbsp;блог</div></div></div>
+ <ul class="abs" style="left:60px;top:735px;width:600px"><li style="font-size:26px;padding:10px 0 10px 40px">Учит коллег: «Академия амбулаторной гинекологии» — курс для гинекологов</li><li style="font-size:26px;padding:10px 0 10px 40px">Соавтор просветительского проекта WomenHealth.pro: 30+ бесплатных лекций для врачей</li><li style="font-size:26px;padding:10px 0 10px 40px">11 научных публикаций, докладчик российских и&nbsp;международных конгрессов</li><li style="font-size:26px;padding:10px 0 10px 40px">Член международных обществ IUSTI, ISSVD, NAWH</li><li style="font-size:26px;padding:10px 0 10px 40px">Ведёт приём в&nbsp;«Медицинском центре доктора Александровского»</li><li style="font-size:26px;padding:10px 0 10px 40px">Победитель конкурса «Твой ход»</li></ul>
 </div>''')
 QUOTES = [
  ("p1","1400px auto","-190px -250px","— ВПЧ (вирус папилломы человека) — <mark>самая частая инфекция, передающаяся половым путём</mark>: большинство людей встречаются с&nbsp;ним хотя&nbsp;бы раз в&nbsp;жизни."),
