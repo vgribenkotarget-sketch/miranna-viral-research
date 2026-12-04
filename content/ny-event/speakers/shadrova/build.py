@@ -6,8 +6,8 @@ FONTS = (D / "fonts.css").read_text()
 CSS = """*{margin:0;padding:0;box-sizing:border-box}
 body{background:#222}
 .s{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;font-family:'Golos Text';color:#fff;background:#2B2622}
-.ph{position:absolute;inset:0;background-repeat:no-repeat}
-.gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,14,.35) 0%,rgba(20,16,14,0) 22%,rgba(20,16,14,0) 42%,rgba(20,16,14,.82) 68%,rgba(20,16,14,.96) 100%)}
+.ph{position:absolute;inset:0;background-repeat:no-repeat;filter:brightness(1.12) saturate(1.25) contrast(1.06)}
+.gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,14,.12) 0%,rgba(20,16,14,0) 18%,rgba(20,16,14,0) 42%,rgba(20,16,14,.82) 68%,rgba(20,16,14,.96) 100%)}
 .badge{position:absolute;left:50px;top:50px;display:flex;align-items:center;gap:16px;background:#D4FF3A;color:#14151C;border-radius:36px;padding:16px 34px 16px 18px;font:800 38px/1.1 Unbounded;border:4px solid #fff;letter-spacing:-.02em;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:5}
 .badge img{height:92px}
 .badge small{display:block;font:700 30px 'Golos Text';letter-spacing:0;margin-top:2px}
@@ -32,29 +32,29 @@ S.append(f'''<div class="s" id="z1">{ph("p3","1300px auto","-200px -230px")}{BAD
   <div class="nick">@ask.the.gyn</div>
   <div class="name" style="margin-top:12px">Полина<br>Шадрова</div>
   <div class="role" style="margin-top:22px">акушер-гинеколог, к.&nbsp;м.&nbsp;н.</div>
-  <div style="margin-top:26px;font:700 44px/1.22 'Golos Text';max-width:860px">Вакцина от&nbsp;ВПЧ: <span style="color:#D4FF3A">кому и&nbsp;когда это важно</span></div>
+  <div style="margin-top:26px;font:700 46px/1.22 'Golos Text';max-width:880px">Прививка от&nbsp;ВПЧ — <span style="color:#D4FF3A">не&nbsp;только для подростков</span></div>
  </div><div class="arrow">→</div></div>''')
-S.append(f'''<div class="s" id="z2">{ph("p2","1300px auto","-110px -230px","filter:brightness(.5)")}{BADGE}
- <div class="abs" style="left:60px;right:60px;top:330px"><div style="font:800 64px/1.05 Unbounded;letter-spacing:-.03em">Кто расскажет</div>
- <ul style="margin-top:30px">
-  <li>Врач акушер-гинеколог</li>
-  <li>Кандидат медицинских наук</li>
-  <li>Соавтор образовательного проекта «Академия амбулаторной гинекологии»</li>
-  <li>Победитель конкурса «Твой ход»</li>
-  <li>Автор блога «Гинеколог без демагогии»</li></ul></div>
- <div class="hand">@ask.the.gyn</div></div>''')
+S.append(f'''<div class="s" id="z2">{ph("p2","1300px auto","-110px -230px")}
+ <div class="abs" style="left:60px;right:60px;bottom:90px">
+  <div class="name" style="font-size:70px;white-space:nowrap">Полина Шадрова</div>
+  <div class="role" style="margin-top:14px;font-size:34px;white-space:nowrap">врач акушер-гинеколог, кандидат медицинских наук</div>
+  <div style="margin-top:22px;font:600 38px/1.32 'Golos Text';color:#D4FF3A">Говорит о&nbsp;женском здоровье по&nbsp;науке — без&nbsp;демагогии и&nbsp;запугивания</div>
+  <ul style="margin-top:18px">
+   <li>Соавтор образовательного проекта «Академия амбулаторной гинекологии»</li>
+   <li>Победитель конкурса «Твой ход»</li>
+   <li>Автор блога «Гинеколог без демагогии»</li></ul></div>
+ <div class="hand" style="top:60px;bottom:auto">@ask.the.gyn</div></div>''')
 QUOTES = [
- ("p1","1400px auto","-190px -250px","— ВПЧ — <mark>самая частая инфекция, передающаяся половым путём</mark>: большинство людей встречаются с&nbsp;ним хотя&nbsp;бы раз в&nbsp;жизни."),
+ ("p1","1400px auto","-190px -250px","— ВПЧ (вирус папилломы человека) — <mark>самая частая инфекция, передающаяся половым путём</mark>: большинство людей встречаются с&nbsp;ним хотя&nbsp;бы раз в&nbsp;жизни."),
  ("p2","1500px auto","-230px -280px","— Вакцина защищает от&nbsp;типов вируса, которые <mark>чаще всего вызывают рак шейки матки</mark>."),
- ("p3","1500px auto","-340px -280px","— О&nbsp;прививке <mark>стоит поговорить с&nbsp;врачом и&nbsp;взрослым</mark>: решение принимают индивидуально, с&nbsp;учётом возраста и&nbsp;истории."),
- ("p1","1250px auto","-60px -200px","— Вакцина не&nbsp;заменяет скрининг: <mark>регулярный мазок и&nbsp;тест на&nbsp;ВПЧ</mark> всё равно нужны."),
+ ("p3","1500px auto","-340px -280px","— Прививку от&nbsp;ВПЧ рекомендуют делать <mark>в&nbsp;9–14 лет, до&nbsp;начала половой жизни</mark> — девочкам, а&nbsp;во&nbsp;многих странах и&nbsp;мальчикам. Но&nbsp;есть ситуации, когда <mark>она полезна и&nbsp;взрослым</mark>: это стоит обсудить со&nbsp;своим гинекологом."),
 ]
 for i,(img,sz,pos,q) in enumerate(QUOTES):
-    S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}{BADGE}
+    S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@ask.the.gyn</div></div>''')
-S.append(f'''<div class="s" id="z7">{ph("p2","1300px auto","-110px -230px","filter:brightness(.7)")}{BADGE}
+S.append(f'''<div class="s" id="z6">{ph("p2","1300px auto","-110px -230px","filter:brightness(.85) saturate(1.2)")}{BADGE}
  <div class="abs" style="left:60px;right:60px;top:720px">
-  <div style="font:800 60px/1.08 Unbounded;letter-spacing:-.03em">17&nbsp;декабря Полина разберёт «Признание года» на&nbsp;новогоднем спешл\u2011шоу</div>
+  <div style="font:800 58px/1.08 Unbounded;letter-spacing:-.03em">17&nbsp;декабря Полина разберёт вакцину от&nbsp;ВПЧ на&nbsp;новогоднем спешл\u2011шоу</div>
   <div style="margin-top:20px;font:500 36px/1.3 'Golos Text';opacity:.9">Биохакинг-клуба Miranna</div>
   <div style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap"><span style="background:#fff;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">17 декабря · 18:30 МСК</span><span style="background:#D4FF3A;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">онлайн, бесплатно</span></div>
   <div style="margin-top:34px;font:800 44px Unbounded;letter-spacing:-.02em">Регистрация — по&nbsp;ссылке в&nbsp;шапке профиля</div>
