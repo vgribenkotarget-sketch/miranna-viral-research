@@ -42,7 +42,7 @@ S.append(f'''<div class="s" id="z2" style="background:#141110">
   <div class="name" style="font-size:76px;margin-top:10px">Екатерина<br>Ким</div>
   <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:#FFB877">Врач-эндокринолог,<br>диетолог, кандидат<br>медицинских наук.</div>
  </div>
- <ul style="margin-top:56px;width:560px"><li style="font-size:32px;padding:16px 0 16px 42px">Клиническая и&nbsp;преподавательская работа в&nbsp;Федеральном центре эндокринологии</li><li style="font-size:32px;padding:16px 0 16px 42px">Лектор и&nbsp;преподаватель</li><li style="font-size:32px;padding:16px 0 16px 42px">Спикер медицинских конгрессов</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор телеграм-канала «Карманный эндокринолог»</li></ul>
+ <ul style="margin-top:44px;width:560px"><li style="font-size:30px;padding:12px 0 12px 42px">Красный диплом Сеченовского университета</li><li style="font-size:30px;padding:12px 0 12px 42px">Ординатура и&nbsp;аспирантура в&nbsp;НМИЦ эндокринологии им.&nbsp;академика И.&nbsp;И.&nbsp;Дедова</li><li style="font-size:30px;padding:12px 0 12px 42px">Бо́льшая часть практики&nbsp;— лечение ожирения</li><li style="font-size:30px;padding:12px 0 12px 42px">Обучает врачей, спикер медицинских конгрессов</li><li style="font-size:30px;padding:12px 0 12px 42px">Соавтор научных работ в&nbsp;российских и&nbsp;международных журналах</li><li style="font-size:30px;padding:12px 0 12px 42px">Автор телеграм-канала «Карманный эндокринолог»</li></ul>
  </div></div>''')
 QUOTES = [
  ("p1","1300px auto","-110px 0","— Препараты вроде Оземпика — это <mark>лекарства с&nbsp;показаниями</mark>, а&nbsp;не&nbsp;модный способ быстро сбросить пару килограммов."),
