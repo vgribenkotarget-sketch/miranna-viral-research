@@ -12,14 +12,14 @@ CSS = f"""*{{margin:0;padding:0;box-sizing:border-box}}body{{background:#777}}
 .abs{{position:absolute}}
 .k{{display:flex;align-items:center;gap:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}}
 .name{{font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:-.01em}}
-.ac{{color:{AC}}}
+.ac{{color:var(--ac)}}
 """
 SP = {
-    "kim": dict(img="kim", n1="Екатерина", n2="Ким", role="эндокринолог, диетолог, к.&nbsp;м.&nbsp;н.",
+    "kim": dict(img="kim", ac="#FFB877", n1="Екатерина", n2="Ким", role="эндокринолог, диетолог, к.&nbsp;м.&nbsp;н.",
                 head="Расскажу об&nbsp;<span class='ac'>Оземпике и&nbsp;аналогах</span>:",
                 pts="— что важно знать женщинам<br>— если планируете беременность<br>— откуда мода на&nbsp;«микродозинг»",
-                v=("1300px auto", "-110px -290px"), vb="-110px -590px", h=("760px auto", "-30px -262px"), st=("1800px auto", "-420px -420px")),
-    "shadrova": dict(img="pol", n1="Полина", n2="Шадрова", role="акушер-гинеколог, к.&nbsp;м.&nbsp;н.",
+                v=("1300px auto", "-110px -290px"), vb="-110px -430px", h=("760px auto", "-30px -300px"), st=("1800px auto", "-420px -230px"), sg=("26%", "33%")),
+    "shadrova": dict(img="pol", ac="#FF9A80", n1="Полина", n2="Шадрова", role="акушер-гинеколог, к.&nbsp;м.&nbsp;н.",
                      head="Расскажу о&nbsp;<span class='ac'>вакцине от&nbsp;ВПЧ</span>:",
                      pts="— кому она нужна<br>— в&nbsp;каком возрасте её ставить<br>— какую выбрать и&nbsp;где сделать",
                      v=("1300px auto", "-200px -120px"), vb="-200px -250px", h=("760px auto", "-30px -110px")),
@@ -31,14 +31,14 @@ def top_v(var):
     if var == "a":
         return '''<div style="font:700 92px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
   <div class="k" style="font-size:30px;margin-top:20px"><img src="statuette.png" style="height:70px">Новогоднего спешл-шоу<br>Miranna</div>'''
-    return f'''<div class="k" style="font-size:34px"><img src="statuette.png" style="height:80px"><div>Спикер новогоднего спешл-шоу<div style="font:500 28px 'Mont';letter-spacing:.04em;text-transform:none;color:{AC};margin-top:6px">Miranna</div></div></div>'''
+    return f'''<div class="k" style="font-size:34px"><img src="statuette.png" style="height:80px"><div>Спикер новогоднего спешл-шоу<div style="font:500 28px 'Mont';letter-spacing:.04em;text-transform:none;color:var(--ac);margin-top:6px">Miranna</div></div></div>'''
 
 
 def top_h(var):
     if var == "a":
         return '''<div style="font:700 74px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
   <div class="k" style="font-size:22px;margin-top:16px"><img src="statuette.png" style="height:52px">Новогоднего спешл-шоу<br>Miranna</div>'''
-    return f'''<div class="k" style="font-size:26px"><img src="statuette.png" style="height:62px"><div>Спикер новогоднего спешл-шоу<div style="font:500 22px 'Mont';letter-spacing:.04em;text-transform:none;color:{AC};margin-top:4px">Miranna</div></div></div>'''
+    return f'''<div class="k" style="font-size:26px"><img src="statuette.png" style="height:62px"><div>Спикер новогоднего спешл-шоу<div style="font:500 22px 'Mont';letter-spacing:.04em;text-transform:none;color:var(--ac);margin-top:4px">Miranna</div></div></div>'''
 
 
 def name_v(c, var):
@@ -56,7 +56,7 @@ def name_h(c, var):
 
 
 def vert(k, c, var):
-    return f'''<div class="s" id="{var}-v-{k}" style="width:1080px;height:1350px">
+    return f'''<div class="s" id="{var}-v-{k}" style="--ac:{c['ac']};width:1080px;height:1350px">
  <div class="ph" style="background-image:url({c['img']}.jpg);background-size:{c['v'][0]};background-position:{c['v'][1] if var == 'a' else c['vb']}"></div>
  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,.78) 0%,rgba(18,15,14,0) 24%,rgba(18,15,14,0) {'56%' if var == 'a' else '46%'},rgba(18,15,14,.85) {'68%' if var == 'a' else '60%'},rgba(18,15,14,.97) 100%)"></div>
  <div class="abs" style="left:60px;right:60px;top:56px">{top_v(var)}</div>
@@ -69,7 +69,7 @@ def vert(k, c, var):
 
 
 def hor(k, c, var):
-    return f'''<div class="s" id="{var}-h-{k}" style="width:1280px;height:720px">
+    return f'''<div class="s" id="{var}-h-{k}" style="--ac:{c['ac']};width:1280px;height:720px">
  <div class="abs" style="left:560px;top:0;width:720px;height:720px;background-image:url({c['img']}.jpg);background-size:{c['h'][0]};background-position:{c['h'][1]};background-repeat:no-repeat"></div>
  <div class="abs" style="inset:0;background:linear-gradient(90deg,#141110 0%,#141110 44%,rgba(20,17,16,.55) 56%,rgba(20,17,16,0) 72%)"></div>
  <div class="abs" style="left:60px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center">
@@ -82,9 +82,9 @@ def hor(k, c, var):
 
 
 def story(k, c):
-    return f'''<div class="s" id="a-s-{k}" style="width:1080px;height:1920px">
+    return f'''<div class="s" id="a-s-{k}" style="--ac:{c['ac']};width:1080px;height:1920px">
  <div class="ph" style="background-image:url({c['img']}.jpg);background-size:{c.get('st',('1600px auto','-330px -130px'))[0]};background-position:{c.get('st',('1600px auto','-330px -130px'))[1]}"></div>
- <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,.85) 0%,rgba(18,15,14,0) 22%,rgba(18,15,14,0) 57%,rgba(18,15,14,.88) 67%,rgba(18,15,14,.97) 100%)"></div>
+ <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,17,16,1) 0%,rgba(20,17,16,1) {c.get('sg',('0%','22%'))[0]},rgba(18,15,14,0) {c.get('sg',('0%','22%'))[1]},rgba(18,15,14,0) 57%,rgba(18,15,14,.88) 67%,rgba(18,15,14,.97) 100%)"></div>
  <div class="abs" style="left:70px;right:70px;top:170px">
   <div style="font:700 110px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
   <div class="k" style="font-size:34px;margin-top:24px"><img src="statuette.png" style="height:84px">Новогоднего спешл-шоу<br>Miranna</div></div>
