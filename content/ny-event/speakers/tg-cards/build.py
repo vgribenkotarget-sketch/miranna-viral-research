@@ -15,6 +15,10 @@ CSS = f"""*{{margin:0;padding:0;box-sizing:border-box}}body{{background:#777}}
 .ac{{color:{AC}}}
 """
 SP = {
+    "kim": dict(img="kim", n1="Екатерина", n2="Ким", role="эндокринолог, диетолог, к.&nbsp;м.&nbsp;н.",
+                head="Расскажу об&nbsp;<span class='ac'>Оземпике и&nbsp;аналогах</span>:",
+                pts="— что важно знать женщинам<br>— если планируете беременность<br>— откуда мода на&nbsp;«микродозинг»",
+                v=("1300px auto", "-110px -290px"), vb="-110px -590px", h=("760px auto", "-30px -262px"), st=("1800px auto", "-420px -420px")),
     "shadrova": dict(img="pol", n1="Полина", n2="Шадрова", role="акушер-гинеколог, к.&nbsp;м.&nbsp;н.",
                      head="Расскажу о&nbsp;<span class='ac'>вакцине от&nbsp;ВПЧ</span>:",
                      pts="— кому она нужна<br>— в&nbsp;каком возрасте её ставить<br>— какую выбрать и&nbsp;где сделать",
@@ -79,7 +83,7 @@ def hor(k, c, var):
 
 def story(k, c):
     return f'''<div class="s" id="a-s-{k}" style="width:1080px;height:1920px">
- <div class="ph" style="background-image:url({c['img']}.jpg);background-size:1600px auto;background-position:-330px -130px"></div>
+ <div class="ph" style="background-image:url({c['img']}.jpg);background-size:{c.get('st',('1600px auto','-330px -130px'))[0]};background-position:{c.get('st',('1600px auto','-330px -130px'))[1]}"></div>
  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,.85) 0%,rgba(18,15,14,0) 22%,rgba(18,15,14,0) 57%,rgba(18,15,14,.88) 67%,rgba(18,15,14,.97) 100%)"></div>
  <div class="abs" style="left:70px;right:70px;top:170px">
   <div style="font:700 110px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
