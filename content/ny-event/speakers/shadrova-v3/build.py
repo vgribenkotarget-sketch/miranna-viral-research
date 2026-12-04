@@ -8,7 +8,7 @@ body{background:#222}
 .s{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;font-family:'Mont';color:#fff;background:#2B2622}
 .ph{position:absolute;inset:0;background-repeat:no-repeat}
 .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,14,.12) 0%,rgba(20,16,14,0) 18%,rgba(20,16,14,0) 42%,rgba(20,16,14,.82) 68%,rgba(20,16,14,.96) 100%)}
-.badge{position:absolute;left:50px;top:50px;display:flex;align-items:center;gap:16px;background:#3D6AE8;color:#fff;border-radius:36px;padding:16px 34px 16px 18px;font:700 36px/1.15 'Mont';border:3px solid rgba(255,255,255,.9);letter-spacing:-.01em;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:5}
+.badge{position:absolute;left:50px;top:50px;display:flex;align-items:center;gap:16px;background:#FFB49A;color:#1C1714;border-radius:36px;padding:16px 34px 16px 18px;font:700 36px/1.15 'Mont';border:3px solid rgba(255,255,255,.9);letter-spacing:-.01em;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:5}
 .badge img{height:92px}
 .badge small{display:block;font:500 28px 'Mont';letter-spacing:0;margin-top:2px}
 .nick{font:500 34px 'Mont';opacity:.9}
@@ -45,9 +45,9 @@ S.append(f'''<div class="s" id="z2" style="background:#15110E">
  <ul class="abs" style="left:60px;top:580px;width:590px"><li style="font-size:32px;padding:16px 0 16px 42px">Преподаёт молодым гинекологам</li><li style="font-size:32px;padding:16px 0 16px 42px">Соавтор просветительского проекта WomenHealth.pro</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Член международных обществ IUSTI, ISSVD, NAWH</li><li style="font-size:32px;padding:16px 0 16px 42px">Победитель конкурса «Твой ход»</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор блога «Гинеколог без демагогии»</li></ul>
 </div>''')
 QUOTES = [
- ("s1","auto 1350px","-330px 0","— ВПЧ (вирус папилломы человека) — <mark>самая частая инфекция, передающаяся половым путём</mark>: большинство людей встречаются с&nbsp;ним хотя&nbsp;бы раз в&nbsp;жизни."),
- ("s2","auto 1350px","-760px 0","— Вакцина защищает от&nbsp;типов вируса, которые <mark>чаще всего вызывают рак шейки матки</mark>."),
- ("s3","auto 1350px","-720px 0","— Прививку от&nbsp;ВПЧ рекомендуют делать <mark>в&nbsp;9–14 лет, до&nbsp;начала половой жизни</mark> — девочкам, а&nbsp;во&nbsp;многих странах и&nbsp;мальчикам. Но&nbsp;есть ситуации, когда <mark>она полезна и&nbsp;взрослым</mark>: это стоит обсудить со&nbsp;своим гинекологом."),
+ ("p1","1400px auto","-190px -250px","— ВПЧ (вирус папилломы человека) — <mark>самая частая инфекция, передающаяся половым путём</mark>: большинство людей встречаются с&nbsp;ним хотя&nbsp;бы раз в&nbsp;жизни."),
+ ("u_syr","1080px auto","0 -150px","— Вакцина защищает от&nbsp;типов вируса, которые <mark>чаще всего вызывают рак шейки матки</mark>."),
+ ("u_cond","1080px auto","0 -60px","— Прививку от&nbsp;ВПЧ рекомендуют делать <mark>в&nbsp;9–14 лет, до&nbsp;начала половой жизни</mark> — девочкам, а&nbsp;во&nbsp;многих странах и&nbsp;мальчикам. Но&nbsp;есть ситуации, когда <mark>она полезна и&nbsp;взрослым</mark>: это стоит обсудить со&nbsp;своим гинекологом."),
 ]
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
