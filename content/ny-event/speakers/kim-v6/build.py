@@ -8,7 +8,7 @@ body{background:#222}
 .s{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;font-family:'Mont';color:#fff;background:#141110}
 .ph{position:absolute;inset:0;background-repeat:no-repeat}
 .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 0%,rgba(18,15,14,0) 52%,rgba(18,15,14,.7) 68%,rgba(18,15,14,.93) 82%,rgba(18,15,14,.97) 100%)}
-.badge{position:absolute;left:0;right:0;top:0;padding:48px 56px 90px;display:flex;align-items:center;gap:18px;color:#fff;font:600 34px/1.2 'Mont';letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(180deg,rgba(18,15,14,.7) 0%,rgba(18,15,14,.35) 60%,rgba(18,15,14,0) 100%);z-index:5}
+.badge{position:absolute;left:0;right:0;top:0;padding:44px 56px 40px;display:flex;align-items:center;gap:18px;color:#fff;font:600 34px/1.2 'Mont';letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(180deg,rgba(18,15,14,.45) 0%,rgba(18,15,14,.15) 70%,rgba(18,15,14,0) 100%);z-index:5}
 .badge img{height:74px}
 .badge small{display:block;font:500 28px 'Mont';letter-spacing:.04em;text-transform:none;color:#FFB877;margin-top:6px}
 .nick{font:500 34px 'Mont';opacity:.9}
@@ -35,7 +35,7 @@ S.append(f'''<div class="s" id="z1">{ph("kimpad","1300px auto","-110px -330px")}
   <div style="margin-top:26px;font:600 44px/1.25 'Mont';max-width:900px">Оземпик — хит года. <span style="color:#FFB877">Что о&nbsp;нём важно знать женщинам</span></div>
  </div><div class="arrow">→</div></div>''')
 S.append(f'''<div class="s" id="z2" style="background:#141110">
- <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p2pad.jpg) no-repeat;background-size:1100px auto;background-position:-300px -230px"></div>
+ <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p2pad.jpg) no-repeat;background-size:1100px auto;background-position:-200px -230px"></div>
  <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 52%,rgba(18,15,14,.6) 62%,rgba(18,15,14,0) 78%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:90px;width:590px">
   <div class="nick">@dr.ekaterinakim</div>
@@ -46,9 +46,9 @@ S.append(f'''<div class="s" id="z2" style="background:#141110">
 </div>''')
 QUOTES = [
  ("p3pad","1350px auto","-240px -200px","— Препараты вроде Оземпика — это <mark>лекарства с&nbsp;показаниями</mark>, а&nbsp;не&nbsp;модный способ быстро сбросить пару килограммов."),
+ ("kimpad","1700px auto","-420px -640px","— Лекарство не&nbsp;отменяет основы: <mark>питание, движение и&nbsp;сон</mark> всё равно работают на&nbsp;результат."),
  ("p1","1500px auto","-200px -40px","— Их назначает врач после обследования. <mark>Подбирать дозу по&nbsp;советам из&nbsp;соцсетей</mark> — плохая идея."),
  ("p2","1500px auto","-200px -60px","— Если вы <mark>планируете беременность</mark>, скажите об&nbsp;этом врачу заранее: это важно при таком лечении."),
- ("p3pad","1250px auto","-170px -170px","— Лекарство не&nbsp;отменяет основы: <mark>питание, движение и&nbsp;сон</mark> всё равно работают на&nbsp;результат."),
 ]
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
