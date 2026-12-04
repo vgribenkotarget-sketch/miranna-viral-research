@@ -77,5 +77,20 @@ def hor(k, c, var):
  </div></div>'''
 
 
-html = "".join(vert(k, c, v) + hor(k, c, v) for k, c in SP.items() for v in ("a", "b"))
+def story(k, c):
+    return f'''<div class="s" id="a-s-{k}" style="width:1080px;height:1920px">
+ <div class="ph" style="background-image:url({c['img']}.jpg);background-size:1600px auto;background-position:-330px -130px"></div>
+ <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,.85) 0%,rgba(18,15,14,0) 22%,rgba(18,15,14,0) 57%,rgba(18,15,14,.88) 67%,rgba(18,15,14,.97) 100%)"></div>
+ <div class="abs" style="left:70px;right:70px;top:170px">
+  <div style="font:700 110px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
+  <div class="k" style="font-size:34px;margin-top:24px"><img src="statuette.png" style="height:84px">Новогоднего спешл-шоу<br>Биохакинг-клуба Miranna</div></div>
+ <div class="abs" style="left:70px;right:70px;top:1300px">
+  <div style="font:600 60px/1.2 'Mont'">{c['head']}</div>
+  <div style="font:400 42px/1.5 'Mont';margin-top:18px">{c['pts']}</div>
+  <div class="ac" style="font:500 38px 'Mont';margin-top:28px">{DATE}</div>
+  <div style="font:600 40px 'Mont';margin-top:40px">Регистрация по&nbsp;ссылке 👇</div>
+ </div></div>'''
+
+
+html = "".join(story(k, c) for k, c in SP.items()) + "".join(vert(k, c, v) + hor(k, c, v) for k, c in SP.items() for v in ("a", "b"))
 (D / "cards.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{html}</body></html>")
