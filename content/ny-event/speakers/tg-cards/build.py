@@ -1,5 +1,5 @@
 """Карточки спикеров для личных ТГ-каналов. Стиль = финал Инстаграма (Montserrat, белый, коралл #FF9A80).
-Вариант A: крупно «Я — спикер» + «Новогоднего спешл-шоу Биохакинг-клуба Miranna».
+Вариант A: крупно «Я — спикер» + «Новогоднего спешл-шоу Miranna».
 Вариант B: без «Я» — сверху «Спикер новогоднего спешл-шоу» (как на обложке в Инстаграме).
 Форматы: 1080x1350 (v) и 1280x720 (h)."""
 import pathlib
@@ -26,15 +26,15 @@ DATE = "17 декабря · 18:30 МСК · онлайн, бесплатно"
 def top_v(var):
     if var == "a":
         return '''<div style="font:700 92px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
-  <div class="k" style="font-size:30px;margin-top:20px"><img src="statuette.png" style="height:70px">Новогоднего спешл-шоу<br>Биохакинг-клуба Miranna</div>'''
-    return f'''<div class="k" style="font-size:34px"><img src="statuette.png" style="height:80px"><div>Спикер новогоднего спешл-шоу<div style="font:500 28px 'Mont';letter-spacing:.04em;text-transform:none;color:{AC};margin-top:6px">Биохакинг-клуба Miranna</div></div></div>'''
+  <div class="k" style="font-size:30px;margin-top:20px"><img src="statuette.png" style="height:70px">Новогоднего спешл-шоу<br>Miranna</div>'''
+    return f'''<div class="k" style="font-size:34px"><img src="statuette.png" style="height:80px"><div>Спикер новогоднего спешл-шоу<div style="font:500 28px 'Mont';letter-spacing:.04em;text-transform:none;color:{AC};margin-top:6px">Miranna</div></div></div>'''
 
 
 def top_h(var):
     if var == "a":
         return '''<div style="font:700 74px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
-  <div class="k" style="font-size:22px;margin-top:16px"><img src="statuette.png" style="height:52px">Новогоднего спешл-шоу<br>Биохакинг-клуба Miranna</div>'''
-    return f'''<div class="k" style="font-size:26px"><img src="statuette.png" style="height:62px"><div>Спикер новогоднего спешл-шоу<div style="font:500 22px 'Mont';letter-spacing:.04em;text-transform:none;color:{AC};margin-top:4px">Биохакинг-клуба Miranna</div></div></div>'''
+  <div class="k" style="font-size:22px;margin-top:16px"><img src="statuette.png" style="height:52px">Новогоднего спешл-шоу<br>Miranna</div>'''
+    return f'''<div class="k" style="font-size:26px"><img src="statuette.png" style="height:62px"><div>Спикер новогоднего спешл-шоу<div style="font:500 22px 'Mont';letter-spacing:.04em;text-transform:none;color:{AC};margin-top:4px">Miranna</div></div></div>'''
 
 
 def name_v(c, var):
@@ -83,7 +83,7 @@ def story(k, c):
  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,.85) 0%,rgba(18,15,14,0) 22%,rgba(18,15,14,0) 57%,rgba(18,15,14,.88) 67%,rgba(18,15,14,.97) 100%)"></div>
  <div class="abs" style="left:70px;right:70px;top:170px">
   <div style="font:700 110px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
-  <div class="k" style="font-size:34px;margin-top:24px"><img src="statuette.png" style="height:84px">Новогоднего спешл-шоу<br>Биохакинг-клуба Miranna</div></div>
+  <div class="k" style="font-size:34px;margin-top:24px"><img src="statuette.png" style="height:84px">Новогоднего спешл-шоу<br>Miranna</div></div>
  <div class="abs" style="left:70px;right:70px;top:1300px">
   <div style="font:600 60px/1.2 'Mont'">{c['head']}</div>
   <div style="font:400 42px/1.5 'Mont';margin-top:18px">{c['pts']}</div>
