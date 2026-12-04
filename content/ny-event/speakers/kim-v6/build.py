@@ -27,7 +27,7 @@ BADGE = '<div class="badge"><img src="statuette.png"><div>Спикер ново�
 def ph(img, size, pos, extra=""):
     return f'<div class="ph" style="background-image:url({img}.jpg);background-size:{size};background-position:{pos};{extra}"></div><div class="gr"></div>'
 S = []
-S.append(f'''<div class="s" id="z1">{ph("p3pad","2200px auto","-680px -500px")}{BADGE}
+S.append(f'''<div class="s" id="z1">{ph("p3pad","2200px auto","-680px -560px")}{BADGE}
  <div class="abs" style="left:60px;right:60px;top:760px">
   <div class="nick">@dr.ekaterinakim</div>
   <div class="name" style="margin-top:12px">Екатерина<br>Ким</div>
@@ -35,7 +35,7 @@ S.append(f'''<div class="s" id="z1">{ph("p3pad","2200px auto","-680px -500px")}{
   <div style="margin-top:26px;font:600 44px/1.25 'Mont';max-width:900px">Оземпик — хит года. <span style="color:#FFB877">Что о&nbsp;нём важно знать женщинам</span></div>
  </div><div class="arrow">→</div></div>''')
 S.append(f'''<div class="s" id="z2" style="background:#141110">
- <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p3pad.jpg) no-repeat;background-size:1500px auto;background-position:-560px -120px"></div>
+ <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p3pad.jpg) no-repeat;background-size:2300px auto;background-position:-870px -800px"></div>
  <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 52%,rgba(18,15,14,.6) 62%,rgba(18,15,14,0) 78%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:90px;width:590px">
   <div class="nick">@dr.ekaterinakim</div>
