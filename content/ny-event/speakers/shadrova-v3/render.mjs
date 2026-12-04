@@ -4,5 +4,5 @@ const { chromium } = require(path.join(execFileSync('npm', ['root', '-g']).toStr
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
 await p.goto('file://' + path.join(dir, 'carousel.html')); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
-for (let n = 1; n <= 6; n++) await (await p.$('#z' + n)).screenshot({ path: path.join(dir, `slide-${n}.png`) });
+const order=[1,3,4,5,2,6]; for (let i=0;i<order.length;i++) await (await p.$('#z' + order[i])).screenshot({ path: path.join(dir, `slide-${i+1}.png`) });
 await b.close();
