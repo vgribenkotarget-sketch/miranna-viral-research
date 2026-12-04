@@ -11,7 +11,7 @@ Voice notes from doctors · Ep. 1 🎧
 
 The diet that worked in your 20s stopped working? Dr. Sara Gottfried says it's not laziness or willpower. It's a hormonal shift — and most plans were written for a male body.
 
-Full 7-minute summary of "Women, Food, and Hormones" is in Miranna. Link in bio.
+Listen to the audio summary of the book "Women, Food, and Hormones" in the Miranna app. Link in bio.
 Ep. 2 next: do you really need to lift after 30?
 
 ## Ep. 2 caption
@@ -19,7 +19,7 @@ Voice notes from doctors · Ep. 2 🎧
 
 "Strength training is not optional." Dr. Stacy Sims on why women start losing muscle after 30 — and why the heavy dumbbells are your friend.
 
-Full summary of "Roar" is in Miranna. Link in bio.
+Listen to the audio summary of the book "Roar" in the Miranna app. Link in bio.
 Ep. 3 next: forgetful since you had kids?
 
 ## Ep. 3 caption
@@ -27,7 +27,7 @@ Voice notes from doctors · Ep. 3 🎧
 
 "Mom brain"? Neuroscientist Dr. Sarah McKay says lab tests tell a different story: the fog is more about sleep, divided attention and stereotypes than a shrinking brain.
 
-Full summary of "The Women's Brain Book" is in Miranna. Link in bio.
+Listen to the audio summary of the book "The Women's Brain Book" in the Miranna app. Link in bio.
 Ep. 4 next: why are women afraid of HRT?
 
 ## Ep. 4 caption
@@ -37,4 +37,4 @@ In 2002 one study made millions of women stop hormone therapy overnight. "Estrog
 
 This isn't advice to start or stop anything — it's a reason to look at the full evidence with your own doctor.
 
-Full summary in Miranna. Link in bio.
+Listen to the audio summary of the book "Estrogen Matters" in the Miranna app. Link in bio.
