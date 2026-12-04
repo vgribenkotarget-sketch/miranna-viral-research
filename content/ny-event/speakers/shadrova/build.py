@@ -21,7 +21,7 @@ body{background:#222}
 .abs{position:absolute}
 ul{list-style:none}
 ul li{font:500 36px/1.3 'Golos Text';padding:16px 0 16px 46px;position:relative;border-bottom:1px solid rgba(255,255,255,.15)}
-ul li:before{content:'';position:absolute;left:0;top:30px;width:22px;height:22px;border-radius:50%;background:#D4FF3A}
+ul li:before{content:'';position:absolute;left:0;top:24px;width:22px;height:22px;border-radius:50%;background:#D4FF3A}
 """
 BADGE = '<div class="badge"><img src="statuette.png"><div>Спикер новогоднего спешл-шоу<small>17 декабря · 18:30 МСК · онлайн</small></div></div>'
 def ph(img, size, pos, extra=""):
@@ -34,16 +34,27 @@ S.append(f'''<div class="s" id="z1">{ph("p3","1300px auto","-200px -230px")}{BAD
   <div class="role" style="margin-top:22px">акушер-гинеколог, к.&nbsp;м.&nbsp;н.</div>
   <div style="margin-top:26px;font:700 46px/1.22 'Golos Text';max-width:880px">Прививка от&nbsp;ВПЧ — <span style="color:#D4FF3A">не&nbsp;только для подростков</span></div>
  </div><div class="arrow">→</div></div>''')
-S.append(f'''<div class="s" id="z2">{ph("p2","1300px auto","-110px -230px")}
- <div class="abs" style="left:60px;right:60px;bottom:90px">
-  <div class="name" style="font-size:70px;white-space:nowrap">Полина Шадрова</div>
-  <div class="role" style="margin-top:14px;font-size:34px;white-space:nowrap">врач акушер-гинеколог, кандидат медицинских наук</div>
-  <div style="margin-top:22px;font:600 38px/1.32 'Golos Text';color:#D4FF3A">Говорит о&nbsp;женском здоровье по&nbsp;науке — понятно и&nbsp;без&nbsp;запугивания</div>
-  <ul style="margin-top:18px">
-   <li>Соавтор образовательного проекта «Академия амбулаторной гинекологии»</li>
-   <li>Победитель конкурса «Твой ход»</li>
-   <li>Автор блога «Гинеколог без демагогии»</li></ul></div>
- <div class="hand" style="top:60px;bottom:auto">@ask.the.gyn</div></div>''')
+S.append(f'''<div class="s" id="z2" style="background:#15110E">
+ <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p2.jpg) no-repeat;background-size:1150px auto;background-position:-330px -260px"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#15110E 0%,#15110E 52%,rgba(21,17,14,.6) 62%,rgba(21,17,14,0) 78%),linear-gradient(180deg,rgba(21,17,14,0) 70%,rgba(21,17,14,.85) 100%)"></div>
+ <div class="abs" style="left:60px;top:70px;width:580px">
+  <div class="nick">@ask.the.gyn</div>
+  <div class="name" style="font-size:76px;margin-top:10px">Полина<br>Шадрова</div>
+  <div style="margin-top:16px;font:500 32px/1.3 'Golos Text';opacity:.9">врач акушер-гинеколог</div>
+  <div style="margin-top:20px;font:700 34px/1.28 'Golos Text';color:#D4FF3A">Учит гинекологии молодых врачей и&nbsp;говорит с&nbsp;женщинами на&nbsp;языке науки</div>
+ </div>
+ <div class="abs" style="left:60px;top:520px;display:flex;gap:12px">
+  <div style="background:#D4FF3A;color:#14151C;border-radius:22px;padding:16px 20px;width:186px"><div style="font:800 40px/1 Unbounded;letter-spacing:-.03em">к.м.н.</div><div style="font:600 22px/1.2 'Golos Text';margin-top:8px">кандидат медицинских наук</div></div>
+  <div style="background:#D4FF3A;color:#14151C;border-radius:22px;padding:16px 20px;width:186px"><div style="font:800 40px/1 Unbounded;letter-spacing:-.03em">11</div><div style="font:600 22px/1.2 'Golos Text';margin-top:8px">научных публикаций</div></div>
+  <div style="background:#D4FF3A;color:#14151C;border-radius:22px;padding:16px 20px;width:186px"><div style="font:800 40px/1 Unbounded;letter-spacing:-.03em">30+</div><div style="font:600 22px/1.2 'Golos Text';margin-top:8px">бесплатных лекций для врачей</div></div>
+ </div>
+ <ul class="abs" style="left:60px;top:720px;width:600px">
+  <li style="font-size:28px;padding:11px 0 11px 40px">Соавтор просветительского проекта WomenHealth.pro и&nbsp;«Академии амбулаторной гинекологии»</li>
+  <li style="font-size:28px;padding:11px 0 11px 40px">Акушер-гинеколог и&nbsp;врач УЗИ в&nbsp;«Медицинском центре доктора Александровского»</li>
+  <li style="font-size:28px;padding:11px 0 11px 40px">Член международных обществ IUSTI, ISSVD, NAWH</li>
+  <li style="font-size:28px;padding:11px 0 11px 40px">Докладчик российских и&nbsp;международных конгрессов по&nbsp;женскому здоровью</li>
+  <li style="font-size:28px;padding:11px 0 11px 40px">Победитель конкурса «Твой ход» · автор блога «Гинеколог без демагогии»</li></ul>
+</div>''')
 QUOTES = [
  ("p1","1400px auto","-190px -250px","— ВПЧ (вирус папилломы человека) — <mark>самая частая инфекция, передающаяся половым путём</mark>: большинство людей встречаются с&nbsp;ним хотя&nbsp;бы раз в&nbsp;жизни."),
  ("p2","1500px auto","-230px -280px","— Вакцина защищает от&nbsp;типов вируса, которые <mark>чаще всего вызывают рак шейки матки</mark>."),
@@ -52,7 +63,7 @@ QUOTES = [
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@ask.the.gyn</div></div>''')
-S.append(f'''<div class="s" id="z6">{ph("p2","1300px auto","-110px -230px","filter:brightness(.92)")}
+S.append(f'''<div class="s" id="z6">{ph("p2","1300px auto","-110px -230px","filter:brightness(.92)")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,16,14,0) 30%,rgba(20,16,14,.75) 42%,rgba(20,16,14,.95) 58%)"></div>
  <div class="abs" style="left:60px;right:60px;bottom:80px">
   <div style="font:800 54px/1.08 Unbounded;letter-spacing:-.03em">17&nbsp;декабря Полина разберёт вакцину от&nbsp;ВПЧ на&nbsp;новогоднем спешл\u2011шоу Биохакинг-клуба Miranna</div>
   <ul style="margin-top:22px">
@@ -60,6 +71,6 @@ S.append(f'''<div class="s" id="z6">{ph("p2","1300px auto","-110px -230px","filt
    <li>В&nbsp;каком возрасте её ставить</li>
    <li>Какую вакцину выбрать и&nbsp;где её сделать</li></ul>
   <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><span style="background:#fff;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">17 декабря · 18:30 МСК</span><span style="background:#D4FF3A;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Golos Text'">онлайн, бесплатно</span></div>
-  <div style="margin-top:30px;font:800 37px Unbounded;letter-spacing:-.02em;white-space:nowrap">Регистрация — по&nbsp;ссылке в&nbsp;шапке профиля</div>
+  <div style="margin-top:26px;font:800 40px/1.15 Unbounded;letter-spacing:-.02em">Регистрация — по&nbsp;ссылке в&nbsp;шапке профиля</div>
  </div></div>''')
 (D/"carousel.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{''.join(S)}</body></html>")
