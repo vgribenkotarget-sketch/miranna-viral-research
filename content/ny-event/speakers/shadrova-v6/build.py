@@ -45,9 +45,9 @@ S.append(f'''<div class="s" id="z2" style="background:#141110">
  <ul class="abs" style="left:60px;top:580px;width:590px"><li style="font-size:32px;padding:16px 0 16px 42px">Преподаёт молодым гинекологам</li><li style="font-size:32px;padding:16px 0 16px 42px">Соавтор просветительского проекта WomenHealth.pro</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Член международных обществ IUSTI, ISSVD, NAWH</li><li style="font-size:32px;padding:16px 0 16px 42px">Победитель конкурса «Твой ход»</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор блога «Гинеколог без демагогии»</li></ul>
 </div>''')
 QUOTES = [
- ("p1","1400px auto","-190px -250px","— ВПЧ (вирус папилломы человека) — <mark>самая частая инфекция, передающаяся половым путём</mark>: большинство людей встречаются с&nbsp;ним хотя&nbsp;бы раз в&nbsp;жизни."),
+ ("p1","1400px auto","-190px -250px","— ВПЧ (вирус папилломы человека) — <mark>одна из&nbsp;самых распространённых инфекций, передающихся половым путём</mark>: большинство людей встречаются с&nbsp;ним хотя&nbsp;бы раз в&nbsp;жизни."),
  ("u_syr","1080px auto","0 -150px","— Вакцина защищает от&nbsp;типов вируса, которые <mark>чаще всего вызывают рак шейки матки</mark>."),
- ("u_cond","1080px auto","0 -60px","— Прививку от&nbsp;ВПЧ рекомендуют делать <mark>в&nbsp;9–14 лет, до&nbsp;начала половой жизни</mark> — девочкам, а&nbsp;во&nbsp;многих странах и&nbsp;мальчикам. Но&nbsp;есть ситуации, когда <mark>она полезна и&nbsp;взрослым</mark>: это стоит обсудить со&nbsp;своим гинекологом."),
+ ("u_cond","1080px auto","0 -60px","— Прививку от&nbsp;ВПЧ рекомендуют делать девочкам и&nbsp;мальчикам, <mark>начиная с&nbsp;возраста 9&nbsp;лет</mark>. Ранее не&nbsp;вакцинированные взрослые могут получить свои дозы вакцины <mark>до&nbsp;45&nbsp;лет</mark>."),
 ]
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
