@@ -23,6 +23,11 @@ SP = {
                      head="Расскажу о&nbsp;<span class='ac'>вакцине от&nbsp;ВПЧ</span>:",
                      pts="— кому она нужна<br>— в&nbsp;каком возрасте её ставить<br>— какую выбрать и&nbsp;где сделать",
                      v=("1300px auto", "-200px -120px"), vb="-200px -250px", h=("760px auto", "-30px -110px")),
+    "zavalnaya": dict(img="zav", ac="#A9C4FF", n1="Оксана", n2="Завальная", role="врач-эндокринолог",
+                head="Расскажу про&nbsp;<span class='ac'>СПКЯ</span>:",
+                pts="— почему у&nbsp;него новое название<br>— какие симптомы&nbsp;— повод к&nbsp;врачу<br>— как он связан с&nbsp;весом",
+                v=("1080px auto", "0 80px"), vg=("6%", "17%"), vb="0 -20px", gs={"a":("65%","74%"),"b":("55%","63%")}, h=("760px auto", "-30px -100px"),
+                simg="zav", st=("1475px auto", "-100px 200px"), sg=("14%", "24%"), sgb=("66%","74%"), stop=1390),
 }
 DATE = "17 декабря · 18:30 МСК · онлайн, бесплатно"
 
@@ -58,7 +63,7 @@ def name_h(c, var):
 def vert(k, c, var):
     return f'''<div class="s" id="{var}-v-{k}" style="--ac:{c['ac']};width:1080px;height:1350px">
  <div class="ph" style="background-image:url({c['img']}.jpg);background-size:{c['v'][0]};background-position:{c['v'][1] if var == 'a' else c['vb']}"></div>
- <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,.78) 0%,rgba(18,15,14,0) 24%,rgba(18,15,14,0) {'56%' if var == 'a' else '46%'},rgba(18,15,14,.85) {'68%' if var == 'a' else '60%'},rgba(18,15,14,.97) 100%)"></div>
+ <div class="abs" style="inset:0;background:linear-gradient(180deg,{('rgba(20,17,16,1) 0%,rgba(20,17,16,1) '+c['vg'][0]+',rgba(20,17,16,0) '+c['vg'][1]) if (var=='a' and c.get('vg')) else 'rgba(18,15,14,.78) 0%,rgba(18,15,14,0) 24%'},rgba(18,15,14,0) {c.get('gs',{}).get(var,('56%','68%') if var == 'a' else ('46%','60%'))[0]},rgba(18,15,14,.85) {c.get('gs',{}).get(var,('56%','68%') if var == 'a' else ('46%','60%'))[1]},rgba(18,15,14,.97) 100%)"></div>
  <div class="abs" style="left:60px;right:60px;top:56px">{top_v(var)}</div>
  <div class="abs" style="left:60px;right:60px;bottom:60px">
   {name_v(c, var)}
@@ -84,11 +89,11 @@ def hor(k, c, var):
 def story(k, c):
     return f'''<div class="s" id="a-s-{k}" style="--ac:{c['ac']};width:1080px;height:1920px">
  <div class="ph" style="background-image:url({c.get('simg',c['img'])}.jpg);background-size:{c.get('st',('1600px auto','-330px -130px'))[0]};background-position:{c.get('st',('1600px auto','-330px -130px'))[1]}"></div>
- <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,17,16,1) 0%,rgba(20,17,16,1) {c.get('sg',('0%','22%'))[0]},rgba(18,15,14,0) {c.get('sg',('0%','22%'))[1]},rgba(18,15,14,0) 57%,rgba(18,15,14,.88) 67%,rgba(18,15,14,.97) 100%)"></div>
+ <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,17,16,1) 0%,rgba(20,17,16,1) {c.get('sg',('0%','22%'))[0]},rgba(18,15,14,0) {c.get('sg',('0%','22%'))[1]},rgba(18,15,14,0) {c.get('sgb',('57%','67%'))[0]},rgba(18,15,14,.88) {c.get('sgb',('57%','67%'))[1]},rgba(18,15,14,.97) 100%)"></div>
  <div class="abs" style="left:70px;right:70px;top:170px">
   <div style="font:700 110px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
   <div class="k" style="font-size:34px;margin-top:24px"><img src="statuette.png" style="height:84px">Новогоднего спешл-шоу<br>Miranna</div></div>
- <div class="abs" style="left:70px;right:70px;top:1300px">
+ <div class="abs" style="left:70px;right:70px;top:{c.get('stop',1300)}px">
   <div style="font:600 60px/1.2 'Mont'">{c['head']}</div>
   <div style="font:400 42px/1.5 'Mont';margin-top:18px">{c['pts']}</div>
   <div class="ac" style="font:500 38px 'Mont';margin-top:28px">{DATE}</div>
