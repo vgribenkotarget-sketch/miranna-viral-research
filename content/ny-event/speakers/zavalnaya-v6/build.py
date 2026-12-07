@@ -31,7 +31,7 @@ def ph(img, size, pos):
     return f'<div class="ph" style="background-image:url({img});background-size:{size};background-position:{pos}"></div><div class="gr"></div>'
 S = []
 # 1 обложка
-S.append(f'''<div class="s" id="z1">{ph("p1.jpg","1080px auto","0 0")}{BADGE}
+S.append(f'''<div class="s" id="z1">{ph("p3.jpg","1300px auto","-150px -250px")}{BADGE}
  <div class="abs" style="left:60px;right:60px;top:845px">
   <div class="nick">{NICK}</div>
   <div class="name" style="margin-top:12px">Оксана<br>Завальная</div>
@@ -62,7 +62,7 @@ S.append(f'''<div class="s" id="z5" style="background:#141110">
  <ul style="margin-top:50px;width:510px"><li style="font-size:31px;padding:15px 0 15px 42px">Участница Международного конгресса эндокринологии ICE&nbsp;2026 в&nbsp;Киото</li><li style="font-size:31px;padding:15px 0 15px 42px">Преподаватель «Школы молодого эндокринолога»</li><li style="font-size:31px;padding:15px 0 15px 42px">Сертифицированный преподаватель «Школы диабета и&nbsp;ожирения»</li><li style="font-size:31px;padding:15px 0 15px 42px">Особое направление&nbsp;— женское гормональное здоровье</li></ul>
  </div></div>''')
 # 6 финал
-S.append(f'''<div class="s" id="z6">{ph("p1.jpg","1080px auto","0 -300px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
+S.append(f'''<div class="s" id="z6">{ph("p2.jpg","1080px auto","0 -250px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
  <div class="abs" style="left:60px;right:60px;bottom:80px">
   <div style="font:700 52px/1.12 'Mont';letter-spacing:-.01em">17&nbsp;декабря Оксана разберёт СПКЯ<br>на&nbsp;новогоднем спешл‑шоу&nbsp;Miranna</div>
   <ul style="margin-top:22px">
