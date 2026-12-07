@@ -57,7 +57,7 @@ S.append(f'''<div class="s" id="z5" style="background:#141110">
  <div class="abs" style="left:60px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center"><div>
   <div class="nick">{NICK}</div>
   <div class="name" style="font-size:72px;margin-top:10px">Оксана<br>Завальная</div>
-  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:{AC}">Врач-эндокринолог<br>с&nbsp;18-летним опытом</div>
+  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:{AC}">Врач-эндокринолог</div>
  </div>
  <ul style="margin-top:50px;width:510px"><li style="font-size:31px;padding:15px 0 15px 42px">Участница Международного конгресса эндокринологии ICE&nbsp;2026 в&nbsp;Киото</li><li style="font-size:31px;padding:15px 0 15px 42px">Преподаватель «Школы молодого эндокринолога»</li><li style="font-size:31px;padding:15px 0 15px 42px">Сертифицированный преподаватель «Школы диабета и&nbsp;ожирения»</li><li style="font-size:31px;padding:15px 0 15px 42px">Особое направление&nbsp;— женское гормональное здоровье</li></ul>
  </div></div>''')
