@@ -52,14 +52,14 @@ for i,(img,q) in enumerate(QUOTES):
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">{NICK}</div></div>''')
 # 5 био
 S.append(f'''<div class="s" id="z5" style="background:#141110">
- <div class="abs" style="left:540px;top:0;width:540px;height:1350px;background:url(p1.jpg) no-repeat;background-size:1040px auto;background-position:-242px 0"></div>
- <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 50%,rgba(18,15,14,0) 57%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:url(p1.jpg) no-repeat;background-size:1040px auto;background-position:298px 0"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 47%,rgba(20,17,16,.88) 55%,rgba(20,17,16,.5) 63%,rgba(20,17,16,.15) 69%,rgba(20,17,16,0) 74%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center"><div>
   <div class="nick">{NICK}</div>
   <div class="name" style="font-size:72px;margin-top:10px">Оксана<br>Завальная</div>
-  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:{AC}">Врач-эндокринолог<br>с&nbsp;18-летним опытом.</div>
+  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:{AC}">Врач-эндокринолог<br>с&nbsp;18-летним опытом</div>
  </div>
- <ul style="margin-top:50px;width:560px"><li style="font-size:31px;padding:15px 0 15px 42px">Участница Международного конгресса эндокринологии ICE&nbsp;2026 в&nbsp;Киото</li><li style="font-size:31px;padding:15px 0 15px 42px">Преподаватель «Школы молодого эндокринолога»</li><li style="font-size:31px;padding:15px 0 15px 42px">Сертифицированный преподаватель «Школы диабета и&nbsp;ожирения»</li><li style="font-size:31px;padding:15px 0 15px 42px">Особое направление&nbsp;— женское гормональное здоровье</li></ul>
+ <ul style="margin-top:50px;width:510px"><li style="font-size:31px;padding:15px 0 15px 42px">Участница Международного конгресса эндокринологии ICE&nbsp;2026 в&nbsp;Киото</li><li style="font-size:31px;padding:15px 0 15px 42px">Преподаватель «Школы молодого эндокринолога»</li><li style="font-size:31px;padding:15px 0 15px 42px">Сертифицированный преподаватель «Школы диабета и&nbsp;ожирения»</li><li style="font-size:31px;padding:15px 0 15px 42px">Особое направление&nbsp;— женское гормональное здоровье</li></ul>
  </div></div>''')
 # 6 финал
 S.append(f'''<div class="s" id="z6">{ph("p1.jpg","1080px auto","0 -300px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
