@@ -35,12 +35,12 @@ S.append(f'''<div class="s" id="z1">{ph("p3pad","2200px auto","-680px -560px")}{
   <div style="margin-top:26px;font:600 44px/1.25 'Mont';max-width:900px">Оземпик — хит года. <span style="color:#FFB877">Что о&nbsp;нём важно знать женщинам</span></div>
  </div><div class="arrow">→</div></div>''')
 S.append(f'''<div class="s" id="z2" style="background:#141110">
- <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p3pad.jpg) no-repeat;background-size:2300px auto;background-position:-870px -800px"></div>
- <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 52%,rgba(18,15,14,.6) 62%,rgba(18,15,14,0) 78%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
+ <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p4.jpg) no-repeat;background-size:1100px auto;background-position:-190px 0"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 51%,rgba(18,15,14,0) 58%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center"><div>
   <div class="nick">@dr.ekaterinakim</div>
   <div class="name" style="font-size:76px;margin-top:10px">Екатерина<br>Ким</div>
-  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:#FFB877">Врач-эндокринолог,<br>диетолог, кандидат<br>медицинских наук.</div>
+  <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:#FFB877">Врач-эндокринолог,<br>диетолог, кандидат<br>медицинских наук</div>
  </div>
  <ul style="margin-top:56px;width:560px"><li style="font-size:32px;padding:16px 0 16px 42px">Спикер медицинских конгрессов</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Бо́льшая часть практики&nbsp;— лечение ожирения</li><li style="font-size:32px;padding:16px 0 16px 42px">Опыт клинической и&nbsp;преподавательской работы в&nbsp;Федеральном центре эндокринологии</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор телеграм-канала «Карманный эндокринолог»</li></ul>
  </div></div>''')
@@ -53,7 +53,7 @@ QUOTES = [
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@dr.ekaterinakim</div></div>''')
-S.append(f'''<div class="s" id="z7">{ph("p1","1250px auto","-85px 0")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
+S.append(f'''<div class="s" id="z7">{ph("p5","1350px auto","-170px -60px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
  <div class="abs" style="left:60px;right:60px;bottom:80px">
   <div style="font:700 52px/1.12 'Mont';letter-spacing:-.01em">17&nbsp;декабря Екатерина разберёт<br>Оземпик и&nbsp;аналоги на&nbsp;новогоднем<br>спешл\u2011шоу&nbsp;Miranna</div>
   <ul style="margin-top:22px">
