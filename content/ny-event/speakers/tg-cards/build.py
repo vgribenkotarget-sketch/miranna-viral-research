@@ -26,7 +26,7 @@ SP = {
     "zavalnaya": dict(img="zav3", ac="#A9C4FF", n1="Оксана", n2="Завальная", role="врач-эндокринолог",
                 head="Расскажу про&nbsp;<span class='ac'>СПКЯ</span>:",
                 pts="— почему у&nbsp;него новое название<br>— какие симптомы&nbsp;— повод к&nbsp;врачу<br>— как он связан с&nbsp;весом",
-                v=("1300px auto", "-150px -340px"), vb="-150px -340px", hsrc="zav2", h=("1000px auto", "-260px -380px"), gs={"a":("56%","68%"),"b":("48%","58%")},
+                v=("1300px auto", "-150px -340px"), vb="-150px -420px", hsrc="zav2", grad={"a":"linear-gradient(180deg,rgba(18,15,14,.7) 0%,rgba(18,15,14,0) 22%,rgba(18,15,14,0) 50%,rgba(18,15,14,0.18) 55%,rgba(18,15,14,0.4) 60%,rgba(18,15,14,0.65) 65%,rgba(18,15,14,0.85) 71%,rgba(18,15,14,0.95) 80%,rgba(18,15,14,0.97) 100%)","b":"linear-gradient(180deg,rgba(18,15,14,.7) 0%,rgba(18,15,14,0) 16%,rgba(18,15,14,0) 35%,rgba(18,15,14,.12) 40%,rgba(18,15,14,.28) 44%,rgba(18,15,14,.46) 48%,rgba(18,15,14,.64) 52%,rgba(18,15,14,.8) 56%,rgba(18,15,14,.92) 62%,rgba(18,15,14,.97) 100%)"}, sgrad="linear-gradient(180deg,rgba(18,15,14,.7) 0%,rgba(18,15,14,0) 20%,rgba(18,15,14,0) 49%,rgba(18,15,14,0.18) 53%,rgba(18,15,14,0.4) 57%,rgba(18,15,14,0.65) 61%,rgba(18,15,14,0.85) 66%,rgba(18,15,14,0.95) 74%,rgba(18,15,14,0.97) 100%)", h=("1000px auto", "-260px -380px"), gs={"a":("56%","68%"),"b":("48%","58%")},
                 simg="zav3", st=("1800px auto", "-450px -420px"), sgb=("57%","67%"), stop=1300),
 }
 DATE = "17 декабря · 18:30 МСК · онлайн, бесплатно"
@@ -74,7 +74,7 @@ def boxph(img, w, left, top, H):
 def vert(k, c, var):
     return f'''<div class="s" id="{var}-v-{k}" style="--ac:{c['ac']};width:1080px;height:1350px">
  {boxph(c['img'], *c['box'][var], 1350) if c.get('box') else f"""<div class="ph" style="background-image:url({c['img']}.jpg);background-size:{c['v'][0]};background-position:{c['v'][1] if var == 'a' else c['vb']}"></div>"""}
- <div class="abs" style="inset:0;background:linear-gradient(180deg,{('rgba(20,17,16,1) 0%,rgba(20,17,16,1) '+c['vg'][0]+',rgba(20,17,16,0) '+c['vg'][1]) if (var=='a' and c.get('vg')) else 'rgba(18,15,14,.78) 0%,rgba(18,15,14,0) 24%'},rgba(18,15,14,0) {c.get('gs',{}).get(var,('56%','68%') if var == 'a' else ('46%','60%'))[0]},rgba(18,15,14,.85) {c.get('gs',{}).get(var,('56%','68%') if var == 'a' else ('46%','60%'))[1]},rgba(18,15,14,.97) 100%)"></div>
+ <div class="abs" style="inset:0;background:{c['grad'][var] if c.get('grad') else "linear-gradient(180deg,{('rgba(20,17,16,1) 0%,rgba(20,17,16,1) '+c['vg'][0]+',rgba(20,17,16,0) '+c['vg'][1]) if (var=='a' and c.get('vg')) else 'rgba(18,15,14,.78) 0%,rgba(18,15,14,0) 24%'},rgba(18,15,14,0) {c.get('gs',{}).get(var,('56%','68%') if var == 'a' else ('46%','60%'))[0]},rgba(18,15,14,.85) {c.get('gs',{}).get(var,('56%','68%') if var == 'a' else ('46%','60%'))[1]},rgba(18,15,14,.97) 100%)"}"></div>
  <div class="abs" style="left:60px;right:60px;top:56px">{top_v(var)}</div>
  <div class="abs" style="left:60px;right:60px;bottom:60px">
   {name_v(c, var)}
@@ -100,7 +100,7 @@ def hor(k, c, var):
 def story(k, c):
     return f'''<div class="s" id="a-s-{k}" style="--ac:{c['ac']};width:1080px;height:1920px">
  {boxph(c.get('simg',c['img']), *c['sbox'], 1920) if c.get('sbox') else f"""<div class="ph" style="background-image:url({c.get('simg',c['img'])}.jpg);background-size:{c.get('st',('1600px auto','-330px -130px'))[0]};background-position:{c.get('st',('1600px auto','-330px -130px'))[1]}"></div>"""}
- <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,17,16,1) 0%,rgba(20,17,16,1) {c.get('sg',('0%','22%'))[0]},rgba(18,15,14,0) {c.get('sg',('0%','22%'))[1]},rgba(18,15,14,0) {c.get('sgb',('57%','67%'))[0]},rgba(18,15,14,.88) {c.get('sgb',('57%','67%'))[1]},rgba(18,15,14,.97) 100%)"></div>
+ <div class="abs" style="inset:0;background:{c['sgrad'] if c.get('sgrad') else f"""linear-gradient(180deg,rgba(20,17,16,1) 0%,rgba(20,17,16,1) {c.get('sg',('0%','22%'))[0]},rgba(18,15,14,0) {c.get('sg',('0%','22%'))[1]},rgba(18,15,14,0) {c.get('sgb',('57%','67%'))[0]},rgba(18,15,14,.88) {c.get('sgb',('57%','67%'))[1]},rgba(18,15,14,.97) 100%)"""}"></div>
  <div class="abs" style="left:70px;right:70px;top:170px">
   <div style="font:700 110px/1 'Mont';letter-spacing:-.02em">Я&nbsp;— спикер</div>
   <div class="k" style="font-size:34px;margin-top:24px"><img src="statuette.png" style="height:84px">Новогоднего спешл-шоу<br>Miranna</div></div>

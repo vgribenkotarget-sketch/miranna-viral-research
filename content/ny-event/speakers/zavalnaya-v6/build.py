@@ -47,7 +47,7 @@ QUOTES = [
 for i,(img,q) in enumerate(QUOTES):
     img = SET + img[1:]
     f = D/f"{img}.jpg"
-    bg = ph(f"{img}.jpg","cover","center")+'<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 36%,rgba(18,15,14,.55) 50%,rgba(18,15,14,.8) 60%)"></div>' if f.exists() else f'<div class="abs" style="inset:0;background:radial-gradient(70% 50% at 80% 20%,rgba(169,196,255,.22),transparent 70%),radial-gradient(60% 40% at 10% 90%,rgba(169,196,255,.12),transparent 70%),#17181C"></div>'
+    bg = ph(f"{img}.jpg","cover","center")+('<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 49%,rgba(18,15,14,.3) 53%,rgba(18,15,14,.6) 57%,rgba(18,15,14,.85) 62%)"></div>' if img=='c1' else '<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 36%,rgba(18,15,14,.55) 50%,rgba(18,15,14,.8) 60%)"></div>') if f.exists() else f'<div class="abs" style="inset:0;background:radial-gradient(70% 50% at 80% 20%,rgba(169,196,255,.22),transparent 70%),radial-gradient(60% 40% at 10% 90%,rgba(169,196,255,.12),transparent 70%),#17181C"></div>'
     S.append(f'''<div class="s" id="z{i+2}">{bg}
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">{NICK}</div></div>''')
 # 5 био
