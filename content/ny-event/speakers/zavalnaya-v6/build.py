@@ -39,9 +39,9 @@ S.append(f'''<div class="s" id="z1">{ph("p1.jpg","1080px auto","0 0")}{BADGE}
  </div><div class="arrow">→</div></div>''')
 # 2–4 цитаты
 QUOTES = [
- ("s1","— Синдром поликистозных яичников переименовали. И&nbsp;это честнее: <mark>никаких кист там нет</mark>, на&nbsp;УЗИ видны незрелые фолликулы. Главное здесь&nbsp;— гормоны и&nbsp;обмен веществ."),
- ("s2","— СПКЯ есть примерно у&nbsp;<mark>каждой восьмой женщины</mark>, и&nbsp;у&nbsp;многих он годами не&nbsp;диагностирован. И&nbsp;это не&nbsp;только про беременность: он влияет на&nbsp;здоровье всю жизнь."),
- ("s3","— Повод прийти к&nbsp;эндокринологу: <mark>нерегулярный цикл, акне, лишние волосы, вес, который трудно сдвинуть</mark>. Это не&nbsp;приговор, а&nbsp;то, с&nbsp;чем можно работать."),
+ ("s1","— У&nbsp;СПКЯ, синдрома поликистозных яичников, теперь новое название. Старое сбивало с&nbsp;толку: из‑за слова «поликистозных» многие думают, что дело в&nbsp;кистах. На&nbsp;самом деле это <mark>гормональное нарушение</mark>, и&nbsp;оно влияет на&nbsp;цикл, вес и&nbsp;кожу."),
+ ("s2","— СПКЯ есть примерно у&nbsp;<mark>каждой восьмой женщины</mark>, но&nbsp;многие годами о&nbsp;нём не&nbsp;знают. Он влияет не&nbsp;только на&nbsp;беременность, но&nbsp;и&nbsp;на&nbsp;вес, сахар в&nbsp;крови и&nbsp;здоровье в&nbsp;целом."),
+ ("s3","— Повод прийти к&nbsp;эндокринологу: <mark>нерегулярный цикл, акне, лишние волосы, вес, который трудно сдвинуть</mark>."),
 ]
 for i,(img,q) in enumerate(QUOTES):
     f = D/f"{img}.jpg"
@@ -57,7 +57,7 @@ S.append(f'''<div class="s" id="z5" style="background:#141110">
   <div class="name" style="font-size:72px;margin-top:10px">Оксана<br>Завальная</div>
   <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:{AC}">Врач-эндокринолог<br>с&nbsp;18-летним опытом.</div>
  </div>
- <ul style="margin-top:50px;width:560px"><li style="font-size:31px;padding:15px 0 15px 42px">Участница Международного конгресса эндокринологии ICE&nbsp;2026 в&nbsp;Киото</li><li style="font-size:31px;padding:15px 0 15px 42px">Преподаватель «Школы молодого эндокринолога» в&nbsp;«Клинике Фомина»</li><li style="font-size:31px;padding:15px 0 15px 42px">Сертифицированный преподаватель «Школы диабета и&nbsp;ожирения»</li><li style="font-size:31px;padding:15px 0 15px 42px">Особое направление&nbsp;— женское гормональное здоровье</li></ul>
+ <ul style="margin-top:50px;width:560px"><li style="font-size:31px;padding:15px 0 15px 42px">Участница Международного конгресса эндокринологии ICE&nbsp;2026 в&nbsp;Киото</li><li style="font-size:31px;padding:15px 0 15px 42px">Преподаватель «Школы молодого эндокринолога»</li><li style="font-size:31px;padding:15px 0 15px 42px">Сертифицированный преподаватель «Школы диабета и&nbsp;ожирения»</li><li style="font-size:31px;padding:15px 0 15px 42px">Особое направление&nbsp;— женское гормональное здоровье</li></ul>
  </div></div>''')
 # 6 финал
 S.append(f'''<div class="s" id="z6">{ph("p1.jpg","1080px auto","0 -300px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
