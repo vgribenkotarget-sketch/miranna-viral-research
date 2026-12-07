@@ -53,7 +53,7 @@ QUOTES = [
 for i,(img,sz,pos,q) in enumerate(QUOTES):
     S.append(f'''<div class="s" id="z{i+3}">{ph(img,sz,pos)}
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">@dr.ekaterinakim</div></div>''')
-S.append(f'''<div class="s" id="z7">{ph("p5","1350px auto","-170px -60px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
+S.append(f'''<div class="s" id="z7">{ph("p7","1400px auto","-170px -60px")}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 34%,rgba(18,15,14,.6) 44%,rgba(18,15,14,.93) 56%)"></div>
  <div class="abs" style="left:60px;right:60px;bottom:80px">
   <div style="font:700 52px/1.12 'Mont';letter-spacing:-.01em">17&nbsp;декабря Екатерина разберёт<br>Оземпик и&nbsp;аналоги на&nbsp;новогоднем<br>спешл\u2011шоу&nbsp;Miranna</div>
   <ul style="margin-top:22px">
