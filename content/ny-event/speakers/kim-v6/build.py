@@ -35,14 +35,14 @@ S.append(f'''<div class="s" id="z1">{ph("p3pad","2200px auto","-680px -560px")}{
   <div style="margin-top:26px;font:600 44px/1.25 'Mont';max-width:900px">Оземпик — хит года. <span style="color:#FFB877">Что о&nbsp;нём важно знать женщинам</span></div>
  </div><div class="arrow">→</div></div>''')
 S.append(f'''<div class="s" id="z2" style="background:#141110">
- <div class="abs" style="left:560px;top:0;width:520px;height:1350px;background:url(p4.jpg) no-repeat;background-size:1100px auto;background-position:-190px 0"></div>
- <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 51%,rgba(18,15,14,0) 58%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:url(p4.jpg) no-repeat;background-size:1100px auto;background-position:370px 0"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 47%,rgba(20,17,16,.88) 55%,rgba(20,17,16,.5) 64%,rgba(20,17,16,.15) 71%,rgba(20,17,16,0) 76%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center"><div>
   <div class="nick">@dr.ekaterinakim</div>
   <div class="name" style="font-size:76px;margin-top:10px">Екатерина<br>Ким</div>
   <div style="margin-top:24px;font:600 36px/1.32 'Mont';color:#FFB877">Врач-эндокринолог,<br>диетолог, кандидат<br>медицинских наук</div>
  </div>
- <ul style="margin-top:56px;width:560px"><li style="font-size:32px;padding:16px 0 16px 42px">Спикер медицинских конгрессов</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Бо́льшая часть практики&nbsp;— лечение ожирения</li><li style="font-size:32px;padding:16px 0 16px 42px">Опыт клинической и&nbsp;преподавательской работы в&nbsp;Федеральном центре эндокринологии</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор телеграм-канала «Карманный эндокринолог»</li></ul>
+ <ul style="margin-top:56px;width:510px"><li style="font-size:32px;padding:16px 0 16px 42px">Спикер медицинских конгрессов</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор научных публикаций</li><li style="font-size:32px;padding:16px 0 16px 42px">Бо́льшая часть практики&nbsp;— лечение ожирения</li><li style="font-size:32px;padding:16px 0 16px 42px">Опыт клинической и&nbsp;преподавательской работы в&nbsp;Федеральном центре эндокринологии</li><li style="font-size:32px;padding:16px 0 16px 42px">Автор телеграм-канала «Карманный эндокринолог»</li></ul>
  </div></div>''')
 QUOTES = [
  ("p1","1300px auto","-110px 0","— Препараты вроде Оземпика — это <mark>лекарства с&nbsp;показаниями</mark>, а&nbsp;не&nbsp;модный способ быстро сбросить пару килограммов."),
