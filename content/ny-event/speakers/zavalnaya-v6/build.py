@@ -1,6 +1,7 @@
 """Коллаб-карусель: Оксана Завальная (@zav_doc), СПКЯ. Финальный стиль (как Шадрова/Ким v6), акцент — мягкий голубой.
 Порядок: обложка → 3 цитаты (сток s1–s3, пока нет — тёмная карточка) → био → финал."""
-import pathlib
+import pathlib, os
+SET = os.environ.get("SET","s")
 D = pathlib.Path(__file__).parent
 AC = "#A9C4FF"
 FONTS = "@font-face{font-family:'Mont';src:url(fonts3/Montserrat.ttf);font-weight:100 900}"
@@ -44,6 +45,7 @@ QUOTES = [
  ("s3","— Повод прийти к&nbsp;эндокринологу: <mark>нерегулярный цикл, акне, лишние волосы, вес, который трудно сдвинуть</mark>."),
 ]
 for i,(img,q) in enumerate(QUOTES):
+    img = SET + img[1:]
     f = D/f"{img}.jpg"
     bg = ph(f"{img}.jpg","cover","center")+'<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 36%,rgba(18,15,14,.55) 50%,rgba(18,15,14,.8) 60%)"></div>' if f.exists() else f'<div class="abs" style="inset:0;background:radial-gradient(70% 50% at 80% 20%,rgba(169,196,255,.22),transparent 70%),radial-gradient(60% 40% at 10% 90%,rgba(169,196,255,.12),transparent 70%),#17181C"></div>'
     S.append(f'''<div class="s" id="z{i+2}">{bg}
@@ -70,4 +72,4 @@ S.append(f'''<div class="s" id="z6">{ph("p1.jpg","1080px auto","0 -300px")}<div 
   <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><span style="background:#fff;color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Mont'">17 декабря · 18:30 МСК</span><span style="background:{AC};color:#14151C;border-radius:999px;padding:16px 28px;font:700 32px 'Mont'">онлайн, бесплатно</span></div>
   <div style="margin-top:26px;font:600 38px/1.2 'Mont'">Регистрация — по&nbsp;ссылке в&nbsp;шапке профиля</div>
  </div></div>''')
-(D/"carousel.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{''.join(S)}</body></html>")
+(D/("carousel.html" if SET=="s" else f"carousel-{SET}.html")).write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{''.join(S)}</body></html>")
