@@ -23,11 +23,11 @@ SP = {
                      head="Расскажу о&nbsp;<span class='ac'>вакцине от&nbsp;ВПЧ</span>:",
                      pts="— кому она нужна<br>— в&nbsp;каком возрасте её ставить<br>— какую выбрать и&nbsp;где сделать",
                      v=("1300px auto", "-200px -120px"), vb="-200px -250px", h=("760px auto", "-30px -110px")),
-    "zavalnaya": dict(img="zav2", ac="#A9C4FF", n1="Оксана", n2="Завальная", role="врач-эндокринолог",
+    "zavalnaya": dict(img="zav3", ac="#A9C4FF", n1="Оксана", n2="Завальная", role="врач-эндокринолог",
                 head="Расскажу про&nbsp;<span class='ac'>СПКЯ</span>:",
                 pts="— почему у&nbsp;него новое название<br>— какие симптомы&nbsp;— повод к&nbsp;врачу<br>— как он связан с&nbsp;весом",
-                v=("1250px auto", "-100px -150px"), vb="-100px -230px", h=("1000px auto", "-260px -380px"), gs={"a":("58%","68%"),"b":("52%","60%")},
-                simg="zav2", st=("1500px auto", "-300px 0"), sgb=("58%","66%"), stop=1300),
+                v=("1300px auto", "-150px -340px"), vb="-150px -340px", hsrc="zav2", h=("1000px auto", "-260px -380px"), gs={"a":("56%","68%"),"b":("48%","58%")},
+                simg="zav3", st=("1800px auto", "-450px -420px"), sgb=("57%","67%"), stop=1300),
 }
 DATE = "17 декабря · 18:30 МСК · онлайн, бесплатно"
 
@@ -86,7 +86,7 @@ def vert(k, c, var):
 
 def hor(k, c, var):
     return f'''<div class="s" id="{var}-h-{k}" style="--ac:{c['ac']};width:1280px;height:720px">
- <div class="abs" style="left:560px;top:0;width:720px;height:720px;background-image:url({c['img']}.jpg);background-size:{c['h'][0]};background-position:{c['h'][1]};background-repeat:no-repeat"></div>
+ <div class="abs" style="left:560px;top:0;width:720px;height:720px;background-image:url({c.get('hsrc',c['img'])}.jpg);background-size:{c['h'][0]};background-position:{c['h'][1]};background-repeat:no-repeat"></div>
  <div class="abs" style="inset:0;background:linear-gradient(90deg,#141110 0%,#141110 44%,rgba(20,17,16,.55) 56%,rgba(20,17,16,0) 72%)"></div>
  <div class="abs" style="left:60px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center">
   <div>{top_h(var)}</div>

@@ -31,7 +31,7 @@ def ph(img, size, pos):
     return f'<div class="ph" style="background-image:url({img});background-size:{size};background-position:{pos}"></div><div class="gr"></div>'
 S = []
 # 1 обложка
-S.append(f'''<div class="s" id="z1">{ph("p3.jpg","1300px auto","-150px -250px")}{BADGE}
+S.append(f'''<div class="s" id="z1">{ph("p3.jpg","1300px auto","-150px -360px")}{BADGE}
  <div class="abs" style="left:60px;right:60px;top:845px">
   <div class="nick">{NICK}</div>
   <div class="name" style="margin-top:12px">Оксана<br>Завальная</div>
