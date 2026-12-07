@@ -23,7 +23,7 @@ body{{background:#222}}
 .abs{{position:absolute}}
 ul{{list-style:none}}
 ul li{{font:400 36px/1.3 'Mont';padding:16px 0 16px 46px;position:relative;border-bottom:1px solid rgba(255,255,255,.15)}}
-ul li:before{{content:'';position:absolute;left:0;top:24px;width:22px;height:22px;border-radius:50%;background:{AC}}}
+ul li:before{{content:'';position:absolute;left:0;margin-top:calc(.65em - 11px);width:22px;height:22px;border-radius:50%;background:{AC}}}
 """
 BADGE = '<div class="badge"><img src="statuette.png"><div>Спикер новогоднего спешл-шоу<small>17 декабря · 18:30 МСК · онлайн</small></div></div>'
 NICK = "@zav_doc"
