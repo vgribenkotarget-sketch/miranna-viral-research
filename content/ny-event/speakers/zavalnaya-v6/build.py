@@ -32,7 +32,7 @@ def ph(img, size, pos):
 S = []
 # 1 обложка
 S.append(f'''<div class="s" id="z1">{ph("p3.jpg","1300px auto","-150px -360px")}{BADGE}
- <div class="abs" style="left:60px;right:60px;top:845px">
+ <div class="abs" style="left:60px;right:60px;top:800px">
   <div class="nick">{NICK}</div>
   <div class="name" style="margin-top:12px">Оксана<br>Завальная</div>
   <div class="role" style="margin-top:22px">врач-эндокринолог</div>
