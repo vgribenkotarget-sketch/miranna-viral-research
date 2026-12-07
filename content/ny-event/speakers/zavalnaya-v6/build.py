@@ -53,7 +53,7 @@ for i,(img,q) in enumerate(QUOTES):
 # 5 био
 S.append(f'''<div class="s" id="z5" style="background:#141110">
  <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:url(p1.jpg) no-repeat;background-size:1040px auto;background-position:385px 0"></div>
- <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 47%,rgba(20,17,16,.8) 53%,rgba(20,17,16,.35) 59%,rgba(20,17,16,.1) 63%,rgba(20,17,16,0) 66%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 40%,rgba(20,17,16,.95) 44%,rgba(20,17,16,.86) 48%,rgba(20,17,16,.72) 52%,rgba(20,17,16,.54) 56%,rgba(20,17,16,.34) 60%,rgba(20,17,16,.16) 63%,rgba(20,17,16,.05) 65.5%,rgba(20,17,16,0) 67%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center"><div>
   <div class="nick">{NICK}</div>
   <div class="name" style="font-size:72px;margin-top:10px">Оксана<br>Завальная</div>
