@@ -28,18 +28,18 @@ ul{list-style:none}
 """
 def orn(x,h,s,c): return f'<div class="orn" style="left:{x}px"><i style="height:{h}px"></i><b style="width:{s}px;height:{s}px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),{c}"></b></div>'
 N=13
-def chrome(n): return f'<div class="hd"><img src="statuette.png">Новогоднее спешл-шоу Miranna</div><div class="hr">«Бум года» · Оземпик и аналоги</div><div class="pn">{n}/{N}</div>'
+def chrome(n): return f'<div class="hd">Новогоднее спешл-шоу Miranna</div><div class="hr">«Бум года» · Оземпик и аналоги</div><div class="pn">{n}/{N}</div>'
 def title(n,pill,t,cls='l',gray=False):
-    st=f'<img src="statuette.png" style="height:40px;{"filter:grayscale(1)" if gray else ""}">' if pill else ''
+    st=''
     p=f'<span class="pill {cls}">{st}{pill}</span>' if pill else ''
     return f'<div class="t">{p}<div class="U" style="{"" if pill else "margin-top:0"}">{t}</div></div>'
 def card(img,x,y,w,h,fit='cover'): return f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><img src="img/{img}.jpg" style="object-fit:{fit}"></div>'
 S=[]
 # 1 обложка
 S.append(f'''<div class="v" id="s1">{orn(880,80,52,'#D4FF3A')}{orn(980,30,38,'#FDB8F6')}{orn(1060,140,44,'#3D6AE8')}
- <div class="hd"><img src="statuette.png">Новогоднее спешл-шоу Miranna</div><div class="pn">1/{N}</div>
+ <div class="hd">Новогоднее спешл-шоу Miranna</div><div class="pn">1/{N}</div>
  <div class="abs" style="left:96px;top:200px;width:900px">
-  <span class="pill l"><img src="statuette.png" style="height:40px">Номинация «Бум года»</span>
+  <span class="pill l">Номинация «Бум года»</span>
   <div class="U" style="font-size:128px;margin-top:34px">Оземпик<br>и&nbsp;аналоги</div>
   <div style="font:700 46px Unbounded;letter-spacing:-.02em;margin-top:64px">Екатерина Ким</div>
   <div style="font:600 30px/1.4 'Golos Text';margin-top:14px;color:var(--blue2)">Врач-эндокринолог, диетолог, к.&nbsp;м.&nbsp;н.</div>
@@ -47,32 +47,35 @@ S.append(f'''<div class="v" id="s1">{orn(880,80,52,'#D4FF3A')}{orn(980,30,38,'#F
   <div style="font:700 27px 'Golos Text';margin-top:14px">@dr.ekaterinakim</div>
  </div>
  {card('kim',1240,110,600,860)}
- <img class="abs st" src="statuette.png" style="left:1040px;top:560px;height:500px">
+ <img class="abs st" src="ic/christmas_tree_3d.png" style="left:1060px;top:790px;width:200px;transform:rotate(-6deg)">
+ <img class="abs st" src="ic/wrapped_gift_3d.png" style="left:1720px;top:840px;width:170px;transform:rotate(8deg)">
+ <img class="abs" src="ic/snowflake_3d.png" style="left:1150px;top:300px;width:90px;opacity:.9">
+ <img class="abs" src="ic/sparkles_3d.png" style="left:780px;top:880px;width:110px">
 </div>''')
 # 2
 S.append(f'''<div class="v" id="s2">{chrome(2)}{orn(1140,110,46,'#D4FF3A')}{orn(1260,170,34,'#FDB8F6')}
  <div class="abs" style="left:96px;top:270px">
-  <div class="U" style="font-size:100px">Препарат года.</div>
-  <div class="U" style="font-size:100px;margin-top:22px;color:var(--blue)">Прорыв года.</div>
-  <div class="U" style="font-size:100px;margin-top:22px;color:var(--rose)">Соблазн года.</div>
+  <div class="U" style="font-size:92px">Препарат года.</div>
+  <div class="U" style="font-size:92px;margin-top:20px;color:var(--blue)">Прорыв года.</div>
+  <div class="U" style="font-size:92px;margin-top:20px;color:var(--rose)">Соблазн года.</div>
  </div>
- {card('show',1130,330,700,470)}
+ {card('show',96,640,580,390)}
+ <img class="abs st" src="statuette.png" style="left:1300px;top:140px;height:900px">
+ <img class="abs" src="ic/sparkles_3d.png" style="left:1640px;top:240px;width:130px">
+ <img class="abs" src="ic/sparkles_3d.png" style="left:1150px;top:760px;width:90px;transform:rotate(-15deg)">
 </div>''')
 # 3
 S.append(f'''<div class="v" id="s3">{chrome(3)}{title(3,'Премия №1','Оземпик и&nbsp;Ко. От&nbsp;количества к&nbsp;качеству снижения веса')}
- {card('p1',400,390,1220,610,'contain')}
- <img class="abs st" src="statuette.png" style="left:1670px;top:560px;height:420px">
+ {card('p1',340,380,1240,620,'contain')}
 </div>''')
 # 4
 S.append(f'''<div class="v" id="s4">{chrome(4)}{title(4,'Премия №2','Оземпик и&nbsp;Ко. Выжимаем максимум пользы из&nbsp;препаратов')}
- {card('p2',96,390,1500,557,'contain')}
- <div class="abs" style="left:96px;top:985px;font:700 34px 'Golos Text'">Покупали ради похудения, а&nbsp;получили <span style="background:var(--lime);padding:2px 12px;border-radius:10px">гораздо больше</span></div>
- <img class="abs st" src="statuette.png" style="left:1670px;top:550px;height:430px">
+ {card('p2',160,380,1600,594,'contain')}
+ <div class="abs" style="left:0;right:0;text-align:center;top:1000px;font:700 34px 'Golos Text'">Покупали ради похудения, а&nbsp;получили <span style="background:var(--lime);padding:2px 12px;border-radius:10px">гораздо больше</span></div>
 </div>''')
 # 5
 S.append(f'''<div class="v" id="s5">{chrome(5)}{title(5,'Премия №3','Оземпик и&nbsp;его стремительно растущая семья')}
- {card('p3',96,410,1500,600,'contain')}
- <img class="abs st" src="statuette.png" style="left:1670px;top:560px;height:420px">
+ {card('p3',180,400,1560,630,'contain')}
 </div>''')
 # 6
 S.append(f'''<div class="v" id="s6">{chrome(6)}
@@ -127,8 +130,7 @@ take=["Пользуемся достижениями современной фа
 leave=["Культ экстремальной худобы","Инкретиномиметики без показаний","Необоснованный микродозинг","Подпольные пептиды","Страх перед глюкозой и&nbsp;кортизолом"]
 def lst(xs,bg,mk,col): return ''.join(f'<li style="display:flex;gap:18px;align-items:flex-start;padding:12px 0;font:500 29px/1.3 \'Golos Text\'"><span style="flex:none;width:36px;height:36px;border-radius:50%;background:{bg};font:800 20px/36px \'Golos Text\';text-align:center;color:{col}">{mk}</span>{x}</li>' for x in xs)
 S.append(f'''<div class="v" id="s13">{chrome(13)}<div class="t" style="top:130px"><div class="U" style="font-size:80px">Что забираем в&nbsp;2027&nbsp;год?</div></div>
- <div class="card" style="left:96px;top:300px;width:820px;height:720px;padding:40px 46px"><span class="pill l" style="box-shadow:none">Забираем в&nbsp;2027</span><ul style="margin-top:18px">{lst(take,'#D4FF3A','✓','#14151C')}</ul></div>
- <div class="card" style="left:956px;top:300px;width:640px;height:720px;padding:40px 46px"><span class="pill p" style="box-shadow:none">Оставляем в&nbsp;2026</span><ul style="margin-top:18px">{lst(leave,'#FDB8F6','✕','#E0459B')}</ul></div>
- <img class="abs st" src="statuette.png" style="left:1620px;top:450px;height:530px">
+ <div class="card" style="left:96px;top:300px;width:900px;height:690px;padding:40px 46px"><span class="pill l" style="box-shadow:none">Забираем в&nbsp;2027</span><ul style="margin-top:18px">{lst(take,'#D4FF3A','✓','#14151C')}</ul></div>
+ <div class="card" style="left:1036px;top:300px;width:788px;height:690px;padding:40px 46px"><span class="pill p" style="box-shadow:none">Оставляем в&nbsp;2026</span><ul style="margin-top:18px">{lst(leave,'#FDB8F6','✕','#E0459B')}</ul></div>
 </div>''')
 (D/"deck.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><link rel='stylesheet' href='fonts.css'><style>{CSS}</style></head><body>{''.join(S)}</body></html>")
