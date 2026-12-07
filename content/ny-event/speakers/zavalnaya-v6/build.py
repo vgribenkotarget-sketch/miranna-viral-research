@@ -52,8 +52,8 @@ for i,(img,q) in enumerate(QUOTES):
  <div class="abs q" style="left:60px;right:60px;bottom:120px">{q}</div><div class="hand">{NICK}</div></div>''')
 # 5 био
 S.append(f'''<div class="s" id="z5" style="background:#141110">
- <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:url(p1.jpg) no-repeat;background-size:1040px auto;background-position:298px 0"></div>
- <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 47%,rgba(20,17,16,.88) 55%,rgba(20,17,16,.5) 63%,rgba(20,17,16,.15) 69%,rgba(20,17,16,0) 74%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:url(p1.jpg) no-repeat;background-size:1040px auto;background-position:385px 0"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 47%,rgba(20,17,16,.8) 53%,rgba(20,17,16,.35) 59%,rgba(20,17,16,.1) 63%,rgba(20,17,16,0) 66%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center"><div>
   <div class="nick">{NICK}</div>
   <div class="name" style="font-size:72px;margin-top:10px">Оксана<br>Завальная</div>
