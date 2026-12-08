@@ -34,9 +34,9 @@ S.append(f'''<div class="s" id="s1">{orn(700,40,44,'#D4FF3A')}{orn(800,10,34,'#F
  <div class="abs" style="left:70px;top:180px;width:940px">
   <div class="U" style="font-size:74px">Посмотрите, какие <span style="background:#D4FF3A;padding:0 10px;border-radius:14px">подарки</span> получат <span style="color:#E0459B">все участницы</span> новогоднего шоу</div>
  </div>
- {'<img class="abs st" src="stk/shock.png" style="right:-30px;bottom:-20px;width:720px">' if girl else ''}
- <img class="abs st" src="ic/wrapped_gift_3d.png" style="left:80px;top:700px;width:260px;transform:rotate(-10deg)">
- <img class="abs st" src="ic/sparkles_3d.png" style="left:330px;top:660px;width:110px">
+ <img class="abs st" src="stk/will.png" style="right:40px;bottom:30px;height:760px">
+ <img class="abs st" src="ic/wrapped_gift_3d.png" style="left:120px;top:640px;width:300px;transform:rotate(-10deg)">
+ <img class="abs st" src="ic/sparkles_3d.png" style="left:410px;top:600px;width:120px">
  <div class="abs" style="left:70px;bottom:80px;display:flex;flex-direction:column;align-items:flex-start;gap:14px"><span class="pill">17 декабря · 18:30 МСК</span><span class="pill l">онлайн, бесплатно</span></div>
 </div>''')
 BR = [
@@ -64,8 +64,8 @@ S.append(f'''<div class="s" id="s5">{orn(660,110,52,'#D4FF3A')}{orn(770,40,38,'#
   <div class="U" style="font-size:80px">Спасибо нашим партнёрам!</div>
   <div class="txt" style="margin-top:36px;font-size:40px">Очень приятно видеть, что такие классные бренды поддерживают <span style="background:#D4FF3A;padding:0 8px;border-radius:8px">доказательную медицину</span>, осведомлённость о&nbsp;женском здоровье и&nbsp;просто здравый смысл 🤍</div>
  </div>
- <div class="abs" style="left:70px;top:820px;display:flex;gap:14px"><span class="pill">17 декабря · 18:30 МСК</span><span class="pill l">онлайн, бесплатно</span></div>
- <div class="abs" style="left:70px;top:950px;font:700 34px 'Golos Text'">Регистрация&nbsp;— по&nbsp;ссылке в&nbsp;шапке профиля</div>
- <img class="abs st" src="statuette.png" style="left:890px;top:900px;height:410px;transform:rotate(6deg)"><img class="abs st" src="ic/wrapped_gift_3d.png" style="left:90px;top:1060px;width:220px;transform:rotate(-8deg)">
+ <div class="abs" style="left:70px;top:680px;display:flex;gap:14px"><span class="pill">17 декабря · 18:30 МСК</span><span class="pill l">онлайн, бесплатно</span></div>
+ <div class="abs" style="left:70px;top:800px;font:700 34px 'Golos Text'">Регистрация&nbsp;— по&nbsp;ссылке в&nbsp;шапке профиля</div>
+ <img class="abs st" src="stk/cry.png" style="right:40px;bottom:36px;width:580px;transform:rotate(-3deg)">
 </div>''')
 (D / "gifts.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><link rel='stylesheet' href='fonts.css'><style>{CSS}</style></head><body>{''.join(S)}</body></html>")
