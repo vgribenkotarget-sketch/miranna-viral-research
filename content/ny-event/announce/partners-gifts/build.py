@@ -30,19 +30,19 @@ N = 5
 def hd(n): return f'<div class="hd">Новогоднее спешл-шоу Miranna</div><div class="pn">{n}/{N}</div>'
 girl = (D / "girl.png").exists()
 S = []
-S.append(f'''<div class="s" id="s1">{orn(660,100,54,'#D4FF3A')}{orn(770,40,40,'#FDB8F6')}{orn(860,150,46,'#3D6AE8')}{hd(1)}
- <div class="abs" style="left:70px;top:190px;width:900px">
-  <div class="U" style="font-size:84px">Посмотрите, какие подарки получат участницы шоу</div>
+S.append(f'''<div class="s" id="s1">{orn(700,40,44,'#D4FF3A')}{orn(800,10,34,'#FDB8F6')}{orn(880,60,38,'#3D6AE8')}{hd(1)}
+ <div class="abs" style="left:70px;top:180px;width:940px">
+  <div class="U" style="font-size:74px">Посмотрите, какие <span style="background:#D4FF3A;padding:0 10px;border-radius:14px">подарки</span> получат <span style="color:#E0459B">все участницы</span> новогоднего шоу</div>
  </div>
- {'<img class="abs st" src="girl.png" style="right:0;bottom:0;height:860px">' if girl else ''}
- <img class="abs st" src="ic/wrapped_gift_3d.png" style="left:90px;top:760px;width:300px;transform:rotate(-10deg)">
- <img class="abs st" src="ic/sparkles_3d.png" style="left:380px;top:700px;width:120px">
+ {'<img class="abs st" src="girl.png" style="right:-10px;bottom:-14px;height:800px">' if girl else ''}
+ <img class="abs st" src="ic/wrapped_gift_3d.png" style="left:80px;top:700px;width:260px;transform:rotate(-10deg)">
+ <img class="abs st" src="ic/sparkles_3d.png" style="left:330px;top:660px;width:110px">
  <div class="abs" style="left:70px;bottom:80px;display:flex;flex-direction:column;align-items:flex-start;gap:14px"><span class="pill">17 декабря · 18:30 МСК</span><span class="pill l">онлайн, бесплатно</span></div>
 </div>''')
 BR = [
- ("<img src='logo-hairmates.png' style='height:92px'>", "Аксессуары для волос", "Итальянские крабы, заколки и&nbsp;шпильки. Чтобы и&nbsp;на&nbsp;шоу, и&nbsp;в&nbsp;новогоднюю ночь всё было красиво.", "ic/ribbon_3d.png", "#FDB8F6"),
- ("<img src='logo-purpur.png' style='height:108px'>", "Игры и&nbsp;интимное здоровье", "Бренд сближающих игр и&nbsp;лубрикантов для комфортного секса. Те&nbsp;самые карточные игры, с&nbsp;которыми хочется говорить обо всём.", "ic/heart_with_ribbon_3d.png", "#E6D3FF"),
- ("<img src='logo-fitstars.svg' style='height:92px'>", "Тренировки дома", "Онлайн-платформа домашних тренировок. Движение и&nbsp;силовые&nbsp;— то, о&nbsp;чём на&nbsp;шоу точно будут говорить врачи.", "ic/person_lifting_weights_3d_default.png", "#D4FF3A"),
+ ("<img src='logo-hairmates.png' style='height:92px'>", "Аксессуары для волос", "Бренд стильных аксессуаров для любого типа волос. Все аксессуары производятся в&nbsp;небольших семейных мастерских в&nbsp;Италии и&nbsp;Дании.", "ic/ribbon_3d.png", "#FDB8F6"),
+ ("<img src='logo-purpur.png' style='height:108px'>", "Игры и&nbsp;лубриканты", "Бренд сближающих игр и&nbsp;лубрикантов для комфортного секса. Те&nbsp;самые карточные игры, с&nbsp;которыми хочется говорить обо всём.", "ic/heart_with_ribbon_3d.png", "#E6D3FF"),
+ ("<img src='logo-fitstars.svg' style='height:92px'>", "Тренировки дома", "Платформа для домашних тренировок.", "ic/person_lifting_weights_3d_default.png", "#D4FF3A"),
 ]
 PLAIN=['Hairmates','Пурпур','FitStars']
 for i, (name, tag, txt, icon, col) in enumerate(BR):
