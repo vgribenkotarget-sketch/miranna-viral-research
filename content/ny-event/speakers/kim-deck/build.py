@@ -27,7 +27,7 @@ body{background:#999;font-family:'Golos Text';color:var(--ink)}
 ul{list-style:none}
 """
 def orn(x,h,s,c): return f'<div class="orn" style="left:{x}px"><i style="height:{h}px"></i><b style="width:{s}px;height:{s}px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),{c}"></b></div>'
-N=13
+N=14
 def chrome(n): return f'<div class="hd">Новогоднее спешл-шоу Miranna</div><div class="hr">«Бум года» · Оземпик и аналоги</div><div class="pn">{n}/{N}</div>'
 def title(n,pill,t,cls='l',gray=False):
     st=''
@@ -65,16 +65,16 @@ S.append(f'''<div class="v" id="s2">{chrome(2)}{orn(1140,110,46,'#D4FF3A')}{orn(
  <img class="abs" src="ic/sparkles_3d.png" style="left:1150px;top:760px;width:90px;transform:rotate(-15deg)">
 </div>''')
 # 3
-S.append(f'''<div class="v" id="s3">{chrome(3)}{title(3,'Премия №1','Оземпик и&nbsp;Ко. От&nbsp;количества к&nbsp;качеству снижения веса')}
+S.append(f'''<div class="v" id="s3">{chrome(3)}{title(3,'Почему это бум года · 1','Оземпик и&nbsp;Ко. От&nbsp;количества к&nbsp;качеству снижения веса')}
  {card('p1',340,380,1240,620,'contain')}
 </div>''')
 # 4
-S.append(f'''<div class="v" id="s4">{chrome(4)}{title(4,'Премия №2','Оземпик и&nbsp;Ко. Выжимаем максимум пользы из&nbsp;препаратов')}
+S.append(f'''<div class="v" id="s4">{chrome(4)}{title(4,'Почему это бум года · 2','Оземпик и&nbsp;Ко. Выжимаем максимум пользы из&nbsp;препаратов')}
  {card('p2',160,380,1600,594,'contain')}
  <div class="abs" style="left:0;right:0;text-align:center;top:1000px;font:700 34px 'Golos Text'">Покупали ради похудения, а&nbsp;получили <span style="background:var(--lime);padding:2px 12px;border-radius:10px">гораздо больше</span></div>
 </div>''')
 # 5
-S.append(f'''<div class="v" id="s5">{chrome(5)}{title(5,'Премия №3','Оземпик и&nbsp;его стремительно растущая семья')}
+S.append(f'''<div class="v" id="s5">{chrome(5)}{title(5,'Почему это бум года · 3','Оземпик и&nbsp;его стремительно растущая семья')}
  {card('p3',180,400,1560,630,'contain')}
 </div>''')
 # 6
@@ -123,13 +123,16 @@ S.append(f'''<div class="v" id="s11">{chrome(11)}{title(11,'Антипремия
 </div>''')
 # 12
 S.append(f'''<div class="v" id="s12">{chrome(12)}{title(12,'Антипремия №3','Война с&nbsp;собственной физиологией','p',True)}
- {card('phys',96,330,1728,640,'contain')}
+ {card('phys',300,340,1320,660,'contain')}
+</div>''')
+S.append(f'''<div class="v" id="s13">{chrome(13)}{title(13,'Антипремия №3','Как на&nbsp;самом деле выглядит избыток кортизола','p',True)}
+ {card('cushing',560,410,800,600,'contain')}
 </div>''')
 # 13
 take=["Пользуемся достижениями современной фармакологии по&nbsp;показаниям","Здоровые отношения с&nbsp;едой, сбалансированное питание","Силовые тренировки","Полноценный сон","Заботу о&nbsp;ментальном здоровье","Доказательную профилактику заболеваний"]
 leave=["Культ экстремальной худобы","Инкретиномиметики без показаний","Необоснованный микродозинг","Подпольные пептиды","Страх перед глюкозой и&nbsp;кортизолом"]
 def lst(xs,bg,mk,col): return ''.join(f'<li style="display:flex;gap:18px;align-items:flex-start;padding:12px 0;font:500 29px/1.3 \'Golos Text\'"><span style="flex:none;width:36px;height:36px;border-radius:50%;background:{bg};font:800 20px/36px \'Golos Text\';text-align:center;color:{col}">{mk}</span>{x}</li>' for x in xs)
-S.append(f'''<div class="v" id="s13">{chrome(13)}<div class="t" style="top:130px"><div class="U" style="font-size:80px">Что забираем в&nbsp;2027&nbsp;год?</div></div>
+S.append(f'''<div class="v" id="s14">{chrome(14)}<div class="t" style="top:130px"><div class="U" style="font-size:80px">Что забираем в&nbsp;2027&nbsp;год?</div></div>
  <div class="card" style="left:96px;top:300px;width:900px;height:690px;padding:40px 46px"><span class="pill l" style="box-shadow:none">Забираем в&nbsp;2027</span><ul style="margin-top:18px">{lst(take,'#D4FF3A','✓','#14151C')}</ul></div>
  <div class="card" style="left:1036px;top:300px;width:788px;height:690px;padding:40px 46px"><span class="pill p" style="box-shadow:none">Оставляем в&nbsp;2026</span><ul style="margin-top:18px">{lst(leave,'#FDB8F6','✕','#E0459B')}</ul></div>
 </div>''')
