@@ -27,7 +27,7 @@ body{background:#999;font-family:'Golos Text';color:var(--ink)}
 ul{list-style:none}
 """
 def orn(x,h,s,c): return f'<div class="orn" style="left:{x}px"><i style="height:{h}px"></i><b style="width:{s}px;height:{s}px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),{c}"></b></div>'
-N=14
+N=15
 def chrome(n): return f'<div class="hd">Новогоднее спешл-шоу Miranna</div><div class="hr">«Бум года» · Оземпик и аналоги</div><div class="pn">{n}/{N}</div>'
 def title(n,pill,t,cls='l',gray=False):
     st=''
@@ -60,7 +60,6 @@ S.append(f'''<div class="v" id="s2">{chrome(2)}{orn(1180,90,46,'#D4FF3A')}{orn(1
   <div style="font:600 48px 'Golos Text';margin-top:44px;color:#33364A">и&nbsp;побеждает&nbsp;—</div>
   <div class="U" style="font-size:112px;margin-top:22px">Оземпик<br><span style="background:#D4FF3A;padding:0 18px;border-radius:24px">и&nbsp;аналоги</span></div>
  </div>
- {card('show',1090,600,440,296)}
  <img class="abs st" src="statuette.png" style="left:1590px;top:330px;height:660px">
  <img class="abs st" src="ic/clapping_hands_3d_default.png" style="left:930px;top:790px;width:180px;transform:rotate(-12deg)">
  <img class="abs st" src="ic/clapping_hands_3d_default.png" style="left:1450px;top:280px;width:150px;transform:rotate(14deg)">
@@ -69,6 +68,9 @@ S.append(f'''<div class="v" id="s2">{chrome(2)}{orn(1180,90,46,'#D4FF3A')}{orn(1
  <img class="abs" src="ic/sparkles_3d.png" style="left:1330px;top:470px;width:90px;transform:rotate(-15deg)">
 </div>''')
 # 3
+S.append(f'''<div class="v" id="s2b">{chrome(3)}
+ {card('show',260,150,1400,880)}
+</div>''')
 S.append(f'''<div class="v" id="s3">{chrome(3)}{title(3,'Бум года','Оземпик и&nbsp;Ко. От&nbsp;количества к&nbsp;качеству снижения веса')}
  {card('p1',340,380,1240,620,'contain')}
 </div>''')
@@ -140,4 +142,10 @@ S.append(f'''<div class="v" id="s14">{chrome(14)}<div class="t" style="top:130px
  <div class="card" style="left:96px;top:300px;width:900px;height:690px;padding:40px 46px"><span class="pill l" style="box-shadow:none">Забираем в&nbsp;2027</span><ul style="margin-top:18px">{lst(take,'#D4FF3A','✓','#14151C')}</ul></div>
  <div class="card" style="left:1036px;top:300px;width:788px;height:690px;padding:40px 46px"><span class="pill p" style="box-shadow:none">Оставляем в&nbsp;2026</span><ul style="margin-top:18px">{lst(leave,'#FDB8F6','✕','#E0459B')}</ul></div>
 </div>''')
-(D/"deck.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><link rel='stylesheet' href='fonts.css'><style>{CSS}</style></head><body>{''.join(S)}</body></html>")
+
+import re as _re
+_html=''.join(S); _k=[0]
+def _pn(m):
+    _k[0]+=1; return f'<div class="pn">{_k[0]}/{N}</div>'
+_html=_re.sub(r'<div class="pn">\d+/\d+</div>',_pn,_html)
+(D/"deck.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><link rel='stylesheet' href='fonts.css'><style>{CSS}</style></head><body>{_html}</body></html>")
