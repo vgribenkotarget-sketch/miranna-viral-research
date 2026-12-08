@@ -54,27 +54,26 @@ S.append(f'''<div class="v" id="s1">{orn(880,80,52,'#D4FF3A')}{orn(980,30,38,'#F
 </div>''')
 # 2
 S.append(f'''<div class="v" id="s2">{chrome(2)}{orn(1140,110,46,'#D4FF3A')}{orn(1260,170,34,'#FDB8F6')}
- <div class="abs" style="left:96px;top:270px">
-  <div class="U" style="font-size:92px">Препарат года.</div>
-  <div class="U" style="font-size:92px;margin-top:20px;color:var(--blue)">Прорыв года.</div>
-  <div class="U" style="font-size:92px;margin-top:20px;color:var(--rose)">Соблазн года.</div>
+ <div class="abs" style="left:96px;top:190px">
+  <span class="pill l">Номинация</span>
+  <div class="U" style="font-size:150px;margin-top:30px">Бум<br>года</div>
  </div>
- {card('show',96,640,580,390)}
+ {card('show',96,690,500,336)}
  <img class="abs st" src="statuette.png" style="left:1300px;top:140px;height:900px">
  <img class="abs" src="ic/sparkles_3d.png" style="left:1640px;top:240px;width:130px">
  <img class="abs" src="ic/sparkles_3d.png" style="left:1150px;top:760px;width:90px;transform:rotate(-15deg)">
 </div>''')
 # 3
-S.append(f'''<div class="v" id="s3">{chrome(3)}{title(3,'Почему это бум года · 1','Оземпик и&nbsp;Ко. От&nbsp;количества к&nbsp;качеству снижения веса')}
+S.append(f'''<div class="v" id="s3">{chrome(3)}{title(3,'Бум года','Оземпик и&nbsp;Ко. От&nbsp;количества к&nbsp;качеству снижения веса')}
  {card('p1',340,380,1240,620,'contain')}
 </div>''')
 # 4
-S.append(f'''<div class="v" id="s4">{chrome(4)}{title(4,'Почему это бум года · 2','Оземпик и&nbsp;Ко. Выжимаем максимум пользы из&nbsp;препаратов')}
+S.append(f'''<div class="v" id="s4">{chrome(4)}{title(4,'Бум года','Оземпик и&nbsp;Ко. Выжимаем максимум пользы из&nbsp;препаратов')}
  {card('p2',160,380,1600,594,'contain')}
  <div class="abs" style="left:0;right:0;text-align:center;top:1000px;font:700 34px 'Golos Text'">Покупали ради похудения, а&nbsp;получили <span style="background:var(--lime);padding:2px 12px;border-radius:10px">гораздо больше</span></div>
 </div>''')
 # 5
-S.append(f'''<div class="v" id="s5">{chrome(5)}{title(5,'Почему это бум года · 3','Оземпик и&nbsp;его стремительно растущая семья')}
+S.append(f'''<div class="v" id="s5">{chrome(5)}{title(5,'Бум года','Оземпик и&nbsp;его стремительно растущая семья')}
  {card('p3',180,400,1560,630,'contain')}
 </div>''')
 # 6
