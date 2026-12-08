@@ -53,19 +53,20 @@ S.append(f'''<div class="v" id="s1">{orn(880,80,52,'#D4FF3A')}{orn(980,30,38,'#F
  <img class="abs" src="ic/sparkles_3d.png" style="left:780px;top:880px;width:110px">
 </div>''')
 # 2
-S.append(f'''<div class="v" id="s2">{chrome(2)}{orn(1140,110,46,'#D4FF3A')}{orn(1260,170,34,'#FDB8F6')}
- <div class="abs" style="left:96px;top:170px">
-  <span class="pill l">Номинация «Бум года»</span>
-  <div style="font:600 44px 'Golos Text';margin-top:60px;color:#5B5E70">И&nbsp;побеждает…</div>
-  <div class="U" style="font-size:118px;margin-top:18px">Оземпик<br><span style="background:#D4FF3A;padding:0 18px;border-radius:24px">и&nbsp;аналоги</span></div>
+S.append(f'''<div class="v" id="s2">{chrome(2)}{orn(1180,90,46,'#D4FF3A')}{orn(1290,150,34,'#FDB8F6')}
+ <div class="abs" style="left:96px;top:150px">
+  <div style="font:700 34px 'Golos Text';color:#2C52C9;letter-spacing:.02em">НОМИНАЦИЯ</div>
+  <div class="U" style="font-size:124px;margin-top:10px;color:var(--blue)">«Бум года»</div>
+  <div style="font:600 48px 'Golos Text';margin-top:44px;color:#33364A">и&nbsp;побеждает&nbsp;—</div>
+  <div class="U" style="font-size:112px;margin-top:22px">Оземпик<br><span style="background:#D4FF3A;padding:0 18px;border-radius:24px">и&nbsp;аналоги</span></div>
  </div>
- {card('show',96,730,440,296)}
- <img class="abs st" src="ic/clapping_hands_3d_default.png" style="left:600px;top:760px;width:220px;transform:rotate(-12deg)">
- <img class="abs st" src="ic/clapping_hands_3d_default.png" style="left:1700px;top:700px;width:170px;transform:rotate(14deg)">
- <img class="abs st" src="ic/party_popper_3d.png" style="left:1060px;top:180px;width:190px;transform:rotate(-10deg)">
- <img class="abs st" src="ic/confetti_ball_3d.png" style="left:1690px;top:250px;width:150px">
- <img class="abs st" src="statuette.png" style="left:1330px;top:150px;height:880px">
- <img class="abs" src="ic/sparkles_3d.png" style="left:900px;top:640px;width:100px;transform:rotate(-15deg)">
+ {card('show',1090,600,440,296)}
+ <img class="abs st" src="statuette.png" style="left:1590px;top:330px;height:660px">
+ <img class="abs st" src="ic/clapping_hands_3d_default.png" style="left:930px;top:790px;width:180px;transform:rotate(-12deg)">
+ <img class="abs st" src="ic/clapping_hands_3d_default.png" style="left:1450px;top:280px;width:150px;transform:rotate(14deg)">
+ <img class="abs st" src="ic/party_popper_3d.png" style="left:1120px;top:330px;width:170px;transform:rotate(-10deg)">
+ <img class="abs st" src="ic/confetti_ball_3d.png" style="left:1760px;top:200px;width:120px">
+ <img class="abs" src="ic/sparkles_3d.png" style="left:1330px;top:470px;width:90px;transform:rotate(-15deg)">
 </div>''')
 # 3
 S.append(f'''<div class="v" id="s3">{chrome(3)}{title(3,'Бум года','Оземпик и&nbsp;Ко. От&nbsp;количества к&nbsp;качеству снижения веса')}
