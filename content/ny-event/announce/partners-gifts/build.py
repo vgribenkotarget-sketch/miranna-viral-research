@@ -34,39 +34,38 @@ S.append(f'''<div class="s" id="s1">{orn(700,40,44,'#D4FF3A')}{orn(800,10,34,'#F
  <div class="abs" style="left:70px;top:180px;width:940px">
   <div class="U" style="font-size:74px">Посмотрите, какие <span style="background:#D4FF3A;padding:0 10px;border-radius:14px">подарки</span> получат <span style="color:#E0459B">все участницы</span> новогоднего шоу</div>
  </div>
- {'<img class="abs st" src="girl.png" style="right:-10px;bottom:-14px;height:800px">' if girl else ''}
+ {'<img class="abs st" src="stk/shock.png" style="right:-30px;bottom:-20px;width:720px">' if girl else ''}
  <img class="abs st" src="ic/wrapped_gift_3d.png" style="left:80px;top:700px;width:260px;transform:rotate(-10deg)">
  <img class="abs st" src="ic/sparkles_3d.png" style="left:330px;top:660px;width:110px">
  <div class="abs" style="left:70px;bottom:80px;display:flex;flex-direction:column;align-items:flex-start;gap:14px"><span class="pill">17 декабря · 18:30 МСК</span><span class="pill l">онлайн, бесплатно</span></div>
 </div>''')
 BR = [
- ("<img src='logo-hairmates.png' style='height:92px'>", "Аксессуары для волос", "Бренд стильных аксессуаров для любого типа волос. Все аксессуары производятся в&nbsp;небольших семейных мастерских в&nbsp;Италии и&nbsp;Дании.", "ic/ribbon_3d.png", "#FDB8F6"),
- ("<img src='logo-purpur.png' style='height:108px'>", "Игры и&nbsp;лубриканты", "Бренд сближающих игр и&nbsp;лубрикантов для комфортного секса. Те&nbsp;самые карточные игры, с&nbsp;которыми хочется говорить обо всём.", "ic/heart_with_ribbon_3d.png", "#E6D3FF"),
- ("<img src='logo-fitstars.svg' style='height:92px'>", "Тренировки дома", "Платформа для домашних тренировок.", "ic/person_lifting_weights_3d_default.png", "#D4FF3A"),
+ ("<img src='logo-hairmates.png' style='height:84px'>", "Аксессуары для волос", "Бренд стильных аксессуаров для любого типа волос. Все аксессуары производятся в&nbsp;небольших семейных мастерских в&nbsp;Италии и&nbsp;Дании.", "#FDB8F6",
+  [("stk/hm02.png",60,820,330,-6),("stk/hm08.png",420,800,190,8),("stk/hm04.png",640,850,330,5)]),
+ ("<img src='logo-purpur.png' style='height:100px'>", "Игры и&nbsp;лубриканты", "Бренд сближающих игр и&nbsp;лубрикантов для комфортного секса. Те&nbsp;самые карточные игры, с&nbsp;которыми хочется говорить обо всём.", "#E6D3FF",
+  [("stk/pp02.png",70,840,300,-8),("stk/pp07.png",400,800,250,4),("stk/pp13.png",690,850,300,9)]),
+ ("<img src='logo-fitstars.svg' style='height:84px'>", "Тренировки дома", "Платформа с&nbsp;программами тренировок для занятий дома без дополнительного оборудования.", "#D4FF3A",
+  [("stk/fs02.png",60,830,320,-6),("stk/fs08.png",340,960,420,3),("stk/fs06.png",700,820,310,7)]),
 ]
-PLAIN=['Hairmates','Пурпур','FitStars']
-for i, (name, tag, txt, icon, col) in enumerate(BR):
+for i, (name, tag, txt, col, stk) in enumerate(BR):
     n = i + 2
+    st = ''.join(f'<img class="abs st" src="{f}" style="left:{x}px;top:{y}px;width:{w}px;transform:rotate({r}deg)">' for f, x, y, w, r in stk)
     S.append(f'''<div class="s" id="s{n}">{orn(820,70,48,col)}{orn(930,130,38,'#3D6AE8')}{hd(n)}
- <div class="abs" style="left:70px;top:170px"><span class="pill l" style="font-size:28px">Подарок от&nbsp;партнёра шоу</span></div>
- <div class="card" style="top:290px;height:660px;padding:70px 64px;border-top:16px solid {col}">
+ <div class="abs" style="left:70px;top:150px"><span class="pill l" style="font-size:28px">Подарок от&nbsp;партнёра шоу</span></div>
+ <div class="card" style="top:250px;padding:54px 60px 58px;border-top:16px solid {col}">
   <div class="tag">{tag}</div>
-  <div class="wm" style="margin-top:22px">{name}</div>
-  <div class="txt" style="margin-top:46px;width:700px">{txt}</div>
-  <img class="abs st" src="{icon}" style="right:44px;bottom:36px;width:190px;transform:rotate(8deg)">
+  <div class="wm" style="margin-top:20px">{name}</div>
+  <div class="txt" style="margin-top:32px;font-size:34px">{txt}</div>
  </div>
- <div class="abs" style="left:70px;right:70px;top:1010px;font:600 30px/1.4 'Golos Text';color:#3A3D4D">Что именно подарит {PLAIN[i]}&nbsp;— расскажем в&nbsp;письме всем зарегистрированным 🎁</div>
+ {st}
 </div>''')
 S.append(f'''<div class="s" id="s5">{orn(660,110,52,'#D4FF3A')}{orn(770,40,38,'#FDB8F6')}{orn(880,150,50,'#3D6AE8')}{hd(5)}
  <div class="abs" style="left:70px;right:70px;top:210px">
   <div class="U" style="font-size:80px">Спасибо нашим партнёрам!</div>
-  <div class="txt" style="margin-top:36px;font-size:40px">Очень приятно видеть, что так много классных брендов поддерживают <span style="background:#D4FF3A;padding:0 8px;border-radius:8px">доказательную медицину</span>, осведомлённость о&nbsp;женском здоровье и&nbsp;просто здравый смысл 🤍</div>
+  <div class="txt" style="margin-top:36px;font-size:40px">Очень приятно видеть, что такие классные бренды поддерживают <span style="background:#D4FF3A;padding:0 8px;border-radius:8px">доказательную медицину</span>, осведомлённость о&nbsp;женском здоровье и&nbsp;просто здравый смысл 🤍</div>
  </div>
- <div class="card" style="top:780px;padding:44px 54px;display:flex;justify-content:space-around;align-items:center">
-  <img src="logo-hairmates.png" style="height:46px"><img src="logo-purpur-black.png" style="height:60px"><img src="logo-fitstars.svg" style="height:48px">
- </div>
- <div class="abs" style="left:70px;top:1010px;display:flex;gap:14px"><span class="pill">17 декабря · 18:30 МСК</span><span class="pill l">онлайн, бесплатно</span></div>
- <div class="abs" style="left:70px;top:1140px;font:700 34px 'Golos Text'">Регистрация&nbsp;— по&nbsp;ссылке в&nbsp;шапке профиля</div>
- <img class="abs st" src="statuette.png" style="left:900px;top:1000px;height:330px;transform:rotate(6deg)">
+ <div class="abs" style="left:70px;top:820px;display:flex;gap:14px"><span class="pill">17 декабря · 18:30 МСК</span><span class="pill l">онлайн, бесплатно</span></div>
+ <div class="abs" style="left:70px;top:950px;font:700 34px 'Golos Text'">Регистрация&nbsp;— по&nbsp;ссылке в&nbsp;шапке профиля</div>
+ <img class="abs st" src="statuette.png" style="left:890px;top:900px;height:410px;transform:rotate(6deg)"><img class="abs st" src="ic/wrapped_gift_3d.png" style="left:90px;top:1060px;width:220px;transform:rotate(-8deg)">
 </div>''')
 (D / "gifts.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><link rel='stylesheet' href='fonts.css'><style>{CSS}</style></head><body>{''.join(S)}</body></html>")
