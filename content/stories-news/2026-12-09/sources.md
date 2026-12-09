@@ -4,3 +4,4 @@
 Стикер: Fluent Emoji «Pill» (Microsoft, MIT).
 3. Атогепант и менструальная мигрень (AbbVie, фаза 3) — https://finance.yahoo.com/healthcare/articles/abbvie-presents-full-phase-3-073000465.html ; https://www.contemporaryobgyn.net/view/menstrual-migraine-responder-data-atogepant
 Стикер: Fluent Emoji «Brain».
+4. ВС РФ об алиментах матери пятерых детей — https://www.vsrf.ru/news/38465 ; https://rg.ru/2026/12/09/vs-rf-vstupilsia-za-mat-5-detej-v-spore-ob-alimentah-s-byvshim-muzhem-millionerom.html
