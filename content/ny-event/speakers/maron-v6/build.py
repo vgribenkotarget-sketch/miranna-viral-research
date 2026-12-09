@@ -31,35 +31,35 @@ def ph(img, size, pos, gr=True):
 S = []
 # 1 обложка
 S.append(f'''<div class="s" id="z1">{ph("p3.jpg","1300px auto","-110px -170px")}{BADGE}
- <div class="abs" style="left:60px;right:60px;top:790px">
+ <div class="abs" style="left:60px;right:60px;top:760px">
   <div class="nick">{NICK}</div>
   <div class="name" style="margin-top:12px">Анна<br>Марон</div>
   <div class="role" style="margin-top:22px">акушер-гинеколог</div>
-  <div style="margin-top:26px;font:600 44px/1.25 'Mont';max-width:940px">«Реабилитация года»: <span style="color:{AC}">МГТ в&nbsp;менопаузе</span></div>
+  <div style="margin-top:26px;font:600 46px/1.25 'Mont';max-width:820px">20&nbsp;лет женщин пугали гормональной терапией.<br><span style="color:{AC}">Из-за одного исследования</span></div>
  </div><div class="arrow">→</div></div>''')
 # 2–5 история МГТ (факты: JAMA 2002 WHI, JAMA 2004 тренды назначений, FDA 10.11.2025)
 ST = [
  ("2002", "Новость, после которой миллионы женщин <span style='color:%s'>отказались от&nbsp;гормонов</span>" % AC,
-  "В&nbsp;июле 2002 года в&nbsp;США досрочно остановили крупнейшее исследование гормональной терапии&nbsp;— WHI. Причина: у&nbsp;женщин на&nbsp;гормонах чаще находили рак груди.<br><br>Об&nbsp;этом объявили на&nbsp;пресс-конференции, и&nbsp;новость за&nbsp;пару дней облетела газеты и&nbsp;телевидение по&nbsp;всему миру",
+  "В&nbsp;июле 2002 года в&nbsp;США досрочно остановили крупнейшее исследование гормональной терапии&nbsp;— WHI. Причина: у&nbsp;женщин на&nbsp;гормонах чаще находили рак груди.<br><br>Новость за&nbsp;пару дней облетела газеты и&nbsp;телевидение по&nbsp;всему миру",
   "И&nbsp;началась паника"),
  ("−66%", "Женщины испугались <span style='color:%s'>и&nbsp;бросили терапию</span>" % AC,
-  "Уже через год назначения самого популярного гормонального препарата в&nbsp;США упали на&nbsp;66%. Врачи перестали выписывать, пациентки&nbsp;— принимать.<br><br>Приливы, бессонницу и&nbsp;перепады настроения снова стали просто терпеть. На&nbsp;20+&nbsp;лет за&nbsp;МГТ закрепилась слава «таблеток, от&nbsp;которых рак»",
+  "Назначения упали на&nbsp;66%.<br><br>Приливы, бессонницу и&nbsp;перепады настроения снова стали просто терпеть",
   "Но&nbsp;в&nbsp;новостях не&nbsp;рассказали главного"),
- ("63", "Что <span style='color:%s'>не&nbsp;попало в&nbsp;заголовки</span>" % AC,
-  "Средний возраст участниц&nbsp;— 63&nbsp;года. Многие из&nbsp;них прошли менопаузу больше 10&nbsp;лет назад, а&nbsp;терапию обычно начинают гораздо раньше&nbsp;— на&nbsp;старте менопаузы.<br><br>И&nbsp;проверяли не&nbsp;«гормоны вообще», а&nbsp;один конкретный препарат с&nbsp;синтетическим прогестином",
+ ("", "Что <span style='color:%s'>не&nbsp;попало в&nbsp;заголовки</span>" % AC,
+  "Средний возраст участниц&nbsp;— 63&nbsp;года. А&nbsp;терапию обычно начинают гораздо раньше&nbsp;— на&nbsp;старте менопаузы.<br><br>И&nbsp;проверяли не&nbsp;«гормоны вообще», а&nbsp;один конкретный препарат с&nbsp;синтетическим прогестином",
   "А&nbsp;теперь&nbsp;— про сам риск"),
- ("8 из 10&nbsp;000", "Настолько <span style='color:%s'>вырос риск</span>" % AC,
-  "Столько дополнительных случаев рака груди в&nbsp;год было на&nbsp;10&nbsp;000 женщин в&nbsp;исследовании. Это меньше 0,1%.<br><br>В&nbsp;ноябре 2025 года FDA, американский регулятор лекарств, убрал из&nbsp;инструкций к&nbsp;МГТ предупреждение о&nbsp;раке груди в&nbsp;«чёрной рамке»",
+ ("0,1%", "Настолько вырос <span style='color:%s'>риск рака груди</span>" % AC,
+  "В&nbsp;2025 году FDA убрал из&nbsp;инструкций к&nbsp;МГТ предупреждение о&nbsp;раке груди в&nbsp;«чёрной рамке»",
   "Кому МГТ может подойти&nbsp;— расскажет&nbsp;Анна"),
 ]
 BG = f'<div class="abs" style="inset:0;background:radial-gradient(70% 50% at 85% 12%,rgba(205,184,255,.26),transparent 70%),radial-gradient(60% 40% at 8% 95%,rgba(205,184,255,.14),transparent 70%),#17161C"></div>'
 for i,(k,q,sub,hook) in enumerate(ST):
     S.append(f'''<div class="s" id="t{i+1}">{BG}
  <div class="abs" style="left:60px;top:70px;font:600 30px 'Mont';letter-spacing:.08em;text-transform:uppercase;color:{AC}">История МГТ · {i+1}/4</div>
- <div class="abs" style="left:52px;top:130px;font:800 {200 if len(k)<6 else 150}px/1 'Mont';letter-spacing:-.03em;color:{AC};white-space:nowrap">{k}</div>
- <div class="abs" style="left:60px;right:60px;top:{370 if len(k)<6 else 340}px">
-  <div style="font:700 64px/1.12 'Mont';letter-spacing:-.01em">{q}</div>
-  <div style="margin-top:36px;font:400 36px/1.38 'Mont';opacity:.92">{sub}</div>
+ <div class="abs" style="left:52px;top:130px;font:800 220px/1 'Mont';letter-spacing:-.03em;color:{AC};white-space:nowrap">{k}</div>
+ <div class="abs" style="left:60px;right:60px;top:{400 if k else 200}px">
+  <div style="font:700 {68 if k else 96}px/1.12 'Mont';letter-spacing:-.01em">{q}</div>
+  <div style="margin-top:44px;font:400 42px/1.38 'Mont';opacity:.92">{sub}</div>
  </div>
  <div class="abs" style="left:60px;right:60px;bottom:64px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:30px;border-top:2px solid rgba(205,184,255,.35)">
   <div style="font:700 38px/1.2 'Mont';color:{AC}">{hook}</div><div style="font:300 80px/1 'Mont'">→</div></div></div>''')
