@@ -71,7 +71,7 @@ S.append(f'''<div class="s" id="z5" style="background:#141110">
  <ul style="margin-top:46px;width:510px"><li {LI}>Руководитель направления хронической тазовой боли и&nbsp;реабилитации</li><li {LI}>Основательница проекта Lovenopain&nbsp;— помощь женщинам с&nbsp;тазовой болью</li><li {LI}>Член международных обществ ICS и&nbsp;ISSWSH</li><li {LI}>Приглашённый спикер проектов о&nbsp;сексуальном просвещении</li></ul>
  </div></div>''')
 # 6 финал
-S.append(f'''<div class="s" id="z6">{ph("p1.jpg","1250px auto","-95px -200px",False)}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 40%,rgba(18,15,14,.35) 45%,rgba(18,15,14,.7) 51%,rgba(18,15,14,.92) 58%,rgba(18,15,14,.97) 100%)"></div>
+S.append(f'''<div class="s" id="z6">{ph("p1.jpg","1250px auto","-95px -330px",False)}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,0) 40%,rgba(18,15,14,.35) 45%,rgba(18,15,14,.7) 51%,rgba(18,15,14,.92) 58%,rgba(18,15,14,.97) 100%)"></div>
  <div class="abs" style="left:60px;right:60px;bottom:80px">
   <div style="font:700 52px/1.12 'Mont';letter-spacing:-.01em">17&nbsp;декабря Анна разберёт МГТ<br>на&nbsp;новогоднем спешл‑шоу&nbsp;Miranna</div>
   <ul style="margin-top:22px">
