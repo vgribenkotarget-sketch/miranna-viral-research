@@ -46,7 +46,7 @@ ST = [
   "Назначения упали на&nbsp;66%. Приливы, бессонницу и&nbsp;перепады настроения снова стали просто терпеть",
   "Но&nbsp;в&nbsp;новостях не&nbsp;рассказали главного"),
  ("&lt;0,1%", "Настолько вырос <span style='color:%s'>риск рака&nbsp;груди</span>" % AC,
-  "А&nbsp;участницы исследования были гораздо старше&nbsp;— в&nbsp;среднем 63&nbsp;года. И&nbsp;проверяли не&nbsp;МГТ вообще, а&nbsp;один препарат с&nbsp;синтетическим гормоном.<br><br>В&nbsp;2025 году FDA убрал из&nbsp;инструкций к&nbsp;МГТ предупреждение о&nbsp;раке груди.<br><br><b style='font-weight:700;font-size:44px;opacity:1;color:#fff'>А&nbsp;мы эти 20&nbsp;лет просто терпели</b>",
+  "А&nbsp;участницы исследования были гораздо старше&nbsp;— в&nbsp;среднем 63&nbsp;года. И&nbsp;проверяли не&nbsp;МГТ вообще, а&nbsp;один препарат с&nbsp;синтетическим гормоном.<br><br>В&nbsp;2025 году FDA убрал из&nbsp;инструкций к&nbsp;МГТ предупреждение о&nbsp;раке груди.<br><br><b style='font-weight:700;font-size:44px;opacity:1;color:#fff'>Но&nbsp;эти 20&nbsp;лет женщины просто терпели симптомы</b>",
   "Кому МГТ может подойти&nbsp;— расскажет&nbsp;Анна"),
 ]
 BG = f'<div class="abs" style="inset:0;background:radial-gradient(70% 50% at 85% 12%,rgba(205,184,255,.26),transparent 70%),radial-gradient(60% 40% at 8% 95%,rgba(205,184,255,.14),transparent 70%),#17161C"></div>'
@@ -54,7 +54,7 @@ for i,(k,q,sub,hook) in enumerate(ST):
     S.append(f'''<div class="s" id="t{i+1}">{BG}
  <div class="abs" style="left:60px;top:70px;font:600 30px 'Mont';letter-spacing:.08em;text-transform:uppercase;color:{AC}">История МГТ · {i+1}/3</div>
  <div class="abs" style="left:52px;top:150px;font:800 180px/1 'Mont';letter-spacing:-.03em;color:{AC};white-space:nowrap">{k}</div>
- <div class="abs" style="left:60px;right:60px;top:{410 if k else 200}px">
+ <div class="abs" style="left:60px;right:60px;top:{380 if k else 200}px">
   <div style="font:700 {58 if k else 96}px/1.15 'Mont';letter-spacing:-.01em">{q}</div>
   <div style="margin-top:40px;font:400 36px/1.42 'Mont';opacity:.9;max-width:900px">{sub}</div>
  </div>
