@@ -39,11 +39,11 @@ S.append(f'''<div class="s" id="z1">{ph("p3.jpg","1300px auto","-110px -170px")}
  </div><div class="arrow">→</div></div>''')
 # 2–5 история МГТ (факты: JAMA 2002 WHI, JAMA 2004 тренды назначений, FDA 10.11.2025)
 ST = [
- ("2002", "Новость, после которой миллионы женщин <span style='color:%s'>отказались от&nbsp;гормонов</span>" % AC,
+ ("2002", "В&nbsp;2002 году вышла новость, после которой миллионы женщин <span style='color:%s'>отказались от&nbsp;гормонов</span>" % AC,
   "В&nbsp;США досрочно остановили крупнейшее исследование гормональной терапии: у&nbsp;женщин на&nbsp;гормонах чаще находили рак груди. Новость облетела газеты и&nbsp;ТВ по&nbsp;всему&nbsp;миру",
   "И&nbsp;началась паника"),
- ("−66%", "Женщины испугались <span style='color:%s'>и&nbsp;бросили терапию</span>" % AC,
-  "Назначения упали на&nbsp;66%. Приливы, бессонницу и&nbsp;перепады настроения снова стали просто терпеть",
+ ("−66%", "Женщины испугались и&nbsp;бросили терапию&nbsp;— <span style='color:%s'>назначения упали на&nbsp;66%%</span>" % AC,
+  "Приливы, бессонницу и&nbsp;перепады настроения снова стали просто терпеть",
   "Но&nbsp;в&nbsp;новостях не&nbsp;рассказали главного"),
  ("&lt;0,1%", "Оказалось, риск рака груди вырос <span style='color:%s'>всего&nbsp;на&nbsp;столько</span>" % AC,
   "Участницы исследования были гораздо старше&nbsp;— в&nbsp;среднем 63&nbsp;года. И&nbsp;проверяли один препарат с&nbsp;синтетическим гормоном.<br><br><b style='font-weight:700;font-size:44px;opacity:1;color:#fff'>Но&nbsp;эти 20&nbsp;лет женщины просто терпели симптомы</b>",
@@ -58,11 +58,10 @@ for i,(k,q,sub,hook) in enumerate(ST):
     if i in IMGS:
         img,sz,pos,flt = IMGS[i]
         S.append(f'''<div class="s" id="t{i+1}"><div class="ph" style="background-image:url({img});background-size:{sz};background-position:{pos};filter:{flt}"></div>
- <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(23,22,28,.55) 0%,rgba(23,22,28,0) 14%,rgba(23,22,28,0) 33%,rgba(23,22,28,.55) 42%,rgba(23,22,28,.85) 50%,rgba(23,22,28,.96) 57%,#17161C 65%)"></div>
+ <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(23,22,28,.55) 0%,rgba(23,22,28,0) 14%,rgba(23,22,28,0) 38%,rgba(23,22,28,.55) 46%,rgba(23,22,28,.85) 53%,rgba(23,22,28,.96) 60%,#17161C 68%)"></div>
  {lab}
  <div class="abs" style="left:60px;right:60px;bottom:236px">
-  <div style="font:800 140px/1 'Mont';letter-spacing:-.03em;color:{AC};white-space:nowrap">{k}</div>
-  <div style="margin-top:26px;font:700 56px/1.15 'Mont';letter-spacing:-.01em">{q}</div>
+  <div style="font:700 56px/1.15 'Mont';letter-spacing:-.01em">{q}</div>
   <div style="margin-top:28px;font:400 34px/1.42 'Mont';opacity:.9;max-width:900px">{sub}</div>
  </div>{hk}</div>''')
     else:
