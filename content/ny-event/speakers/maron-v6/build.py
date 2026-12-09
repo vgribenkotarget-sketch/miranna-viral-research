@@ -61,7 +61,7 @@ for i,(img,sz,pos,flt,q,hook) in enumerate(ST):
 # 5 био
 LI = 'style="font-size:31px;padding:15px 0 15px 42px"'
 S.append(f'''<div class="s" id="z5" style="background:#141110">
- <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:url(p2.jpg) no-repeat;background-size:auto 1350px;background-position:210px 0"></div>
+ <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:url(p2.jpg) no-repeat;background-size:auto 1500px;background-position:110px -170px"></div>
  <div class="abs" style="left:0;top:0;width:1080px;height:1350px;background:linear-gradient(90deg,#141110 0%,#141110 42%,rgba(20,17,16,.95) 46%,rgba(20,17,16,.86) 50%,rgba(20,17,16,.72) 54%,rgba(20,17,16,.54) 58%,rgba(20,17,16,.34) 62%,rgba(20,17,16,.16) 65%,rgba(20,17,16,.05) 67.5%,rgba(20,17,16,0) 69%),linear-gradient(180deg,rgba(18,15,14,0) 70%,rgba(18,15,14,.85) 100%)"></div>
  <div class="abs" style="left:60px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center"><div>
   <div class="nick">{NICK}</div>
