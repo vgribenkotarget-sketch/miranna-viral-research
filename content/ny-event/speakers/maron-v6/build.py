@@ -46,8 +46,8 @@ ST = [
   "Назначения упали на&nbsp;66%. Приливы, бессонницу и&nbsp;перепады настроения снова стали просто терпеть",
   "Но&nbsp;в&nbsp;новостях не&nbsp;рассказали главного"),
  ("&lt;0,1%", "Настолько вырос <span style='color:%s'>риск рака&nbsp;груди</span>" % AC,
-  "А&nbsp;участницы исследования были гораздо старше&nbsp;— в&nbsp;среднем 63&nbsp;года. И&nbsp;проверяли не&nbsp;МГТ вообще, а&nbsp;один препарат с&nbsp;синтетическим гормоном.<br><br>В&nbsp;2025 году FDA убрал из&nbsp;инструкций к&nbsp;МГТ предупреждение о&nbsp;раке груди.<br><br><b style='font-weight:700;font-size:44px;opacity:1;color:#fff'>Но&nbsp;эти 20&nbsp;лет женщины просто терпели симптомы</b>",
-  "Кому МГТ может подойти&nbsp;— расскажет&nbsp;Анна"),
+  "Участницы исследования были гораздо старше&nbsp;— в&nbsp;среднем 63&nbsp;года. И&nbsp;проверяли один препарат с&nbsp;синтетическим гормоном.<br><br><b style='font-weight:700;font-size:44px;opacity:1;color:#fff'>Но&nbsp;эти 20&nbsp;лет женщины просто терпели симптомы</b>",
+  ""),
 ]
 BG = f'<div class="abs" style="inset:0;background:radial-gradient(70% 50% at 85% 12%,rgba(205,184,255,.26),transparent 70%),radial-gradient(60% 40% at 8% 95%,rgba(205,184,255,.14),transparent 70%),#17161C"></div>'
 for i,(k,q,sub,hook) in enumerate(ST):
@@ -58,7 +58,7 @@ for i,(k,q,sub,hook) in enumerate(ST):
   <div style="font:700 {58 if k else 96}px/1.15 'Mont';letter-spacing:-.01em">{q}</div>
   <div style="margin-top:40px;font:400 36px/1.42 'Mont';opacity:.9;max-width:900px">{sub}</div>
  </div>
- <div class="abs" style="left:60px;right:60px;bottom:64px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:30px;border-top:2px solid rgba(205,184,255,.35)">
+ <div class="abs" style="left:60px;right:60px;bottom:64px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:30px;border-top:{'2px solid rgba(205,184,255,.35)' if hook else 'none'}">
   <div style="font:700 38px/1.2 'Mont';color:{AC}">{hook}</div><div style="font:300 80px/1 'Mont'">→</div></div></div>''')
 # 5 био
 LI = 'style="font-size:31px;padding:15px 0 15px 42px"'
