@@ -39,21 +39,21 @@ S.append(f'''<div class="s" id="z1">{ph("p3.jpg","1300px auto","-110px -170px")}
  </div><div class="arrow">→</div></div>''')
 # 2–4 вопросы, которые разберёт спикер
 QS = [
- ("Вопрос 1", "МГТ&nbsp;— это <span style='color:%s'>опасно?</span>" % AC, "Откуда у&nbsp;менопаузальной гормональной терапии такая репутация и&nbsp;почему её&nbsp;называют «реабилитацией&nbsp;года»"),
- ("Вопрос 2", "Кому МГТ <span style='color:%s'>может подойти,</span> а&nbsp;кому&nbsp;нет?" % AC, "И&nbsp;что важно обсудить с&nbsp;врачом, прежде чем принимать решение"),
- ("Вопрос 3", "Приливы, плохой сон, перепады настроения&nbsp;— <span style='color:%s'>просто терпеть?</span>" % AC, "Что происходит с&nbsp;телом в&nbsp;менопаузу и&nbsp;почему молчать об&nbsp;этом не&nbsp;нужно"),
+ ("2002", "Исследование, которое <span style='color:%s'>напугало весь&nbsp;мир</span>" % AC, "Крупное американское исследование WHI сообщило о&nbsp;росте риска рака груди у&nbsp;женщин на&nbsp;гормональной терапии. Новость разлетелась по&nbsp;всем газетам, а&nbsp;на&nbsp;упаковках МГТ появилось предупреждение в&nbsp;чёрной рамке"),
+ ("20+ лет", "МГТ стала <span style='color:%s'>«опасной»</span>" % AC, "Назначения резко упали, а&nbsp;многие женщины годами просто терпели приливы и&nbsp;бессонницу. Хотя в&nbsp;исследовании участвовали в&nbsp;основном женщины 60–70&nbsp;лет, а&nbsp;терапию обычно начинают в&nbsp;40–50"),
+ ("2025", "<span style='color:%s'>Реабилитация</span>" % AC, "В&nbsp;ноябре FDA&nbsp;— американский регулятор лекарств&nbsp;— убрало с&nbsp;МГТ предупреждение в&nbsp;чёрной рамке о&nbsp;раке груди, болезнях сердца и&nbsp;деменции. Что это значит для нас и&nbsp;кому МГТ может подойти, подробно расскажет Анна&nbsp;17&nbsp;декабря"),
 ]
 BG = f'<div class="abs" style="inset:0;background:radial-gradient(70% 50% at 85% 12%,rgba(205,184,255,.26),transparent 70%),radial-gradient(60% 40% at 8% 95%,rgba(205,184,255,.14),transparent 70%),#17161C"></div>'
 for i,(k,q,sub) in enumerate(QS):
     S.append(f'''<div class="s" id="z{i+2}">{BG}
- <div class="abs" style="left:60px;top:70px;font:600 30px 'Mont';letter-spacing:.08em;text-transform:uppercase;color:{AC}">{k}</div>
- <div class="abs" style="left:60px;top:56px;right:60px;text-align:right;font:700 160px/1 'Mont';color:rgba(205,184,255,.16)">?</div>
- <div class="abs" style="left:60px;right:60px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
-  <div style="font:700 84px/1.12 'Mont';letter-spacing:-.01em">{q}</div>
+ <div class="abs" style="left:60px;top:70px;font:600 30px 'Mont';letter-spacing:.08em;text-transform:uppercase;color:{AC}">История МГТ · {i+1}/3</div>
+ <div class="abs" style="left:56px;top:150px;font:800 230px/1 'Mont';letter-spacing:-.03em;color:rgba(205,184,255,.2)">{k}</div>
+ <div class="abs" style="left:60px;right:60px;top:440px">
+  <div style="font:700 76px/1.12 'Mont';letter-spacing:-.01em">{q}</div>
   <div style="margin-top:44px;width:120px;height:6px;border-radius:3px;background:{AC}"></div>
-  <div style="margin-top:40px;font:400 42px/1.38 'Mont';opacity:.92;max-width:900px">{sub}</div>
+  <div style="margin-top:40px;font:400 42px/1.38 'Mont';opacity:.92;max-width:940px">{sub}</div>
  </div>
- <div class="hand">разберёт {NICK} на&nbsp;спешл-шоу</div></div>''')
+ <div class="hand">подробнее&nbsp;— {NICK} на&nbsp;спешл-шоу</div></div>''')
 # 5 био
 LI = 'style="font-size:31px;padding:15px 0 15px 42px"'
 S.append(f'''<div class="s" id="z5" style="background:#141110">
