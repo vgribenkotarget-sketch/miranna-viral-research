@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Сторис 26.11 «Эксперт»: Полина Шило — по одной регалии на сторис. Концепция «церемония наград»:
+   синий фон, фото в рамке, крупный титул (Unbounded, лайм), белая плашка «почему это ценно». */
+@import url(../../webinar3-deck/fonts.css);
+:root{--ink:#14151C;--blue:#3D6AE8;--deep:#2C52C9;--lime:#D4FF3A;--pink:#FDB8F6;--pale:#D6E2FC}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#888}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Golos Text';color:#fff;-webkit-font-smoothing:antialiased;margin-bottom:20px;
+ background:radial-gradient(70% 45% at 85% 10%,#5B83F0 0%,rgba(91,131,240,0) 70%),radial-gradient(60% 40% at 0% 100%,#2A4FC2 0%,rgba(42,79,194,0) 70%),var(--blue)}
+.brand{position:absolute;left:70px;top:150px;display:flex;align-items:center;gap:14px;font:700 30px 'Golos Text'}
+.brand i{width:16px;height:16px;border-radius:50%;background:var(--lime);display:block}
+.cnt{position:absolute;right:70px;top:146px;font:500 28px 'JetBrains Mono';letter-spacing:.1em;color:var(--pale)}
+.photo{position:absolute;overflow:hidden;border-radius:44px;box-shadow:0 30px 80px rgba(10,20,70,.45);border:10px solid #fff}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.lab{font:500 26px 'JetBrains Mono';letter-spacing:.16em;color:var(--lime);text-transform:uppercase}
+.title{font:800 92px/1 'Unbounded';letter-spacing:-.03em;color:var(--lime)}
+.title.w{color:#fff}
+.why{background:#fff;color:var(--ink);border-radius:36px;padding:40px 44px;font:500 38px/1.35 'Golos Text';box-shadow:0 24px 60px rgba(10,20,70,.3)}
+.why b{font-weight:800}
+.why .k{display:block;font:800 24px 'Golos Text';letter-spacing:.14em;color:var(--blue);margin-bottom:14px}
+.medal{position:absolute;width:190px;height:190px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;
+ font:800 30px/1.05 'Unbounded';box-shadow:0 18px 40px rgba(10,20,70,.35),inset 0 0 0 10px rgba(255,255,255,.55);transform:rotate(-10deg)}
+.next{position:absolute;right:70px;bottom:240px;width:110px;height:110px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font:800 58px 'Golos Text'}
+</style></head><body>
+
+<!-- 1. обложка -->
+<div class="s" id="s1">
+ <div class="brand"><i></i>Miranna · Биохакинг-клуб</div><div class="cnt">СЕГОДНЯ · 18:30</div>
+ <div class="photo" style="left:270px;top:260px;width:540px;height:680px;transform:rotate(-2deg)"><img src="polina-4.jpg" style="object-position:50% 16%"></div>
+ <div style="position:absolute;left:70px;right:70px;top:1040px">
+  <div class="title" style="font-size:118px;line-height:1.02">6 фактов о&nbsp;спикере →</div>
+ </div>
+</div>
+
+<!-- 2. Forbes -->
+<div class="s" id="s2">
+ <div class="brand"><i></i>Miranna · Биохакинг-клуб</div><div class="cnt">01 / 06</div>
+ <div class="photo" style="left:340px;top:250px;width:470px;height:600px;transform:rotate(3deg)"><img src="polina-1.jpg" style="object-position:35% 30%"></div>
+ <div style="position:absolute;left:70px;right:70px;top:930px">
+  <div class="lab">Рейтинг</div>
+  <div class="title" style="margin-top:18px">Forbes<br>«30 до 30»</div>
+  <div class="why" style="margin-top:44px"><span class="k">ПОДРОБНЕЕ</span>Победитель рейтинга Forbes «30 до 30». А ещё — <b>международная премия для женщин-лидеров Bold by Veuve Clicquot</b></div>
+ </div>
+ <div class="next">→</div>
+</div>
+
+<!-- 3. ASCO -->
+<div class="s" id="s3">
+ <div class="brand"><i></i>Miranna · Биохакинг-клуб</div><div class="cnt">02 / 06</div>
+ <div class="medal" style="left:110px;top:300px;width:300px;height:300px;font-size:44px">Merit<br>Award</div>
+ <div style="position:absolute;left:460px;right:70px;top:330px;font:700 44px/1.25 'Golos Text'">American Society of Clinical Oncology</div>
+ <div style="position:absolute;left:70px;right:70px;top:760px">
+  <div class="lab">Международная награда</div>
+  <div class="title" style="margin-top:18px">ASCO<br>Merit Award</div>
+  <div class="why" style="margin-top:44px"><span class="k">ПОДРОБНЕЕ</span>Награда Американского общества клинической онкологии. Её получают молодые исследователи, чьи научные работы <b>отобраны на ежегодный конгресс ASCO</b></div>
+ </div>
+ <div class="next">→</div>
+</div>
+
+<!-- 4. Гарвард -->
+<div class="s" id="s4">
+ <div class="brand"><i></i>Miranna · Биохакинг-клуб</div><div class="cnt">03 / 06</div>
+ <div class="photo" style="left:300px;top:240px;width:480px;height:470px;transform:rotate(-3deg)"><img src="polina-2.jpg" style="object-position:50% 10%"></div>
+ <div style="position:absolute;left:70px;right:70px;top:770px">
+  <div class="lab">Образование</div>
+  <div class="title" style="margin-top:18px">Гарвардская медицинская школа</div>
+  <div class="why" style="margin-top:44px"><span class="k">ПОДРОБНЕЕ</span>Программа по планированию клинических исследований GCSRT. А ещё магистратура ИТМО Public Health Sciences и <b>международный экзамен Европейского общества медицинской онкологии — ESMO</b></div>
+ </div>
+ <div class="next">→</div>
+</div>
+
+<!-- 5. ВШО -->
+<div class="s" id="s5">
+ <div class="brand"><i></i>Miranna · Биохакинг-клуб</div><div class="cnt">04 / 06</div>
+ <div style="position:absolute;left:70px;right:70px;top:330px">
+  <div class="lab">Должность</div>
+  <div class="title" style="margin-top:18px;font-size:84px">Исполнительный директор</div>
+  <div class="title w" style="margin-top:26px;font-size:76px">Высшей школы онкологии</div>
+ </div>
+ <div class="photo" style="left:560px;top:880px;width:420px;height:470px;transform:rotate(4deg)"><img src="polina-4.jpg" style="object-position:50% 14%"></div>
+ <div class="why" style="position:absolute;left:70px;width:620px;top:1080px;font-size:36px"><span class="k">ПОДРОБНЕЕ</span>Школа <b>выпустила более 140 врачей</b></div>
+ <div class="next">→</div>
+</div>
+
+<!-- 6. книга -->
+<div class="s" id="s6">
+ <div class="brand"><i></i>Miranna · Биохакинг-клуб</div><div class="cnt">05 / 06</div>
+ <div style="position:absolute;left:330px;top:250px;width:420px;height:652px;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(10,20,70,.45);transform:rotate(-4deg)"><img src="kniga-cover.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+ <div style="position:absolute;left:70px;right:70px;top:1000px">
+  <div class="lab">Автор книги</div>
+  <div class="title" style="margin-top:18px;font-size:80px">«Нестрашная книга о раке»</div>
+  <div class="why" style="margin-top:40px"><span class="k">ПОДРОБНЕЕ</span>Научно-популярная книга о том, <b>как разбираться в медицинской информации о раке</b> и не терять голову от новостей</div>
+ </div>
+ <div class="next">→</div>
+</div>
+
+<!-- 7. практика + CTA -->
+<div class="s" id="s7">
+ <div class="brand"><i></i>Miranna · Биохакинг-клуб</div><div class="cnt">06 / 06</div>
+ <div class="photo" style="left:300px;top:250px;width:480px;height:520px;transform:rotate(-3deg)"><img src="polina-2.jpg" style="object-position:50% 12%"></div>
+ <div style="position:absolute;left:70px;right:70px;top:840px">
+  <div class="lab">Практика</div>
+  <div class="title" style="margin-top:18px;font-size:80px">Практикующий онколог</div>
+  <div style="font:600 36px/1.3 'Golos Text';margin-top:22px;color:var(--pale)">клиника «Лахта», Санкт-Петербург</div>
+ </div>
+ <div class="why" style="position:absolute;left:70px;right:70px;top:1190px"><span class="k">СЕГОДНЯ · 18:30 МСК · ZOOM</span><b>«Рак: что правда опасно — и как снизить риск для себя»</b><br><span style="color:#6B6F80">45 минут разбора + 15 минут вопросов, можно анонимно. Запись останется у вас</span></div>
+ <div style="position:absolute;left:70px;bottom:300px;font:800 44px 'Golos Text'">Регистрация ↓</div>
+</div>
+</body></html>

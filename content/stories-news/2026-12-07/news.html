@@ -1,0 +1,105 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* «Новости дня» v3 (яркие стикеры) — на основе v2 — газетный коллаж: мятая серая бумага, газетная шапка, вырезка-заметка на скотче,
+   ч/б стикеры-вырезки с белой каймой и синие «лучи» Miranna. Для серьёзных новостей — без стикеров с людьми. */
+@font-face{font-family:'OS';font-weight:700;src:url(fonts2/OldStandard-Bold.ttf)}
+@font-face{font-family:'OS';font-weight:400;src:url(fonts2/OldStandard-Regular.ttf)}
+:root{--ink:#1B1B1B;--blue:#3D6AE8;--lime:#D4FF3A;--paper:#F4F1EA;--mut:#5A5853}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#777}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;background:#D2D0CA}
+.bg{position:absolute;inset:0}
+.mast{position:absolute;left:70px;right:70px;top:150px;text-align:center}
+.mast .t{font:700 104px/1 'OS';white-space:nowrap;letter-spacing:-.01em}
+.mast .r{display:flex;justify-content:space-between;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:14px;padding:9px 4px;font:400 24px 'OS';letter-spacing:.14em}
+.clip{position:absolute;left:70px;right:70px;background:var(--paper);padding:56px 56px 50px;box-shadow:0 18px 40px rgba(0,0,0,.22);
+ clip-path:polygon(0 1%,4% 0,12% .8%,22% 0,35% .6%,48% 0,61% .9%,74% .2%,86% 1%,100% 0,99.4% 20%,100% 42%,99.2% 63%,100% 84%,99.5% 100%,85% 99.2%,70% 100%,55% 99.3%,40% 100%,25% 99.1%,10% 100%,0 99.4%,.6% 78%,0 55%,.8% 33%)}
+.tape{position:absolute;width:190px;height:58px;background:rgba(255,255,240,.55);box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:3}
+.cat{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:8px 22px;font:700 26px 'Golos Text'}
+.hl{font:700 76px/1.02 'OS';margin-top:24px;letter-spacing:-.01em}
+.lede{font:500 37px/1.42 'Golos Text';margin-top:28px;color:#2C2B28}
+.lede b{font-weight:800}
+.src{font:400 28px 'OS';color:var(--mut);margin-top:30px;border-top:2px solid #C9C5BB;padding-top:18px;font-style:italic}
+.quote{position:absolute;background:#fff;padding:34px 40px;box-shadow:0 14px 30px rgba(0,0,0,.2);font:700 54px/1.1 'OS'}
+.sticker{position:absolute;filter:drop-shadow(0 16px 20px rgba(0,0,0,.35))}
+.rays{position:absolute}
+.num{font:700 26px 'Golos Text'}
+
+.wt{position:absolute;width:200px;height:56px;z-index:6;box-shadow:0 3px 8px rgba(0,0,0,.12);opacity:.95}
+.wt.l{background:repeating-linear-gradient(45deg,#D4FF3A 0 16px,#E6FF84 16px 32px)}
+.wt.p{background:repeating-linear-gradient(45deg,#FF8FC8 0 16px,#FFB6DC 16px 32px)}
+.wt.b{background:repeating-linear-gradient(45deg,#3D6AE8 0 16px,#6B8EF0 16px 32px)}
+mark{background:linear-gradient(transparent 12%,#D4FF3A 12%,#D4FF3A 88%,transparent 88%);color:inherit;padding:0 4px}
+.stat{position:absolute;display:flex;align-items:center;gap:26px;background:#fff;border-radius:30px;padding:26px 34px 26px 26px;box-shadow:0 16px 30px rgba(0,0,0,.2)}
+.stat .c{flex:none;width:190px;height:190px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:800 62px/0.95 'Golos Text';letter-spacing:-.03em;border:5px solid #1B1B1B}
+.stat .t{font:600 32px/1.3 'Golos Text'}
+.stat .t i{display:block;font:400 24px 'OS';color:#5A5853;margin-top:8px}
+.st{position:absolute;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3));z-index:7}
+.cat.p{background:#E0459B}.cat.g{background:#1B1B1B;color:#D4FF3A}
+</style></head><body><div class="s" id="s1"><svg class="bg" width="1080" height="1920"><filter id="c1"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="5" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c1)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ОБЩЕСТВО</span><span>7 ДЕКАБРЯ 2026</span><span class="num">1/5</span></div></div>
+ <div class="wt p" style="left:110px;top:388px;transform:rotate(-8deg)"></div><div class="wt l" style="right:110px;top:388px;transform:rotate(7deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(-1deg)">
+  <span class="cat p">Общество</span>
+  <div class="hl" style="font-size:72px">Опра Уинфри объяснила, почему не&nbsp;стала матерью</div>
+  <div class="lede" style="font-size:35px">72-летняя Опра рассказала, что <mark><b>никогда не&nbsp;хотела детей</b></mark>. По&nbsp;её словам, у&nbsp;неё не&nbsp;было того, что нужно хорошей матери, и&nbsp;она это про себя знала.</div>
+  <div class="src">Entertainment Weekly, Hola!</div>
+ </div>
+ <div class="quote" style="left:110px;right:110px;top:1150px;transform:rotate(-1.5deg);font-size:56px">«Там, где я&nbsp;росла, младенцы всегда были обузой. Никто их не&nbsp;праздновал»
+  <div style="font:500 28px/1.35 'Golos Text';margin-top:14px;color:#5A5853">Опра Уинфри</div></div>
+ <div class="wt b" style="left:440px;top:1125px;transform:rotate(3deg)"></div>
+ <img class="st" src="ic/baby_bottle_st.png" style="right:120px;top:1560px;width:230px;transform:rotate(14deg)">
+</div><div class="s" id="s2"><svg class="bg" width="1080" height="1920"><filter id="c2"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="13" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c2)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>НАУКА</span><span>7 ДЕКАБРЯ 2026</span><span class="num">2/5</span></div></div>
+ <div class="wt b" style="left:120px;top:388px;transform:rotate(-6deg)"></div><div class="wt p" style="right:120px;top:388px;transform:rotate(6deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(1deg)">
+  <span class="cat">Исследование</span>
+  <div class="hl" style="font-size:62px">Как матка восстанавливается после каждой менструации: учёные нашли две системы обновления</div>
+  <div class="lede" style="font-size:38px">За&nbsp;жизнь слизистая матки отторгается и&nbsp;восстанавливается сотни раз&nbsp;— и&nbsp;<mark><b>без&nbsp;рубцов</b></mark>. Учёные из&nbsp;Гарварда проследили за&nbsp;этим у&nbsp;мышей.</div>
+  <div class="lede" style="font-size:38px;margin-top:20px">Клетки поверхностного слоя начинают делиться ещё до&nbsp;отторжения и&nbsp;<mark><b>сами закрывают&nbsp;рану</b></mark>.</div>
+  <div class="src">Medical Xpress, Cell Stem Cell</div>
+ </div>
+   <img class="st" src="ic/microscope_st.png" style="left:110px;top:1430px;width:260px;transform:rotate(-8deg)"><img class="st" src="ic/sparkles_st.png" style="right:120px;top:1500px;width:200px;transform:rotate(10deg)">
+</div><div class="s" id="s3"><svg class="bg" width="1080" height="1920"><filter id="c3"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="21" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c3)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>НАУКА</span><span>7 ДЕКАБРЯ 2026</span><span class="num">3/5</span></div></div>
+ <div class="wt l" style="left:170px;top:330px;transform:rotate(-7deg)"></div><div class="wt p" style="right:170px;top:330px;transform:rotate(6deg)"></div>
+ <div class="abs" style="position:absolute;left:130px;right:130px;top:355px;background:#fff;padding:20px 20px 26px;box-shadow:0 18px 40px rgba(0,0,0,.25);transform:rotate(-1deg)">
+  <img src="uterus-crop.jpg" style="display:block;width:100%">
+  <div style="font:700 32px/1.25 'Golos Text';margin-top:20px">Поперечный срез матки мыши</div>
+  <div style="font:500 26px/1.35 'Golos Text';margin-top:8px;color:#3A3A3A"><span style="color:#B03CC8">●</span> железы матки &nbsp; <span style="color:#1FA9B8">●</span> слой клеток, выстилающий полость</div>
+  <div style="font:400 22px 'OS';color:#5A5853;margin-top:8px;font-style:italic">Фото: Claire Ang</div>
+ </div>
+  <div class="quote" style="left:150px;right:150px;top:1610px;transform:rotate(1.2deg);font:600 34px/1.35 'Golos Text'">Работа опубликована в&nbsp;журнале <mark><b>Cell Stem Cell</b></mark></div>
+ <img class="st" src="ic/sparkles_st.png" style="right:60px;top:1560px;width:170px;transform:rotate(10deg)">
+</div><div class="s" id="s4"><svg class="bg" width="1080" height="1920"><filter id="c4"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="9" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c4)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ЗДОРОВЬЕ</span><span>7 ДЕКАБРЯ 2026</span><span class="num">4/5</span></div></div>
+ <div class="wt p" style="left:110px;top:388px;transform:rotate(-8deg)"></div><div class="wt b" style="right:110px;top:388px;transform:rotate(7deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(-1deg)">
+  <span class="cat g">Здоровье</span>
+  <div class="hl" style="font-size:62px">В&nbsp;США корь стала угрозой для беременных: младенцы умирают от&nbsp;инфекции, полученной в&nbsp;утробе</div>
+  <div class="lede" style="font-size:38px">CDC выпустил первое за&nbsp;год национальное предупреждение врачам о&nbsp;кори. Только в&nbsp;Пенсильвании и&nbsp;Висконсине корью во&nbsp;время беременности заболели <mark><b>почти 150&nbsp;женщин</b></mark>.</div>
+  <div class="src">NewsNation, WISH-TV</div>
+ </div>
+ <img class="st" src="ic/microbe_st.png" style="left:400px;top:1330px;width:280px;transform:rotate(12deg)">
+</div><div class="s" id="s5"><svg class="bg" width="1080" height="1920"><filter id="c5"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="31" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c5)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ЗДОРОВЬЕ</span><span>7 ДЕКАБРЯ 2026</span><span class="num">5/5</span></div></div>
+ <div class="stat" style="left:70px;right:70px;top:420px;transform:rotate(-1deg)"><div class="c" style="background:#D4FF3A;font-size:48px">6&nbsp;943</div><div class="t">случая кори с&nbsp;начала года в&nbsp;США&nbsp;— втрое больше, чем за&nbsp;весь 2025<i>CDC</i></div></div>
+ <div class="stat" style="left:70px;right:70px;top:690px;transform:rotate(1deg)"><div class="c" style="background:#FF8FC8">97%</div><div class="t">заболевших не&nbsp;привиты или их прививочный статус неизвестен<i>CDC</i></div></div>
+ <div class="stat" style="left:70px;right:70px;top:960px;transform:rotate(-1deg)"><div class="c" style="background:#fff">42%</div><div class="t">заболевших&nbsp;— взрослые. Год назад было 29%<i>CDC</i></div></div>
+ <div class="quote" style="left:90px;right:90px;top:1270px;transform:rotate(1.2deg);font:600 36px/1.35 'Golos Text'">Врачи критикуют CDC: предупреждение вышло поздно и&nbsp;почти ничего не&nbsp;говорит о&nbsp;том, как вести беременных пациенток.
+  <div style="font:400 26px 'OS';color:#5A5853;margin-top:14px;font-style:italic">NewsNation</div></div>
+ <div class="wt l" style="left:420px;top:1245px;transform:rotate(-3deg)"></div>
+ <img class="st" src="ic/syringe_st.png" style="right:60px;top:1590px;width:230px;transform:rotate(-14deg)">
+</div><div class="s" id="s6"><svg class="bg" width="1080" height="1920"><filter id="c6"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="41" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c6)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>АНОНС</span><span>7 ДЕКАБРЯ 2026</span><span class="num">★</span></div></div>
+ <div class="wt l" style="left:110px;top:388px;transform:rotate(-8deg)"></div><div class="wt b" style="right:110px;top:388px;transform:rotate(7deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(1deg)">
+  <span class="cat">Новогоднее спешл-шоу Miranna</span>
+  <div class="hl" style="font-size:66px">17&nbsp;декабря врачи разберут главные события года в&nbsp;женском здоровье</div>
+  <div class="lede" style="font-size:34px">Больше 8&nbsp;врачей доказательной медицины коротко и&nbsp;по&nbsp;делу расскажут, <mark><b>что работает, что опасно, а&nbsp;что просто маркетинг</b></mark>:</div>
+  <div class="lede" style="font-size:33px;margin-top:14px;line-height:1.5">— Оземпик и&nbsp;аналоги<br>— СПКЯ и&nbsp;его новое название<br>— вакцина от&nbsp;ВПЧ<br>— заморозка яйцеклеток, ферритин, менопауза и&nbsp;не&nbsp;только</div>
+ </div>
+ <div style="position:absolute;left:70px;top:1290px;display:flex;gap:16px;flex-wrap:wrap;transform:rotate(-1deg)"><span style="display:inline-block;border-radius:999px;padding:16px 30px;font:700 34px 'Golos Text';box-shadow:0 10px 24px rgba(0,0,0,.15);background:#fff">17 декабря · 18:30 МСК</span><span style="display:inline-block;border-radius:999px;padding:16px 30px;font:700 34px 'Golos Text';box-shadow:0 10px 24px rgba(0,0,0,.15);background:#D4FF3A">онлайн, бесплатно</span></div>
+ <img class="st" src="ic/statuette.png" style="left:50%;top:1420px;height:460px;transform:translateX(-50%) rotate(6deg)">
+</div><div class="s" id="s7"><svg class="bg" width="1080" height="1920"><filter id="c7"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="53" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c7)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>АНОНС</span><span>7 ДЕКАБРЯ 2026</span><span class="num">★</span></div></div>
+ <img class="st" src="ic/statuette.png" style="left:50%;top:370px;height:580px;transform:translateX(-50%) rotate(-4deg)">
+ <div class="wt p" style="left:150px;top:960px;transform:rotate(-6deg)"></div><div class="wt l" style="right:150px;top:960px;transform:rotate(5deg)"></div>
+ <div class="clip" style="top:985px;transform:rotate(-1deg);text-align:center">
+  <div class="hl" style="font-size:76px;margin-top:0">Приходите на&nbsp;шоу!</div>
+  <div class="lede" style="font-size:36px">Смотрите из&nbsp;дома, задавайте вопросы врачам и&nbsp;забирайте <mark><b>подарки от&nbsp;партнёров</b></mark></div>
+  <div style="margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><span style="display:inline-block;border-radius:999px;padding:16px 30px;font:700 34px 'Golos Text';box-shadow:0 10px 24px rgba(0,0,0,.15);background:#fff;font-size:30px">17 декабря · 18:30 МСК</span><span style="display:inline-block;border-radius:999px;padding:16px 30px;font:700 34px 'Golos Text';box-shadow:0 10px 24px rgba(0,0,0,.15);background:#D4FF3A;font-size:30px">бесплатно</span></div>
+ </div>
+ <div style="position:absolute;left:0;right:0;top:1580px;text-align:center;font:700 40px 'Golos Text'">Регистрация&nbsp;— по&nbsp;стикеру 👇</div>
+</div></body></html>

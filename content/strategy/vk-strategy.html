@@ -1,0 +1,320 @@
+<title>Стратегия роста ВКонтакте</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: рабочий план для команды — объём работы по каждому каналу
+   IDEA трекер задач: вкладки-каналы, внутри четыре этапа с чек-листами
+   PICTURE полоса этапов «Почему → До старта → Старт → Через месяц» с числом задач в каждом
+   COLOUR белый, чернила #14151C, синий Miranna #3D6AE8, лайм #D4FF3A для решения
+   TYPE Golos Text целиком
+   LAYOUT ноутбук: вкладки сверху, полоса этапов, затем этапы колонками/блоками; телефон: всё в одну колонку */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#14151C,#ECEEF5);--mut:light-dark(#5B5E6E,#A3A7B8);--line:light-dark(#E4E6EE,#272A36);--soft:light-dark(#F3F5FB,#171A24);--blue:#3D6AE8;--lime:#D4FF3A;--red:#E5484D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:0 auto}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.tabs .in{display:flex;gap:6px;flex-wrap:wrap;padding-block:10px;align-items:center}
+.tabs button{font:700 16px 'Golos Text',sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs .lbl{margin-left:auto;font-size:14px;color:var(--mut)}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+h2 .n{flex:none;width:32px;height:32px;border-radius:10px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:0 0 10px;max-width:75ch}
+.sub{color:var(--mut);margin:0}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.stage{background:var(--soft);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.stage b{display:block;font-size:15px}
+.stage span{font-size:13px;color:var(--mut)}
+.stage.dec{background:var(--lime);color:#14151C}.stage.dec span{color:#3b3d14}
+section{border-top:1px solid var(--line)}
+ul.b{margin:0;padding-left:20px}
+ul.b li{margin-bottom:6px}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border-radius:12px;padding:12px 14px}
+.todo li::before{content:'';width:18px;height:18px;border:2px solid var(--ink);border-radius:5px;margin-top:3px}
+.todo b{display:block}
+.todo span{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card p,.card li{font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.dec{border-radius:14px}
+.decide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.decide div{border-radius:14px;padding:14px 16px}
+.yes{background:var(--lime);color:#14151C}
+.no{background:#FDE8E8;color:#7A1C20}
+.note{font-size:14px;color:var(--mut)}
+.src{font-size:13px;color:var(--mut)}
+.src a{color:var(--blue);overflow-wrap:anywhere}
+@media(max-width:760px){.stages{grid-template-columns:1fr 1fr}.two,.decide{grid-template-columns:1fr}.tabs .lbl{display:none}}
+@media(max-width:600px){h1{font-size:28px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}}
+</style>
+
+<nav class="tabs" aria-label="Каналы"><div class="in" role="tablist">
+ <button role="tab" id="t-vk" aria-selected="true" data-p="vk">ВК</button>
+ <button role="tab" id="t-dzen" aria-selected="false" data-p="dzen">Дзен</button>
+ <button role="tab" id="t-direct" aria-selected="false" data-p="direct">Яндекс Директ</button>
+ <span class="lbl">Биохакинг-клуб Miranna · план работ, ноябрь 2026</span>
+</div></nav>
+
+<!-- ===================== ВК ===================== -->
+<div class="pane" id="vk">
+<div class="band"><div class="in">
+ <h1>ВК</h1>
+ <p class="sub">Органический трафик: что сделать, чтобы сообщество клуба получало охват без рекламы.</p>
+ <div class="stages"><a class="stage" href="#vk"><b>1. Почему</b><span>аргументы и кейсы</span></a><div class="stage"><b>2. До старта</b><span>7 задач</span></div><div class="stage"><b>3. Старт</b><span>4 недели, 6 рубрик</span></div><div class="stage dec"><b>4. Через месяц</b><span>смотрим и решаем</span></div></div>
+</div></div>
+
+<section class="band"><div class="in">
+ <h2><span class="n">1</span>Почему ВК</h2>
+ <div class="two">
+  <ul class="b">
+   <li>Самая крупная площадка в России: 94 млн человек в месяц, 58 млн в день (Mediascope, декабрь 2025).</li>
+   <li>Наши каналы под риском: реклама в Instagram запрещена с 01.09.2025, Telegram ограничивают с 10.02.2026, посевы формально попадают под запрет рекламы (ФАС не штрафует до 31.12.2026).</li>
+   <li>С 28.05.2026 ВК показывает контент авторов широкой аудитории «вне зависимости от количества подписчиков»: у начинающих авторов +54% подписчиков (данные VK).</li>
+   <li>Клипы дают вовлечённость в 3,2 раза выше, чем посты с картинками, а в сообществах их всего 7% контента: конкуренция ниже (LiveDune, 2025).</li>
+   <li>Ниша врачей во ВКонтакте слабо занята: из врачей-блогеров во ВК ведут блог 37%, больше 1000 подписчиков у 1,5% (опрос «Справочника врача», 2025).</li>
+  </ul>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Кейс</th><th>Результат</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Кейс">«Первая Школа Биохакинга» (врач, к.м.н.), 2022–2026</td><td data-l="Итог" class="n">40 657 регистраций</td></tr>
+    <tr><td data-l="Кейс">Врач-иммунолог, бот с чек-листами</td><td data-l="Итог" class="n">ROMI ×4,4</td></tr>
+    <tr><td data-l="Кейс">Гинеколог «Эффи», ролики «врач разбирает мифы»</td><td data-l="Итог" class="n">до 400 тыс. просмотров</td></tr>
+    <tr><td data-l="Кейс">«Доктор Бубновский», ежедневные короткие ролики</td><td data-l="Итог" class="n">+182% просмотров</td></tr>
+   </tbody>
+  </table>
+  <p class="note" style="margin-top:8px">Первые два кейса — с платным трафиком, приведены для понимания воронки. Отчёты агентств, без независимой проверки.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><span class="n">2</span>До старта</h2>
+ <ul class="todo">
+  <li><div><b>Анализ аудитории</b><span>Кто наши покупательницы (возраст, города, темы, на которые покупали записи); в каких сообществах ВК они сидят.</span></div></li>
+  <li><div><b>Анализ запросов в Вордстате</b><span>30–40 фраз по темам клуба: вес после 30, щитовидка, перименопауза, либидо, анализы, витамин D, ферритин. Частота и динамика за год, сохранить в таблицу.</span></div></li>
+  <li><div><b>Анализ ключевых фраз в VK Рекламе</b><span>Черновик кампании без запуска: те же фразы, 30 дней, женщины 28–45, РФ. Записать прогноз охвата — так видно, что интересно аудитории ВК.</span></div></li>
+  <li><div><b>Анализ конкурентов</b><span>15–20 сообществ врачей и женского здоровья через Popsters или LiveDune за 90 дней. Выписать темы и первые фразы клипов из лучших 10%.</span></div></li>
+  <li><div><b>Оригинальный контент-план на месяц</b><span>6–8 тем, совпавших минимум по двум сигналам из трёх (запросы, тренды ВК, конкуренты). Ничего не перепощиваем из Instagram и Telegram: свой монтаж, свои тексты, свои обложки.</span></div></li>
+  <li><div><b>Оформление сообщества</b><span>Обложка, описание, меню, закреплённый пост. Убрать ссылки на Telegram из описания и постов.</span></div></li>
+  <li><div><b>Лид-магнит внутри ВК</b><span>Бот или рассылка ВКонтакте, которые выдают чек-лист врача в обмен на подписку. Материалы уже есть: рабочий лист Полины Шило, чек-лист Соколовой, дневник 35+.</span></div></li>
+ </ul>
+ <p class="note" style="margin-top:10px">Отдельно: спросить врачей-спикеров, есть ли у них личные страницы ВК, и договориться о соавторстве в клипах.</p>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><span class="n">3</span>Старт: что делаем 4 недели</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Рубрика</th><th>Формат</th><th>Частота</th><th>Что внутри</th></tr></thead>
+  <tbody>
+   <tr><td data-l="Рубрика"><b>Врач отвечает</b></td><td data-l="Формат">Клип 20–60 с</td><td data-l="Частота">4–5 в неделю</td><td data-l="Что">Вопрос участницы на первом кадре, ответ спикера из записи лекции</td></tr>
+   <tr><td data-l="Рубрика"><b>Миф или правда</b></td><td data-l="Формат">Клип</td><td data-l="Частота">2 в неделю</td><td data-l="Что">Популярный миф и разбор врача</td></tr>
+   <tr><td data-l="Рубрика"><b>Проверь сегодня вечером</b></td><td data-l="Формат">Пост с карточками</td><td data-l="Частота">1 в неделю</td><td data-l="Что">Один простой шаг из лекции с объяснением врача</td></tr>
+   <tr><td data-l="Рубрика"><b>Вопрос недели</b></td><td data-l="Формат">Опрос</td><td data-l="Частота">1 в неделю</td><td data-l="Что">Ответ — клипом через несколько дней</td></tr>
+   <tr><td data-l="Рубрика"><b>Фрагмент лекции</b></td><td data-l="Формат">VK Видео 5–15 мин</td><td data-l="Частота">2 в месяц</td><td data-l="Что">К видео привязываем до 20 клипов</td></tr>
+   <tr><td data-l="Рубрика"><b>Чек-лист врача</b></td><td data-l="Формат">Пост</td><td data-l="Частота">2 в месяц</td><td data-l="Что">Отрывок материала, полный файл — через бота</td></tr>
+  </tbody>
+ </table></div>
+ <h3>Правила публикаций</h3>
+ <ul class="b">
+  <li>Первые 2 секунды клипа — вопрос или зацепка; ответ ближе к концу, чтобы досматривали.</li>
+  <li>Музыка только из библиотеки Клипов, без упоминаний других соцсетей, масок и вотермарок.</li>
+  <li>Посты от 120 знаков, свои фото и карточки, без стоков и десятков хэштегов.</li>
+  <li>Лучшее время — вторник–четверг и воскресенье вечером; не публиковать с 23:00 до 03:00.</li>
+  <li>Без дозировок, назначений и обещаний результата; клинические утверждения — только от врача-спикера.</li>
+ </ul>
+ <p class="note">Объём за месяц: 20–30 клипов, 8–10 постов, 4 опроса, 2 видео, 1 бот с чек-листом.</p>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><span class="n">4</span>Через месяц</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Смотрим</th><th>Где</th><th>Хороший знак</th></tr></thead>
+  <tbody>
+   <tr><td data-l="Смотрим">Источники просмотров клипов</td><td data-l="Где">Статистика клипа</td><td data-l="Знак">Есть клипы, где рекомендации дали больше просмотров, чем подписчики</td></tr>
+   <tr><td data-l="Смотрим">Досмотры</td><td data-l="Где">Статистика клипа</td><td data-l="Знак">Понятно, какие темы досматривают</td></tr>
+   <tr><td data-l="Смотрим">Вовлечённость по просмотрам</td><td data-l="Где">Статистика сообщества</td><td data-l="Знак">Выше 1,53% (среднее по ВК)</td></tr>
+   <tr><td data-l="Смотрим">Подписчики и контакты через бота</td><td data-l="Где">Сообщество, бот</td><td data-l="Знак">Растут без рекламы</td></tr>
+  </tbody>
+ </table></div>
+ <div class="decide">
+  <div class="yes"><b>Есть результат</b><br>Продолжаем: сильные темы превращаем в серии, слабые убираем, план на следующий месяц.</div>
+  <div class="no"><b>Нет результата</b><br>Останавливаем ВК как органический канал, силы переносим в другой канал.</div>
+ </div>
+</div></section>
+</div>
+
+<!-- ===================== ДЗЕН ===================== -->
+<div class="pane" id="dzen" hidden>
+<div class="band"><div class="in">
+ <h1>Дзен</h1>
+ <p class="sub">Органический трафик: свои статьи и интеграции у авторов с оплатой процентом от продаж.</p>
+ <div class="stages"><div class="stage"><b>1. Почему</b><span>аргументы и кейсы</span></div><div class="stage"><b>2. До старта</b><span>6 задач</span></div><div class="stage"><b>3. Старт</b><span>статьи + авторы</span></div><div class="stage dec"><b>4. Через месяц</b><span>промежуточный срез</span></div></div>
+</div></div>
+
+<section class="band"><div class="in">
+ <h2><span class="n">1</span>Почему Дзен</h2>
+ <div class="two">
+  <ul class="b">
+   <li>68 млн человек в месяц, 27 млн в день, в среднем 24 минуты в день (Mediascope, август 2026).</li>
+   <li>Аудитория старше и читающая: длинные объяснения подходят для научно-популярных тем клуба.</li>
+   <li>Правила разрешают медицинский контент на основе доказательной медицины, без схем лечения, с призывом идти к врачу — это ровно наш формат.</li>
+   <li>Ссылки на свой сайт можно ставить в конце полной статьи; спамом считаются ссылки не по теме и статьи, которые нельзя дочитать без перехода.</li>
+   <li>Подписчики не гарантируют просмотры: охват зависит от реакции первых читателей, поэтому новый канал может попасть в рекомендации (LiveDune, сентябрь 2026).</li>
+   <li>С июня 2026 алгоритм оценивает экспертность и первоисточник, а не только клики (выступление Дзена, пересказ ppc.world).</li>
+  </ul>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Кейс</th><th>Результат</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Кейс">FitStars × автор «8 раз мама», ~5 статей-интеграций в месяц за процент выручки</td><td data-l="Итог" class="n">10,08 млн ₽ за год</td></tr>
+    <tr><td data-l="Кейс">FitStars, первая интеграция 2022 года за 20 000 ₽</td><td data-l="Итог" class="n">234 240 ₽ выручки</td></tr>
+    <tr><td data-l="Кейс">Клиника косметологии «Миррамед», свой канал, год</td><td data-l="Итог" class="n">визиты +70%</td></tr>
+    <tr><td data-l="Кейс">Производитель, добавил короткие видео</td><td data-l="Итог" class="n">+68% подписчиков за полгода</td></tr>
+   </tbody>
+  </table>
+  <p class="note" style="margin-top:8px">Кейсов из здоровья и образования с цифрами за 2025–2026 не нашлось.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><span class="n">2</span>До старта</h2>
+ <ul class="todo">
+  <li><div><b>Анализ запросов</b><span>Те же 30–40 фраз из Вордстата, что для ВК: темы с растущим спросом станут заголовками статей.</span></div></li>
+  <li><div><b>Анализ конкурентов в Дзене</b><span>Каналы врачей и женского здоровья: какие статьи дочитывают, какой объём и подача.</span></div></li>
+  <li><div><b>Запас 20+ тем</b><span>Оригинальные статьи на основе лекций клуба, без перепостов. Каждая тема привязана к вебинару или записи.</span></div></li>
+  <li><div><b>Шаблон статьи</b><span>Заголовок без кликбейта, своя обложка, лид, разбор врача, проверяемые данные, ссылка на клуб в конце.</span></div></li>
+  <li><div><b>Оформление канала</b><span>Название, описание, аватар, ссылка на сайт клуба.</span></div></li>
+  <li><div><b>Список авторов для интеграций</b><span>10–20 авторов Дзена про материнство, здоровье и заботу о себе 35+. Поиск в Дзене и через WOWBlogger. Сравниваем по цене контакта (цена ÷ средние просмотры). Предлагаем оплату процентом от продаж, как у FitStars.</span></div></li>
+ </ul>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><span class="n">3</span>Старт: что делаем 4 недели</h2>
+ <div class="two">
+  <div class="card"><h3 style="margin-top:0">Свой канал</h3><ul class="b">
+   <li>2–3 статьи в неделю, 3000–6000 знаков (пик дочитываний 3300–5700).</li>
+   <li>1–2 коротких видео в неделю из записей лекций.</li>
+   <li>Цель первого месяца — 10–15 публикаций, чтобы увидеть дочитывания и время чтения.</li>
+   <li>Ссылка на клуб — в конце полной статьи, без давления и фейковых дедлайнов.</li>
+  </ul></div>
+  <div class="card"><h3 style="margin-top:0">Авторы с процентом от продаж</h3><ul class="b">
+   <li>2–3 тестовые интеграции у авторов ниши.</li>
+   <li>Каждому автору — своя ссылка с меткой, чтобы считать продажи и процент.</li>
+   <li>Формат — статья автора от первого лица о записи лекции или чек-листе.</li>
+   <li>Маркировка «Реклама» и ERID; автор от 10 тыс. подписчиков должен быть в реестре РКН.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><span class="n">4</span>Через месяц</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Смотрим</th><th>Хороший знак</th></tr></thead>
+  <tbody>
+   <tr><td data-l="Смотрим">Дочитывания и время чтения</td><td data-l="Знак">Есть статьи, которые дочитывают заметно лучше остальных</td></tr>
+   <tr><td data-l="Смотрим">Просмотры вне подписчиков</td><td data-l="Знак">Отдельные статьи вышли за 100–150 просмотров (типичная публикация в Дзене)</td></tr>
+   <tr><td data-l="Смотрим">Переходы и продажи по ссылкам авторов</td><td data-l="Знак">Хотя бы одна интеграция окупилась</td></tr>
+  </tbody>
+ </table></div>
+ <div class="decide">
+  <div class="yes"><b>Есть сигналы</b><br>Продолжаем: заметный рост в Дзене обычно ближе к 3–6 месяцам, масштабируем авторов, которые принесли продажи.</div>
+  <div class="no"><b>Нет сигналов</b><br>Оставляем только интеграции у авторов, свой канал ставим на паузу.</div>
+ </div>
+</div></section>
+</div>
+
+<!-- ===================== ДИРЕКТ ===================== -->
+<div class="pane" id="direct" hidden>
+<div class="band"><div class="in">
+ <h1>Яндекс Директ</h1>
+ <p class="sub">Платная реклама на поиске: ловим тех, кто уже ищет ответ на тему наших лекций.</p>
+ <div class="stages"><div class="stage"><b>1. Почему</b><span>аргументы и кейсы</span></div><div class="stage"><b>2. До старта</b><span>6 задач</span></div><div class="stage"><b>3. Старт</b><span>тест 4 недели</span></div><div class="stage dec"><b>4. Через месяц</b><span>цена регистрации</span></div></div>
+</div></div>
+
+<section class="band"><div class="in">
+ <h2><span class="n">1</span>Почему Директ</h2>
+ <div class="two">
+  <ul class="b">
+   <li>Яндекс — главный поиск в России; реклама работает по запросам, то есть по уже сформированному интересу.</li>
+   <li>Вордстат показывает конкретные запросы, историю с 2021 года, регионы и устройства, выгрузку в таблицу.</li>
+   <li>В Директе есть «Прогноз бюджета»: по каждой фразе — число запросов, средняя ставка и показы с учётом сезонности.</li>
+   <li>Средний клик на поиске — 44 ₽ (click.ru, 2 кв. 2026); маркировку ERID Директ делает сам.</li>
+  </ul>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Кейс</th><th>Результат</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Кейс">Школа нутрициологии, автовебинар</td><td data-l="Итог" class="n">3 097 рег. по 390 ₽</td></tr>
+    <tr><td data-l="Кейс">Школа психосоматики, аудитория 35+</td><td data-l="Итог" class="n">6 946 рег. по 480 ₽</td></tr>
+    <tr><td data-l="Кейс">Курсы похудения</td><td data-l="Итог" class="n">751 рег. по 533 ₽</td></tr>
+    <tr><td data-l="Кейс">Онлайн-школа женского здоровья</td><td data-l="Итог" class="n">ROMI 200–550%</td></tr>
+   </tbody>
+  </table>
+  <p class="note" style="margin-top:8px">Доходимость до вебинара в кейсах — около 35%.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><span class="n">2</span>До старта</h2>
+ <ul class="todo">
+  <li><div><b>Сбор семантики в Вордстате</b><span>30–40 фраз по темам лекций плюс уточнения («после 30», «симптомы у женщин», «норма»). Динамика по месяцам и регионам.</span></div></li>
+  <li><div><b>Прогноз бюджета в Директе</b><span>Инструменты → Прогноз бюджета: запросы, ставки и показы по каждой фразе, выгрузка в таблицу.</span></div></li>
+  <li><div><b>Минус-слова</b><span>Отсекаем «лечение», «купить таблетки», «бесплатно скачать» и т. п.</span></div></li>
+  <li><div><b>Посадочные страницы</b><span>Отдельная страница под каждую тему лекции и форма регистрации со сбором email.</span></div></li>
+  <li><div><b>Тексты объявлений без медицинских обещаний</b><span>Образовательная лекция врача: без «вылечим», «гарантируем», без диагностики. Вопрос о лицензии для вебинаров уточнить в поддержке Директа заранее.</span></div></li>
+  <li><div><b>Цели в Метрике и метки</b><span>Регистрация, оплата; UTM-метки на каждую кампанию.</span></div></li>
+ </ul>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><span class="n">3</span>Старт: тест 4 недели</h2>
+ <ul class="b">
+  <li>Поиск по 2–3 темам с самым высоким спросом, отдельная кампания на тему.</li>
+  <li>Бюджет: Яндекс советует закладывать неделю на 5–10 конверсий. При регистрации около 450 ₽ это примерно 4,5–5 тыс. ₽ в неделю плюс НДС 22% (наша оценка).</li>
+  <li>В графике и видео предупреждение «Есть противопоказания» добавляем вручную, если оно требуется; в текстовых объявлениях Директ добавляет сам.</li>
+  <li>Объявления про диеты и беременность не показываются по ретаргетингу — учитываем в настройках.</li>
+ </ul>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2><span class="n">4</span>Через месяц</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Смотрим</th><th>Ориентир из кейсов</th></tr></thead>
+  <tbody>
+   <tr><td data-l="Смотрим">Цена регистрации</td><td data-l="Ориентир">390–530 ₽</td></tr>
+   <tr><td data-l="Смотрим">Доходимость до вебинара</td><td data-l="Ориентир">около 35%</td></tr>
+   <tr><td data-l="Смотрим">Окупаемость: продажи ÷ расходы</td><td data-l="Ориентир">выше 1 — продолжаем</td></tr>
+  </tbody>
+ </table></div>
+ <div class="decide">
+  <div class="yes"><b>Окупается или близко</b><br>Масштабируем на остальные темы и записи.</div>
+  <div class="no"><b>Не окупается</b><br>Меняем тексты и посадочные один раз; если снова нет — останавливаем.</div>
+ </div>
+</div></section>
+</div>
+
+<div class="band"><div class="in src">
+ Источники: <a href="https://vk.com/press/authors-ml-new">VK, рекомендации авторов, 28.05.2026</a> · <a href="https://ppc.world/articles/kak-rabotayut-algoritmy-vkontakte-v-2026-godu/">ppc.world, алгоритмы ВК 2026</a> · <a href="https://vc.ru/marketing/2613800-vkontakte-2025-analiz-ohvatov-i-vovlechennosti-reklamy">vc.ru / LiveDune 2025</a> · <a href="https://gxpnews.net/2025/10/blagosfera-pochemu-vrachi-uhodyat-v-bloging/">gxpnews, врачи-блогеры</a> · <a href="https://workspace.ru/cases/40-657-registraciy-dlya-onlayn-shkoly-zdorovya-vk-ads-i-posevy-v-telegram-nizhe-kpi-v-1-7-raza/">кейс школы биохакинга</a> · <a href="https://dzen.ru/help/ru/requirements/rules">правила Дзена</a> · <a href="https://ppc.world/news/kolichestvo-podpischikov-bolshe-ne-garantiruet-vysokie-prosmotry-v-dzene-issledovanie/">LiveDune о Дзене, 2026</a> · <a href="https://elama.ru/blog/razryv-shablona-na-10-mln-rub-kak-fitstars-delaet-effektivnye-integracii-na-dzene/">кейс FitStars</a> · <a href="https://workspace.ru/blog/dzen-v-2026-godu-kak-brendu-rabotat-s-platformoy/">Дзен в 2026</a> · <a href="https://t-j.ru/list/reklama-v-dzene/">объём статей</a> · <a href="https://yandex.ru/support/direct/general/budget-estimation.html">прогноз бюджета Директа</a> · <a href="https://kokoc.com/blog/new-yandex-wordstat/">новый Вордстат</a> · <a href="https://workspace.ru/cases/kak-poluchit-3097-registraciy-po-390-v-onlayn-shkolu-nutriciologii-cherez-yandeks-direkt-keys/">кейс нутрициологии</a> · <a href="https://www.sostav.ru/blogs/281648/86651">кейс психосоматики</a>. Кейсы — отчёты агентств без независимой проверки.
+</div></div>
+
+<script>
+{
+ const tabs=[...document.querySelectorAll('[role=tab]')];
+ const show=id=>{
+  if(!['vk','dzen','direct'].includes(id))id='vk';
+  tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.p===id)));
+  document.querySelectorAll('.pane').forEach(p=>{p.hidden=p.id!==id});
+ };
+ tabs.forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.p;show(t.dataset.p);window.scrollTo(0,0)}));
+ window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+ show(location.hash.slice(1));
+}
+</script>

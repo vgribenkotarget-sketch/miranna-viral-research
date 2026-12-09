@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Miranna — слайд Mama Fest</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+@page{size:1920px 1080px;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#14151C;--sub:#545766;--line:#E3E5EE;--blue:#3D6AE8;--blue-d:#2D55CF;--pale:#D6E2FC;--peri:#9BAEE5;--pink:#FDB8F6;--lime:#D4FF3A;--paper:#FAF9F7}
+html,body{width:1920px;height:1080px}
+body{font-family:'Golos Text',sans-serif;color:var(--ink);background:var(--paper);position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hero{position:absolute;inset:0 0 auto 0;height:500px;background:linear-gradient(110deg,#DCE5FD 0%,#E8EDFB 55%,#EEF6F0 100%)}
+.tile{position:absolute;border-radius:28px}
+.wrap{position:absolute;left:110px;right:110px;top:70px;bottom:72px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:22px}
+.top img{width:72px;height:72px;border-radius:18px}
+.chip{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:22px;letter-spacing:.3em;color:var(--blue)}
+.chip b{color:var(--ink);font-weight:500}
+h1{margin-top:40px;font-weight:800;font-size:66px;line-height:1.05;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{margin-top:18px;font-size:28px;line-height:1.42;color:var(--sub);font-weight:500;max-width:1380px}
+.lead b{color:var(--ink);font-weight:600}
+
+.cols{margin-top:auto;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:36px}
+.col{background:#fff;border:2px solid var(--line);border-radius:34px;padding:40px 40px 38px;display:flex;flex-direction:column}
+.ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:32px;margin-bottom:24px}
+h2{font-weight:800;font-size:33px;line-height:1.15;letter-spacing:-.01em;margin-bottom:16px}
+p{font-size:22px;line-height:1.45;color:var(--sub)}
+p b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.tags span{font-size:19px;font-weight:600;color:var(--blue-d);background:#EEF3FF;border-radius:999px;padding:7px 16px}
+ul{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:9px}
+li{font-size:21px;line-height:1.35;color:var(--ink);padding-left:34px;position:relative}
+li:before{content:'✓';position:absolute;left:0;top:0;color:var(--blue);font-weight:700}
+.book{margin-top:auto;padding-top:20px;font-size:21px;font-weight:600;color:var(--ink)}
+.book small{display:block;font-weight:500;color:var(--sub);font-size:18px;margin-bottom:4px;font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
+.best{margin-top:auto;padding-top:22px;border-top:2px solid var(--line);font-size:22px;line-height:1.42}
+.best b{color:var(--blue-d)}
+</style></head>
+<body>
+<div class="hero"></div>
+<div class="tile" style="right:-30px;top:60px;width:150px;height:150px;background:var(--blue)"></div>
+<div class="tile" style="right:140px;top:60px;width:80px;height:80px;background:var(--pink)"></div>
+<div class="tile" style="right:-10px;top:226px;width:90px;height:90px;background:var(--lime)"></div>
+
+<div class="wrap">
+  <div class="top"><img src="logo.png"><span class="chip">MIRANNA <b>×</b> MAMA FEST</span></div>
+
+  <h1>Miranna — приложение <em>о женском здоровье</em></h1>
+  <div class="lead">Короткие саммари книг и подкастов экспертов по женской физиологии и велнесу. <b>А ещё — открытая база сертифицированных коучей</b> на любые темы, от материнства до карьеры.</div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="ic" style="background:var(--pale)">📚</div>
+      <h2>Саммари книг и подкастов</h2>
+      <p>Новые книги и актуальные идеи врачей, исследователей и экспертов, которые занимаются именно женским здоровьем и физиологией.</p>
+      <div class="book"><small>КРАТКИЕ АУДИОВЕРСИИ КНИГ</small>Стейси Симс, Лизы Москони, Сары Готфрид, Натали Кроуфорд, Бекки Кеннеди и других</div>
+    </div>
+
+    <div class="col">
+      <div class="ic" style="background:#FFE3FC">💬</div>
+      <h2>Коучи</h2>
+      <p><b>50 специалистов</b>, когда нужен живой разговор:</p>
+      <div class="tags"><span>Материнство и дети</span><span>Ментальное благополучие</span><span>Питание и гормоны</span><span>Отношения</span><span>Карьера</span></div>
+      <ul>
+        <li>Коучи сертифицированы ICF</li>
+        <li>В программу — только по приглашению</li>
+        <li>Из разных стран, сессии на разных языках</li>
+        <li>Бронирование — прямо в приложении</li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="ic" style="background:#EEFFC2">❄️</div>
+      <h2>Сообщество «Холодный душ» в Telegram</h2>
+      <p>Разбираем свежие исследования о женском здоровье, физиологии, тренировках, питании и добавках и делаем из них понятные гайды.</p>
+      <div class="best"><b>Самое ценное</b> — обсуждаем их с участницами и делимся реальным опытом.</div>
+    </div>
+  </div>
+</div>
+</body></html>

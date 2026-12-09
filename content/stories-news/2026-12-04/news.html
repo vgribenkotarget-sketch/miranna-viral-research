@@ -1,0 +1,89 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* «Новости дня» v3 (яркие стикеры) — на основе v2 — газетный коллаж: мятая серая бумага, газетная шапка, вырезка-заметка на скотче,
+   ч/б стикеры-вырезки с белой каймой и синие «лучи» Miranna. Для серьёзных новостей — без стикеров с людьми. */
+@font-face{font-family:'OS';font-weight:700;src:url(fonts2/OldStandard-Bold.ttf)}
+@font-face{font-family:'OS';font-weight:400;src:url(fonts2/OldStandard-Regular.ttf)}
+:root{--ink:#1B1B1B;--blue:#3D6AE8;--lime:#D4FF3A;--paper:#F4F1EA;--mut:#5A5853}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#777}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;background:#D2D0CA}
+.bg{position:absolute;inset:0}
+.mast{position:absolute;left:70px;right:70px;top:150px;text-align:center}
+.mast .t{font:700 104px/1 'OS';white-space:nowrap;letter-spacing:-.01em}
+.mast .r{display:flex;justify-content:space-between;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:14px;padding:9px 4px;font:400 24px 'OS';letter-spacing:.14em}
+.clip{position:absolute;left:70px;right:70px;background:var(--paper);padding:56px 56px 50px;box-shadow:0 18px 40px rgba(0,0,0,.22);
+ clip-path:polygon(0 1%,4% 0,12% .8%,22% 0,35% .6%,48% 0,61% .9%,74% .2%,86% 1%,100% 0,99.4% 20%,100% 42%,99.2% 63%,100% 84%,99.5% 100%,85% 99.2%,70% 100%,55% 99.3%,40% 100%,25% 99.1%,10% 100%,0 99.4%,.6% 78%,0 55%,.8% 33%)}
+.tape{position:absolute;width:190px;height:58px;background:rgba(255,255,240,.55);box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:3}
+.cat{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:8px 22px;font:700 26px 'Golos Text'}
+.hl{font:700 76px/1.02 'OS';margin-top:24px;letter-spacing:-.01em}
+.lede{font:500 37px/1.42 'Golos Text';margin-top:28px;color:#2C2B28}
+.lede b{font-weight:800}
+.src{font:400 28px 'OS';color:var(--mut);margin-top:30px;border-top:2px solid #C9C5BB;padding-top:18px;font-style:italic}
+.quote{position:absolute;background:#fff;padding:34px 40px;box-shadow:0 14px 30px rgba(0,0,0,.2);font:700 54px/1.1 'OS'}
+.sticker{position:absolute;filter:drop-shadow(0 16px 20px rgba(0,0,0,.35))}
+.rays{position:absolute}
+.num{font:700 26px 'Golos Text'}
+
+.wt{position:absolute;width:200px;height:56px;z-index:6;box-shadow:0 3px 8px rgba(0,0,0,.12);opacity:.95}
+.wt.l{background:repeating-linear-gradient(45deg,#D4FF3A 0 16px,#E6FF84 16px 32px)}
+.wt.p{background:repeating-linear-gradient(45deg,#FF8FC8 0 16px,#FFB6DC 16px 32px)}
+.wt.b{background:repeating-linear-gradient(45deg,#3D6AE8 0 16px,#6B8EF0 16px 32px)}
+mark{background:linear-gradient(transparent 12%,#D4FF3A 12%,#D4FF3A 88%,transparent 88%);color:inherit;padding:0 4px}
+.stat{position:absolute;display:flex;align-items:center;gap:26px;background:#fff;border-radius:30px;padding:26px 34px 26px 26px;box-shadow:0 16px 30px rgba(0,0,0,.2)}
+.stat .c{flex:none;width:190px;height:190px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:800 62px/0.95 'Golos Text';letter-spacing:-.03em;border:5px solid #1B1B1B}
+.stat .t{font:600 32px/1.3 'Golos Text'}
+.stat .t i{display:block;font:400 24px 'OS';color:#5A5853;margin-top:8px}
+.st{position:absolute;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3));z-index:7}
+.cat.p{background:#E0459B}.cat.g{background:#1B1B1B;color:#D4FF3A}
+</style></head><body><div class="s" id="s1"><svg class="bg" width="1080" height="1920"><filter id="c1"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="5" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c1)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ОБЩЕСТВО</span><span>4 ДЕКАБРЯ 2026</span><span class="num">1/4</span></div></div>
+ <div class="wt l" style="left:110px;top:388px;transform:rotate(-8deg)"></div><div class="wt p" style="right:110px;top:388px;transform:rotate(7deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(-1deg)">
+  <span class="cat p">Расследование</span>
+  <div class="hl" style="font-size:70px">Блогерам с&nbsp;16&nbsp;лет платят за&nbsp;мифы о&nbsp;противозачаточных таблетках</div>
+  <div class="lede" style="font-size:35px">Журналисты BBC выяснили: американская компания Claimedmoney.app пишет сценарии и&nbsp;оплачивает видео в&nbsp;TikTok и&nbsp;других соцсетях. Блогеры 16–24&nbsp;лет из&nbsp;США, Великобритании и&nbsp;Австралии называют в&nbsp;них таблетки вредными. Платят <mark><b>от&nbsp;£383 в&nbsp;месяц</b></mark>, рекламной маркировки нет.</div>
+  <div class="src">BBC</div>
+ </div>
+ <div class="quote" style="left:110px;right:200px;top:1440px;transform:rotate(-1.5deg);font-size:46px">«Таблетка заставляет мозг думать, что каждый месяц происходит выкидыш»
+  <div style="font:500 28px/1.35 'Golos Text';margin-top:14px;color:#5A5853">Пример мифа из&nbsp;таких роликов</div></div>
+ <div class="wt p" style="left:420px;top:1415px;transform:rotate(3deg)"></div>
+ <img class="st" src="ic/mobile_phone_st.png" style="right:40px;top:1390px;width:190px;transform:rotate(12deg)">
+ <img class="st" src="ic/money_with_wings_st.png" style="right:50px;top:1680px;width:160px;transform:rotate(-8deg)">
+</div>
+<div class="s" id="s1b"><svg class="bg" width="1080" height="1920"><filter id="c4"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="9" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c4)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ОБЩЕСТВО</span><span>4 ДЕКАБРЯ 2026</span><span class="num">2/4</span></div></div>
+ <div class="wt b" style="left:120px;top:388px;transform:rotate(-6deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(1deg)">
+  <span class="cat p">Расследование</span>
+  <div class="hl" style="font-size:72px">Мифы работают</div>
+  <div class="lede" style="font-size:34px">Британская Коллегия сексуального и&nbsp;репродуктивного здоровья связывает такую дезинформацию с&nbsp;ростом подростковых беременностей. Число беременностей у&nbsp;девушек до&nbsp;18&nbsp;лет выросло <mark><b>с&nbsp;13,1 до&nbsp;13,9 на&nbsp;1&nbsp;000</b></mark> — впервые за&nbsp;14&nbsp;лет.</div>
+  <div class="src">BBC, Daily Mail</div>
+ </div>
+ <div class="stat" style="left:70px;right:70px;top:1120px;transform:rotate(1deg)"><div class="c" style="background:#D4FF3A">32%</div><div class="t">британок верят, что гормональная контрацепция вызывает бесплодие на&nbsp;долгие годы<i>Опрос Ipsos для BBC</i></div></div>
+ <div class="stat" style="left:70px;right:70px;top:1390px;transform:rotate(-1.2deg)"><div class="c" style="background:#FF8FC8">56%</div><div class="t">доверяют опыту других женщин больше, чем врачам<i>Опрос Ipsos для BBC</i></div></div>
+ <img class="st" src="ic/pill_st.png" style="left:420px;top:1640px;width:200px;transform:rotate(-14deg)">
+</div><div class="s" id="s2"><svg class="bg" width="1080" height="1920"><filter id="c2"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="13" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c2)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ТЕХНОЛОГИИ</span><span>4 ДЕКАБРЯ 2026</span><span class="num">3/4</span></div></div>
+ <div class="wt b" style="left:120px;top:388px;transform:rotate(-6deg)"></div><div class="wt l" style="right:120px;top:388px;transform:rotate(6deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(1deg)">
+  <span class="cat g">Технологии</span>
+  <div class="hl" style="font-size:58px">В&nbsp;ЕС запретили ИИ-приложения, которые «раздевают» людей на&nbsp;фото. Через день они всё ещё работают</div>
+  <div class="lede" style="font-size:31px">С&nbsp;2&nbsp;декабря в&nbsp;Евросоюзе запрещены ИИ-системы, которые создают интимные изображения реальных людей без согласия, и&nbsp;всё, что генерирует материалы сексуального насилия над детьми. Штраф — <mark><b>до&nbsp;€35&nbsp;млн или 7% мирового оборота</b></mark>.</div>
+  <div class="lede" style="font-size:29px;margin-top:16px">Еврокомиссия запросила у&nbsp;Google и&nbsp;Apple, как такие приложения попадают к&nbsp;людям через их магазины и&nbsp;поиск.</div>
+  <div class="src">The Next Web, Wired</div>
+ </div>
+ <div class="stat" style="left:70px;right:70px;top:1360px;transform:rotate(-1deg)"><div class="c" style="background:#D4FF3A;font-size:46px">9&nbsp;из&nbsp;10</div><div class="t">популярных сайтов-нудификаторов на&nbsp;следующий день всё ещё открывались из&nbsp;ЕС<i>Проверка Wired</i></div></div>
+ <div class="stat" style="left:70px;right:70px;top:1605px;transform:rotate(1deg)"><div class="c" style="background:#FF8FC8;font-size:46px">6&nbsp;из&nbsp;10</div><div class="t">бесплатно «раздели» тестовое фото женщины</div></div>
+ 
+ <img class="st" src="ic/prohibited_st.png" style="right:36px;top:350px;width:130px;transform:rotate(12deg)">
+</div><div class="s" id="s3"><svg class="bg" width="1080" height="1920"><filter id="c3"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="27" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c3)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>НАУКА</span><span>4 ДЕКАБРЯ 2026</span><span class="num">4/4</span></div></div>
+ <div class="wt p" style="left:120px;top:388px;transform:rotate(-7deg)"></div><div class="wt b" style="right:130px;top:388px;transform:rotate(5deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(-1deg)">
+  <span class="cat">Исследование</span>
+  <div class="hl" style="font-size:66px">Обзор Cochrane: вагинальные лазеры почти не&nbsp;помогают при симптомах менопаузы</div>
+  <div class="lede" style="font-size:34px">Учёные объединили <mark><b>28 рандомизированных исследований</b></mark>, в&nbsp;которых участвовали около 1&nbsp;300 женщин. По&nbsp;сравнению с&nbsp;имитацией процедуры лазеры почти не&nbsp;уменьшают сухость, боль при сексе и&nbsp;мочевые симптомы.</div>
+  <div class="lede" style="font-size:32px;margin-top:18px">Серьёзного вреда не&nbsp;нашли.</div>
+  <div class="src">Euronews, News-Medical</div>
+ </div>
+ <div class="quote" style="left:110px;right:110px;top:1330px;transform:rotate(1.5deg);font-size:58px">«Пользу этих процедур раздули»
+  <div style="font:500 28px/1.35 'Golos Text';margin-top:14px;color:#5A5853">соавтор обзора</div></div>
+ <div class="wt l" style="left:430px;top:1305px;transform:rotate(-3deg)"></div>
+ <img class="st" src="ic/microscope_st.png" style="left:80px;top:1560px;width:230px;transform:rotate(-8deg)">
+ <img class="st" src="ic/magnifying_glass_tilted_left_st.png" style="right:80px;top:1600px;width:190px;transform:rotate(10deg)">
+</div></body></html>

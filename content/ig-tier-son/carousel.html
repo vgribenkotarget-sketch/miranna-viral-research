@@ -1,0 +1,123 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Карусель «Тир-лист сна» v2 — 1080×1350, 6 слайдов. Каждый пункт — с источником (проверены 01.12.2026):
+   AASM sleepeducation.org «Healthy sleep habits»; ACP guideline (Qaseem 2016, Ann Intern Med);
+   Drake 2013 J Clin Sleep Med; AASM guideline (Sateia 2017, J Clin Sleep Med); Cochrane CD001520 (Herxheimer & Petrie);
+   Roehrs & Roth 2001 Alcohol Res Health (NIAAA); FDA Drug Safety Communication 30.04.2019; Depner 2019 Current Biology. Без дозировок. */
+:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A;--pink:#FDB8F6;--mut:#55586A;--S:#D4FF3A;--A:#8FB0FF;--B:#FDB8F6;--C:#DCD9E6;--D:#FF6B6B}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#888}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;background:#F4F5FB}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.035em}
+.top{position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.top img{width:54px;border-radius:14px}
+.cnt{font:700 25px 'Golos Text';background:#fff;border-radius:999px;padding:8px 20px}
+.wrap{position:absolute;left:64px;right:64px}
+/* таблица на обложке */
+.tier{display:grid;grid-template-columns:104px 1fr;gap:10px;margin-bottom:10px}
+.tier .l{border-radius:20px;display:flex;align-items:center;justify-content:center;font:800 56px Unbounded}
+.tier .r{background:#fff;border-radius:20px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:104px}
+.chip{display:flex;align-items:center;gap:8px;background:#F1F2F8;border-radius:14px;padding:8px 14px 8px 8px;font:700 24px/1.15 'Golos Text'}
+.chip img{width:44px;height:44px}
+/* слайд уровня */
+.band{position:absolute;left:0;right:0;top:0;height:420px}
+.big{position:absolute;left:64px;top:150px;width:200px;height:200px;border-radius:44px;background:#fff;display:flex;align-items:center;justify-content:center;font:800 130px Unbounded;box-shadow:0 20px 40px rgba(20,21,28,.12)}
+.ttl{position:absolute;left:300px;right:64px;top:168px}
+.ttl .h{font-size:56px;line-height:1.04}
+.ttl .p{font:700 28px 'Golos Text';margin-top:12px;opacity:.75}
+.card{display:flex;gap:24px;background:#fff;border-radius:34px;padding:30px 34px;margin-bottom:20px;box-shadow:0 14px 34px rgba(40,40,80,.08)}
+.card>img{width:96px;height:96px;flex:none}
+.card .q{font:800 37px/1.18 'Golos Text'}
+.card .a{font:500 28px/1.4 'Golos Text';color:#2A2C38;margin-top:10px}
+.card .src{display:inline-block;font:700 21px/1.3 'Golos Text';color:var(--blue);background:#EEF2FF;border-radius:10px;padding:6px 12px;margin-top:14px}
+</style></head><body>
+
+<!-- 1. обложка -->
+<div class="s" id="s1" style="background:radial-gradient(70% 45% at 100% 0%,#DCE5FF 0%,transparent 70%),radial-gradient(60% 40% at 0% 100%,#FDE3F7 0%,transparent 70%),#F4F5FB">
+ <div class="top"><img src="logo.png"><span class="cnt">1 / 6</span></div>
+ <img src="ic/sleeping_face_3d.png" style="position:absolute;right:60px;top:300px;width:170px;transform:rotate(10deg)">
+ <div class="wrap" style="top:130px">
+  <div class="u" style="font-size:86px;line-height:.98;white-space:nowrap"><span style="color:var(--blue)">Tier list:</span><br>способы уснуть</div>
+ </div>
+ <div class="wrap" style="top:360px;right:240px;font:700 28px 'Golos Text';color:var(--mut)">От S (работает лучше всего) до D (не работает) — по рекомендациям врачей сна</div>
+ <div class="wrap" style="top:500px">
+  <div class="tier"><div class="l" style="background:var(--S)">S</div><div class="r"><span class="chip"><img src="ic/alarm_clock_3d.png">Подъём в одно время</span><span class="chip"><img src="ic/speech_balloon_3d.png">КПТ бессонницы</span></div></div>
+  <div class="tier"><div class="l" style="background:var(--A)">A</div><div class="r"><span class="chip"><img src="ic/hot_beverage_3d.png">Кофе за 6+ часов до сна</span><span class="chip"><img src="ic/bed_3d.png">Тёмная тихая спальня</span></div></div>
+  <div class="tier"><div class="l" style="background:var(--B)">B</div><div class="r"><span class="chip"><img src="ic/couch_and_lamp_3d.png">Не спится — встать</span><span class="chip"><img src="ic/mobile_phone_3d.png">Без экранов перед сном</span></div></div>
+  <div class="tier"><div class="l" style="background:var(--C)">C</div><div class="r"><span class="chip"><img src="ic/crescent_moon_3d.png">Мелатонин «от бессонницы»</span></div></div>
+  <div class="tier"><div class="l" style="background:var(--D)">D</div><div class="r"><span class="chip"><img src="ic/wine_glass_3d.png">Бокал на ночь</span><span class="chip"><img src="ic/pill_3d.png">Снотворное без врача</span><span class="chip"><img src="ic/calendar_3d.png">«Отосплюсь в выходные»</span></div></div>
+ </div>
+ <div class="wrap" style="top:1250px;font:800 28px 'Golos Text';text-align:right">Почему так — листайте →</div>
+</div>
+
+<!-- 2. S -->
+<div class="s" id="s2">
+ <div class="band" style="background:var(--S)"></div>
+ <div class="top"><img src="logo.png"><span class="cnt">2 / 6</span></div>
+ <div class="big">S</div>
+ <div class="ttl"><div class="u h">Бесплатно и&nbsp;работает лучше таблеток</div></div>
+ <div class="wrap" style="top:470px">
+  <div class="card"><img src="ic/alarm_clock_3d.png"><div><div class="q">Вставать в одно и то же время</div><div class="a">Каждый день, даже в выходные и в отпуске</div><span class="src">Американская академия медицины сна (AASM)</span></div></div>
+  <div class="card"><img src="ic/speech_balloon_3d.png"><div><div class="q">Если бессонница давно — КПТ-И</div><div class="a">Когнитивно-поведенческая терапия бессонницы — первое лечение хронической бессонницы у взрослых. Таблетки — только если не помогла</div><span class="src">Американская коллегия врачей, Annals of Internal Medicine, 2016</span></div></div>
+ </div>
+</div>
+
+<!-- 3. A -->
+<div class="s" id="s3">
+ <div class="band" style="background:var(--A)"></div>
+ <div class="top"><img src="logo.png"><span class="cnt">3 / 6</span></div>
+ <div class="big">A</div>
+ <div class="ttl"><div class="u h">Мелочи, которые крадут час сна</div></div>
+ <div class="wrap" style="top:470px">
+  <div class="card"><img src="ic/hot_beverage_3d.png"><div><div class="q">Кофе — минимум за 6 часов до сна</div><div class="a">В эксперименте кофеин за 6 часов до сна сократил сон больше чем на час. Сами участники этого не заметили</div><span class="src">Drake и соавт., Journal of Clinical Sleep Medicine, 2013</span></div></div>
+  <div class="card"><img src="ic/bed_3d.png"><div><div class="q">Тихая, тёмная и прохладная спальня</div><div class="a">Одно из базовых правил здорового сна</div><span class="src">Американская академия медицины сна (AASM)</span></div></div>
+ </div>
+</div>
+
+<!-- 4. B + C -->
+<div class="s" id="s4">
+ <div class="band" style="background:var(--B)"></div>
+ <div class="top"><img src="logo.png"><span class="cnt">4 / 6</span></div>
+ <div class="big">B</div>
+ <div class="ttl"><div class="u h">Работает, если делать правильно</div></div>
+ <div class="wrap" style="top:450px">
+  <div class="card"><img src="ic/couch_and_lamp_3d.png"><div><div class="q">Не спится 20 минут — встать</div><div class="a">Спокойное занятие при тусклом свете, без гаджетов. Вернуться в кровать, когда клонит в сон</div><span class="src">AASM</span></div></div>
+  <div class="card"><img src="ic/mobile_phone_3d.png"><div><div class="q">Экраны выключить за 30 минут до сна</div><span class="src">AASM</span></div></div>
+ </div>
+ <div class="wrap" style="top:960px;display:flex;gap:22px;align-items:stretch">
+  <div style="flex:none;width:130px;border-radius:30px;background:var(--C);display:flex;align-items:center;justify-content:center;font:800 76px Unbounded">C</div>
+  <div class="card" style="margin:0;flex:1"><div><div class="q">Мелатонин «от бессонницы»</div><div class="a">При хронической бессоннице его не советуют. Хорошо работает при смене часовых поясов</div><span class="src">AASM, 2017 · Кокрейновский обзор</span></div></div>
+ </div>
+</div>
+
+<!-- 5. D -->
+<div class="s" id="s5">
+ <div class="band" style="background:var(--D)"></div>
+ <div class="top"><img src="logo.png"><span class="cnt">5 / 6</span></div>
+ <div class="big">D</div>
+ <div class="ttl"><div class="u h">Кажется, что помогает. Но&nbsp;нет</div></div>
+ <div class="wrap" style="top:450px">
+  <div class="card"><img src="ic/wine_glass_3d.png"><div><div class="q">Бокал «чтобы уснуть»</div><div class="a">Алкоголь сначала помогает уснуть, но большие дозы нарушают сон во второй половине ночи</div><span class="src">Обзор NIAAA (Национальный институт по алкоголю, США), 2001</span></div></div>
+  <div class="card"><img src="ic/pill_3d.png"><div><div class="q">Снотворное без врача</div><div class="a">У части снотворных — предупреждение FDA о «сложном поведении во сне»: хождение и даже вождение во сне</div><span class="src">FDA, 2019</span></div></div>
+  <div class="card"><img src="ic/calendar_3d.png"><div><div class="q">«Отосплюсь в выходные»</div><div class="a">В эксперименте сон в выходные не защитил от последствий недосыпа в будни</div><span class="src">Depner и соавт., Current Biology, 2019</span></div></div>
+ </div>
+</div>
+
+<!-- 6. финал -->
+<div class="s" id="s6" style="background:radial-gradient(60% 45% at 100% 0%,#F4FFB8 0%,transparent 70%),#E3F7A0">
+ <div class="top"><img src="logo.png"><span class="cnt">6 / 6</span></div>
+ <img src="ic/crescent_moon_3d.png" style="position:absolute;right:70px;top:150px;width:200px;transform:rotate(-8deg)">
+ <div class="wrap" style="top:170px;right:290px"><div class="u" style="font-size:72px;line-height:1.02">А у&nbsp;вас было что-то из&nbsp;D?</div></div>
+ <div class="wrap" style="top:520px;font:600 34px/1.4 'Golos Text'">Напишите в комментариях, помогало или нет. И сохраните, чтобы не потерять</div>
+ <div class="wrap" style="top:770px;background:#fff;border-radius:30px;padding:26px 32px;font:500 21px/1.55 'Golos Text';color:var(--mut)">
+  <b style="color:var(--ink);font-size:24px">Источники</b><br>
+  AASM — Healthy sleep habits, sleepeducation.org<br>
+  Qaseem A. и соавт. ACP: лечение хронической бессонницы. Ann Intern Med, 2016<br>
+  Drake C. и соавт. Кофеин за 0, 3 и 6 часов до сна. J Clin Sleep Med, 2013<br>
+  Sateia M. и соавт. AASM: фармакотерапия бессонницы. J Clin Sleep Med, 2017<br>
+  Herxheimer A., Petrie K. Мелатонин при джетлаге. Cochrane, CD001520<br>
+  Roehrs T., Roth T. Сон, сонливость и алкоголь. Alcohol Res Health, 2001<br>
+  FDA Drug Safety Communication, 30.04.2019<br>
+  Depner C. и соавт. Сон в выходные и недосып. Current Biology, 2019
+ </div>
+ <div class="wrap" style="top:1240px;font:600 23px 'Golos Text';color:#2A2C38">Образовательный материал. Если сон нарушен неделями — обсудите с врачом</div>
+</div>
+</body></html>

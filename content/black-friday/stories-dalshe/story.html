@@ -1,0 +1,30 @@
+<!doctype html><html lang='ru'><head><meta charset='utf-8'><link rel="stylesheet" href="fonts.css"><style>
+/* Сторис 27.11: напоминание — Чёрная пятница продолжается до 30.11. Новый дизайн: тёплый кремовый фон, три врача-полароида, синяя плашка цены. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px}
+body{font-family:'Golos Text';color:#14151C;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(55% 35% at 100% 0%,#FFD6EC 0%,transparent 70%),radial-gradient(60% 40% at 0% 100%,#D9E6FF 0%,transparent 70%),#FFF6D6}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.top{position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;align-items:center}
+.pill{background:#14151C;color:#fff;border-radius:999px;padding:12px 26px;font:600 28px 'Golos Text'}
+.ph{position:absolute;width:300px;height:380px;border-radius:30px;overflow:hidden;border:8px solid #fff;background:#fff;box-shadow:0 24px 50px rgba(40,40,80,.18)}
+.ph img{width:100%;height:322px;object-fit:cover;object-position:50% 18%;display:block}
+.ph span{display:block;font:700 26px 'Golos Text';text-align:center;padding-top:8px}
+.price{display:inline-flex;white-space:nowrap;align-items:baseline;gap:22px;background:#3D6AE8;color:#fff;border-radius:40px;padding:26px 44px;transform:rotate(-2deg);box-shadow:0 20px 44px rgba(61,106,232,.3)}
+</style></head><body>
+<div class="top"><div class="pill">Miranna · Биохакинг-клуб</div><img src="logo.png" style="width:64px;border-radius:16px"></div>
+<div style="position:absolute;left:80px;right:80px;top:300px">
+ <div style="font:700 40px 'Golos Text';color:#E5484D">Не пропустите!</div>
+ <div class="u" style="font-size:90px;line-height:1.06;margin-top:20px">Чёрная пятница продолжается</div>
+ <div class="u" style="font-size:64px;line-height:1.1;margin-top:30px;color:#3D6AE8">до 30 ноября</div>
+</div>
+<img src="hourglass_not_done_3d.png" style="position:absolute;right:90px;top:640px;width:150px;transform:rotate(12deg)">
+<div class="ph" style="left:70px;top:900px;transform:rotate(-6deg)"><img src="sokolova.jpg"><span>эндокринолог</span></div>
+<div class="ph" style="left:390px;top:860px;transform:rotate(2deg);z-index:2"><img src="valeria.jpg"><span>гинеколог</span></div>
+<div class="ph" style="left:710px;top:910px;transform:rotate(7deg)"><img src="angelina.jpg"><span>сексолог</span></div>
+<div style="position:absolute;left:80px;right:80px;top:1350px">
+ <div style="font:600 46px/1.3 'Golos Text'">Успейте забрать</div>
+ <div class="price" style="margin-top:22px"><span class="u" style="font-size:70px">3 лекции</span><span style="font:600 44px 'Golos Text'">за</span><span class="u" style="font-size:70px">1000&nbsp;₽</span></div>
+ <div style="font:500 36px/1.35 'Golos Text';color:#55586A;margin-top:34px">вместо 2530 ₽ · записи остаются у вас</div>
+</div>
+</body></html>

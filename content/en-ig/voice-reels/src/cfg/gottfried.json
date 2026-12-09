@@ -1,0 +1,162 @@
+{
+ "hook": [
+  "Why did your 20s diet",
+  "stop working?"
+ ],
+ "who": "Dr. Sara Gottfried",
+ "book": "Women, Food, and Hormones",
+ "full": "6:53",
+ "initials": "SG",
+ "reply": "So it's not me. It's the manual 📖",
+ "num": 1,
+ "set": "kitchen",
+ "total": 4,
+ "next": "Do you really need to lift after 30?",
+ "cover": "covers/gottfried.jpg",
+ "bin": 120,
+ "audio": "audio/gottfried.wav",
+ "dur": 30.52,
+ "chunks": [
+  [
+   0.06,
+   2.64,
+   "The diets that worked in your 20s"
+  ],
+  [
+   2.64,
+   3.5,
+   "stop working,"
+  ],
+  [
+   3.78,
+   4.55,
+   "sometimes overnight,"
+  ],
+  [
+   4.76,
+   6.1,
+   "in your 30s and 40s."
+  ],
+  [
+   6.3,
+   7.43,
+   "Metabolism slows,"
+  ],
+  [
+   7.94,
+   8.88,
+   "hunger goes up,"
+  ],
+  [
+   9.24,
+   10.08,
+   "sleep gets lighter,"
+  ],
+  [
+   10.52,
+   11.43,
+   "mood gets flatter,"
+  ],
+  [
+   11.82,
+   12.98,
+   "belly fat starts appearing"
+  ],
+  [
+   12.98,
+   14.38,
+   "where hip fat used to live."
+  ],
+  [
+   14.78,
+   16.23,
+   "This is not laziness."
+  ],
+  [
+   16.5,
+   17.88,
+   "This is not lack of willpower."
+  ],
+  [
+   18.14,
+   19.38,
+   "This is a hormonal shift."
+  ],
+  [
+   19.53,
+   20.52,
+   "You are not lazy."
+  ],
+  [
+   20.77,
+   21.87,
+   "You are not broken."
+  ],
+  [
+   22.21,
+   23.72,
+   "You are not too old."
+  ],
+  [
+   24.37,
+   25.47,
+   "A female body"
+  ],
+  [
+   25.47,
+   27.32,
+   "on a male operating manual."
+  ],
+  [
+   27.89,
+   28.83,
+   "Change the manual"
+  ],
+  [
+   28.83,
+   30.37,
+   "and the body responds."
+  ]
+ ],
+ "cues": [
+  {
+   "t": 0,
+   "mood": "smile",
+   "beat": "eatCake",
+   "x": 400
+  },
+  {
+   "t": 6.3,
+   "mood": "skeptic",
+   "beat": "scale",
+   "x": 400
+  },
+  {
+   "t": 14.78,
+   "mood": "skeptic",
+   "beat": "binCake",
+   "x": 290
+  },
+  {
+   "t": 19.53,
+   "mood": "happy",
+   "beat": "listen",
+   "x": 330,
+   "prop": "check"
+  },
+  {
+   "t": 24.37,
+   "mood": "skeptic",
+   "beat": "manual",
+   "x": 330,
+   "paper": "MALE MANUAL?"
+  },
+  {
+   "t": 27.89,
+   "mood": "happy",
+   "beat": "salad",
+   "x": 430,
+   "paper": "MALE MANUAL?"
+  }
+ ]
+}

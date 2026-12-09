@@ -1,0 +1,91 @@
+<!doctype html><html lang='ru'><head><meta charset='utf-8'><link rel="stylesheet" href="fonts.css"><style>
+/* Сторис 27.11: что внутри пакета Чёрной пятницы — презентации и чек-листы. Счёт страниц по итоговым PDF:
+   презентации 52 + 52 + 31 = 135 слайдов; чек-листы и памятка 7 + 7 + 3 + 8 = 25 стр.; всего 160. */
+:root{--ink:#14151C;--blue:#3D6AE8;--mut:#55586A;--lime:#D4FF3A;--pink:#FDB8F6}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#888}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;
+ background:radial-gradient(60% 40% at 0% 0%,#E6DEFF 0%,transparent 70%),radial-gradient(60% 40% at 100% 25%,#DDF1FF 0%,transparent 70%),radial-gradient(70% 45% at 10% 100%,#FFE6D8 0%,transparent 70%),#F6F3FB}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.top{position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;align-items:center}
+.pill{background:var(--ink);color:#fff;border-radius:999px;padding:12px 26px;font:600 28px 'Golos Text'}
+.cnt{font:700 30px 'Golos Text';background:rgba(255,255,255,.75);border-radius:999px;padding:10px 22px}
+.wrap{position:absolute;left:80px;right:80px}
+.scr{position:absolute;border-radius:22px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 70px rgba(40,40,90,.22);background:#fff}
+.scr img{width:100%;display:block}
+.cap{position:absolute;background:var(--lime);font:800 34px/1.2 'Golos Text';padding:16px 26px;border-radius:20px;box-shadow:0 12px 28px rgba(40,40,90,.15)}
+.next{position:absolute;right:80px;bottom:200px;width:100px;height:100px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 54px 'Golos Text'}
+.chip{display:inline-block;background:#fff;border-radius:999px;padding:14px 26px;font:700 32px 'Golos Text';margin:0 12px 14px 0;box-shadow:0 10px 24px rgba(40,40,90,.08)}
+.chip b{color:var(--blue)}
+.doc{position:absolute;width:300px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 50px rgba(40,40,90,.22)}
+.doc img{width:100%;display:block}
+.dl{font:700 30px/1.25 'Golos Text';margin-top:16px}
+.cell{position:absolute;width:440px}
+.cell .doc{position:relative;width:100%;height:440px}
+.cell .doc img{height:100%;object-fit:cover;object-position:50% 0}
+</style></head><body>
+
+<!-- 1. сколько внутри -->
+<div class="s" id="s1">
+ <div class="top"><div class="pill">Чёрная пятница · что внутри</div><img src="logo.png" style="width:64px;border-radius:16px"></div>
+ <div class="wrap" style="top:290px">
+  <div style="font:700 40px 'Golos Text';color:var(--blue)">Вместе с записями вы получаете</div>
+  <div class="u" style="font-size:230px;line-height:1;margin-top:10px">160</div>
+  <div class="u" style="font-size:62px;line-height:1.1">страниц от&nbsp;трёх врачей</div>
+  <div style="margin-top:34px"><span class="chip"><b>135</b> слайдов презентаций</span><span class="chip"><b>25</b> страниц чек-листов и памяток</span></div>
+ </div>
+ <div class="scr" style="left:90px;top:1010px;width:560px;transform:rotate(-7deg)"><img src="sl/w1-1.jpg"></div>
+ <div class="scr" style="left:430px;top:1110px;width:560px;transform:rotate(5deg)"><img src="sl/w2-1.jpg"></div>
+ <div class="scr" style="left:200px;top:1260px;width:600px;transform:rotate(-2deg)"><img src="sl/w3-13.jpg"></div>
+ <div class="wrap" style="top:1640px;font:700 40px/1.3 'Golos Text'">Честно: это стоит прочитать каждой хотя&nbsp;бы раз в&nbsp;жизни</div>
+</div>
+
+<!-- 2. лекция 1 -->
+<div class="s" id="s2">
+ <div class="top"><div class="pill">Лекция 1 · вес после 30</div><div class="cnt">1 / 4</div></div>
+ <div class="wrap" style="top:280px"><div class="u" style="font-size:64px;line-height:1.08">Почему вес стоит, даже если вы всё делаете правильно</div></div>
+ <div class="scr" style="left:90px;top:600px;width:900px;transform:rotate(-2deg)"><img src="sl/w1-15.jpg"></div>
+ <div class="scr" style="left:90px;top:1160px;width:900px;transform:rotate(2deg)"><img src="sl/w1-18.jpg"></div>
+ <div class="cap" style="left:560px;top:1100px;transform:rotate(-3deg)">тест на сегодня вечер ↓</div>
+</div>
+
+<!-- 3. лекция 2 -->
+<div class="s" id="s3">
+ <div class="top"><div class="pill">Лекция 2 · перименопауза</div><div class="cnt">2 / 4</div></div>
+ <div class="wrap" style="top:280px"><div class="u" style="font-size:64px;line-height:1.08">Она начинается раньше, чем мы думаем</div></div>
+ <div class="scr" style="left:90px;top:540px;width:900px;transform:rotate(2deg)"><img src="sl/w2-8.jpg"></div>
+ <div class="scr" style="left:90px;top:1120px;width:900px;transform:rotate(-2deg)"><img src="sl/w2-18.jpg"></div>
+ <div class="cap" style="left:90px;top:1060px;transform:rotate(-3deg)">что защищает сердце ↓</div>
+</div>
+
+<!-- 4. лекция 3 -->
+<div class="s" id="s4">
+ <div class="top"><div class="pill">Лекция 3 · желание</div><div class="cnt">3 / 4</div></div>
+ <div class="wrap" style="top:280px"><div class="u" style="font-size:64px;line-height:1.08">Если желание пропало, вы не&nbsp;одна</div></div>
+ <div class="scr" style="left:90px;top:540px;width:900px;transform:rotate(-2deg)"><img src="sl/w3-5.jpg"></div>
+ <div class="scr" style="left:90px;top:1120px;width:900px;transform:rotate(2deg)"><img src="sl/w3-13.jpg"></div>
+ <div class="cap" style="left:470px;top:1060px;transform:rotate(3deg)">почему оно «не включается» ↓</div>
+</div>
+
+<!-- 5. чек-листы -->
+<div class="s" id="s5">
+ <div class="top"><div class="pill">Чек-листы и памятки</div><div class="cnt">4 / 4</div></div>
+ <div class="wrap" style="top:280px"><div class="u" style="font-size:64px;line-height:1.08">И то, с чем можно сразу идти к&nbsp;врачу</div></div>
+ <div class="cell" style="left:80px;top:560px"><div class="doc" style="transform:rotate(-2deg)"><img src="sl/ch1.jpg"></div><div class="dl">Чек-лист «Когда вес встал»</div></div>
+ <div class="cell" style="left:560px;top:560px"><div class="doc" style="transform:rotate(2deg)"><img src="sl/ch2.jpg"></div><div class="dl">Чек-лист и дневник 35+: цикл, сон и самочувствие</div></div>
+ <div class="cell" style="left:80px;top:1170px"><div class="doc" style="transform:rotate(2deg)"><img src="sl/ch3.jpg"></div><div class="dl">Памятка «Как разговаривать с врачом, чтобы быть услышанной»</div></div>
+ <div class="cell" style="left:560px;top:1170px"><div class="doc" style="transform:rotate(-2deg)"><img src="sl/ch4.jpg"></div><div class="dl">Чек-лист «Моя карта удовольствия»</div></div>
+</div>
+
+<!-- 6. CTA -->
+<div class="s" id="s6">
+ <div class="top"><div class="pill">Miranna · Биохакинг-клуб</div><img src="logo.png" style="width:64px;border-radius:16px"></div>
+ <div class="wrap" style="top:330px">
+  <div class="u" style="font-size:70px;line-height:1.08">3 записи лекций + 160 страниц материалов</div>
+  <div style="display:flex;align-items:baseline;gap:24px;white-space:nowrap;margin-top:60px">
+   <span class="u" style="font-size:150px;color:var(--blue)">1000&nbsp;₽</span>
+   <span style="font:600 46px 'Golos Text';color:var(--mut);text-decoration:line-through">2530&nbsp;₽</span></div>
+  <div style="font:500 38px/1.35 'Golos Text';color:#2A2C38;margin-top:24px">Всё остаётся у вас: смотрите и перечитывайте, когда нужно</div>
+  <div class="u" style="font-size:56px;margin-top:60px;color:#E5484D">Только до 30 ноября</div>
+ </div>
+</div>
+</body></html>

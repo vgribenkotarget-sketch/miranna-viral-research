@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@import url(../black-friday/stories-obmen/fonts.css);
+@font-face{font-family:Caveat;src:url(Caveat.ttf)}
+@font-face{font-family:Onest;font-weight:500;src:url(../black-friday/tg-cards/fonts/onest-500.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:700;src:url(../black-friday/tg-cards/fonts/onest-700.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:500;src:url(../black-friday/tg-cards/fonts/onest-lat-500.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Onest;font-weight:700;src:url(../black-friday/tg-cards/fonts/onest-lat-700.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#221A14;--red:#C8302C;--gold:#C9962E;--paper:#F3E8D6;--mut:#7A6450}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);font-family:Onest;-webkit-font-smoothing:antialiased;margin-bottom:20px;
+ background:radial-gradient(80% 60% at 50% 35%,#FBF4E8 0%,#F1E4CF 70%,#E7D4B6 100%)}
+.s:before{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .35 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.hand{font-family:Caveat;font-weight:700;color:var(--red)}
+.top{position:absolute;left:72px;right:72px;top:240px;display:flex;justify-content:space-between;align-items:center;font:700 30px Onest;color:var(--mut);letter-spacing:.08em}
+.stamp{position:absolute;border:8px solid var(--red);color:var(--red);font:800 44px Unbounded;padding:14px 30px;border-radius:14px;transform:rotate(-8deg);opacity:.9;letter-spacing:.02em;mix-blend-mode:multiply}
+.note{position:absolute;background:#FFFBF2;padding:34px 38px;box-shadow:0 18px 40px rgba(80,50,20,.22);font:500 36px/1.35 Onest}
+.pin{position:absolute;top:-16px;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F06A66,#B3221F);box-shadow:0 4px 6px rgba(0,0,0,.3)}
+.tape{position:absolute;top:-22px;left:50%;width:150px;height:44px;margin-left:-75px;background:rgba(240,220,150,.75);transform:rotate(-3deg)}
+.num{font:800 40px Unbounded;color:var(--red)}
+.next{position:absolute;right:72px;bottom:250px;font:700 40px Caveat;font-size:64px;color:var(--red)}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="coin" viewBox="0 0 400 400">
+ <defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#F4D98A"/><stop offset=".6" stop-color="#C9962E"/><stop offset="1" stop-color="#8A6216"/></radialGradient></defs>
+ <circle cx="200" cy="200" r="190" fill="url(#g)"/><circle cx="200" cy="200" r="168" fill="none" stroke="#8A6216" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+ <g fill="#7A5512" opacity=".85">
+  <ellipse cx="200" cy="232" rx="78" ry="30"/>
+  <path d="M262 222 q30 -40 42 -60 q10 -4 14 6 q-14 30 -34 62z"/>
+  <rect x="140" y="250" width="10" height="62" rx="5" transform="rotate(10 145 250)"/><rect x="162" y="252" width="10" height="60" rx="5" transform="rotate(-8 167 252)"/>
+  <rect x="230" y="250" width="10" height="62" rx="5" transform="rotate(12 235 250)"/><rect x="250" y="248" width="10" height="62" rx="5" transform="rotate(-10 255 248)"/>
+  <path d="M124 226 q-30 6 -40 40 q16 -10 40 -26z"/>
+  <path d="M196 206 q-6 -40 6 -66 q14 -6 18 8 q2 30 -6 58z"/>
+  <circle cx="212" cy="124" r="16"/>
+  <path d="M206 132 q-14 30 -40 44 q22 2 50 -26z"/>
+ </g>
+ <line x1="120" y1="90" x2="300" y2="200" stroke="#7A5512" stroke-width="7" stroke-linecap="round"/>
+ <text x="70" y="140" font-family="Unbounded" font-weight="800" font-size="40" fill="#7A5512">VIR</text>
+ <text x="250" y="352" font-family="Unbounded" font-weight="800" font-size="40" fill="#7A5512">REX</text>
+</symbol></defs></svg>
+
+<div class="s" id="s1">
+ <div class="top"><span>MIRANNA · ИСТОРИЯ</span><span>23.11.2026</span></div>
+ <svg style="position:absolute;left:520px;top:330px;width:520px;height:520px;transform:rotate(8deg);filter:drop-shadow(0 26px 30px rgba(80,50,20,.35))"><use href="#coin"/></svg>
+ <div class="stamp" style="left:600px;top:770px;font-size:38px">ДЕЛО ПЕРЕСМОТРЕНО</div>
+ <div style="position:absolute;left:72px;right:72px;top:990px">
+  <div class="u" style="font-size:88px;line-height:1.04">Историки звали<br>его королём.</div>
+  <div class="u" style="font-size:88px;line-height:1.04;color:var(--red);margin-top:10px">Похоже, это<br>была королева</div>
+  <div style="font:500 42px/1.35 Onest;margin-top:40px">А её бегство стало поводом для вторжения Рима в Британию</div>
+ </div>
+ <div class="next" style="bottom:260px">листайте →</div>
+</div>
+
+<div class="s" id="s2">
+ <div class="top"><span>КТО ТАКАЯ ВЕРИКА</span><span>2 / 4</span></div>
+ <div class="u" style="position:absolute;left:72px;top:330px;font-size:120px;line-height:1">Верика</div>
+ <div class="hand" style="position:absolute;left:620px;top:420px;font-size:58px;transform:rotate(-4deg)">← не «Верик»</div>
+ <div class="note" style="left:72px;right:140px;top:540px;transform:rotate(-1.5deg)"><div class="tape"></div>
+  Правила племенем атребатов — это юг нынешней Англии.</div>
+ <div class="note" style="left:140px;right:72px;top:780px;transform:rotate(1.5deg)"><div class="tape"></div>
+  Около <b>40 года н.э.</b> её свергли. Верика бежала в Рим — к императору Клавдию.</div>
+ <div class="note" style="left:72px;right:110px;top:1060px;transform:rotate(-1deg)"><div class="tape"></div>
+  По словам римского историка Диона Кассия, это и стало поводом: в <b>43 году</b> Рим вторгся в Британию.</div>
+ <div class="hand" style="position:absolute;left:90px;top:1380px;font-size:62px;line-height:1.05;transform:rotate(-3deg)">«Верика дала повод сменить<br>власть — и император им воспользовался»</div>
+ <div style="position:absolute;left:96px;top:1640px;font:500 28px Onest;color:var(--mut)">— археолог Майлз Рассел</div>
+</div>
+
+<div class="s" id="s3">
+ <div class="top"><span>УЛИКИ</span><span>3 / 4</span></div>
+ <div class="u" style="position:absolute;left:72px;top:320px;font-size:84px;line-height:1.04">Почему<br>королева?</div>
+ <div class="note" style="left:72px;width:450px;top:560px;transform:rotate(-2deg)"><div class="pin"></div><div class="num">01</div>
+  <div style="margin-top:10px">Имя на <b>«-а»</b> — так звучали женские имена той эпохи</div></div>
+ <div class="note" style="left:560px;width:450px;top:590px;transform:rotate(2deg)"><div class="pin"></div><div class="num">02</div>
+  <div style="margin-top:10px">На монетах не воин-мужчина, а <b>стройная женская фигура верхом</b></div></div>
+ <div class="note" style="left:72px;width:450px;top:1010px;transform:rotate(1.5deg)"><div class="pin"></div><div class="num">03</div>
+  <div style="margin-top:10px">Титул <b>REX</b> не указывает на пол: так Рим называл и правительниц</div></div>
+ <div class="note" style="left:560px;width:450px;top:1040px;transform:rotate(-2deg)"><div class="pin"></div><div class="num">04</div>
+  <div style="margin-top:10px">В то же время в Британии правили <b>Боудикка и Картимандуя</b></div></div>
+ <svg style="position:absolute;left:380px;top:1400px;width:320px;height:320px;transform:rotate(-10deg);filter:drop-shadow(0 18px 20px rgba(80,50,20,.3))"><use href="#coin"/></svg>
+ <div class="hand" style="position:absolute;left:720px;top:1500px;font-size:56px;transform:rotate(-6deg)">VIR REX</div>
+</div>
+
+<div class="s" id="s4">
+ <div class="top"><span>ТАК ПОЧЕМУ «КОРОЛЬ»?</span><span>4 / 4</span></div>
+ <div class="note" style="left:72px;right:72px;top:340px;padding:50px 52px;transform:rotate(-1deg)"><div class="tape"></div>
+  <div class="hand" style="font-size:60px;line-height:1">Ответ археолога:</div>
+  <div class="u" style="font-size:58px;line-height:1.12;margin-top:24px">«Верику считали мужчиной из-за <span style="color:var(--red)">патриархального мышления</span> историков XIX века»</div>
+  <div style="font:500 30px Onest;color:var(--mut);margin-top:26px">Майлз Рассел, Борнмутский университет</div>
+ </div>
+ <div style="position:absolute;left:72px;right:72px;top:1000px;font:500 34px/1.4 Onest;color:var(--mut)">Честно: это версия исследователя, а не общее мнение историков. ДНК и надписей «она была королевой» нет — только имя, монеты и контекст эпохи.</div>
+ <div class="hand" style="position:absolute;left:72px;right:72px;top:1240px;font-size:76px;line-height:1.05;transform:rotate(-2deg)">Сколько ещё женщин история записала в мужчины?</div>
+</div>
+</body></html>

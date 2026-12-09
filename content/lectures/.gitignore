@@ -1,0 +1,6 @@
+/src/
+*.mp4
+*.wav
+*.f32
+reels/*.mp4
+/transcripts/

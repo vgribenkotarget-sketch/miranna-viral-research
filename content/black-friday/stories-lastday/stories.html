@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Сторис 30.11 — последний день Чёрной пятницы. Светлый фон, красный «срочный» акцент + синий Miranna, большие цифры.
+   В Instagram: «сeкс» с латинской e (здесь не встречается). Ссылка — стикер: insta_miranna_stories. */
+:root{--ink:#14151C;--red:#F0353B;--blue:#3D6AE8;--lime:#D4FF3A;--pink:#FDB8F6;--mut:#55586A}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#888}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;
+ background:radial-gradient(60% 35% at 100% 0%,#FFD9DA 0%,transparent 70%),radial-gradient(60% 40% at 0% 100%,#DCE5FF 0%,transparent 70%),#FFF7F5}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.top{position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;align-items:center}
+.pill{background:var(--red);color:#fff;border-radius:999px;padding:12px 26px;font:800 28px 'Golos Text'}
+.wrap{position:absolute;left:80px;right:80px}
+.price{display:inline-flex;align-items:baseline;gap:22px;white-space:nowrap}
+.card{background:#fff;border-radius:34px;padding:30px 36px;box-shadow:0 18px 44px rgba(60,30,40,.10)}
+.row{display:flex;gap:24px;align-items:center}
+.row img{width:110px;height:110px;flex:none}
+.tick{display:flex;gap:18px;align-items:center;font:600 40px/1.25 'Golos Text';padding:18px 0;border-bottom:2px solid #F1E4E2}
+.tick:last-child{border-bottom:0}
+.tick i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font:800 30px 'Golos Text';font-style:normal}
+.shot{position:absolute;border-radius:18px;overflow:hidden;border:7px solid #fff;box-shadow:0 22px 50px rgba(40,40,90,.22)}
+.shot img{width:100%;display:block}
+.big{font-size:300px;line-height:.9;color:var(--red)}
+</style></head><body>
+
+<!-- 1. последний день -->
+<div class="s" id="s1">
+ <div class="top"><div class="pill">Чёрная пятница</div><img src="logo.png" style="width:64px;border-radius:16px"></div>
+ <img src="ic/alarm_clock_3d.png" style="position:absolute;right:80px;top:770px;width:220px;transform:rotate(10deg)">
+ <div class="wrap" style="top:360px">
+  <div class="u" style="font-size:130px;line-height:.98">Послед&shy;ний день</div>
+  <div class="u" style="font-size:62px;margin-top:40px;color:var(--red)">сегодня до 23:59 МСК</div>
+ </div>
+ <div class="wrap card" style="top:1020px;padding:40px 44px">
+  <div style="font:600 40px/1.3 'Golos Text'">Все 3 лекции клуба с врачами</div>
+  <div class="price" style="margin-top:16px"><span class="u" style="font-size:150px;color:var(--blue)">1000&nbsp;₽</span><span style="font:600 50px 'Golos Text';color:var(--mut);text-decoration:line-through">2530&nbsp;₽</span></div>
+  <div style="display:inline-block;background:var(--red);color:#fff;font:800 40px Unbounded;border-radius:16px;padding:10px 22px;margin-top:18px;transform:rotate(-2deg)">−60%</div>
+ </div>
+ <div class="wrap" style="top:1560px;font:700 40px 'Golos Text'">Завтра цена вернётся →</div>
+</div>
+
+<!-- 2. что внутри -->
+<div class="s" id="s2">
+ <div class="top"><div class="pill">Последний день</div><img src="logo.png" style="width:64px;border-radius:16px"></div>
+ <div class="wrap" style="top:300px"><div class="u" style="font-size:80px;line-height:1.05">Что вы забираете за&nbsp;1000&nbsp;₽</div></div>
+ <div class="shot" style="left:80px;top:590px;width:470px;transform:rotate(-4deg)"><img src="ic/w1-1.jpg"></div>
+ <div class="shot" style="left:530px;top:640px;width:470px;transform:rotate(3deg)"><img src="ic/w2-1.jpg"></div>
+ <div class="shot" style="left:290px;top:820px;width:500px;transform:rotate(-1deg)"><img src="ic/w3-13.jpg"></div>
+ <div class="wrap card" style="top:1180px;padding:16px 36px">
+  <div class="tick"><i>✓</i><span><b>3 лекции</b> с эндокринологом, гинекологом и сeксологом</span></div>
+  <div class="tick"><i>✓</i><span><b>160 страниц</b> презентаций, чек-листов и памяток</span></div>
+  <div class="tick"><i>✓</i><span>Записи <b>остаются у вас</b></span></div>
+ </div>
+</div>
+
+<!-- 3. что в лекциях -->
+<div class="s" id="s3">
+ <div class="top"><div class="pill">Последний день</div><img src="logo.png" style="width:64px;border-radius:16px"></div>
+ <div class="wrap" style="top:290px"><div class="u" style="font-size:74px;line-height:1.05">Что разбирают врачи</div></div>
+ <div class="wrap" style="top:520px;display:grid;gap:22px">
+  <div class="card"><div style="font:800 26px 'Golos Text';color:var(--red)">ЭНДОКРИНОЛОГ</div><div class="u" style="font-size:44px;line-height:1.1;margin-top:8px">Почему вес встал после 30</div><div style="font:500 32px/1.4 'Golos Text';margin-top:12px;color:#33364A">Что кроме калорий держит вес: отёки, стресс, насыщение. Три сценария застоя. Зачем силовые после 30</div></div>
+  <div class="card"><div style="font:800 26px 'Golos Text';color:var(--red)">ГИНЕКОЛОГ</div><div class="u" style="font-size:44px;line-height:1.1;margin-top:8px">Перименопауза: что знать уже в 35</div><div style="font:500 32px/1.4 'Golos Text';margin-top:12px;color:#33364A">Что стоит за сбоями цикла, бессонницей и приливами. МГТ без мифов. Что делать уже сейчас</div></div>
+  <div class="card"><div style="font:800 26px 'Golos Text';color:var(--red)">СEКСОЛОГ</div><div class="u" style="font-size:44px;line-height:1.1;margin-top:8px">«Я тебя люблю, но сeкса не хочу»</div><div style="font:500 32px/1.4 'Golos Text';margin-top:12px;color:#33364A">Как отличить снижение желания от усталости. Как влияют стресс, недосып и гормоны. Готовые фразы для разговора с партнёром</div></div>
+ </div>
+</div>
+
+<!-- 4. материалы + не упустите -->
+<div class="s" id="s4">
+ <div class="top"><div class="pill">Последний день</div><img src="logo.png" style="width:64px;border-radius:16px"></div>
+ <div class="wrap" style="top:290px"><div class="u" style="font-size:74px;line-height:1.05">И материалы, к которым вы будете возвращаться</div></div>
+ <div class="shot" style="left:80px;top:640px;width:300px;transform:rotate(-5deg)"><img src="ic/ch1.jpg"></div>
+ <div class="shot" style="left:390px;top:610px;width:300px;transform:rotate(2deg)"><img src="ic/ch2.jpg"></div>
+ <div class="shot" style="left:700px;top:650px;width:300px;transform:rotate(6deg)"><img src="ic/ch4.jpg"></div>
+ <div class="wrap card" style="top:1150px;padding:14px 36px">
+  <div class="tick"><i>✓</i><span>Презентации всех трёх врачей</span></div>
+  <div class="tick"><i>✓</i><span>Чек-листы и дневник цикла</span></div>
+  <div class="tick"><i>✓</i><span>Памятка «Как говорить с врачом, чтобы быть услышанной»</span></div>
+ </div>
+ <div class="wrap" style="top:1610px"><div class="u" style="font-size:52px;color:var(--red)">Не упустите — только сегодня</div></div>
+</div>
+</body></html>

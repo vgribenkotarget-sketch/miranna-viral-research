@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process'; import path from 'node:path'; import fs from 'node:fs';
+const require = createRequire(import.meta.url);
+const { chromium } = require(path.join(execFileSync('npm', ['root', '-g']).toString().trim(), 'playwright'));
+const dir = path.dirname(new URL(import.meta.url).pathname);
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+await p.goto('file://' + path.join(dir, 'deck.html')); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
+const ids=['s1','s2','s2b','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14'];
+for (let i=0;i<ids.length;i++) await (await p.$('#'+ids[i])).screenshot({ path: path.join(dir, `slide-${String(i+1).padStart(2,'0')}.png`) });
+const v = await p.$('#vid'); const bb = await v.boundingBox(); const s11 = await (await p.$('#s11')).boundingBox();
+fs.writeFileSync(path.join(dir,'vidbox.json'), JSON.stringify({x:bb.x-s11.x+16,y:bb.y-s11.y+16,w:bb.width-32,h:bb.height-32}));
+await b.close();

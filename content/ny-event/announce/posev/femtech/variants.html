@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A;--pink:#FDB8F6}
+body{background:#ccc;font-family:'Golos Text';color:var(--ink)}
+.v{width:1080px;height:1080px;position:relative;overflow:hidden;margin-bottom:20px}
+.abs{position:absolute}
+.U{font-family:Unbounded;font-weight:800;letter-spacing:-.035em}
+.pill{display:inline-block;border-radius:999px;padding:16px 28px;font:700 30px 'Golos Text'}
+.ball{border-radius:50%;box-shadow:inset -7px -9px 16px rgba(20,21,60,.22)}
+.str{position:absolute;top:0;width:2px}
+</style></head><body>
+
+<!-- A: синий фон, центр -->
+<div class="v" id="va" style="background:radial-gradient(600px 500px at 50% 75%,#5B85FF,transparent 70%),#3D6AE8;color:#fff">
+ <div class="abs U" style="left:0;right:0;top:80px;text-align:center;font-size:78px;line-height:1.02">Новогоднее<br>спешл-шоу</div>
+ <div class="abs" style="left:0;right:0;top:262px;text-align:center;font:700 32px Unbounded;letter-spacing:-.02em;color:var(--lime)">от Биохакинг-клуба Miranna</div>
+ <img class="abs" src="statuette.png" style="left:50%;top:340px;height:600px;transform:translateX(-50%);filter:drop-shadow(0 24px 36px rgba(10,20,80,.45))">
+ <div class="abs" style="left:56px;top:470px;width:290px;font:500 28px/1.38 'Golos Text'">Топовые врачи доказательной медицины коротко и&nbsp;по&nbsp;науке разберут главные события года</div>
+ <div class="abs" style="right:56px;top:500px;width:270px;text-align:right">
+  <div class="U" style="font-size:36px;line-height:1.05;white-space:nowrap">17 декабря</div>
+  <div style="font:600 28px 'Golos Text';margin-top:12px;opacity:.9">18:30 МСК · онлайн</div>
+ </div>
+ <div class="abs" style="left:0;right:0;top:960px;text-align:center"><span class="pill" style="background:var(--lime);color:var(--ink)">Бесплатно, по регистрации</span></div>
+ <i class="str" style="left:90px;height:40px;background:rgba(255,255,255,.5)"></i><div class="abs ball" style="left:69px;top:36px;width:44px;height:44px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7) 0,transparent 40%),var(--pink)"></div>
+ <i class="str" style="left:990px;height:30px;background:rgba(255,255,255,.5)"></i><div class="abs ball" style="left:966px;top:26px;width:50px;height:50px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7) 0,transparent 40%),var(--lime)"></div>
+</div>
+
+<!-- B: лаймовый фон, статуэтка слева, текст справа -->
+<div class="v" id="vb" style="background:var(--lime)">
+ <div class="abs" style="left:-140px;top:120px;width:640px;height:640px;border-radius:50%;background:#fff;opacity:.55"></div>
+ <img class="abs" src="statuette.png" style="left:60px;top:150px;height:900px;filter:drop-shadow(0 24px 36px rgba(40,60,0,.3))">
+ <div class="abs U" style="left:430px;top:110px;width:600px;font-size:72px;line-height:1.02">Новогоднее спешл-шоу</div>
+ <div class="abs" style="left:430px;top:290px;width:560px;font:700 32px/1.15 Unbounded;letter-spacing:-.02em;color:var(--blue)">от Биохакинг-клуба Miranna</div>
+ <div class="abs" style="left:430px;top:420px;width:560px;font:500 31px/1.38 'Golos Text'">Топовые врачи доказательной медицины коротко и&nbsp;по&nbsp;науке разберут главные события года в&nbsp;женском здоровье</div>
+ <div class="abs" style="left:430px;top:700px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+  <span class="pill" style="background:var(--ink);color:#fff">17 декабря · 18:30 МСК</span>
+  <span class="pill" style="background:#fff">онлайн, бесплатно</span>
+ </div>
+</div>
+
+<!-- C: светлый фон, белая открытка-приглашение -->
+<div class="v" id="vc" style="background:radial-gradient(520px 420px at 10% 12%,rgba(253,184,246,.5),transparent 70%),radial-gradient(560px 460px at 92% 90%,rgba(150,180,255,.5),transparent 70%),#F6F7FF">
+ <div class="abs" style="left:70px;top:110px;width:940px;height:740px;background:#fff;border-radius:40px;box-shadow:0 30px 70px rgba(40,40,90,.14)"></div>
+ <div class="abs" style="left:0;right:0;top:170px;text-align:center;font:700 26px 'Golos Text';letter-spacing:.14em;color:var(--blue)">ПРИГЛАШЕНИЕ</div>
+ <div class="abs U" style="left:0;right:0;top:220px;text-align:center;font-size:72px;line-height:1.02">Новогоднее<br>спешл-шоу</div>
+ <div class="abs" style="left:0;right:0;top:390px;text-align:center;font:700 30px Unbounded;letter-spacing:-.02em;color:var(--blue)">от Биохакинг-клуба Miranna</div>
+ <div class="abs" style="left:150px;top:480px;width:780px;text-align:center;font:500 30px/1.38 'Golos Text'">Топовые врачи доказательной медицины коротко и&nbsp;по&nbsp;науке разберут главные события года в&nbsp;женском здоровье</div>
+ <div class="abs" style="left:120px;top:680px;display:flex;gap:12px">
+  <span class="pill" style="background:#EEF1FF">17 декабря · 18:30 МСК</span><span class="pill" style="background:var(--lime)">онлайн, бесплатно</span>
+ </div>
+ <img class="abs" src="statuette.png" style="left:910px;top:600px;height:480px;transform:rotate(8deg);filter:drop-shadow(0 20px 30px rgba(40,40,90,.25))">
+ <i class="str" style="left:150px;height:120px;background:#C3C7DC"></i><div class="abs ball" style="left:126px;top:116px;width:50px;height:50px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),var(--blue)"></div>
+ <i class="str" style="left:230px;height:70px;background:#C3C7DC"></i><div class="abs ball" style="left:212px;top:66px;width:38px;height:38px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6) 0,transparent 40%),var(--pink)"></div>
+</div>
+</body></html>

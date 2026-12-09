@@ -1,0 +1,234 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Карусель 30.11 «Записи лекций клуба» — 1080×1350. Без цены и дедлайна на слайдах (пост остаётся в ленте), Чёрная пятница — только в подписи.
+   Instagram: «сeкс/сeксолог» с латинской e. Регалии — из проверенных сторис спикеров. */
+:root{--ink:#14151C;--blue:#3D6AE8;--lime:#D4FF3A;--pink:#FDB8F6;--mut:#55586A}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#888}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px}
+.cream{background:radial-gradient(55% 40% at 100% 0%,#FFD6EC 0%,transparent 70%),radial-gradient(60% 45% at 0% 100%,#D9E6FF 0%,transparent 70%),#FFF6D6}
+.lime{background:radial-gradient(60% 45% at 100% 0%,#F4FFB8 0%,transparent 70%),#E3F7A0}
+.pink{background:radial-gradient(60% 45% at 0% 0%,#FFE3F6 0%,transparent 70%),#FDCFF2}
+.blue{background:radial-gradient(60% 45% at 100% 0%,#EAF0FF 0%,transparent 70%),#D3E0FC}
+.lilac{background:radial-gradient(60% 45% at 0% 100%,#F3EEFF 0%,transparent 70%),#E3DAFF}
+.u{font-family:Unbounded;font-weight:800;letter-spacing:-.03em}
+.top{position:absolute;left:70px;right:70px;top:60px;display:flex;justify-content:space-between;align-items:center}
+.top img{width:56px;border-radius:14px}
+.cnt{font:700 26px 'Golos Text';background:rgba(255,255,255,.75);border-radius:999px;padding:8px 20px}
+.wrap{position:absolute;left:70px;right:70px}
+.kick{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:10px 22px;font:600 26px 'Golos Text'}
+/* слайд спикера */
+.sp{position:absolute;left:70px;top:150px;width:400px;height:520px;border-radius:40px;overflow:hidden;border:10px solid #fff;box-shadow:0 26px 60px rgba(40,40,80,.18);transform:rotate(-2deg)}
+.sp img{width:100%;height:100%;object-fit:cover;display:block}
+.who{position:absolute;left:510px;right:70px;top:190px}
+.who .r{font:700 30px/1.25 'Golos Text';color:var(--blue)}
+.who .n{font-size:58px;line-height:1.02;margin-top:14px}
+.who .x{font:500 27px/1.35 'Golos Text';color:var(--mut);margin-top:18px}
+.lt{position:absolute;left:70px;right:70px;top:720px}
+.lt .q{font:600 28px 'Golos Text';color:var(--mut)}
+.lt h2{font-size:54px;line-height:1.06;margin-top:10px}
+.pts{position:absolute;left:70px;right:70px;bottom:70px;background:#fff;border-radius:36px;padding:14px 40px;box-shadow:0 16px 40px rgba(40,40,80,.08)}
+.pts div{display:flex;gap:20px;align-items:center;font:600 31px/1.3 'Golos Text';padding:18px 0;border-bottom:2px solid #F0F0F6}
+.pts div:last-child{border-bottom:0}
+.pts i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font:800 26px 'Golos Text';font-style:normal}
+.blue .pts i{background:var(--pink)}
+.av{width:200px;height:200px;border-radius:50%;object-fit:cover;border:8px solid #fff;box-shadow:0 16px 36px rgba(40,40,80,.18);position:absolute}
+.shot{position:absolute;border-radius:18px;overflow:hidden;border:7px solid #fff;box-shadow:0 22px 50px rgba(40,40,90,.22)}
+.shot img{width:100%;display:block}
+.qa{background:#fff;border-radius:34px;padding:30px 36px;margin-bottom:22px;box-shadow:0 14px 34px rgba(40,40,80,.08)}
+.qa .q{font:800 34px/1.2 'Golos Text'}
+.qa .a{font:500 28px/1.38 'Golos Text';color:#2A2C38;margin-top:12px}
+.qa .a b{font-weight:700;color:var(--blue)}
+.next{position:absolute;right:70px;bottom:70px;width:96px;height:96px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 54px 'Golos Text'}
+.pc{background:#fff;border-radius:26px;padding:10px 10px 16px;box-shadow:0 16px 36px rgba(40,40,80,.10);text-align:center}
+.pc img{width:100%;height:330px;object-fit:cover;border-radius:18px;display:block}
+.pc b{display:block;font:700 22px 'Golos Text';margin-top:12px;color:var(--blue)}
+.cov{display:flex;flex-direction:column;gap:22px}
+.cq{align-self:flex-start;border-radius:30px;padding:22px 32px;font:800 42px/1.15 'Golos Text';box-shadow:0 16px 36px rgba(40,40,80,.10);max-width:780px}
+.cq b{display:block;font:700 26px 'Golos Text';color:var(--blue);margin-bottom:6px}
+.qwall{position:absolute;left:20px;right:20px;top:360px;bottom:205px;display:flex;flex-wrap:wrap;gap:18px 14px;align-content:flex-start;justify-content:center;overflow:hidden;
+ -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+.qb{border-radius:24px 24px 24px 6px;padding:12px 20px;font:600 25px/1.2 'Golos Text';box-shadow:0 10px 24px rgba(60,20,70,.10);white-space:nowrap}
+.spg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.spg div{border-radius:30px;padding:36px 34px;font:800 46px 'Golos Text';box-shadow:0 16px 36px rgba(40,40,80,.10);display:flex;flex-direction:column;gap:6px}
+.spg i{font:800 26px Unbounded;font-style:normal;color:var(--blue)}
+.tag{background:#fff;border-radius:999px;padding:12px 22px;font:600 27px 'Golos Text';box-shadow:0 8px 20px rgba(40,40,80,.06)}
+.dark{background:radial-gradient(60% 40% at 100% 0%,#2A2F4A 0%,transparent 70%),#14151C;color:#fff}
+.dark .cnt{background:rgba(255,255,255,.12);color:#fff}
+.stats{display:flex;gap:18px}
+.stt{flex:1;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:30px;padding:32px 30px}
+.stt b{display:block;font:800 66px/1 Unbounded;color:var(--lime);letter-spacing:-.03em}
+.stt span{display:block;font:500 26px/1.3 'Golos Text';color:#D9DBE6;margin-top:12px}
+.sl div{display:flex;gap:18px;align-items:flex-start;font:600 31px/1.3 'Golos Text';padding:15px 0;border-bottom:2px solid rgba(255,255,255,.08)}
+.sl div:last-child{border-bottom:0}
+.sl i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font:800 24px 'Golos Text';font-style:normal;margin-top:1px}
+.wys{display:flex;flex-direction:column;gap:30px}
+.wy{background:#fff;border-radius:36px;padding:40px 42px;box-shadow:0 16px 40px rgba(40,40,80,.08)}
+.wy b{display:block;font:800 46px/1.14 'Golos Text'}
+.wy span{display:block;font:500 34px/1.35 'Golos Text';color:#3A3D4D;margin-top:14px}
+</style></head><body>
+
+<!-- 1 -->
+<div class="s" id="s1" style="background:radial-gradient(60% 40% at 100% 0%,#E6EDFF 0%,transparent 70%),#F6F7FC">
+ <div class="top"><img src="logo.png"><span class="cnt">1 / 16</span></div>
+ <div class="wrap" style="top:150px"><span class="kick" style="background:var(--blue)">Записи Биохакинг-клуба</span>
+  <div class="u" style="font-size:72px;line-height:1.03;margin-top:26px"><span style="color:var(--blue)">4 лекции с&nbsp;врачами,</span> которые стоит посмотреть каждой женщине</div></div>
+ <div class="wrap spg" style="top:640px">
+  <div style="background:var(--lime)"><i>01</i>Эндокринолог</div>
+  <div style="background:#E3DAFF"><i>02</i>Онколог</div>
+  <div style="background:#FDCFF2"><i>03</i>Гинеколог</div>
+  <div style="background:#D3E0FC"><i>04</i>Сeксолог</div>
+ </div>
+ <div class="wrap" style="top:1080px;width:760px;display:flex;gap:14px;flex-wrap:wrap">
+  <span class="tag">▶ Записи лекций</span><span class="tag">Презентации врачей</span><span class="tag">Чек-листы</span><span class="tag">Ответы на вопросы</span>
+ </div>
+ <div class="next">→</div>
+</div>
+<!-- 2 -->
+<div class="s lime" id="s2">
+ <div class="top"><img src="logo.png"><span class="cnt">2 / 16</span></div>
+ <div class="sp"><img src="ph/sokolova.png" style="object-position:50% 18%"></div>
+ <div class="who"><div class="r">Эндокринолог</div><div class="u n">Евгения Соколова</div><div class="x">Главный врач «Клиники Фомина»</div></div>
+ <div class="lt"><div class="q">Лекция</div><h2 class="u">Почему вес встал после 30 и&nbsp;как его сдвинуть</h2></div>
+ <div class="pts">
+  <div><i>✓</i>Что кроме калорий держит вес: отёки, стресс, насыщение</div>
+  <div><i>✓</i>Три сценария, при которых вес встаёт</div>
+  <div><i>✓</i>Зачем силовые после 30</div>
+ </div>
+</div>
+<!-- 3 -->
+<div class="s lime" id="s3">
+ <div class="top"><img src="logo.png"><span class="cnt">3 / 16</span></div>
+ <div class="wrap" style="top:150px"><div class="u" style="font-size:66px;line-height:1.04">Почему это стоит послушать <span style="color:var(--blue)">каждой</span></div></div>
+ <div class="wrap wys" style="top:390px"><div class="wy"><b>«Ем мало, а вес стоит»</b><span>Поймёте, почему тело так отвечает на жёсткие ограничения — и что делать вместо них</span></div><div class="wy"><b>Мышцы после 30 уходят</b><span>Без силовых тренировок их становится меньше — а вместе с ними замедляется обмен веществ</span></div><div class="wy"><b>«Разгон метаболизма», детоксы, «натуральный оземпик»</b><span>Это маркетинг без доказательств. Иногда он ещё и вредит здоровью</span></div></div>
+</div>
+<!-- 4 -->
+<div class="s dark" id="s4">
+ <div class="top"><img src="logo.png"><span class="cnt">4 / 16</span></div>
+ <div class="wrap" style="top:150px;display:flex;gap:30px;align-items:center">
+  <img src="ph/sokolova.png" style="width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:6px solid #D4FF3A;flex:none">
+  <div><div style="font:700 28px 'Golos Text';color:#D4FF3A">Ведёт лекцию</div><div class="u" style="font-size:54px;line-height:1.04;color:#fff;margin-top:8px">Евгения Соколова</div><div style="font:500 28px 'Golos Text';color:#B9BCCB;margin-top:8px">врач-эндокринолог</div></div>
+ </div>
+ <div class="wrap stats" style="top:410px"><div class="stt"><b>100+</b><span>врачей в её команде</span></div><div class="stt"><b>35&nbsp;000</b><span>пациентов в год в её клинике</span></div></div>
+ <div class="wrap sl" style="top:660px"><div><i>✓</i><span>Главный врач «Клиники Фомина» в&nbsp;Санкт-Петербурге</span></div><div><i>✓</i><span>Международный эксперт EASD — Европейской ассоциации по&nbsp;изучению диабета</span></div><div><i>✓</i><span>Руководит первой в&nbsp;России магистратурой Public Health Sciences в&nbsp;ИТМО</span></div><div><i>✓</i><span>Автор книг по&nbsp;эндокринологии и&nbsp;канала «Врач-не-палач»</span></div></div>
+ <div class="wrap" style="bottom:60px;background:var(--lime);color:var(--ink);border-radius:26px;padding:22px 30px;font:700 28px/1.3 'Golos Text'">Её лекция «Почему вес встал после 30 и&nbsp;как его сдвинуть» — в&nbsp;записи →</div>
+</div>
+<!-- 5 -->
+<div class="s lilac" id="s5">
+ <div class="top"><img src="logo.png"><span class="cnt">5 / 16</span></div>
+ <div class="sp"><img src="ph/polina-1.jpg" style="object-position:55% 30%"></div>
+ <div class="who"><div class="r">Онколог</div><div class="u n">Полина Шило</div><div class="x">Исполнительный директор Высшей школы онкологии, Forbes «30 до 30»</div></div>
+ <div class="lt"><div class="q">Лекция</div><h2 class="u">Рак: что правда опасно — и&nbsp;как снизить риск для себя</h2></div>
+ <div class="pts">
+  <div><i>✓</i>Какие обследования правда нужны, а какие — нет</div>
+  <div><i>✓</i>Почему лишнее обследование не безобидно</div>
+  <div><i>✓</i>Рабочий лист «Мой план, пока ничего не болит»</div>
+ </div>
+</div>
+<!-- 6 -->
+<div class="s lilac" id="s6">
+ <div class="top"><img src="logo.png"><span class="cnt">6 / 16</span></div>
+ <div class="wrap" style="top:150px"><div class="u" style="font-size:66px;line-height:1.04">Почему это стоит послушать <span style="color:var(--blue)">каждой</span></div></div>
+ <div class="wrap wys" style="top:390px"><div class="wy"><b>Сковородки, гель-лак, газировка…</b><span>Каждый день новый «виновник» рака. Научитесь отличать реальный риск от громкого заголовка</span></div><div class="wy"><b>Чекап «на всякий случай» — не безобиден</b><span>Узнаете, какие обследования правда нужны в 25, 35 и 45, а какие можно не делать</span></div><div class="wy"><b>Нашли ВПЧ — это ещё не рак</b><span>И флюорография — не проверка на рак лёгких. Онколог объясняет спокойно и без страшилок</span></div></div>
+</div>
+<!-- 7 -->
+<div class="s dark" id="s7">
+ <div class="top"><img src="logo.png"><span class="cnt">7 / 16</span></div>
+ <div class="wrap" style="top:150px;display:flex;gap:30px;align-items:center">
+  <img src="ph/polina-1.jpg" style="width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:55% 30%;border:6px solid #C9B8FF;flex:none">
+  <div><div style="font:700 28px 'Golos Text';color:#C9B8FF">Ведёт лекцию</div><div class="u" style="font-size:54px;line-height:1.04;color:#fff;margin-top:8px">Полина Шило</div><div style="font:500 28px 'Golos Text';color:#B9BCCB;margin-top:8px">врач-онколог, Санкт-Петербург</div></div>
+ </div>
+ <div class="wrap stats" style="top:410px"><div class="stt"><b>Forbes</b><span>«30 до 30»</span></div><div class="stt"><b>140+</b><span>врачей выпустила её Высшая школа онкологии</span></div></div>
+ <div class="wrap sl" style="top:660px"><div><i>✓</i><span>Исполнительный директор Высшей школы онкологии</span></div><div><i>✓</i><span>Merit Award ASCO — награда Американского общества клинической онкологии</span></div><div><i>✓</i><span>Премия для женщин-лидеров Bold by Veuve Clicquot</span></div><div><i>✓</i><span>Гарвардская медицинская школа (GCSRT), магистратура ИТМО, экзамен ESMO</span></div><div><i>✓</i><span>Автор «Не страшной книги о раке»</span></div></div>
+ <div class="wrap" style="bottom:60px;background:var(--lime);color:var(--ink);border-radius:26px;padding:22px 30px;font:700 28px/1.3 'Golos Text'">Её лекция «Рак: что правда опасно — и&nbsp;как снизить риск для себя» — в&nbsp;записи →</div>
+</div>
+<!-- 8 -->
+<div class="s pink" id="s8">
+ <div class="top"><img src="logo.png"><span class="cnt">8 / 16</span></div>
+ <div class="sp"><img src="ph/valeria.jpg" style="object-position:50% 12%"></div>
+ <div class="who"><div class="r">Гинеколог</div><div class="u n">Валерия Метальникова</div><div class="x">Клиника «Наше время»</div></div>
+ <div class="lt"><div class="q">Лекция</div><h2 class="u">Перименопауза: что стоит знать уже в&nbsp;35</h2></div>
+ <div class="pts">
+  <div><i>✓</i>Что стоит за сбоями цикла, бессонницей и приливами</div>
+  <div><i>✓</i>Гормональная терапия без мифов</div>
+  <div><i>✓</i>Что делать уже сейчас</div>
+ </div>
+</div>
+<!-- 9 -->
+<div class="s pink" id="s9">
+ <div class="top"><img src="logo.png"><span class="cnt">9 / 16</span></div>
+ <div class="wrap" style="top:150px"><div class="u" style="font-size:66px;line-height:1.04">Почему это стоит послушать <span style="color:var(--blue)">каждой</span></div></div>
+ <div class="wrap wys" style="top:390px"><div class="wy"><b>Цикл сбился, сон пропал, тревога — «это просто стресс»?</b><span>Иногда это начало перименопаузы. Она приходит задолго до климакса</span></div><div class="wy"><b>Начинается в среднем в 40–45 и длится 4–8 лет</b><span>Лучше знать заранее, что будет происходить с телом</span></div><div class="wy"><b>Гормональная терапия без мифов</b><span>Что правда, а что страшилки — чтобы решать вместе с врачом, а не из страха</span></div></div>
+</div>
+<!-- 10 -->
+<div class="s dark" id="s10">
+ <div class="top"><img src="logo.png"><span class="cnt">10 / 16</span></div>
+ <div class="wrap" style="top:150px;display:flex;gap:30px;align-items:center">
+  <img src="ph/valeria.jpg" style="width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:6px solid #FDB8F6;flex:none">
+  <div><div style="font:700 28px 'Golos Text';color:#FDB8F6">Ведёт лекцию</div><div class="u" style="font-size:54px;line-height:1.04;color:#fff;margin-top:8px">Валерия Метальникова</div><div style="font:500 28px 'Golos Text';color:#B9BCCB;margin-top:8px">врач-гинеколог, Москва</div></div>
+ </div>
+ <div class="wrap stats" style="top:410px"><div class="stt"><b>5 лет</b><span>объясняет женское здоровье простыми словами в&nbsp;блоге</span></div><div class="stt"><b>2</b><span>стационара в опыте: роддом ГКБ №&nbsp;52 и&nbsp;экстренная гинекология Первой градской</span></div></div>
+ <div class="wrap sl" style="top:700px"><div><i>✓</i><span>Гинеколог клиники доказательной медицины «Наше время»</span></div><div><i>✓</i><span>Автор блога «Врач маминой подруги»</span></div><div><i>✓</i><span>Говорит о&nbsp;женском здоровье без запугивания и&nbsp;стыда</span></div></div>
+ <div class="wrap" style="bottom:60px;background:var(--lime);color:var(--ink);border-radius:26px;padding:22px 30px;font:700 28px/1.3 'Golos Text'">Её лекция «Перименопауза: что стоит знать уже в&nbsp;35» — в&nbsp;записи →</div>
+</div>
+<!-- 11 -->
+<div class="s blue" id="s11">
+ <div class="top"><img src="logo.png"><span class="cnt">11 / 16</span></div>
+ <div class="sp"><img src="ph/angelina.png" style="object-position:50% 20%"></div>
+ <div class="who"><div class="r">Сeксолог</div><div class="u n">Ангелина Прыткова</div><div class="x">Специалист по тазовому дну</div></div>
+ <div class="lt"><div class="q">Лекция</div><h2 class="u">«Я тебя люблю, но&nbsp;сeкса не&nbsp;хочу»</h2></div>
+ <div class="pts">
+  <div><i>✓</i>Как отличить снижение желания от усталости</div>
+  <div><i>✓</i>Как влияют стресс, недосып и гормоны</div>
+  <div><i>✓</i>Готовые фразы для разговора с партнёром</div>
+ </div>
+</div>
+<!-- 12 -->
+<div class="s blue" id="s12">
+ <div class="top"><img src="logo.png"><span class="cnt">12 / 16</span></div>
+ <div class="wrap" style="top:150px"><div class="u" style="font-size:66px;line-height:1.04">Почему это стоит послушать <span style="color:#D6339A">каждой</span></div></div>
+ <div class="wrap wys" style="top:390px"><div class="wy"><b>Желание пропало — со мной что-то не так?</b><span>Нет. Разберётесь, как стресс, недосып и гормоны влияют на либидо</span></div><div class="wy"><b>Больно во время сeкса — «потерплю»</b><span>Боль — не норма, и с ней есть к кому идти</span></div><div class="wy"><b>Как сказать партнёру, чего хочется</b><span>Готовые фразы для разговора без обид и чувства вины</span></div></div>
+</div>
+<!-- 13 -->
+<div class="s dark" id="s13">
+ <div class="top"><img src="logo.png"><span class="cnt">13 / 16</span></div>
+ <div class="wrap" style="top:150px;display:flex;gap:30px;align-items:center">
+  <img src="ph/angelina.png" style="width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:6px solid #9FC0FF;flex:none">
+  <div><div style="font:700 28px 'Golos Text';color:#9FC0FF">Ведёт лекцию</div><div class="u" style="font-size:54px;line-height:1.04;color:#fff;margin-top:8px">Ангелина Прыткова</div><div style="font:500 28px 'Golos Text';color:#B9BCCB;margin-top:8px">врач-сeксолог, Москва</div></div>
+ </div>
+ <div class="wrap stats" style="top:410px"><div class="stt"><b>6 лет</b><span>практики</span></div><div class="stt"><b>3 года</b><span>из них — в Южной Америке</span></div></div>
+ <div class="wrap sl" style="top:660px"><div><i>✓</i><span>Врач-сeксолог и&nbsp;специалист по&nbsp;тазовому дну клиники «Наше время»</span></div><div><i>✓</i><span>Медицинское образование: РостГМУ, «Лечебное дело»</span></div><div><i>✓</i><span>Обучалась КПТ интимных трудностей в&nbsp;паре</span></div><div><i>✓</i><span>Автор канала «Сeксолог против сeкса»</span></div><div><i>✓</i><span>Врач, а&nbsp;не&nbsp;коуч: помогает парам, когда пропало желание</span></div></div>
+ <div class="wrap" style="bottom:60px;background:var(--lime);color:var(--ink);border-radius:26px;padding:22px 30px;font:700 28px/1.3 'Golos Text'">Её лекция «Я тебя люблю, но&nbsp;сeкса не&nbsp;хочу» — в&nbsp;записи →</div>
+</div>
+<!-- 14 -->
+<div class="s cream" id="s14">
+ <div class="top"><img src="logo.png"><span class="cnt">14 / 16</span></div>
+ <div class="wrap" style="top:160px"><div class="u" style="font-size:64px;line-height:1.05">К лекциям — презентации и&nbsp;чек‑листы</div>
+  <div style="font:500 32px/1.35 'Golos Text';color:var(--mut);margin-top:20px">Всё, что врачи показывали на встречах, останется у вас</div></div>
+ <div class="shot" style="left:60px;top:520px;width:560px;transform:rotate(-4deg)"><img src="ph/w1-15.jpg"></div>
+ <div class="shot" style="left:470px;top:600px;width:560px;transform:rotate(3deg)"><img src="ph/w2-8.jpg"></div>
+ <div class="shot" style="left:150px;top:820px;width:560px;transform:rotate(-1deg);z-index:2"><img src="ph/w3-5.jpg"></div>
+ <div class="shot" style="left:760px;top:900px;width:250px;transform:rotate(6deg);z-index:3"><img src="ph/ch1.jpg"></div>
+</div>
+<!-- 15 -->
+<div class="s pink" id="s15">
+ <div class="top"><img src="logo.png"><span class="cnt">15 / 16</span></div>
+ <div class="wrap" style="top:150px"><div class="u" style="font-size:58px;line-height:1.05">Вопросы участниц врачам</div>
+  <div style="font:500 32px/1.35 'Golos Text';color:#4A3A55;margin-top:16px">Вот лишь часть того, о&nbsp;чём спрашивали на&nbsp;встречах</div></div>
+ <div class="qwall"><div class="qb" style="background:#E3F7A0;transform:rotate(-2deg)">Почему стресс влияет на вес?</div><div class="qb" style="background:#fff;transform:rotate(1.5deg)">Мне 38. Как готовиться к перименопаузе?</div><div class="qb" style="background:#D3E0FC;transform:rotate(-1deg)">Больно во время сeкса. К кому идти?</div><div class="qb" style="background:#fff;transform:rotate(2deg)">Что входит в КПТ?</div><div class="qb" style="background:#E3F7A0;transform:rotate(0.5deg)">Вес дошёл до цифры и не уходит. Что делать?</div><div class="qb" style="background:#D3E0FC;transform:rotate(-1.5deg)">Помогают ли БАДы для либидо?</div><div class="qb" style="background:#E3DAFF;transform:rotate(1deg)">Мне уже пора делать маммографию?</div><div class="qb" style="background:#fff;transform:rotate(-2.2deg)">У мамы перименопауза в 42. А у меня?</div><div class="qb" style="background:#E3F7A0;transform:rotate(-2deg)">Протеиновый батончик — нормальный перекус?</div><div class="qb" style="background:#D3E0FC;transform:rotate(1.5deg)">Что важно в лубрикантах?</div><div class="qb" style="background:#fff;transform:rotate(-1deg)">Что делать, если МГТ противопоказана?</div><div class="qb" style="background:#fff;transform:rotate(2deg)">АМГ низкий. Это перименопауза?</div><div class="qb" style="background:#D3E0FC;transform:rotate(0.5deg)">Почему после сeкса я чувствую вину?</div><div class="qb" style="background:#E3F7A0;transform:rotate(-1.5deg)">Как выбрать своего врача?</div><div class="qb" style="background:#E3DAFF;transform:rotate(1deg)">Вакцина от ВПЧ работает после 30?</div><div class="qb" style="background:#E3DAFF;transform:rotate(-2.2deg)">Почему опухоли бывают бессимптомными?</div><div class="qb" style="background:#D3E0FC;transform:rotate(-2deg)">Раздражение или инфекция? Как понять</div></div>
+ <div class="wrap" style="bottom:70px;background:var(--ink);color:#fff;border-radius:30px;padding:30px 36px;font:700 36px/1.25 'Golos Text'">Ответы врачей на&nbsp;все вопросы участниц — <span style="color:var(--lime)">в&nbsp;записях лекций</span></div>
+</div>
+<!-- 16 -->
+<div class="s lime" id="s16">
+ <div class="top"><img src="logo.png"><span class="cnt">16 / 16</span></div>
+ <div class="wrap" style="top:190px"><div class="u" style="font-size:74px;line-height:1.04">Записи лекций можно купить на&nbsp;сайте клуба</div>
+  <div style="font:500 36px/1.4 'Golos Text';margin-top:30px;color:#2A2C38">Смотрите в любое время и возвращайтесь к презентациям и чек-листам, когда нужно</div></div>
+ <img class="av" src="ph/sokolova.png" style="left:70px;top:740px;width:170px;height:170px;object-position:50% 20%">
+ <img class="av" src="ph/valeria.jpg" style="left:220px;top:740px;width:170px;height:170px;object-position:50% 15%">
+ <img class="av" src="ph/angelina.png" style="left:370px;top:740px;width:170px;height:170px;object-position:50% 20%">
+ <img class="av" src="ph/polina-1.jpg" style="left:520px;top:740px;width:170px;height:170px;object-position:55% 25%">
+ <div class="wrap" style="top:1000px;background:var(--ink);color:#fff;border-radius:36px;padding:36px 44px">
+  <div style="font:600 30px 'Golos Text';color:var(--lime)">Купить запись</div>
+  <div class="u" style="font-size:44px;margin-top:8px">club.miranna.io</div>
+  <div style="font:600 30px 'Golos Text';color:#fff;opacity:.8;margin-top:10px">Ссылка в шапке профиля</div></div>
+</div>
+
+</body></html>

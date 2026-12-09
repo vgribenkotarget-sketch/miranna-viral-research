@@ -1,0 +1,253 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Рабочий лист к лекции 26.11 (Полина Шило). Текст спикера дословно (src/source.txt), правки только опечаток:
+   «—-150–300» → «— 150–300»; в списке источников добавлен п.1 «слайды лекции» (в тексте [1] = лекция, список был сдвинут). */
+:root{--ink:#14151C;--blue:#3D6AE8;--pale:#D6E2FC;--pink:#FDB8F6;--rose:#FCE7F8;--lime:#D4FF3A;--bg:#F5F7FD;--mut:#6B6F80;--line:#E3E8F5;--red:#E5484D}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Golos Text',sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#ccc}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;padding:19mm 15mm 15mm;page-break-after:always;break-after:page}
+.pg:last-child{page-break-after:auto;break-after:auto}
+.top{position:absolute;left:15mm;right:15mm;top:8mm;display:flex;justify-content:space-between;align-items:center;font:500 7pt 'JetBrains Mono',monospace;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.top .br{display:flex;align-items:center;gap:7px;color:var(--ink);font:700 10pt 'Golos Text';letter-spacing:0;text-transform:none}
+.top img{width:18px;height:18px;border-radius:4px}
+.foot{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;font:500 6.6pt 'JetBrains Mono',monospace;color:var(--mut);letter-spacing:.08em}
+.ref{font:600 6.8pt 'JetBrains Mono',monospace;color:var(--blue);background:var(--pale);border-radius:4px;padding:0 3px;white-space:nowrap;vertical-align:1px}
+.hero{background:var(--blue);color:#fff;border-radius:18px;padding:7mm 8mm 7mm;position:relative;overflow:hidden}
+.hero .lbl{display:inline-block;background:var(--lime);color:var(--ink);font:700 8.2pt 'Golos Text';padding:4px 11px;border-radius:999px}
+.hero h1{font:800 27pt/1.05 'Golos Text';letter-spacing:-.02em;margin-top:4mm;max-width:130mm}
+.hero .by{display:flex;align-items:center;gap:10px;margin-top:4mm;font-size:10.6pt;line-height:1.4;color:var(--pale);max-width:140mm}
+.hero .by img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}
+.hero .by b{color:#fff}
+.hero .ring{position:absolute;right:-16mm;top:-16mm;width:62mm;height:62mm;border-radius:50%;border:12mm solid rgba(255,255,255,.08)}
+.hero .ic{position:absolute;right:9mm;top:9mm;width:30mm}
+.how{display:flex;gap:4mm;align-items:flex-start;background:var(--bg);border-radius:12px;padding:3.6mm 4.6mm;margin-top:4mm;font-size:9.8pt;line-height:1.45;color:#3A3D4C}
+.how b{color:var(--ink)}
+h2{display:flex;align-items:center;gap:3mm;font:800 14pt/1.2 'Golos Text';margin:6.5mm 0 3mm}
+h2 .st{flex:none;background:var(--pink);font:700 8.2pt 'Unbounded',sans-serif;padding:1.6mm 2.8mm;border-radius:8px}
+h2 img{width:9mm;height:9mm}
+h3{font:800 12pt/1.25 'Golos Text';margin:4.6mm 0 2.2mm}
+p{font-size:10.6pt;line-height:1.5;margin-bottom:2.4mm}
+.box{border-radius:12px;padding:3.6mm 4.6mm;margin:3.4mm 0 1mm;font-size:10pt;line-height:1.45}
+.box.n{background:var(--bg);border-left:4px solid var(--blue)}
+.box.i{background:var(--pale)}
+.box.a{background:#FDE8E8;border-left:4px solid var(--red)}
+.box.r{background:var(--rose)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
+.plan .k{background:#fff;border:1.6px solid var(--ink);border-radius:14px;padding:3.6mm 4mm 4mm}
+.plan .n{font:800 18pt 'Unbounded';color:var(--blue);line-height:1}
+.plan .t{font:700 10.4pt/1.3 'Golos Text';margin-top:2mm}
+.plan .d{font-size:9.2pt;line-height:1.35;color:var(--mut);margin-top:1mm;min-height:8mm}
+.plan .w{border-bottom:1.3px solid #A9B1C9;height:8mm}
+.ck{display:flex;gap:3.2mm;align-items:center;padding:2.2mm 0;border-bottom:1px solid var(--line);font-size:10.4pt;line-height:1.4}
+.ck .bx{flex:none;width:4.4mm;height:4.4mm;border:1.6px solid var(--ink);border-radius:4px}
+.ck img{flex:none;width:9mm;height:9mm}
+.f{display:flex;align-items:flex-end;gap:2mm;font-size:10.2pt;line-height:1.3;padding-top:3.7mm;white-space:nowrap}
+.f .ln{flex:1;min-width:10mm;border-bottom:1.3px solid #A9B1C9;height:1px}
+.f .ln.s{flex:0 0 22mm}.f .ln.xs{flex:0 0 14mm}
+.f .m{color:var(--mut);font-size:9pt}
+.opt{display:inline-flex;align-items:center;gap:1.6mm;border:1.3px solid #C9D0E3;border-radius:999px;padding:.8mm 3mm .8mm 2mm;font-size:9.6pt;margin-left:1.4mm}
+.opt:before{content:'';width:3.2mm;height:3.2mm;border:1.4px solid var(--ink);border-radius:3px}
+.q{display:flex;gap:3mm;align-items:flex-start;margin:2mm 0;padding:3mm 4mm;background:var(--bg);border-radius:14px 14px 14px 4px;font-size:10.4pt;line-height:1.42}
+.q .bx{flex:none;width:4.4mm;height:4.4mm;border:1.6px solid var(--ink);border-radius:4px;background:#fff;margin-top:.6mm}
+.route{display:grid;grid-template-columns:1fr 6mm 1.25fr;gap:1.8mm 2mm;align-items:center;font-size:10pt;line-height:1.35}
+.route .a{background:var(--bg);border-radius:10px;padding:2.4mm 3.4mm;font-weight:600}
+.route .ar{text-align:center;font:800 12pt 'Golos Text';color:var(--blue)}
+.route .b{background:var(--pale);border-radius:10px;padding:2.4mm 3.4mm}
+.tbl{border:1.6px solid var(--ink);border-radius:14px;overflow:hidden}
+.tbl .tr{display:grid;grid-template-columns:34mm 1fr;border-bottom:1px solid var(--line);font-size:10pt;line-height:1.4}
+.tbl .tr:last-child{border-bottom:0}
+.tbl .ag{background:var(--lime);font:800 10.4pt 'Golos Text';padding:2.6mm 3.4mm;display:flex;align-items:center}
+.tbl .v{padding:2.6mm 3.6mm}
+.myth{display:flex;gap:3mm;align-items:flex-start;padding:2.2mm 0;border-bottom:1px solid var(--line);font-size:9.8pt;line-height:1.42}
+.myth img{flex:none;width:8mm;height:8mm}
+.sym{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 3mm}
+.sym div{background:#FDE8E8;border-radius:10px;padding:2.2mm 3.2mm;font-size:9.8pt;line-height:1.35;font-weight:600}
+.scr{display:grid;grid-template-columns:1fr 62mm;gap:7mm;align-items:start}
+.qr{background:#fff;border:1.6px solid var(--ink);border-radius:18px;padding:6mm;text-align:center}
+.qr img{width:100%;display:block}
+.qr .u{font:600 9pt 'JetBrains Mono';color:var(--blue);margin-top:3mm;word-break:break-all}
+.qr .c{font:800 10.4pt 'Golos Text';margin-top:2mm}
+.li{position:relative;padding-left:5mm;font-size:10.4pt;line-height:1.45;margin-bottom:1.6mm}
+.li:before{content:'';position:absolute;left:0;top:2mm;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--blue)}
+.src a{display:block;font-size:9.2pt;line-height:1.4;color:var(--blue);text-decoration:none;padding:1.5mm 0;border-bottom:1px solid var(--line)}
+.src span{display:block;font-size:9.2pt;line-height:1.4;padding:1.5mm 0;border-bottom:1px solid var(--line)}
+
+#p1 .plan .w{height:10mm}#p1 .plan .k{padding:5mm 5mm 6mm}#p1 .plan .t{font-size:11.6pt}#p1 .plan .d{font-size:10pt}#p1 .how{font-size:10.8pt;padding:5mm}#p1 .box{font-size:11pt;padding:5mm}#p1 h2{font-size:16pt;margin-top:9mm}#p1 .hero{padding:10mm 9mm}#p1 .hero h1{font-size:31pt}
+#p2 .ck{font-size:11.6pt;padding:4.4mm 0;gap:4mm}#p2 .ck img{width:12mm;height:12mm}#p2 .box{font-size:11pt;padding:5mm;margin-top:6mm}#p2 p{font-size:11pt}
+#p3 .f{padding-top:3.2mm}#p3 .ck{padding:1.8mm 0}#p3 .box{margin-top:2.6mm;padding:3mm 4.2mm}
+#p4 .q{font-size:11.2pt;padding:4mm 4.6mm;margin:2.6mm 0}#p4 .route{font-size:11pt;gap:2.6mm 2mm}#p4 .route .a,#p4 .route .b{padding:3.6mm 4mm}#p4 h3{margin-top:8mm}
+#p6 .sym div{font-size:11pt;padding:3.6mm 4mm}#p6 .sym{gap:2.6mm 3mm}#p6 .f{font-size:11pt;padding-top:9mm}#p6 h3{margin-top:9mm}#p6 h3:first-of-type{margin-top:2mm}#p6 p{font-size:11.4pt}
+</style></head><body>
+
+<!-- ============ 1 ============ -->
+<div class="pg" id="p1">
+ <div class="top"><span class="br"><img src="logo.png">Miranna · Биохакинг-клуб</span><span>Материал к лекции 26 ноября</span></div>
+ <div class="hero"><div class="ring"></div><img class="ic" src="ic/clipboard.png">
+  <span class="lbl">Рабочий лист</span>
+  <h1>Мой план, пока ничего не болит</h1>
+  <div class="by"><img src="polina-sq.jpg"><span>Рабочий лист после лекции <b>Полины Шило, врача-онколога</b>: «Рак: что правда опасно - и как снизить риск для себя».</span></div>
+ </div>
+ <div class="how"><span><b>Как пользоваться:</b> отметьте посильное, впишите свои данные и возьмите лист на приём. Это образовательный материал: он не ставит диагноз, не назначает анализы и не заменяет консультацию. Заполняйте в файле или распечатайте.</span></div>
+
+ <h2>Мой план в трёх строках</h2>
+ <div class="plan">
+  <div class="k"><div class="n">1</div><div class="t">Снизить риск</div><div class="d">один шаг, который я начну в течение недели:</div><div class="w"></div><div class="w"></div></div>
+  <div class="k"><div class="n">2</div><div class="t">Собрать информацию</div><div class="d">что мне нужно уточнить до приёма:</div><div class="w"></div><div class="w"></div></div>
+  <div class="k"><div class="n">3</div><div class="t">Обсудить с врачом</div><div class="d">мой главный вопрос:</div><div class="w"></div><div class="w"></div></div>
+ </div>
+ <div class="box n">Профилактика не гарантирует, что болезнь не возникнет: заболеть может любая женщина. Но часть факторов риска можно снизить, а проверки подбирают по возрасту, стране и личной истории, а не «на всякий случай». <span class="ref">1</span></div>
+
+<div class="foot"><span>Полина Шило · «Рак: что правда опасно — и как снизить риск для себя»</span><span>1 / 7</span></div>
+</div>
+
+<div class="pg" id="p2">
+ <div class="top"><span class="br"><img src="logo.png">Miranna · Биохакинг-клуб</span><span>Материал к лекции 26 ноября</span></div>
+ <h2 style="margin-top:2mm"><span class="st">ШАГ 1</span>Что я могу сделать — выберите 1–2, а не всё сразу</h2>
+ <p style="color:var(--mut);font-size:10pt">Это действия, для которых лекция показала связь со снижением риска: <span class="ref">1</span></p>
+ <div class="ck"><span class="bx"></span><img src="ic/cigarette.png"><span>Не курить, включая кальян и сигары. Бросить можно в любом возрасте; если нужна помощь - обсудить с врачом.</span></div>
+ <div class="ck"><span class="bx"></span><img src="ic/wine_glass.png"><span>Сократить алкоголь: безопасной дозы с точки зрения риска рака нет. <span class="ref">1</span></span></div>
+ <div class="ck"><span class="bx"></span><img src="ic/running_shoe.png"><span>Двигаться: ориентир — 150–300 минут умеренной нагрузки в неделю. Начинайте с посильного.</span></div>
+ <div class="ck"><span class="bx"></span><img src="ic/broccoli.png"><span>Овощи, фрукты и цельнозерновые каждый день; меньше колбас, сосисок и бекона.</span></div>
+ <div class="ck"><span class="bx"></span><img src="ic/sun.png"><span>Беречь кожу: крем SPF 30+, тень в полдень, без солнечных ожогов; не использовать солярий. <span class="ref">1, 2</span></span></div>
+ <div class="ck"><span class="bx"></span><img src="ic/syringe.png"><span>Уточнить прививки от ВПЧ и гепатита B (подробнее - на следующей странице).</span></div>
+ <div class="ck" style="border:0"><span class="bx"></span><img src="ic/test_tube.png"><span>Спросить врача про разовый анализ на гепатит C и лечение Helicobacter pylori, если оно показано. <span class="ref">1</span></span></div>
+ <div class="box a"><b>Что не заменяет эти шаги:</b> БАДы, «антиоксиданты», детоксы и средства «для иммунитета» рак не предотвращают. Витамины имеет смысл обсуждать при подтвержденном дефиците, а не как защиту от рака. <span class="ref">1</span></div>
+ <div class="foot"><span>Полина Шило · «Рак: что правда опасно — и как снизить риск для себя»</span><span>2 / 7</span></div>
+</div>
+
+<!-- ============ 2 ============ -->
+<div class="pg" id="p3">
+ <div class="top"><span class="br"><img src="logo.png">Miranna · Биохакинг-клуб</span><span>Материал к лекции 26 ноября</span></div>
+ <h2 style="margin-top:2mm"><span class="st">ШАГ 2</span>Какую информацию собрать<img src="ic/magnifying_glass_tilted_left.png" style="margin-left:auto"></h2>
+ <p>Один раз потратить 15–20 минут - и приём станет конкретнее. Данные ниже - для врача, а не для самостоятельных выводов.</p>
+
+ <h3>Мои данные</h3>
+ <div class="f">Курение:<span class="opt">никогда</span><span class="opt">курю</span><span class="opt">бросила, с</span><span class="ln xs"></span>года; стаж примерно<span class="ln xs"></span>лет.</div>
+ <div class="f">Прививки: ВПЧ<span class="ln"></span>гепатит B<span class="ln"></span></div>
+ <div class="f m" style="padding-top:1mm"><span class="m">(когда, сколько доз, нет данных)</span></div>
+ <div class="f">Последний мазок с шейки матки или тест на ВПЧ: дата<span class="ln s"></span>результат:<span class="ln"></span></div>
+ <div class="f">Последнее обследование молочных желёз: дата<span class="ln s"></span>результат:<span class="ln"></span></div>
+ <div class="f">Последний осмотр кожи / родинок: дата<span class="ln s"></span>что рекомендовано:<span class="ln"></span></div>
+ <div class="f">Выявленные ранее проблемы, которые нужно завершить (повторный анализ, наблюдение):<span class="ln"></span></div>
+ <div class="box n">Если результат был «необычным», не нужно интерпретировать его самостоятельно. Уточните у врача, что именно рекомендовано дальше и закончен ли маршрут обследования.</div>
+
+ <h3 style="display:flex;align-items:center;gap:2.5mm"><img src="ic/dna.png" style="width:8mm">Моя семейная карта</h3>
+ <p style="font-size:10pt;color:var(--mut)">Записывайте только известное: кто, какое заболевание, в каком возрасте. «Не знаю» — тоже полезный ответ.</p>
+ <div class="f">Мама / отец:<span class="ln"></span>возраст:<span class="ln xs"></span></div>
+ <div class="f">Сёстры / братья:<span class="ln"></span>возраст:<span class="ln xs"></span></div>
+ <div class="f">Бабушки / дедушки:<span class="ln"></span>возраст:<span class="ln xs"></span></div>
+ <div class="f">Тёти / дяди:<span class="ln"></span>возраст:<span class="ln xs"></span></div>
+ <div class="f" style="white-space:normal;flex-wrap:wrap">Родственник с найденной мутацией (например, BRCA1/2, синдром Линча):<span class="opt">да</span><span class="opt">нет</span><span class="opt">не знаю</span></div>
+
+ <h3>Обратите внимание, если есть: <span class="ref">1</span></h3>
+ <div class="ck"><span class="bx"></span><span>Рак у близкого родственника до 50 лет.</span></div>
+ <div class="ck"><span class="bx"></span><span>Несколько случаев рака по одной линии семьи.</span></div>
+ <div class="ck" style="border:0"><span class="bx"></span><span>Рак яичников или поджелудочной железы; рак груди у мужчины; несколько разных опухолей у одного человека.</span></div>
+ <div class="box i">Если в семье никто не болел, это не значит, что обследования не нужны. Если кто-то болел, это не значит, что вы «следующая». Это повод уточнить личный план у врача; покупать генетический тест «для спокойствия» не нужно, а онлайн-тест слюны не заменяет медицинское генетическое исследование. <span class="ref">1</span></div>
+ <div class="foot"><span>Полина Шило · «Рак: что правда опасно — и как снизить риск для себя»</span><span>3 / 7</span></div>
+</div>
+
+<!-- ============ 3 ============ -->
+<div class="pg" id="p4">
+ <div class="top"><span class="br"><img src="logo.png">Miranna · Биохакинг-клуб</span><span>Материал к лекции 26 ноября</span></div>
+ <h2 style="margin-top:2mm"><span class="st">ШАГ 3</span>Что обсудить с врачом<img src="ic/speech_balloon.png" style="margin-left:auto"></h2>
+ <h3 style="margin-top:2mm">Мои вопросы — выберите нужные</h3>
+ <div class="q"><span class="bx"></span><span>«Какие обследования мне имеет смысл обсуждать при моём возрасте, стране проживания и семейной истории?»</span></div>
+ <div class="q"><span class="bx"></span><span>«Мои прививки от ВПЧ и гепатита B достаточны? Что рекомендуется после 25–27 лет?»</span></div>
+ <div class="q"><span class="bx"></span><span>«Когда мне нужен следующий мазок или тест на ВПЧ?»</span></div>
+ <div class="q"><span class="bx"></span><span>«С какого возраста и как часто мне обсуждать обследование молочных желёз?»</span></div>
+ <div class="q"><span class="bx"></span><span>«Нужна ли консультация онколога или генетика из-за моей семейной истории?»</span></div>
+ <div class="q"><span class="bx"></span><span>«Что будет делать врач, если результат окажется необычным? Какой следующий шаг?»</span></div>
+ <div class="q"><span class="bx"></span><span>«Какие обследования мне не нужны, даже если их предлагают в чекапах?»</span></div>
+ <div class="f">Мой дополнительный вопрос:<span class="ln"></span></div>
+
+ <h3 style="display:flex;align-items:center;gap:2.5mm;margin-top:7mm"><img src="ic/compass.png" style="width:8mm">Куда с чем идти</h3>
+ <div class="route">
+  <div class="a">Нет жалоб</div><div class="ar">→</div><div class="b">обсудить календарь скрининга с врачом</div>
+  <div class="a">Изменилось пятно или родинка на коже</div><div class="ar">→</div><div class="b">записаться на оценку кожи</div>
+  <div class="a">Необычный результат</div><div class="ar">→</div><div class="b">уточнить и пройти назначенный маршрут</div>
+  <div class="a">Значимая семейная история</div><div class="ar">→</div><div class="b">обсудить оценку наследственных рисков</div>
+  <div class="a" style="background:#FDE8E8">Новая жалоба</div><div class="ar" style="color:var(--red)">→</div><div class="b" style="background:#FDE8E8;font-weight:700">не ждать планового скрининга</div>
+ </div>
+
+<div class="foot"><span>Полина Шило · «Рак: что правда опасно — и как снизить риск для себя»</span><span>4 / 7</span></div>
+</div>
+
+<div class="pg" id="p5">
+ <div class="top"><span class="br"><img src="logo.png">Miranna · Биохакинг-клуб</span><span>Материал к лекции 26 ноября</span></div>
+ <h3 style="display:flex;align-items:center;gap:2.5mm;margin-top:2mm"><img src="ic/spiral_calendar.png" style="width:8mm">Ориентиры по возрасту — для обсуждения, не для самоназначения</h3>
+ <p style="font-size:10pt;color:var(--mut)">По слайдам лекции: <span class="ref">1</span></p>
+ <div class="tbl">
+  <div class="tr"><div class="ag">21–29 лет</div><div class="v">цитологический мазок раз в 3 года.</div></div>
+  <div class="tr"><div class="ag">30–65 лет</div><div class="v">тест на ВПЧ или сочетание с мазком раз в 5 лет; возможны и другие схемы.</div></div>
+  <div class="tr"><div class="ag">40–74 года</div><div class="v">маммография раз в 2 года.</div></div>
+  <div class="tr"><div class="ag">45–75 лет</div><div class="v">скрининг рака толстой кишки: анализ кала ежегодно или колоноскопия раз в 10 лет.</div></div>
+  <div class="tr"><div class="ag">50–80 лет</div><div class="v">у курящих и бросивших со стажем от 20 пачко-лет: низкодозовая КТ лёгких.</div></div>
+ </div>
+ <div class="box n">Возраст начала, метод и интервалы различаются в рекомендациях разных стран. Если у вас повышен риск, план может быть другим. Решение принимает врач. <span class="ref">1</span></div>
+ <h2 style="margin-top:7mm"><span class="st">ВАЖНОЕ</span>Мифы, тревожные признаки, источники<img src="ic/light_bulb.png" style="margin-left:auto"></h2>
+ <h3 style="margin-top:2mm">Коротко о вопросах из лекции</h3>
+ <div class="myth"><img src="ic/shield.png"><span><b>Сковородки и одежда:</b> международное агентство IARC оценило PFOA как канцерогенное для человека, PFOS как возможно канцерогенное. Это оценка опасности вещества; сама по себе она не рассчитывает ваш личный риск и не требует анализа на PFAS «для проверки». <span class="ref">3</span></span></div>
+ <div class="myth"><img src="ic/sun.png"><span><b>Гель-лак:</b> мини-лампы дают UVA-излучение, но риск рака кожи от них считается низким; солярий и ожоги на солнце — другой уровень риска. <span class="ref">2, 4</span></span></div>
+ <div class="myth"><img src="ic/magnifying_glass_tilted_left.png"><span><b>Родинки:</b> не нужно удалять все выпуклые или крупные, но изменение формы, цвета, размера или кровоточивость — повод для осмотра. <span class="ref">1</span></span></div>
+ <div class="myth"><img src="ic/warning.png"><span><b>«Анализ на все виды рака сразу», онкомаркеры, МРТ или УЗИ всего тела, флюорография:</b> не являются скринингом, а лишние тесты могут вести к ложной тревоге. <span class="ref">1</span></span></div>
+ <div class="myth" style="border:0"><img src="ic/syringe.png"><span><b>ВПЧ:</b> после прививки скрининг шейки матки всё равно продолжают; решение о прививке после 26–27 лет принимают с врачом. <span class="ref">1, 5</span></span></div>
+
+
+ <div class="foot"><span>Полина Шило · «Рак: что правда опасно — и как снизить риск для себя»</span><span>5 / 7</span></div>
+</div>
+
+<!-- ============ 4 ============ -->
+<div class="pg" id="p6">
+ <div class="top"><span class="br"><img src="logo.png">Miranna · Биохакинг-клуб</span><span>Материал к лекции 26 ноября</span></div>
+ <h3 style="color:var(--red);margin-top:2mm;font-size:14pt">Не ждите планового скрининга, если появилось <span class="ref">1</span></h3>
+ <div class="sym">
+  <div>Необъяснимое похудение</div><div>Кровь в стуле, моче или мокроте</div>
+  <div>Кровянистые выделения после менопаузы или между менструациями</div><div>Новое уплотнение, в том числе в молочной железе</div>
+  <div>Кашель или осиплость дольше 3 недель</div><div>Затруднённое глотание</div>
+  <div>Родинка изменила форму, цвет или размер, кровоточит</div><div>Стойкое изменение стула</div>
+  <div>Незаживающая язва</div>
+ </div>
+ <p style="margin-top:3mm;font-weight:600">Чаще причина оказывается не раком, но разобраться должен врач.</p>
+
+ <h3 style="display:flex;align-items:center;gap:2.5mm;margin-top:6mm"><img src="ic/check_mark_button.png" style="width:8mm">Мой план на ближайший месяц</h3>
+ <div class="f">Сделаю:<span class="ln"></span></div>
+ <div class="f">Соберу:<span class="ln"></span></div>
+ <div class="f">Запишусь / спрошу:<span class="ln"></span></div>
+ <div class="f">Когда вернусь к плану:<span class="ln"></span></div>
+ <div class="foot"><span>Полина Шило · «Рак: что правда опасно — и как снизить риск для себя»</span><span>6 / 7</span></div>
+</div>
+
+<!-- ============ 5 ============ -->
+<div class="pg" id="p7">
+ <div class="top"><span class="br"><img src="logo.png">Miranna · Биохакинг-клуб</span><span>Материал к лекции 26 ноября</span></div>
+ <div class="hero" style="padding-bottom:6mm"><div class="ring"></div><img class="ic" src="ic/stethoscope.png">
+  <span class="lbl">Бесплатно</span>
+  <h1 style="font-size:24pt">Тест SCREEN: персональный график обследований</h1>
+ </div>
+ <div class="scr" style="margin-top:6mm">
+  <div>
+   <h3 style="margin-top:0">Что это за тест</h3>
+   <p>Бесплатный онлайн-тест фонда «Не напрасно». Он учитывает возраст и факторы риска, в том числе наследственность, и предлагает персональные рекомендации по профилактике и раннему выявлению рака, а также график обследований. Алгоритмы, по описанию фонда, основаны на российских и международных рекомендациях и составлены онкологами, эпидемиологами и генетиками. <span class="ref">6</span></p>
+   <h3>Зачем он нужен</h3>
+   <div class="li">Чтобы прийти к врачу с готовым списком вопросов вместо поиска чекапов «на всё».</div>
+   <div class="li">Чтобы увидеть, какие обследования обсуждают для вашего возраста и риска.</div>
+   <div class="li">Чтобы понять, когда нужна консультация специалиста.</div>
+  </div>
+  <div class="qr"><img src="qr-screen.svg"><div class="c">Наведите камеру</div><div class="u"><a href="https://nenaprasno.ru/screen/" style="color:inherit;text-decoration:none">nenaprasno.ru/screen</a></div></div>
+ </div>
+ <div class="box n">Тест не ставит диагноз и не заменяет врача. Результат - материал для разговора на приёме: если он отличается от рекомендаций вашего врача или у вас есть жалобы, ориентируйтесь на врача. <span class="ref">6</span></div>
+
+ <h3 style="margin-top:8mm">Источники · проверены 27.11.2026</h3>
+ <div class="src">
+  <span>1. Слайды лекции Полины Шило «Рак: что правда опасно — и как снизить риск для себя», 26.11.2026.</span>
+  <a href="https://www.cancer.org/cancer/risk-prevention/sun-and-uv/tanning-pills-and-products.html">2. American Cancer Society. UV-лампы для ногтей: риск считается низким (2026).</a>
+  <a href="https://www.iarc.who.int/news-events/iarc-monographs-evaluate-the-carcinogenicity-of-perfluorooctanoic-acid-pfoa-and-perfluorooctanesulfonic-acid-pfos/">3. IARC. PFOA и PFOS: оценка канцерогенности, Monographs 135 (2023–2025).</a>
+  <a href="https://www.mdanderson.org/cancerwise/is-your-gel-manicure-safe.h00-159779601.html">4. MD Anderson. Нужно ли опасаться УФ-ламп для ногтей (2025).</a>
+  <a href="https://www.cdc.gov/vaccines/hcp/admin/downloads/ISD-job-aid-SCDM-HPV-shared-clinical-decision-making-HPV.pdf">5. CDC. Вакцинация от ВПЧ для взрослых 27–45 лет: решение совместно с врачом (США; в других странах рекомендации отличаются).</a>
+  <a href="https://nenaprasno.ru/screen">6. Фонд «Не напрасно». Тест SCREEN: описание (проверено 27.11.2026).</a>
+ </div>
+ <p style="margin-top:5mm;font-size:9pt;color:var(--mut)">Образовательный материал. Не заменяет консультацию врача и не предназначен для самодиагностики и самостоятельной интерпретации результатов.</p>
+ <div class="foot"><span>Полина Шило · «Рак: что правда опасно — и как снизить риск для себя»</span><span>7 / 7</span></div>
+</div>
+</body></html>

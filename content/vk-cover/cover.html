@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Head;src:url(fonts/Unbounded-800.ttf)}
+@font-face{font-family:Mono;src:url(fonts/GeistMono-Regular.ttf)}
+:root{--ink:#16161D;--blue:#3D6AE8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:768px;overflow:hidden}
+body{color:var(--ink);position:relative;
+ background:linear-gradient(100deg,#E3E8FB 0%,#F4F4F8 30%,#F9F8F6 55%,#EEF7F1 100%)}
+.abs{position:absolute}
+.safe{left:362px;top:184px;width:1196px;height:400px}
+.guide{outline:2px dashed red}
+.eyebrow{left:362px;top:268px;font-family:Mono;font-size:26px;letter-spacing:5px;color:var(--blue)}
+h1{left:362px;top:318px;font-family:Head;font-size:84px;line-height:1.08;letter-spacing:-1.5px;white-space:nowrap}
+h1 em{font-style:normal;color:var(--blue)}
+</style></head><body>
+<svg class="abs" style="left:0;top:0" width="1920" height="768" id="art"></svg>
+<div class="abs safe" id="safe"></div>
+<div class="abs eyebrow">БИОХАКИНГ КЛУБ MIRANNA</div>
+<h1 class="abs">Вебинары с&nbsp;<em>врачами</em><br>о&nbsp;женском здоровье</h1>
+<script>
+const svg=document.getElementById('art');
+const add=s=>svg.insertAdjacentHTML('beforeend',s);
+[[1640,92,150,'#3D6AE8'],[1748,236,128,'#FDB8F6'],[1612,404,118,'#D4FF3A'],[1780,470,150,'#9BAEE5'],[1660,600,104,'#D6E2FC']]
+ .forEach(([x,y,s,c])=>add(`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="26" fill="${c}"/>`));
+const g=48;[[0,10],[1,10],[0,11],[2,11],[1,12],[3,12],[0,13],[2,13],[4,13],[1,14],[3,14],[5,14],[0,2],[1,3],[0,4],[2,4],[1,5],[0,6]]
+ .forEach(([cx,cy])=>add(`<rect x="${40+cx*g}" y="${cy*g-80}" width="${g}" height="${g}" rx="4" fill="#E7E8EE" opacity=".9"/>`));
+if(location.hash==='#guide')document.getElementById('safe').classList.add('guide');
+</script>
+</body></html>
