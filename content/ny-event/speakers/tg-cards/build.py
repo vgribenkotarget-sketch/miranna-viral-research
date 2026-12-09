@@ -21,7 +21,7 @@ SP = {
                 v=("1300px auto", "-110px -290px"), vb="-110px -430px", h=("760px auto", "-30px -300px"), simg="kim_full", st=("1600px auto", "-290px -60px")),
     "shadrova": dict(img="pol", ac="#FF9A80", n1="Полина", n2="Шадрова", role="акушер-гинеколог, к.&nbsp;м.&nbsp;н.",
                      head="Расскажу о&nbsp;<span class='ac'>вакцине от&nbsp;ВПЧ</span>:",
-                     pts="— кому она нужна<br>— в&nbsp;каком возрасте её ставить<br>— какую выбрать и&nbsp;где сделать",
+                     pts="— кому она нужна<br>— в&nbsp;каком возрасте её проводить<br>— какую выбрать и&nbsp;где сделать",
                      v=("1300px auto", "-200px -120px"), vb="-200px -250px", h=("760px auto", "-30px -110px")),
     "zavalnaya": dict(img="zav3", ac="#A9C4FF", n1="Оксана", n2="Завальная", role="врач-эндокринолог",
                 head="Расскажу про&nbsp;<span class='ac'>СПКЯ</span>:",
