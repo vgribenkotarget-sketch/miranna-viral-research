@@ -39,9 +39,9 @@ DOCS = ["эндокринолог","гинеколог","гематолог","к
 rows = "".join(f'<div style="display:flex;align-items:center;gap:22px;padding:16px 0;border-bottom:2px dashed #E2E5F2"><span style="width:52px;height:52px;border-radius:14px;background:#D4FF3A;display:flex;align-items:center;justify-content:center;font:800 34px Unbounded">✓</span><span style="font:600 42px Golos Text">{d}</span></div>' for d in DOCS)
 S.append(f'''<div class="s" id="s2">{orn(140,90,52,'#D4FF3A')}{orn(260,40,38,'#FDB8F6')}{orn(900,130,50,'#3D6AE8')}{HD}
  <div class="abs" style="left:70px;right:70px;top:270px">
-  <div class="U" style="font-size:72px">6&nbsp;врачей за&nbsp;один вечер.</div>
+  <div class="U" style="font-size:72px">Разные врачи за&nbsp;один вечер.</div>
   <div class="U" style="font-size:72px;margin-top:8px"><span style="background:#D4FF3A;padding:0 14px;border-radius:16px">Без очередей</span></div>
-  <div style="font:500 38px/1.4 'Golos Text';margin-top:28px;color:#33364A">Не&nbsp;нужно записываться к&nbsp;каждому и&nbsp;ждать приёма. 17&nbsp;декабря все&nbsp;— в&nbsp;одном эфире:</div>
+  <div style="font:500 38px/1.4 'Golos Text';margin-top:28px;color:#33364A">Не&nbsp;нужно записываться к&nbsp;каждому и&nbsp;ждать приёма. 17&nbsp;декабря в&nbsp;одном эфире:</div>
  </div>
  <div class="abs" style="left:70px;right:70px;top:740px;background:#fff;border-radius:40px;padding:30px 50px 36px;box-shadow:0 30px 70px rgba(40,40,90,.16);transform:rotate(-1deg)">{rows}
   <div style="font:500 32px/1.35 'Golos Text';margin-top:22px;color:#33364A">А&nbsp;вы&nbsp;— дома, под пледом, с&nbsp;вопросами врачам в&nbsp;эфире ☕</div></div>
