@@ -17,7 +17,7 @@ body{{background:#222}}
 .nick{{font:500 34px 'Mont';opacity:.9}}
 .name{{font:700 104px/1 'Mont';letter-spacing:-.01em;text-transform:uppercase}}
 .role{{font:400 38px/1.25 'Mont';opacity:.92}}
-.hand{{position:absolute;right:60px;bottom:56px;font:500 26px 'Mont';opacity:.75}}
+.q{{font:400 44px/1.38 'Mont'}}\n.q mark{{background:none;color:{AC}}}\n.hand{{position:absolute;right:60px;bottom:56px;font:500 26px 'Mont';opacity:.75}}
 .arrow{{position:absolute;right:60px;bottom:70px;font:300 90px/1 'Mont'}}
 .abs{{position:absolute}}
 ul{{list-style:none}}
@@ -38,41 +38,26 @@ S.append(f'''<div class="s" id="z1">{ph("p3.jpg","1300px auto","-110px -170px")}
   <div style="margin-top:26px;font:600 46px/1.25 'Mont';max-width:820px">20&nbsp;лет женщин пугали гормональной терапией.<br><span style="color:{AC}">Из-за одного исследования</span></div>
  </div><div class="arrow">→</div></div>''')
 # 2–5 история МГТ (факты: JAMA 2002 WHI, JAMA 2004 тренды назначений, FDA 10.11.2025)
+# 2–4 история МГТ (факты: JAMA 2002 WHI, JAMA 2004 тренды назначений). Формат как цитаты у других спикеров: фото + текст внизу
+M = lambda t: f"<mark>{t}</mark>"
 ST = [
- ("2002", "В&nbsp;2002 году вышла новость, после которой миллионы женщин <span style='color:%s'>отказались от&nbsp;гормонов</span>" % AC,
-  "В&nbsp;США досрочно остановили крупнейшее исследование гормональной терапии: у&nbsp;женщин на&nbsp;гормонах чаще находили рак груди. Новость облетела газеты и&nbsp;ТВ по&nbsp;всему&nbsp;миру",
+ ("news.jpg","auto 1700px","70% -330px","grayscale(1)",
+  f"В&nbsp;2002 году вышла новость, после которой {M('миллионы женщин отказались от&nbsp;гормонов')}. Крупнейшее исследование гормональной терапии остановили досрочно: у&nbsp;женщин на&nbsp;гормонах чаще находили рак груди. Новость облетела газеты и&nbsp;ТВ по&nbsp;всему&nbsp;миру",
   "И&nbsp;началась паника"),
- ("−66%", "Женщины испугались и&nbsp;бросили терапию&nbsp;— <span style='color:%s'>назначения упали на&nbsp;66%%</span>" % AC,
-  "Приливы, бессонницу и&nbsp;перепады настроения снова стали просто терпеть",
+ ("hand.jpg","1080px auto","0 -110px","none",
+  f"Женщины испугались и&nbsp;бросили терапию&nbsp;— {M('назначения упали на&nbsp;66%')}. Приливы, бессонницу и&nbsp;перепады настроения снова стали просто терпеть",
   "Но&nbsp;в&nbsp;новостях не&nbsp;рассказали главного"),
- ("&lt;0,1%", "Оказалось, риск рака груди вырос <span style='color:%s'>всего&nbsp;на&nbsp;столько</span>" % AC,
-  "Участницы исследования были гораздо старше&nbsp;— в&nbsp;среднем 63&nbsp;года. И&nbsp;проверяли один препарат с&nbsp;синтетическим гормоном.<br><br><b style='font-weight:700;font-size:44px;opacity:1;color:#fff'>Но&nbsp;эти 20&nbsp;лет женщины просто терпели симптомы</b>",
+ ("ribbon.jpg","1080px auto","0 -60px","none",
+  f"Оказалось, риск рака груди вырос {M('меньше чем на&nbsp;0,1%')}. Участницы исследования были гораздо старше&nbsp;— в&nbsp;среднем 63&nbsp;года. И&nbsp;проверяли один препарат с&nbsp;синтетическим гормоном.<br><br><b style='font-weight:700'>Но&nbsp;эти 20&nbsp;лет женщины просто терпели симптомы</b>",
   ""),
 ]
-BG = f'<div class="abs" style="inset:0;background:radial-gradient(70% 50% at 85% 12%,rgba(205,184,255,.26),transparent 70%),radial-gradient(60% 40% at 8% 95%,rgba(205,184,255,.14),transparent 70%),#17161C"></div>'
-IMGS = {0:("news.jpg","auto 1700px","70% -330px","grayscale(1)"), 1:("hand.jpg","1080px auto","0 -110px","none")}
-for i,(k,q,sub,hook) in enumerate(ST):
-    hk = f'''<div class="abs" style="left:60px;right:60px;bottom:64px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:30px;border-top:{'2px solid rgba(205,184,255,.35)' if hook else 'none'}">
-  <div style="font:700 38px/1.2 'Mont';color:{AC}">{hook}</div><div style="font:300 80px/1 'Mont'">→</div></div>'''
-    lab = f'''<div class="abs" style="left:60px;top:70px;font:600 30px 'Mont';letter-spacing:.08em;text-transform:uppercase;color:{AC};z-index:3">История МГТ · {i+1}/3</div>'''
-    if i in IMGS:
-        img,sz,pos,flt = IMGS[i]
-        S.append(f'''<div class="s" id="t{i+1}"><div class="ph" style="background-image:url({img});background-size:{sz};background-position:{pos};filter:{flt}"></div>
- <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(23,22,28,.55) 0%,rgba(23,22,28,0) 14%,rgba(23,22,28,0) 38%,rgba(23,22,28,.55) 46%,rgba(23,22,28,.85) 53%,rgba(23,22,28,.96) 60%,#17161C 68%)"></div>
- {lab}
- <div class="abs" style="left:60px;right:60px;bottom:236px">
-  <div style="font:700 56px/1.15 'Mont';letter-spacing:-.01em">{q}</div>
-  <div style="margin-top:28px;font:400 34px/1.42 'Mont';opacity:.9;max-width:900px">{sub}</div>
- </div>{hk}</div>''')
-    else:
-        S.append(f'''<div class="s" id="t{i+1}">{BG}
- {lab}
- <div class="abs" style="left:52px;top:150px;font:800 180px/1 'Mont';letter-spacing:-.03em;color:{AC};white-space:nowrap">{k}</div>
- <div class="abs" style="left:60px;right:60px;top:{380 if k else 200}px">
-  <div style="font:700 {58 if k else 96}px/1.15 'Mont';letter-spacing:-.01em">{q}</div>
-  <div style="margin-top:40px;font:400 36px/1.42 'Mont';opacity:.9;max-width:900px">{sub}</div>
- </div>
- {hk}</div>''')
+for i,(img,sz,pos,flt,q,hook) in enumerate(ST):
+    S.append(f'''<div class="s" id="t{i+1}"><div class="ph" style="background-image:url({img});background-size:{sz};background-position:{pos};filter:{flt}"></div>
+ <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(18,15,14,.5) 0%,rgba(18,15,14,0) 13%,rgba(18,15,14,0) 38%,rgba(18,15,14,.55) 47%,rgba(18,15,14,.85) 56%,rgba(18,15,14,.95) 64%,rgba(18,15,14,.97) 100%)"></div>
+ <div class="abs" style="left:60px;top:66px;font:600 28px 'Mont';letter-spacing:.08em;text-transform:uppercase;color:{AC}">История МГТ · {i+1}/3</div>
+ <div class="abs q" style="left:60px;right:60px;bottom:170px">{q}</div>
+ <div class="abs" style="left:60px;right:60px;bottom:60px;display:flex;align-items:center;justify-content:space-between">
+  <div style="font:600 30px/1.2 'Mont';color:{AC}">{hook}</div><div style="font:300 70px/1 'Mont'">→</div></div></div>''')
 # 5 био
 LI = 'style="font-size:31px;padding:15px 0 15px 42px"'
 S.append(f'''<div class="s" id="z5" style="background:#141110">
