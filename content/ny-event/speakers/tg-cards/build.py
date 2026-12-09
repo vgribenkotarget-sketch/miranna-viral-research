@@ -28,6 +28,10 @@ SP = {
                 pts="— почему у&nbsp;него новое название<br>— какие симптомы&nbsp;— повод к&nbsp;врачу<br>— как он связан с&nbsp;весом",
                 v=("1300px auto", "-150px -340px"), vb="-150px -420px", hsrc="zav2", grad={"a":"linear-gradient(180deg,rgba(18,15,14,.7) 0%,rgba(18,15,14,0) 22%,rgba(18,15,14,0) 50%,rgba(18,15,14,0.18) 55%,rgba(18,15,14,0.4) 60%,rgba(18,15,14,0.65) 65%,rgba(18,15,14,0.85) 71%,rgba(18,15,14,0.95) 80%,rgba(18,15,14,0.97) 100%)","b":"linear-gradient(180deg,rgba(18,15,14,.7) 0%,rgba(18,15,14,0) 16%,rgba(18,15,14,0) 35%,rgba(18,15,14,.12) 40%,rgba(18,15,14,.28) 44%,rgba(18,15,14,.46) 48%,rgba(18,15,14,.64) 52%,rgba(18,15,14,.8) 56%,rgba(18,15,14,.92) 62%,rgba(18,15,14,.97) 100%)"}, sgrad="linear-gradient(180deg,rgba(18,15,14,.7) 0%,rgba(18,15,14,0) 20%,rgba(18,15,14,0) 49%,rgba(18,15,14,0.18) 53%,rgba(18,15,14,0.4) 57%,rgba(18,15,14,0.65) 61%,rgba(18,15,14,0.85) 66%,rgba(18,15,14,0.95) 74%,rgba(18,15,14,0.97) 100%)", h=("1000px auto", "-260px -380px"), gs={"a":("56%","68%"),"b":("48%","58%")},
                 simg="zav3", st=("1800px auto", "-450px -420px"), sgb=("57%","67%"), stop=1300),
+    "maron": dict(img="maron", ac="#CDB8FF", n1="Анна", n2="Марон", role="акушер-гинеколог",
+                head="Расскажу о&nbsp;<span class='ac'>МГТ в&nbsp;менопаузе</span>:",
+                pts="— откуда у&nbsp;неё пугающая репутация<br>— кому она может подойти<br>— с&nbsp;какими вопросами идти к&nbsp;врачу",
+                v=("1300px auto", "-90px -170px"), vb="-90px -330px", h=("760px auto", "-10px -60px"), st=("1600px auto", "-236px -60px"), grad={"a":"linear-gradient(180deg,rgba(18,15,14,.8) 0%,rgba(18,15,14,.35) 9%,rgba(18,15,14,0) 20%,rgba(18,15,14,0) 50%,rgba(18,15,14,.25) 54%,rgba(18,15,14,.55) 58%,rgba(18,15,14,.8) 62%,rgba(18,15,14,.93) 67%,rgba(18,15,14,.97) 100%)","b":"linear-gradient(180deg,rgba(18,15,14,.8) 0%,rgba(18,15,14,.35) 9%,rgba(18,15,14,0) 20%,rgba(18,15,14,0) 36%,rgba(18,15,14,.25) 40%,rgba(18,15,14,.55) 44%,rgba(18,15,14,.8) 48%,rgba(18,15,14,.93) 53%,rgba(18,15,14,.97) 100%)"}, sgrad="linear-gradient(180deg,rgba(18,15,14,.8) 0%,rgba(18,15,14,.35) 9%,rgba(18,15,14,0) 22%,rgba(18,15,14,0) 56%,rgba(18,15,14,.25) 60%,rgba(18,15,14,.55) 64%,rgba(18,15,14,.8) 68%,rgba(18,15,14,.93) 73%,rgba(18,15,14,.97) 100%)"),
 }
 DATE = "17 декабря · 18:30 МСК · онлайн, бесплатно"
 
@@ -111,5 +115,7 @@ def story(k, c):
  </div></div>'''
 
 
+ONLY = __import__("os").environ.get("ONLY")
+SP = {k:v for k,v in SP.items() if not ONLY or k==ONLY}
 html = "".join(story(k, c) for k, c in SP.items()) + "".join(vert(k, c, v) + hor(k, c, v) for k, c in SP.items() for v in ("a", "b"))
 (D / "cards.html").write_text(f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>{FONTS}{CSS}</style></head><body>{html}</body></html>")
