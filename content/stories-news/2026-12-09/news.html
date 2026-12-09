@@ -1,0 +1,58 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* «Новости дня» v3 (яркие стикеры) — на основе v2 — газетный коллаж: мятая серая бумага, газетная шапка, вырезка-заметка на скотче,
+   ч/б стикеры-вырезки с белой каймой и синие «лучи» Miranna. Для серьёзных новостей — без стикеров с людьми. */
+@font-face{font-family:'OS';font-weight:700;src:url(fonts2/OldStandard-Bold.ttf)}
+@font-face{font-family:'OS';font-weight:400;src:url(fonts2/OldStandard-Regular.ttf)}
+:root{--ink:#1B1B1B;--blue:#3D6AE8;--lime:#D4FF3A;--paper:#F4F1EA;--mut:#5A5853}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#777}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--ink);font-family:'Golos Text';-webkit-font-smoothing:antialiased;margin-bottom:20px;background:#D2D0CA}
+.bg{position:absolute;inset:0}
+.mast{position:absolute;left:70px;right:70px;top:150px;text-align:center}
+.mast .t{font:700 104px/1 'OS';white-space:nowrap;letter-spacing:-.01em}
+.mast .r{display:flex;justify-content:space-between;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:14px;padding:9px 4px;font:400 24px 'OS';letter-spacing:.14em}
+.clip{position:absolute;left:70px;right:70px;background:var(--paper);padding:56px 56px 50px;box-shadow:0 18px 40px rgba(0,0,0,.22);
+ clip-path:polygon(0 1%,4% 0,12% .8%,22% 0,35% .6%,48% 0,61% .9%,74% .2%,86% 1%,100% 0,99.4% 20%,100% 42%,99.2% 63%,100% 84%,99.5% 100%,85% 99.2%,70% 100%,55% 99.3%,40% 100%,25% 99.1%,10% 100%,0 99.4%,.6% 78%,0 55%,.8% 33%)}
+.tape{position:absolute;width:190px;height:58px;background:rgba(255,255,240,.55);box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:3}
+.cat{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:8px 22px;font:700 26px 'Golos Text'}
+.hl{font:700 76px/1.02 'OS';margin-top:24px;letter-spacing:-.01em}
+.lede{font:500 37px/1.42 'Golos Text';margin-top:28px;color:#2C2B28}
+.lede b{font-weight:800}
+.src{font:400 28px 'OS';color:var(--mut);margin-top:30px;border-top:2px solid #C9C5BB;padding-top:18px;font-style:italic}
+.quote{position:absolute;background:#fff;padding:34px 40px;box-shadow:0 14px 30px rgba(0,0,0,.2);font:700 54px/1.1 'OS'}
+.sticker{position:absolute;filter:drop-shadow(0 16px 20px rgba(0,0,0,.35))}
+.rays{position:absolute}
+.num{font:700 26px 'Golos Text'}
+
+.wt{position:absolute;width:200px;height:56px;z-index:6;box-shadow:0 3px 8px rgba(0,0,0,.12);opacity:.95}
+.wt.l{background:repeating-linear-gradient(45deg,#D4FF3A 0 16px,#E6FF84 16px 32px)}
+.wt.p{background:repeating-linear-gradient(45deg,#FF8FC8 0 16px,#FFB6DC 16px 32px)}
+.wt.b{background:repeating-linear-gradient(45deg,#3D6AE8 0 16px,#6B8EF0 16px 32px)}
+mark{background:linear-gradient(transparent 12%,#D4FF3A 12%,#D4FF3A 88%,transparent 88%);color:inherit;padding:0 4px}
+.stat{position:absolute;display:flex;align-items:center;gap:26px;background:#fff;border-radius:30px;padding:26px 34px 26px 26px;box-shadow:0 16px 30px rgba(0,0,0,.2)}
+.stat .c{flex:none;width:190px;height:190px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:800 62px/0.95 'Golos Text';letter-spacing:-.03em;border:5px solid #1B1B1B}
+.stat .t{font:600 32px/1.3 'Golos Text'}
+.stat .t i{display:block;font:400 24px 'OS';color:#5A5853;margin-top:8px}
+.st{position:absolute;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3));z-index:7}
+.cat.p{background:#E0459B}.cat.g{background:#1B1B1B;color:#D4FF3A}
+</style></head><body><div class="s" id="s1"><svg class="bg" width="1080" height="1920"><filter id="c1"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="7" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c1)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ОБЩЕСТВО</span><span>9 ДЕКАБРЯ 2026</span><span class="num">1/2</span></div></div>
+ <div class="wt p" style="left:110px;top:388px;transform:rotate(-8deg)"></div><div class="wt b" style="right:110px;top:388px;transform:rotate(7deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(-1deg)">
+  <span class="cat p">Общество</span>
+  <div class="hl" style="font-size:60px">В&nbsp;сети нашли сотни сообществ, где мужчины учат друг друга опаивать и&nbsp;насиловать женщин</div>
+  <div class="lede" style="font-size:34px">Британское агентство по&nbsp;борьбе с&nbsp;преступностью с&nbsp;октября 2025 года выявило <mark><b>сотни таких онлайн-сетей с&nbsp;тысячами участников</b></mark>. Они обмениваются советами, как «вывести жертву из&nbsp;сознания», выкладывают и&nbsp;продают записи насилия.</div>
+  <div class="lede" style="font-size:34px;margin-top:18px">Задержаны 55&nbsp;человек в&nbsp;Великобритании, США, Канаде, Европе и&nbsp;Африке. Им&nbsp;от&nbsp;28 до&nbsp;больше чем 70&nbsp;лет.</div>
+  <div class="src">BBC, PA</div>
+ </div>
+ <div class="quote" style="left:120px;right:120px;top:1440px;transform:rotate(1.2deg);font-size:46px">Чаще всего жертву опаивает партнёр или другой близкий человек</div>
+ <div class="wt l" style="left:430px;top:1415px;transform:rotate(-3deg)"></div>
+</div><div class="s" id="s2"><svg class="bg" width="1080" height="1920"><filter id="c2"><feTurbulence type="fractalNoise" baseFrequency="0.0065" numOctaves="5" seed="17" result="n"/><feDiffuseLighting in="n" lighting-color="#DAD8D3" surfaceScale="9"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#c2)"/></svg><div class="mast"><div class="t">НОВОСТИ ДНЯ</div><div class="r"><span>ЗДОРОВЬЕ</span><span>9 ДЕКАБРЯ 2026</span><span class="num">2/2</span></div></div>
+ <div class="wt b" style="left:120px;top:388px;transform:rotate(-6deg)"></div><div class="wt p" style="right:120px;top:388px;transform:rotate(6deg)"></div>
+ <div class="clip" style="top:410px;transform:rotate(1deg)">
+  <span class="cat g">Здоровье</span>
+  <div class="hl" style="font-size:68px">Южная Корея впервые одобрила таблетку для медикаментозного аборта</div>
+  <div class="lede" style="font-size:38px">Это произошло <mark><b>спустя 7&nbsp;лет</b></mark> после того, как Конституционный суд отменил запрет на&nbsp;аборты. Закон с&nbsp;тех пор так и&nbsp;не&nbsp;переписали.</div>
+  <div class="lede" style="font-size:38px;margin-top:20px">Таблетку можно принимать <mark><b>до&nbsp;9&nbsp;недель беременности</b></mark>, только в&nbsp;клинике и&nbsp;под наблюдением врача.</div>
+  <div class="src">Korea Times, JoongAng Daily</div>
+ </div>
+ <img class="st" src="ic/pill_st.png" style="right:130px;top:1420px;width:260px;transform:rotate(14deg)">
+</div></body></html>
