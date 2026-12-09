@@ -50,16 +50,30 @@ ST = [
   ""),
 ]
 BG = f'<div class="abs" style="inset:0;background:radial-gradient(70% 50% at 85% 12%,rgba(205,184,255,.26),transparent 70%),radial-gradient(60% 40% at 8% 95%,rgba(205,184,255,.14),transparent 70%),#17161C"></div>'
+IMGS = {0:("news.jpg","auto 1700px","70% -330px","grayscale(1)"), 1:("hand.jpg","1080px auto","0 -110px","none")}
 for i,(k,q,sub,hook) in enumerate(ST):
-    S.append(f'''<div class="s" id="t{i+1}">{BG}
- <div class="abs" style="left:60px;top:70px;font:600 30px 'Mont';letter-spacing:.08em;text-transform:uppercase;color:{AC}">История МГТ · {i+1}/3</div>
+    hk = f'''<div class="abs" style="left:60px;right:60px;bottom:64px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:30px;border-top:{'2px solid rgba(205,184,255,.35)' if hook else 'none'}">
+  <div style="font:700 38px/1.2 'Mont';color:{AC}">{hook}</div><div style="font:300 80px/1 'Mont'">→</div></div>'''
+    lab = f'''<div class="abs" style="left:60px;top:70px;font:600 30px 'Mont';letter-spacing:.08em;text-transform:uppercase;color:{AC};z-index:3">История МГТ · {i+1}/3</div>'''
+    if i in IMGS:
+        img,sz,pos,flt = IMGS[i]
+        S.append(f'''<div class="s" id="t{i+1}"><div class="ph" style="background-image:url({img});background-size:{sz};background-position:{pos};filter:{flt}"></div>
+ <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(23,22,28,.55) 0%,rgba(23,22,28,0) 14%,rgba(23,22,28,0) 33%,rgba(23,22,28,.55) 42%,rgba(23,22,28,.85) 50%,rgba(23,22,28,.96) 57%,#17161C 65%)"></div>
+ {lab}
+ <div class="abs" style="left:60px;right:60px;bottom:236px">
+  <div style="font:800 140px/1 'Mont';letter-spacing:-.03em;color:{AC};white-space:nowrap">{k}</div>
+  <div style="margin-top:26px;font:700 56px/1.15 'Mont';letter-spacing:-.01em">{q}</div>
+  <div style="margin-top:28px;font:400 34px/1.42 'Mont';opacity:.9;max-width:900px">{sub}</div>
+ </div>{hk}</div>''')
+    else:
+        S.append(f'''<div class="s" id="t{i+1}">{BG}
+ {lab}
  <div class="abs" style="left:52px;top:150px;font:800 180px/1 'Mont';letter-spacing:-.03em;color:{AC};white-space:nowrap">{k}</div>
  <div class="abs" style="left:60px;right:60px;top:{380 if k else 200}px">
   <div style="font:700 {58 if k else 96}px/1.15 'Mont';letter-spacing:-.01em">{q}</div>
   <div style="margin-top:40px;font:400 36px/1.42 'Mont';opacity:.9;max-width:900px">{sub}</div>
  </div>
- <div class="abs" style="left:60px;right:60px;bottom:64px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:30px;border-top:{'2px solid rgba(205,184,255,.35)' if hook else 'none'}">
-  <div style="font:700 38px/1.2 'Mont';color:{AC}">{hook}</div><div style="font:300 80px/1 'Mont'">→</div></div></div>''')
+ {hk}</div>''')
 # 5 био
 LI = 'style="font-size:31px;padding:15px 0 15px 42px"'
 S.append(f'''<div class="s" id="z5" style="background:#141110">
